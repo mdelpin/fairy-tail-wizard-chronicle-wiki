@@ -35,6 +35,7 @@ for (const x of applies) (byUnit.get(x.unit.id) ?? byUnit.set(x.unit.id, { unit:
 const cards = [...byUnit.values()]
   .map((c) => ({ ...c, rows: c.rows.sort((a, b) => KIND_ORDER.indexOf(a.skill.kind) - KIND_ORDER.indexOf(b.skill.kind)) }))
   .sort((a, b) => Math.min(...a.rows.map((r) => tierRank(r.effect.tier))) - Math.min(...b.rows.map((r) => tierRank(r.effect.tier))) || a.unit.name.localeCompare(b.unit.name));
+const WizardCount = cards.length > 0 ? 'a' : 'span';
 const needUnits = [...new Map(needs.map((n) => [n.unit.id + n.skill.kind, n])).values()];
 const byCompanion = new Map<string, CompanionMatch[]>();
 for (const x of companions) (byCompanion.get(x.companion.id) ?? byCompanion.set(x.companion.id, []).get(x.companion.id)!).push(x);
@@ -85,8 +86,8 @@ const segs = (t: string) => t.split(rx).map((s, i) => ({ s, hit: i % 2 === 1 }))
           {blurb && <span class="sub">{blurb}</span>}
           {showStats && <span class="sub">Affects {famRec!.affectedStats.join(', ')}</span>}
           <div class="counts">
-            <span><strong id="count-w">{cards.length}</strong> wizards apply it</span>
-            {lac.length > 0 && <span><strong>{new Set(lac.map((l) => l.lacrima.id)).size}</strong> lacrimas</span>}
+            <WizardCount href={cards.length > 0 ? '#wizards' : undefined}><strong id="count-w">{cards.length}</strong> wizards apply it</WizardCount>
+            {lac.length > 0 && <a href="#lacrimas"><strong>{new Set(lac.map((l) => l.lacrima.id)).size}</strong> lacrimas</a>}
             {byCompanion.size > 0 && <a href="#companions"><strong>{byCompanion.size}</strong> {byCompanion.size === 1 ? 'companion' : 'companions'}</a>}
             {needUnits.length > 0 && <a href="#needs"><strong>{new Set(needUnits.map((n) => n.unit.id)).size}</strong> need it on the target</a>}
           </div>
@@ -124,7 +125,7 @@ const segs = (t: string) => t.split(rx).map((s, i) => ({ s, hit: i % 2 === 1 }))
     )}
 
     <div>
-    <div class="filters" aria-label="Filter wizards">
+    <div id="wizards" class="filters" aria-label="Filter wizards">
       {tiersPresent.length > 1 && (
         <div class="row" role="group" aria-label="Tier">
           <span class="lbl">Tier</span>
