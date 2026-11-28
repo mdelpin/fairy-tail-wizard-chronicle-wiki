@@ -19,3 +19,4 @@ Open http://localhost:8080/. Pushes to `v5` publish through GitHub Actions.
 ## Coverage
 
 104 UR characters and 115 lacrimas in the current catalog. Non-UR coverage is incomplete. Four portraits and some new-effect details are unavailable. Larcade's signature is explicitly unconfirmed. Values and source text may contain localization or transcription errors; this wiki does not claim verified strategy rankings.
+
