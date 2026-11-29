@@ -375,6 +375,19 @@
   ]
  },
  {
+  "id": "erza-red-black-twin-blades-lacrima",
+  "name": "Erza -Red-Black Twin Blades- Lacrima",
+  "kind": "signature",
+  "signatureFor": "erza-red-black-twin-blades",
+  "gameText": "When taking an attack, has a 30% chance to inflict [High] ATK Decrease and [High] Paralysis, Heal Block on the attacker for 3 sec.",
+  "notes": null,
+  "applications": [
+   "high-atk-decrease-attacker-when-attacked-30-3-sec",
+   "high-paralysis-attacker-when-attacked-30-3-sec",
+   "heal-block-attacker-when-attacked-30-3-sec"
+  ]
+ },
+ {
   "id": "erza-knightwalker-lacrima",
   "name": "Erza Knightwalker Lacrima",
   "kind": "signature",

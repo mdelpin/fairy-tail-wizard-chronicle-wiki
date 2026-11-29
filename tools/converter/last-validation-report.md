@@ -1,6 +1,6 @@
 # Validation report
 
-160 units, 119 lacrimas, 120 effects in 29 families, 861 effect applications, 57 banners, 62 banner arts, 50 companions, 67 companion effect applications, 15 enemies, 57 enemy skills, 76 enemy effect applications, 1 events, 48 live game issues. 137 issues in 13 categories.
+161 units, 120 lacrimas, 121 effects in 29 families, 874 effect applications, 57 banners, 63 banner arts, 50 companions, 67 companion effect applications, 15 enemies, 57 enemy skills, 76 enemy effect applications, 1 events, 48 live game issues. 137 issues in 14 categories.
 
 ## Release cards missing (no Debut Card linked) (59)
 
@@ -146,11 +146,6 @@
 - EnemyEffectApplication 'Silence → Mind Allies – 3 sec': activationInterval is empty
 - EnemyEffectApplication 'Silence → Technique Allies – 15% / 3 sec': activationInterval is empty
 
-## Not published yet (entry incomplete; published once filled in) (2)
-
-- Character 'Erza -Red-Black Twin Blades-': no attribute or skills yet
-- Companion 'What Friends Are For Happy': no companionType yet
-
 ## Skipped records (2)
 
 - Character 'Dragon King Acnologia' (file 'Dragon King Acnologia'): no rarity or attribute, treated as a template
@@ -174,7 +169,15 @@
 
 - Companion 'Twin Moon Halloween Aquarius'
 
+## Not published yet (entry incomplete; published once filled in) (1)
+
+- Companion 'What Friends Are For Happy': no companionType yet
+
 ## Event date sources need review (1)
 
 - Event 'Guild Raid – Deliora': Dates from the in-game Guild Raid notice: November 5, 2026 at 06:00 – November 13, 2026 at 05:59 UTC, equivalent to November 5 at 15:00 – November 13 at 14:59 JST. Deliora is the featured boss. The official @madochro_en launch post, dated November 5, instead states an end of November 12 at 14:59 JST; the preview post visible in the supplied X screenshot gives the same earlier end. The date properties follow the in-game notice; the conflicting end dates remain unresolved.
+
+## Release cards (1)
+
+- 'erza-red-black-twin-blades': card is 867x1106, not 3:4
 

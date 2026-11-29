@@ -5075,7 +5075,7 @@
   "collectionBonusStat": "DEF",
   "newForm": false,
   "debutBanner": "pickup-erza-heaven-s-wheel-armor",
-  "availableFrom": null,
+  "availableFrom": "2025-12-03",
   "bannerArt": "erza-heaven-s-wheel-armor.webp",
   "attribute": "Technique",
   "role": "Defense",
@@ -5223,6 +5223,245 @@
      "damage-single-enemy-every-10-sec-600-of-own-atk",
      "additional-damage-single-enemy-every-10-sec-70-hp-lost",
      "top-critical-rate-increase-self-every-10-sec-7-sec"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "erza-red-black-twin-blades",
+  "name": "Erza -Red-Black Twin Blades-",
+  "identity": "Erza Scarlet",
+  "collection": "What Friends Are For I",
+  "rarity": "UR",
+  "collectionBonusStat": "HP",
+  "newForm": false,
+  "debutBanner": "what-friends-are-for-i",
+  "availableFrom": "2026-11-29",
+  "bannerArt": "erza-red-black-twin-blades.webp",
+  "attribute": "Heart",
+  "role": "Melee",
+  "portrait": "Erza -Red-Black Twin Blades-.png",
+  "card": "erza-red-black-twin-blades.webp",
+  "signatureLacrima": "erza-red-black-twin-blades-lacrima",
+  "skills": [
+   {
+    "kind": "Normal",
+    "name": "Normal Attack (Melee)",
+    "attackRange": "Melee",
+    "gameText": {
+     "Lv1": "Deals 150% ATK damage to the target. After the attack hits, has a 30% chance to restore own HP by 600% of ATK and grants [Top] Shield and Action Impairment Barrier for 3 sec.",
+     "Lv2": "Deals 170% ATK damage to the target. After the attack hits, has a 30% chance to restore own HP by 600% of ATK and grants [Top] Shield and Action Impairment Barrier for 3 sec.",
+     "Lv3": "Deals 200% ATK damage to the target. After the attack hits, has a 30% chance to restore own HP by 600% of ATK and grants [Top] Shield and Action Impairment Barrier for 3 sec."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Attack",
+      "target": "Single Enemy",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "200% ATK",
+      "condition": null,
+      "notes": "Melee"
+     },
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Self",
+      "effect": "Heal",
+      "tier": null,
+      "chance": "30%",
+      "duration": null,
+      "value": "600% ATK",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Self",
+      "effect": "Shield",
+      "tier": "Top",
+      "chance": "30%",
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Self",
+      "effect": "Action Impairment Barrier",
+      "tier": null,
+      "chance": "30%",
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     }
+    ],
+    "icon": 4,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "damage-single-enemy-normal-attack-200-of-own-atk",
+     "top-shield-self-30-3-sec",
+     "action-impairment-barrier-self-30-3-sec",
+     "heal-self-30-600-of-own-atk"
+    ]
+   },
+   {
+    "kind": "Special",
+    "name": "Indomitable Scarlet",
+    "attackRange": null,
+    "gameText": {
+     "Lv1": "When HP falls to 50% or below, once only, grants self Invincibility and [Top] ATK Increase, [Top] Critical Rate Increase, [Top] Accuracy Increase for 3 sec, and restores own HP by 1500% of ATK.",
+     "Lv2": "When HP falls to 50% or below, once only, grants self Invincibility and [Top] ATK Increase, [Top] Critical Rate Increase, [Top] Accuracy Increase for 4 sec, and restores own HP by 1500% of ATK.",
+     "Lv3": "When HP falls to 50% or below, once only, grants self Invincibility and [Top] ATK Increase, [Top] Critical Rate Increase, [Top] Accuracy Increase for 5 sec, and restores own HP by 1500% of ATK."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "HP Reaches Threshold",
+      "target": "Self",
+      "effect": "Invincible",
+      "tier": null,
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": "Own HP ≤ 50%; once only",
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "HP Reaches Threshold",
+      "target": "Self",
+      "effect": "ATK Increase",
+      "tier": "Top",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": "Own HP ≤ 50%; once only",
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "HP Reaches Threshold",
+      "target": "Self",
+      "effect": "Critical Rate Increase",
+      "tier": "Top",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": "Own HP ≤ 50%; once only",
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "HP Reaches Threshold",
+      "target": "Self",
+      "effect": "Accuracy Increase",
+      "tier": "Top",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": "Own HP ≤ 50%; once only",
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "HP Reaches Threshold",
+      "target": "Self",
+      "effect": "Heal",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "1500% ATK",
+      "condition": "Own HP ≤ 50%; once only",
+      "notes": null
+     }
+    ],
+    "icon": 18,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "invincible-self-hp-50-once-only-5-sec",
+     "top-critical-rate-increase-self-hp-50-once-only-5-sec",
+     "top-accuracy-increase-self-hp-50-once-only-5-sec",
+     "top-atk-increase-self-hp-50-once-only-5-sec",
+     "heal-self-hp-50-once-only-1500-of-own-atk"
+    ]
+   },
+   {
+    "kind": "Ultimate",
+    "name": "Red-Black Twin Blades",
+    "attackRange": null,
+    "gameText": {
+     "Lv1": "Every 8 sec, deals 900% ATK damage to all enemies. Increases damage by 50% for each Heart-type ally (up to 350%).\n\nAfter the attack hits, inflicts [Super] Bleed and [Top] Paralysis, Heal Block on the target for 3 sec. Extends the duration of these additional effects by 0.5 sec for each Heart-type ally (up to 3.5 sec).",
+     "Lv2": "Every 8 sec, deals 1000% ATK damage to all enemies. Increases damage by 50% for each Heart-type ally (up to 350%).\n\nAfter the attack hits, inflicts [Super] Bleed and [Top] Paralysis, Heal Block on the target for 4 sec. Extends the duration of these additional effects by 0.5 sec for each Heart-type ally (up to 3.5 sec).",
+     "Lv3": "Every 8 sec, deals 1100% ATK damage to all enemies. Increases damage by 50% for each Heart-type ally (up to 350%).\n\nAfter the attack hits, inflicts [Super] Bleed and [Top] Paralysis, Heal Block on the target for 5 sec. Extends the duration of these additional effects by 0.5 sec for each Heart-type ally (up to 3.5 sec)."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Every 8 sec",
+      "target": "All Enemies",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "1100% ATK",
+      "condition": null,
+      "notes": "Damage increases by 50% per Heart-type ally (up to 350%)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Bleed",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration increases by 0.5 sec per Heart-type ally (up to 3.5 extra sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Paralysis",
+      "tier": "Top",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration increases by 0.5 sec per Heart-type ally (up to 3.5 extra sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Heal Block",
+      "tier": null,
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration increases by 0.5 sec per Heart-type ally (up to 3.5 extra sec)."
+     }
+    ],
+    "icon": 42,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "damage-all-enemies-every-8-sec-1100-of-own-atk-scales-per-heart-ally",
+     "super-bleed-each-target-hit-every-8-sec-5-sec-extended-per-heart-ally",
+     "top-paralysis-each-target-hit-every-8-sec-5-sec-extended-per-heart-ally",
+     "heal-block-each-target-hit-every-8-sec-5-sec-extended-per-heart-ally"
     ]
    }
   ]
@@ -7507,7 +7746,7 @@
   "collectionBonusStat": "ATK",
   "newForm": true,
   "debutBanner": "pickup-gray-ice-devil-slayer-mage",
-  "availableFrom": null,
+  "availableFrom": "2025-12-05",
   "bannerArt": "gray-ice-devil-slayer-mage.webp",
   "attribute": "Heart",
   "role": "Melee",
@@ -11571,7 +11810,7 @@
   "collectionBonusStat": "HP",
   "newForm": true,
   "debutBanner": "pickup-lucy-leo-form",
-  "availableFrom": null,
+  "availableFrom": "2025-12-07",
   "bannerArt": "lucy-leo-form.webp",
   "attribute": "Mind",
   "role": "Melee",
@@ -15477,7 +15716,7 @@
   "collectionBonusStat": "DEF",
   "newForm": true,
   "debutBanner": "pickup-natsu-dragon-force",
-  "availableFrom": null,
+  "availableFrom": "2025-12-03",
   "bannerArt": "natsu-dragon-force.webp",
   "attribute": "Brave",
   "role": "Ranged",
