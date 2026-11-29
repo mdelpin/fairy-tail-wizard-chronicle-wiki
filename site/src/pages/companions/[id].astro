@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Pennant from '../../components/Pennant.astro';
 import {
-  bannerById, companions, companionApplications, effects, familyKey, baseName, valueText, dayText, url,
+  bannerById, companions, companionApplications, effects, familyKey, baseName, valueText, dayText, url, CORRECTED,
   type Companion,
 } from '../../lib/data';
 
@@ -65,7 +65,7 @@ const introduced = [c.introducedVia, c.introducedOn && `${dayText(c.introducedOn
     <div class="cols">
       <div class="main">
         <section>
-          <div class="section-title"><Pennant /><h2>{c.skillName ?? 'Skill'}</h2></div>
+          <div class="section-title"><Pennant /><h2>{c.skillName ?? 'Skill'}</h2>{c.levelTextSource === CORRECTED && <span class="corrected" data-pagefind-ignore>Corrected from Japanese text</span>}</div>
           {levels.length > 0 ? (
             <div class="levels">
               {levels.map((k) => (
@@ -73,9 +73,6 @@ const introduced = [c.introducedVia, c.introducedOn && `${dayText(c.introducedOn
               ))}
             </div>
           ) : <p class="muted">Skill text pending.</p>}
-          {c.levelTextSource === 'Corrected from Japanese text' && (
-            <p class="snote" data-pagefind-ignore><span class="nl">Note</span>The English game text for this skill is cut off, so the full text here is corrected from the Japanese client.</p>
-          )}
           {c.issues.map((i) => <p class="snote sissue"><span class="nl">Known issue{i.problemType ? ` · ${i.problemType}` : ''}</span>{i.note}</p>)}
 
           {rows.length > 0 && (

@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import MagicCircle from '../../components/MagicCircle.astro';
 import Kanji from '../../components/Kanji.astro';
 import {
-  buildFinderIndex, buildCounterIndex, familyBlurb, families, raritiesIn, effects, WIKI_CREDIT, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TIER_ORDER, url, portraits, initials, tierRank,
+  buildFinderIndex, buildCounterIndex, familyBlurb, families, raritiesIn, effects, CORRECTED, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TIER_ORDER, url, portraits, initials, tierRank,
   TARGET_GROUPS, targetGroup, needNote,
   type FamilyMeta, type Match, type LacrimaMatch, type CompanionMatch, type Unit, type Skill, type Application, type CounterLink,
 } from '../../lib/data';
@@ -195,14 +195,14 @@ const segs = (t: string) => t.split(rx).map((s, i) => ({ s, hit: i % 2 === 1 }))
             </div>
             {rows.map(({ skill, app, effect }) => (
               <div class="hit" data-tier={effect.tier ?? ''} data-kind={skill.kind} data-target={targetGroup(app.target)} data-interval={app.trigger?.everySeconds ?? ''} data-chance={app.chance ?? ''} data-rel={reliability(app)}>
-                <div class="hit-head"><span class={`kind kind-${skill.kind}`}>{skill.kind}</span><span class="heading sk">{skill.name ?? skill.kind}</span></div>
+                <div class="hit-head"><span class={`kind kind-${skill.kind}`}>{skill.kind}</span><span class="heading sk">{skill.name ?? skill.kind}</span>{skill.levelTextSource === CORRECTED && <span class="corrected" data-pagefind-ignore>Corrected from Japanese text</span>}</div>
                 <div class="match"><span class={`tier tier-${effect.tier ?? 'none'}`}>{effect.tier ?? '—'}</span><strong>{m.label}</strong><span>{facts(app)}</span></div>
                 {needNote(app) && <p class="need">{needNote(app)}</p>}
                 {skill.gameText?.Lv3 && (
                   <p class="lv"><span class="lvl">Lv.3</span><span>{segs(skill.gameText.Lv3).map((x) => x.hit ? <mark class="mark">{x.s}</mark> : x.s)}</span></p>
                 )}
                 {skill.gameText?.Lv1
-                  ? <details><summary>Lv.1–2</summary>{['Lv1', 'Lv2'].map((k) => skill.gameText[k] && <p class="lv"><span class="lvl">{k.replace('Lv', 'Lv.')}</span><span>{skill.gameText[k]}</span></p>)}{skill.levelTextSource === WIKI_CREDIT.name && <p class="credit">Lv.1–2: <a href={WIKI_CREDIT.href}>{WIKI_CREDIT.name}</a> (<a href={WIKI_CREDIT.licenseHref}>{WIKI_CREDIT.license}</a>)</p>}</details>
+                  ? <details><summary>Lv.1–2</summary>{['Lv1', 'Lv2'].map((k) => skill.gameText[k] && <p class="lv"><span class="lvl">{k.replace('Lv', 'Lv.')}</span><span>{skill.gameText[k]}</span></p>)}</details>
                   : null}
               </div>
             ))}

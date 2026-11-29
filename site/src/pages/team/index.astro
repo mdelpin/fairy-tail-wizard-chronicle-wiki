@@ -358,7 +358,7 @@ const teamData = JSON.stringify({
   function tipShow(btn: HTMLElement, lc: string) {
     const l = data.lac[lc];
     tip.replaceChildren(el('strong', undefined, l.n), el('span', undefined, l.g || 'No text recorded.'));
-    if (l.c) tip.append(el('span', 'lac-tip-src', 'Corrected from Japanese text'));
+    if (l.c) tip.append(el('span', 'corrected', 'Corrected from Japanese text'));
     tip.hidden = false; tipFor = btn; btn.setAttribute('aria-describedby', 'lac-tip'); btn.setAttribute('aria-expanded', 'true');
     // below the chip, or above it when there is no room; kept inside the window
     const r = btn.getBoundingClientRect(), t = tip.getBoundingClientRect();
@@ -736,7 +736,7 @@ const teamData = JSON.stringify({
   #lac-tip { position: fixed; z-index: 20; max-width: min(320px, calc(100vw - 16px)); display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--brass-dark); background: #fff; color: var(--ink); font-size: 13px; line-height: 1.45; box-shadow: 0 6px 18px rgba(40, 25, 15, .18); }
   #lac-tip[hidden] { display: none; }
   #lac-tip strong { font: 400 15px var(--heading); }
-  #lac-tip .lac-tip-src { font-size: 12px; color: var(--crimson-dark); }
+  #lac-tip .corrected { align-self: flex-start; }
   #pins .chip button { width: 24px; height: 24px; border: 0; border-radius: 50%; background: none; color: var(--muted); font: 600 15px/1 var(--body); cursor: pointer; }
   #pins .chip button:hover { color: var(--crimson); }
   #sum .via { flex-basis: 100%; color: var(--timber); }

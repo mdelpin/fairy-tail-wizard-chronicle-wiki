@@ -632,7 +632,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -662,7 +662,7 @@
      }
     ],
     "icon": 9,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "top-critical-damage-increase-all-allies-20-5-sec"
@@ -704,7 +704,7 @@
      }
     ],
     "icon": 30,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-enemies-in-target-area-every-11-sec-700-of-own-atk",
@@ -2342,7 +2342,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-120-of-own-atk",
@@ -2385,7 +2385,7 @@
      }
     ],
     "icon": 9,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "high-critical-rate-increase-technique-allies-critical-hit-5-sec",
@@ -2428,7 +2428,7 @@
      }
     ],
     "icon": 18,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "remove-all-debuffs-all-allies-every-10-sec",
@@ -2800,7 +2800,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -2830,7 +2830,7 @@
      }
     ],
     "icon": 9,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "top-critical-damage-increase-self-20-5-sec"
@@ -2860,7 +2860,7 @@
      }
     ],
     "icon": 32,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-enemies-in-target-area-every-9-sec-750-of-own-atk"
@@ -3243,7 +3243,7 @@
      }
     ],
     "icon": 8,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-150-of-own-atk",
@@ -3274,7 +3274,7 @@
      }
     ],
     "icon": 10,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "push-back-ultimate-skill-gauge-single-enemy-blind-0-7-sec"
@@ -3316,7 +3316,7 @@
      }
     ],
     "icon": 30,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-all-enemies-every-10-sec-700-of-own-atk",
@@ -7932,7 +7932,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -7962,7 +7962,7 @@
      }
     ],
     "icon": 9,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "top-def-decrease-single-enemy-5-sec"
@@ -8004,7 +8004,7 @@
      }
     ],
     "icon": 24,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-every-11-sec-1050-of-own-atk",
@@ -8189,7 +8189,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -8231,7 +8231,7 @@
      }
     ],
     "icon": 9,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "top-atk-increase-self-every-5-sec-5-sec",
@@ -8262,7 +8262,7 @@
      }
     ],
     "icon": 30,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-enemies-in-target-area-every-9-sec-800-of-own-atk"
@@ -9462,7 +9462,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -9504,7 +9504,7 @@
      }
     ],
     "icon": 9,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "top-atk-increase-brave-allies-7-sec",
@@ -9559,7 +9559,7 @@
      }
     ],
     "icon": 34,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-all-enemies-every-9-sec-700-of-own-atk",
@@ -10522,7 +10522,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk",
@@ -10565,7 +10565,7 @@
      }
     ],
     "icon": 8,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-critical-hit-250-of-own-atk",
@@ -10608,7 +10608,7 @@
      }
     ],
     "icon": 26,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-every-9-sec-1100-of-own-atk",
@@ -10658,7 +10658,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -10700,7 +10700,7 @@
      }
     ],
     "icon": 41,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-critical-hit-300-of-own-atk",
@@ -10767,7 +10767,7 @@
      }
     ],
     "icon": 42,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-every-8-sec-1100-of-own-atk",
@@ -11237,7 +11237,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -11279,7 +11279,7 @@
      }
     ],
     "icon": 4,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-critical-hit-250-of-own-atk",
@@ -11322,7 +11322,7 @@
      }
     ],
     "icon": 44,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-all-enemies-every-10-sec-700-of-own-atk",
@@ -12421,7 +12421,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -12451,7 +12451,7 @@
      }
     ],
     "icon": 10,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "push-back-ultimate-skill-gauge-single-enemy-freeze-0-7-sec"
@@ -12493,7 +12493,7 @@
      }
     ],
     "icon": 24,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-enemies-in-target-area-every-11-sec-700-of-own-atk",
@@ -13057,7 +13057,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -13087,7 +13087,7 @@
      }
     ],
     "icon": 29,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "push-back-ultimate-skill-gauge-single-enemy-bleed-0-7-sec"
@@ -13129,7 +13129,7 @@
      }
     ],
     "icon": 30,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-every-10-sec-1100-of-own-atk",
@@ -15129,7 +15129,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-120-of-own-atk",
@@ -15160,7 +15160,7 @@
      }
     ],
     "icon": 13,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "silence-single-enemy-20-4-sec"
@@ -15214,7 +15214,7 @@
      }
     ],
     "icon": 18,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "heal-lowest-hp-ally-every-10-sec-850-of-own-atk",
@@ -15639,7 +15639,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -15669,7 +15669,7 @@
      }
     ],
     "icon": 11,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "bind-single-enemy-10-4-sec"
@@ -15699,7 +15699,7 @@
      }
     ],
     "icon": 30,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-enemies-in-target-area-every-9-sec-850-of-own-atk"
@@ -16502,7 +16502,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -16532,7 +16532,7 @@
      }
     ],
     "icon": 9,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "top-critical-rate-increase-self-5-sec"
@@ -16574,7 +16574,7 @@
      }
     ],
     "icon": 22,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-enemies-in-target-area-every-10-sec-700-of-own-atk",
@@ -19422,7 +19422,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -19452,7 +19452,7 @@
      }
     ],
     "icon": 9,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "top-evasion-increase-self-20-5-sec"
@@ -19482,7 +19482,7 @@
      }
     ],
     "icon": 36,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-enemies-in-target-area-every-10-sec-750-of-own-atk"
@@ -19962,7 +19962,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -19992,7 +19992,7 @@
      }
     ],
     "icon": 18,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "heal-self-every-6-sec"
@@ -20022,7 +20022,7 @@
      }
     ],
     "icon": 38,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-enemies-in-target-area-every-9-sec-750-of-own-atk"
@@ -20193,7 +20193,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -20223,7 +20223,7 @@
      }
     ],
     "icon": 12,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "high-freeze-single-enemy-10-4-sec"
@@ -20265,7 +20265,7 @@
      }
     ],
     "icon": 24,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-enemies-in-target-area-every-10-sec-700-of-own-atk",
@@ -20959,7 +20959,7 @@
      }
     ],
     "icon": 1,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-single-enemy-normal-attack-140-of-own-atk"
@@ -20989,7 +20989,7 @@
      }
     ],
     "icon": 9,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "top-critical-rate-increase-self-20-5-sec"
@@ -21019,7 +21019,7 @@
      }
     ],
     "icon": 36,
-    "levelTextSource": "madochro.wiki.gg",
+    "levelTextSource": "In game",
     "notes": null,
     "applications": [
      "damage-enemies-in-target-area-every-9-sec-700-of-own-atk"

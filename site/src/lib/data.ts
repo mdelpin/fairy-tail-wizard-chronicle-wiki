@@ -70,9 +70,11 @@ export interface Skill {
   issues?: KnownIssue[];
   /** Game icon number (public/icons/skill/NN.webp), when recorded. */
   icon?: number | null;
-  /** Where the Lv.1–2 text came from: 'madochro.wiki.gg' (credited) or 'In game'. */
+  /** Where the skill text came from: 'In game' or 'Corrected from Japanese text' (CORRECTED). */
   levelTextSource?: string | null;
 }
+/** Level Text Source value that gets the "Corrected from Japanese text" badge. */
+export const CORRECTED = 'Corrected from Japanese text';
 export const WIKI_CREDIT = { name: 'madochro.wiki.gg', href: 'https://madochro.wiki.gg/', license: 'CC BY-SA 4.0', licenseHref: 'https://creativecommons.org/licenses/by-sa/4.0/' };
 export interface Unit {
   id: string; name: string; identity: string | null; collection: string | null; rarity: string | null;
@@ -115,6 +117,8 @@ export interface Lacrima {
 export interface EnemySkill {
   kind: 'Normal' | 'Special' | 'Ultimate' | 'Additional'; name: string | null;
   icon: number | null; gameText: string | null; applications: string[];
+  levelTextSource?: string | null;
+  issues?: KnownIssue[];
 }
 export interface Enemy {
   id: string; name: string; type: string | null; role: string | null; image: string | null;

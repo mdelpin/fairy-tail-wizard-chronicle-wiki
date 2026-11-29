@@ -60,6 +60,8 @@ main { padding-top: 28px; }
 .section-title p { margin: 0; font-size: 14px; color: var(--ink-2); }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 2px solid #EBD9B4; background: var(--crimson); color: var(--cream); font: 600 15px var(--body); cursor: pointer; text-decoration: none; }
 .btn:hover { background: var(--crimson-dark); color: #fff; text-decoration: none; }
+/* Level Text Source "Corrected from Japanese text": one badge, next to the skill or lacrima name, on every page */
+.corrected { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #FBE3D8; border: 1px solid var(--crimson); color: var(--crimson-dark); font: 700 11px/1.5 var(--body); letter-spacing: 0; text-transform: none; vertical-align: middle; white-space: normal; }
 .chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); color: var(--ink); font-size: 13px; text-decoration: none; }
 a.chip:hover { border-color: var(--brass); text-decoration: none; }
 .chip .count { font: 500 12px var(--mono); color: var(--muted); }
