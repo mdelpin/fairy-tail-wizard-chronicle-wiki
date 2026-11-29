@@ -5,7 +5,7 @@ import Pennant from '../../components/Pennant.astro';
 import Kanji from '../../components/Kanji.astro';
 import {
   units, applications, effects, lacrimaById, ATTR, KIND_ORDER, url, portraits, initials, LAUNCH_DAY, dayText,
-  baseName, valueText, familyKey, WIKI_CREDIT, bannerById, bannerDates, unitDates, DATE_NOTE, roleIcon, skillIcon,
+  baseName, valueText, familyKey, CORRECTED, bannerById, bannerDates, unitDates, DATE_NOTE, roleIcon, skillIcon,
   COLLECTION_BONUS_PCT, COLLECTION_LEVEL_STEPS, COLLECTION_AWAKEN_STEPS, type Unit, type Effect,
 } from '../../lib/data';
 
@@ -108,6 +108,7 @@ const nIcon = normal ? skillIcon(unit, normal) : null;
                 {skillIcon(unit, s) && <img class="skill-ic" src={skillIcon(unit, s)} alt="" width="40" height="40" />}
                 <span class={`kind kind-${s.kind}`} data-pagefind-ignore>{s.kind}</span>
                 <h3 id={`skill-${s.kind.toLowerCase()}`}>{s.name ?? s.kind}</h3>
+                {s.levelTextSource === CORRECTED && <span class="corrected" data-pagefind-ignore>Corrected from Japanese text</span>}
                 <span class="muted unlock" data-pagefind-ignore>{UNLOCK[s.kind]}</span>
               </div>
               {s.gameText?.Lv3 && <p class="text">{s.gameText.Lv3}</p>}
@@ -141,7 +142,6 @@ const nIcon = normal ? skillIcon(unit, normal) : null;
                 ? <details class="levels" data-pagefind-ignore>
                     <summary>Lv.1–2</summary>
                     {['Lv1', 'Lv2'].map((k) => s.gameText[k] && <p class="lv"><span class="lvl">{k.replace('Lv', 'Lv.')}</span><span>{s.gameText[k]}</span></p>)}
-                    {s.levelTextSource === WIKI_CREDIT.name && <p class="credit">Lv.1–2: <a href={WIKI_CREDIT.href}>{WIKI_CREDIT.name}</a> (<a href={WIKI_CREDIT.licenseHref}>{WIKI_CREDIT.license}</a>)</p>}
                   </details>
                 : null}
             </article>

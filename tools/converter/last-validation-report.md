@@ -1,6 +1,6 @@
 # Validation report
 
-161 units, 120 lacrimas, 121 effects in 29 families, 874 effect applications, 57 banners, 63 banner arts, 50 companions, 67 companion effect applications, 15 enemies, 57 enemy skills, 76 enemy effect applications, 1 events, 48 live game issues. 136 issues in 13 categories.
+161 units, 120 lacrimas, 121 effects in 29 families, 874 effect applications, 57 banners, 63 banner arts, 50 companions, 67 companion effect applications, 15 enemies, 57 enemy skills, 76 enemy effect applications, 1 events, 48 live game issues. 130 issues in 12 categories.
 
 ## Release cards missing (no Debut Card linked) (59)
 
@@ -114,15 +114,6 @@
 - Issue 'White Gift Gray Lacrima: English says Special Skill Gauge, Japanese says Ultimate Skill Gauge' → ✨ White Gift Gray Lacrima
 - Issue 'White Gift Leo Skill: English description is cut off before the second effect and the duration' → White Gift Leo — Skill
 - Issue 'Zirconis Ultimate: English omits the 8-second interval' → Zirconis — Ultimate Skill
-
-## Live issues the site cannot show yet (no notice slot for enemy skills) (6)
-
-- Issue 'Atlas Flame Ultimate: English omits the 8-second interval'
-- Issue 'Celestial King Ultimate: English name is Meteor Raid, Japanese name is Meteor Blade'
-- Issue 'Celestial King Ultimate: English omits the 8-second interval'
-- Issue 'Dorma Anim Ultimate: English omits the 7-second interval'
-- Issue 'Master Hades Ultimate: English omits the 7-second interval'
-- Issue 'Zirconis Ultimate: English omits the 8-second interval'
 
 ## Owned step unknown (the page shows the start value only) (5)
 
