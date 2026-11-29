@@ -164,7 +164,7 @@ const teamData = JSON.stringify({
 
     <section class="panel pad summary" id="summary" aria-labelledby="sum-h">
       <h2 id="sum-h">What the selection provides</h2>
-      <p class="sum-key"><span class="c-ap"><span class="c-ic">＋</span><b>Applies</b></span> puts the effect on someone (shown: who it hits). <span class="c-us"><span class="c-ic">↗</span><b>Uses</b></span> does more when the effect is already on the target. <span class="lac-k">Purple</span> = from a lacrima; <i>if…</i> = has a condition. Open an effect for skill, chance, duration, trigger and conditions.</p>
+      <p class="sum-key"><span class="c-ap"><span class="c-ic">＋</span><b>Applies</b></span> puts the effect on someone: who it hits, then tier · skill or lacrima · chance · duration. <span class="c-us"><span class="c-ic">↗</span><b>Uses</b></span> does more when the effect is already on the target: what it adds · skill or lacrima. <span class="lac-k">Purple</span> = from a lacrima. Open an effect for trigger wording, skill and lacrima names and conditions as written.</p>
       <p class="muted hint" id="sum-empty">Pick wizards to see their effects here.</p>
       <div id="sum"></div>
       <p class="fine">Effects are shown as recorded for each wizard's skills and equipped lacrimas, at Lv.3. Conditions are listed as written and are not checked against the rest of the team. Basic damage and transformations are not listed. Your picks are kept in the page address: bookmark or share it to keep them.</p>
@@ -721,15 +721,20 @@ const teamData = JSON.stringify({
     const ap = hits.filter((h) => !h.use), us = hits.filter((h) => h.use);
     if (ap.length) {
       const c = el('div', 'c-ap' + (ap.every((h) => h.lac) ? ' lac' : ''));
-      c.append(el('span', 'c-ic', '＋'), el('span', 'c-tg', [...new Set(ap.map((h) => SHORT_TG[h.tg] ?? h.tg))].join(' / ')));
-      if (ap.some((h) => h.lac) && !ap.every((h) => h.lac)) c.append(el('span', 'c-lacdot', '+ lacrima'));
-      if (ap.some((h) => h.note)) c.append(el('span', 'c-if', 'if…'));
+      c.append(el('span', 'c-ic', '＋'), el('b', undefined, 'Applies'), el('span', 'c-tg', [...new Set(ap.map((h) => SHORT_TG[h.tg] ?? h.tg))].join(' / ')));
       parts.push(c);
+      // one short line per source: tier · skill kind or Lacrima · chance · duration · interval · needs X
+      const lines = new Map<string, boolean>();
+      for (const h of ap) { const line = [facts(h), condShort(h.note)].filter(Boolean).join(' · '); lines.set(line, (lines.get(line) ?? true) && !!h.lac); }
+      for (const [line, lac] of lines) parts.push(el('div', 'c-meta' + (lac ? ' lac' : ''), line));
     }
     if (us.length) {
-      const c = el('div', 'c-us' + (us.every((h) => h.lac) ? ' lac' : ''));
-      c.append(el('span', 'c-ic', '↗'), el('span', 'c-tg', 'Uses'));
+      const c = el('div', 'c-us');
+      c.append(el('span', 'c-ic', '↗'), el('b', undefined, 'Uses'));
       parts.push(c);
+      const lines = new Map<string, boolean>();
+      for (const h of us) { const line = [gainText(h.gain), h.src, h.ch != null ? `${h.ch}%` : ''].filter(Boolean).join(' · '); lines.set(line, (lines.get(line) ?? true) && !!h.lac); }
+      for (const [line, lac] of lines) parts.push(el('div', 'c-meta' + (lac ? ' lac' : ''), line));
     }
     return parts;
   }
