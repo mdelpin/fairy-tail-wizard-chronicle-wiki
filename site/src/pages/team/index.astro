@@ -60,7 +60,9 @@ const gainOf = (app: NonNullable<ReturnType<typeof applications.get>>) => {
   const e = app.effect ? effects.get(app.effect) : undefined;
   const v = app.valueOverride;
   if (e?.family === 'Damage' || app.effect === 'damage') return v?.amount != null ? `${v.amount}% ATK damage` : 'extra damage';
-  return e?.name ?? app.effect ?? '';
+  // the site's short form: tier and family label (e.g. "Super|Critical Defense ↓"), split again on the page
+  const fm = e && familyKey(e);
+  return fm ? `${e!.tier ?? ''}|${fm.label}` : e?.name ?? app.effect ?? '';
 };
 const usesOf = (ids: string[], kind: number, name: string) => {
   const out: Use[] = []; const seen = new Set<string>();
@@ -734,6 +736,14 @@ const teamData = JSON.stringify({
     }
     return parts;
   }
+  /** A "Uses" payoff in the site's short form: tier badge + effect label, or plain text such as "450% ATK damage". */
+  function gainEl(gain: string) {
+    const [tier, label] = gain.includes('|') ? gain.split('|') : ['', gain];
+    const w = el('span', 'g-item');
+    if (tier) w.append(el('span', `tier tier-${tier}`, tier));
+    w.append(el('span', undefined, label)); return w;
+  }
+  const gainText = (gain: string) => (gain.includes('|') ? gain.split('|').filter(Boolean).join(' ') : gain);
   /** Connections: for each ailment, who on the team applies it and who does more when it is there. Only where both are in the team. */
   function connections(byFx: Map<number, Map<string, Hit[]>>) {
     const box = el('div', 'links');
@@ -757,7 +767,9 @@ const teamData = JSON.stringify({
       const us = el('div', 'l-side'); us.append(el('span', 'l-lbl', 'Does more when it is there'));
       for (const code of team) {
         const u = (m.get(code) ?? []).filter((h) => h.use); if (!u.length) continue;
-        const item = el('div', 'l-use'); item.append(who(code), el('span', 'l-gain', [...new Set(u.map((h) => h.gain))].join(', '))); us.append(item);
+        const item = el('div', 'l-use'); const g = el('span', 'l-gain');
+        for (const gain of new Set(u.map((h) => h.gain))) g.append(gainEl(gain));
+        item.append(who(code), g); us.append(item);
       }
       row.append(ap, el('span', 'l-arrow', '→'), us);
       box.append(row);
@@ -770,7 +782,7 @@ const teamData = JSON.stringify({
     for (const code of team) for (const h of m.get(code) ?? []) {
       const li = el('li');
       li.append(el('b', undefined, shortName(code)), el('span', 'd-k', h.use ? 'Uses' : 'Applies'));
-      const what = h.use ? `${h.gain} on ${h.on.toLowerCase()} that has ${data.fx[fi].l}` : `${[h.tier, data.fx[fi].l].filter(Boolean).join(' ')} → ${h.on}`;
+      const what = h.use ? `${gainText(h.gain)} on ${h.on.toLowerCase()} that has ${data.fx[fi].l}` : `${[h.tier, data.fx[fi].l].filter(Boolean).join(' ')} → ${h.on}`;
       li.append(el('span', 'd-what', what));
       li.append(el('span', 'd-src', h.lac ? `Lacrima: ${h.lac}` : `${h.src}: ${h.name}`));
       const num = [h.ch != null ? `${h.ch}% chance` : '', h.du != null ? `${h.du} sec` : ''].filter(Boolean).join(' · ');
@@ -1111,7 +1123,9 @@ const teamData = JSON.stringify({
   #sum .l-who { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 2px; border-radius: 999px; background: #FBF6EC; border: 1px solid var(--line); font-size: 13px; font-weight: 600; flex-wrap: wrap; }
   #sum .l-who img { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--c); object-fit: cover; }
   #sum .l-use { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; flex-basis: 100%; }
-  #sum .l-gain { color: #8A5A12; font-size: 12.5px; line-height: 1.35; }
+  #sum .l-gain { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; font-weight: 600; color: var(--ink); }
+  #sum .g-item { display: inline-flex; align-items: center; gap: 4px; }
+  #sum .g-item .tier { min-width: 0; padding: 1px 7px; font-size: 10.5px; }
   @media (max-width: 760px) { #sum .l-row { grid-template-columns: 1fr; } #sum .l-arrow { display: none; } }
   #sum .fx-list { display: none; }
   #sum .fx-list h3 { font-size: 18px; margin: 16px 0 6px; } #sum .fx-list h3 .muted { font: 400 12px var(--body); }
