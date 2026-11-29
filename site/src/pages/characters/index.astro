@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Kanji from '../../components/Kanji.astro';
 import Pennant from '../../components/Pennant.astro';
+import { searchKey } from '../../lib/search-key';
 import { units, raritiesIn, ATTR, ATTR_ORDER, ROLES, url, initials, portraits, roleIcon } from '../../lib/data';
 ---
 <Base title="Wizard Roster" section="characters" description="Every wizard in FAIRY TAIL Wizard Chronicle, filterable by rarity, attribute and role.">
@@ -42,7 +43,7 @@ import { units, raritiesIn, ATTR, ATTR_ORDER, ROLES, url, initials, portraits, r
 
     <ul class="cards" id="cards">
       {units.map((u) => (
-        <li data-name={`${u.name} ${u.identity ?? ''}`.toLowerCase()} data-attr={u.attribute} data-role={u.role} data-rarity={u.rarity}>
+        <li data-name={searchKey(`${u.name} ${u.identity ?? ''}`)} data-attr={u.attribute} data-role={u.role} data-rarity={u.rarity}>
           <a class="card" href={url(`characters/${u.id}/`)} style={`--c:${ATTR[u.attribute].color};--t:${ATTR[u.attribute].tint}`}>
             <span class="art">
               {portraits.has(u.id)
@@ -63,6 +64,7 @@ import { units, raritiesIn, ATTR, ATTR_ORDER, ROLES, url, initials, portraits, r
 </Base>
 
 <script>
+  import { searchKey } from '../../lib/search-key';
   const q = document.getElementById('f-q') as HTMLInputElement;
   const items = [...document.querySelectorAll<HTMLLIElement>('#cards li')];
   const pills = [...document.querySelectorAll<HTMLButtonElement>('.pill')];
@@ -70,7 +72,7 @@ import { units, raritiesIn, ATTR, ATTR_ORDER, ROLES, url, initials, portraits, r
   const state: Record<string, string | null> = { rarity: params.get('rarity'), attr: params.get('attr'), role: params.get('role') };
   q.value = params.get('q') ?? '';
   function apply() {
-    const text = q.value.trim().toLowerCase();
+    const text = searchKey(q.value);
     let n = 0;
     for (const li of items) {
       const ok = (!text || li.dataset.name!.includes(text)) &&
