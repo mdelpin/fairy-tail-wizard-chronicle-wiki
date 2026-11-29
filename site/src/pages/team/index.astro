@@ -808,34 +808,7 @@ const teamData = JSON.stringify({
       b.append(el('span', 'car', openFx.has(fi) ? '▾' : '▸'), el('span', undefined, data.fx[fi].l));
       b.addEventListener('click', () => toggle(fi)); return b;
     };
-    // wide screens: table
-    const wrap = el('div', 'mx-wrap');
-    const table = el('table', 'mx');
-    const thead = el('thead'); const hr = el('tr');
-    hr.append(el('th', 'mx-fx', 'Effect'));
-    for (const code of team) {
-      const li = byCode.get(code)!; const th = el('th', 'mx-wz'); th.style.setProperty('--c', li.dataset.color!);
-      if (li.dataset.thumb) { const img = el('img'); img.src = li.dataset.thumb; img.alt = ''; th.append(img); }
-      const a = el('a', undefined, shortName(code)); a.href = li.dataset.href!; a.title = li.dataset.name!; th.append(a);
-      if (leader === code) th.append(el('span', 'badge', 'Leader'));
-      hr.append(th);
-    }
-    thead.append(hr); table.append(thead);
-    const tbody = el('tbody');
-    for (const { g, blurb, fis } of groups) {
-      const gr = el('tr', 'mx-gr'); const gth = el('th'); gth.colSpan = team.length + 1;
-      gth.append(el('span', 'heading', g), el('span', 'muted', ' ' + blurb)); gr.append(gth); tbody.append(gr);
-      for (const fi of fis) {
-        const m = byFx.get(fi)!;
-        const tr = el('tr', openFx.has(fi) ? 'open' : undefined);
-        const th = el('th', 'mx-fx'); th.scope = 'row'; th.append(fxBtn(fi)); tr.append(th);
-        for (const code of team) { const td = el('td'); const hits = m.get(code); if (hits) td.append(...cellParts(hits)); else td.append(el('span', 'dash', '—')); tr.append(td); }
-        tbody.append(tr);
-        if (openFx.has(fi)) { const dr = el('tr', 'mx-det'); const td = el('td'); td.colSpan = team.length + 1; const box = el('div', 'd-box'); box.append(detailList(fi, m)); td.append(box); dr.append(td); tbody.append(dr); }
-      }
-    }
-    table.append(tbody); wrap.append(table);
-    // narrow screens: one block per effect, a line per wizard
+    // one block per effect, a line per wizard; blocks sit side by side on wide screens
     const list = el('div', 'fx-list');
     for (const { g, blurb, fis } of groups) {
       const h = el('h3', 'heading', g); h.append(el('span', 'muted', ' ' + blurb)); list.append(h);
@@ -856,7 +829,7 @@ const teamData = JSON.stringify({
       }
     }
     const links = connections(byFx);
-    out.replaceChildren(...(links ? [links] : []), wrap, list);
+    out.replaceChildren(...(links ? [links] : []), list);
   }
 
 
@@ -1093,19 +1066,6 @@ const teamData = JSON.stringify({
   #sum .fx-btn .car { color: var(--muted); font-size: 11px; }
   #sum .fx-btn[aria-expanded='true'] { color: var(--crimson); }
   #sum .dash { color: #C9B48A; }
-  #sum .mx-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-  #sum table.mx { border-collapse: separate; border-spacing: 0; font-size: 13px; width: 100%; }
-  #sum .mx th, #sum .mx td { padding: 8px; border-bottom: 1px solid #EFE3C8; vertical-align: top; text-align: left; }
-  #sum .mx thead th { background: #FBF6EC; }
-  #sum .mx-wz { min-width: 112px; }
-  #sum .mx-wz img { display: block; width: 44px; height: 44px; border-radius: 10px; border: 2px solid var(--c); object-fit: cover; margin-bottom: 4px; }
-  #sum .mx-wz a { display: block; font: 400 14px var(--heading); }
-  #sum .mx-fx { position: sticky; left: 0; z-index: 1; background: #fff; min-width: 120px; box-shadow: 4px 0 6px -5px rgba(0,0,0,.2); }
-  #sum thead .mx-fx { background: #FBF6EC; font-weight: 700; }
-  #sum .mx-gr th { background: #F3E8D2; position: sticky; left: 0; }
-  #sum .mx-gr .heading { font-size: 16px; } #sum .mx-gr .muted { font-size: 12px; }
-  #sum .mx tr.open > * { background: #FFFBF2; }
-  #sum .mx-det td { background: #FBF6EC; padding: 0; }
   #sum .d-box { position: sticky; left: 0; max-width: min(100%, calc(100vw - 80px)); padding: 10px 12px; }
   #sum .d-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
   #sum .d-list li { display: flex; flex-wrap: wrap; gap: 2px 10px; padding-bottom: 6px; border-bottom: 1px solid #EFE3C8; }
@@ -1129,16 +1089,15 @@ const teamData = JSON.stringify({
   #sum .g-item { display: inline-flex; align-items: center; gap: 4px; }
   #sum .g-item .tier { min-width: 0; padding: 1px 7px; font-size: 10.5px; }
   @media (max-width: 760px) { #sum .l-row { grid-template-columns: 1fr; } #sum .l-arrow { display: none; } }
-  #sum .fx-list { display: none; }
-  #sum .fx-list h3 { font-size: 18px; margin: 16px 0 6px; } #sum .fx-list h3 .muted { font: 400 12px var(--body); }
-  #sum .fx-card { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+  #sum .fx-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; align-items: start; }
+  #sum .fx-list h3 { grid-column: 1 / -1; font-size: 18px; margin: 10px 0 0; } #sum .fx-list h3 .muted { font: 400 12px var(--body); }
+  #sum .fx-card { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; }
   #sum .fx-line { display: flex; gap: 10px; padding: 8px 0 2px; border-top: 1px solid #EFE3C8; margin-top: 8px; }
   #sum .fx-who { flex: 0 0 74px; display: flex; flex-direction: column; gap: 3px; }
   #sum .fx-who img { width: 40px; height: 40px; border-radius: 9px; border: 2px solid var(--c); object-fit: cover; }
   #sum .fx-who a { font: 400 13px var(--heading); line-height: 1.2; }
   #sum .fx-body { flex: 1; min-width: 0; }
   #sum .fx-card .d-box { position: static; max-width: none; padding: 8px 0 0; margin-top: 8px; border-top: 2px solid var(--line); }
-  @media (max-width: 760px) { #sum .mx-wrap { display: none; } #sum .fx-list { display: block; } }
   /* formation: row of picked wizards, leader spot, 3×3 tiles (front on the right) */
   /* --t: tile size, as large as the width allows (leader spot, gaps and the Front label take about 170px on a phone) */
   #formation { margin: 14px 0 4px; --t: min(88px, calc((100vw - 170px) / 3)); --b: min(72px, calc((100vw - 136px) / 4)); }
