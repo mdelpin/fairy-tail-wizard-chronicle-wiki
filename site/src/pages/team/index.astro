@@ -10,6 +10,10 @@ import {
 
 /** A team is six wizards plus a leader. */
 const MAX_TEAM = 7;
+/** Formation: the leader stands apart; the other wizards stand on a 3×3 grid, at most six of them. Index = row × 3 + column; column 2 faces the enemy. */
+const GRID_SIZE = 9;
+const GRID_MAX = 6;
+const TILE_NAMES = ['top, back', 'top, middle', 'top, front', 'middle, back', 'centre', 'middle, front', 'bottom, back', 'bottom, middle', 'bottom, front'];
 
 // One entry per effect page of the Effect Finder that any wizard provides; rows point into this list.
 const fxIndex = new Map<string, number>();
@@ -73,7 +77,7 @@ for (const l of lacrimas) {
 const lacOrder = lacrimas.map((l) => shortCode('lacrima', l.id)).sort((a, b) => lacByCode[a].n.localeCompare(lacByCode[b].n));
 
 const teamData = JSON.stringify({
-  max: MAX_TEAM, maxLac: MAX_LACRIMAS, fx: fxList, groups: GROUPS, targets: TARGET_GROUPS, kinds: KIND_ORDER, tiers: TIER_ORDER,
+  max: MAX_TEAM, maxLac: MAX_LACRIMAS, grid: GRID_SIZE, gridMax: GRID_MAX, tileNames: TILE_NAMES, fx: fxList, groups: GROUPS, targets: TARGET_GROUPS, kinds: KIND_ORDER, tiers: TIER_ORDER,
   rows: rowsByCode, lac: lacByCode, lacOrder, lacUrl: url('lacrimas/'),
 }).replace(/</g, '\\u003c');
 ---
@@ -93,6 +97,19 @@ const teamData = JSON.stringify({
         <button type="button" class="link" id="clear-team" hidden>Clear selection</button>
       </div>
       <p class="muted hint" id="pins-empty">No wizards picked yet. Choose an effect or filter the roster below, then add wizards.</p>
+      <div class="formation" id="formation" hidden>
+        <h3 class="heading form-h">Formation</h3>
+        <p class="muted fine form-help">Drag a wizard from the row onto the leader spot or a tile, or tap a wizard and then a spot. Up to {GRID_MAX} wizards stand on the {GRID_SIZE} tiles; the right-hand column faces the enemy, as in the game. Dragging a wizard back to the row takes them off.</p>
+        <ul class="bench" id="bench" aria-label="Picked wizards: choose one to place"></ul>
+        <p class="held" id="held" aria-live="polite"></p>
+        <div class="field">
+          <button type="button" class="slot lead-slot" data-slot="L" aria-label="Leader spot"><span class="slot-lbl">Leader</span></button>
+          <div class="tiles" role="group" aria-label="Formation tiles">
+            {TILE_NAMES.map((n, i) => <button type="button" class="slot tile" data-slot={i} aria-label={`Tile ${n}`}></button>)}
+          </div>
+          <span class="front" aria-hidden="true">Front →</span>
+        </div>
+      </div>
       <ul class="pins" id="pins" aria-label="Picked wizards"></ul>
     </section>
 
@@ -157,7 +174,8 @@ const teamData = JSON.stringify({
       {units.map((u) => (
         <li data-code={shortCode('unit', u.id)} data-id={u.id} data-name={u.name} data-attr={u.attribute} data-role={u.role} data-rarity={u.rarity}
             data-color={ATTR[u.attribute].color} data-search={searchKey(`${u.name} ${u.identity ?? ''}`)}
-            data-href={url(`characters/${u.id}/`)} data-thumb={portraits.has(u.id) ? url(`portraits/${u.id}.webp`) : ''}>
+            data-href={url(`characters/${u.id}/`)} data-thumb={portraits.has(u.id) ? url(`portraits/${u.id}.webp`) : ''}
+            data-kanji={ATTR[u.attribute].kanji} data-ricon={roleIcon(u.role) ?? ''}>
           <button type="button" class="pick" aria-pressed="false" style={`--c:${ATTR[u.attribute].color}`}>
             <span class="thumb">
               {portraits.has(u.id)
@@ -206,7 +224,7 @@ const teamData = JSON.stringify({
   // [effect, target group, target wording, skill kind, condition note, scaling, tier, repeat sec, duration sec, chance %, skill name]
   type Row = [number, number, string, number, string, number, string, number | null, number | null, number | null, string];
   interface LacData { n: string; id: string; sg: number; s: string; sn: string; i: number; c: number; t: string; g: string; r: Row[] }
-  interface TeamData { max: number; maxLac: number; lac: Record<string, LacData>; lacOrder: string[]; lacUrl: string; fx: { k: string; l: string; g: string }[]; groups: [string, string][]; targets: string[]; kinds: string[]; tiers: string[]; rows: Record<string, Row[]>; }
+  interface TeamData { max: number; maxLac: number; grid: number; gridMax: number; tileNames: string[]; lac: Record<string, LacData>; lacOrder: string[]; lacUrl: string; fx: { k: string; l: string; g: string }[]; groups: [string, string][]; targets: string[]; kinds: string[]; tiers: string[]; rows: Record<string, Row[]>; }
   const data = JSON.parse(document.getElementById('team-data')!.textContent!) as TeamData;
   const MAX = data.max;
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
@@ -219,7 +237,7 @@ const teamData = JSON.stringify({
   const fxIndex = new Map(data.fx.map((f, i) => [f.k, i]));
   const params = new URLSearchParams(location.search);
 
-  // ---- selection. The address carries codes only: t=code,code,... and l=leader code. A code may later grow ":lacrima.lacrima" without breaking old links.
+  // ---- selection. The address carries codes only: t=code,code,..., l=leader code and f=formation (see below). A code may later grow ":lacrima.lacrima" without breaking old links.
   const team: string[] = [];
   /** wizard code -> equipped lacrima codes, in order. A signature lacrima can sit on one wizard only; a stat lacrima can repeat. */
   const loadout: Record<string, string[]> = {};
@@ -236,6 +254,12 @@ const teamData = JSON.stringify({
     }
   }
   let leader: string | null = team.includes(params.get('l') ?? '') ? params.get('l') : null;
+  // Formation: f= one character per tile, 0 for empty, else the wizard's 1-based place in t. Links without f open with everyone unplaced.
+  const slots: (string | null)[] = Array(data.grid).fill(null);
+  [...(params.get('f') ?? '')].slice(0, data.grid).forEach((ch, i) => {
+    const code = team[Number(ch) - 1];
+    if (code && code !== leader && !slots.includes(code) && slots.filter(Boolean).length < data.gridMax) slots[i] = code;
+  });
 
   // ---- roster filters
   const q = document.getElementById('f-q') as HTMLInputElement;
@@ -263,6 +287,7 @@ const teamData = JSON.stringify({
     }
     if (team.length) p.set('t', team.map((c) => (loadout[c]?.length ? `${c}:${loadout[c].join('.')}` : c)).join(','));
     if (leader) p.set('l', leader);
+    if (slots.some(Boolean)) p.set('f', slots.map((c) => (c ? team.indexOf(c) + 1 : 0)).join(''));
     const s = p.toString().replace(/%2C/g, ',').replace(/%3A/g, ':');
     history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
   }
@@ -384,8 +409,137 @@ const teamData = JSON.stringify({
   window.addEventListener('scroll', () => { if (tipFor) tipHide(); }, { passive: true });
   window.addEventListener('resize', () => { if (tipFor) tipHide(); });
 
+  // ---- formation: a row of the picked wizards, a leader spot and the 3×3 tiles. Shows only where the player put them; never suggests a spot.
+  const benchEl = document.getElementById('bench')!;
+  const heldEl = document.getElementById('held')!;
+  const slotEls = [...document.querySelectorAll<HTMLButtonElement>('#formation .slot')];
+  let held: string | null = null;
+  const spotOf = (code: string): string | number | null => (leader === code ? 'L' : slots.indexOf(code) >= 0 ? slots.indexOf(code) : null);
+  function unplace(code: string) {
+    const i = slots.indexOf(code); if (i >= 0) slots[i] = null;
+    if (leader === code) leader = null;
+  }
+  /** Put a wizard on a spot. Whoever stood there swaps to the wizard's old spot (or back to the row). False when the tiles are full. */
+  function place(code: string, to: string | number) {
+    const from = spotOf(code);
+    if (from === to) return true;
+    const other = to === 'L' ? leader : slots[to as number];
+    // a wizard coming onto the tiles from outside them needs a free tile, unless it swaps with someone
+    if (typeof to === 'number' && typeof from !== 'number' && !other && slots.filter(Boolean).length >= data.gridMax) return false;
+    unplace(code); if (other) unplace(other);
+    if (to === 'L') leader = code; else slots[to as number] = code;
+    if (other && from !== null) { if (from === 'L') leader = other; else slots[from as number] = other; }
+    return true;
+  }
+  function thumbFor(code: string, cls: string) {
+    const li = byCode.get(code)!;
+    const t = el('span', cls);
+    t.style.setProperty('--c', li.dataset.color!);
+    if (li.dataset.thumb) { const img = el('img'); img.src = li.dataset.thumb; img.alt = ''; img.draggable = false; t.append(img); }
+    else t.append(el('span', 'ft-ini', li.dataset.name!.split(' ').slice(-2).map((w) => w[0]).join('')));
+    const k = el('span', 'ft-kanji', li.dataset.kanji!); k.style.background = li.dataset.color!; t.append(k);
+    if (li.dataset.ricon) { const r = el('img', 'ft-role'); r.src = li.dataset.ricon; r.alt = ''; r.draggable = false; t.append(r); }
+    return t;
+  }
+  function spotName(s: string | number | null) { return s === 'L' ? 'the leader spot' : s === null ? 'the row' : `tile ${data.tileNames[s as number]}`; }
+  function renderFormation() {
+    document.getElementById('formation')!.hidden = team.length === 0;
+    if (held && !team.includes(held)) held = null;
+    benchEl.replaceChildren(...team.map((code) => {
+      const li = byCode.get(code)!; const at = spotOf(code);
+      const item = el('li');
+      const b = el('button', 'bth'); b.type = 'button'; b.dataset.code = code; b.title = li.dataset.name!;
+      b.setAttribute('aria-label', `${li.dataset.name}, ${li.dataset.attr} ${li.dataset.role}, ${at === null ? 'not placed' : `on ${spotName(at)}`}`);
+      b.setAttribute('aria-pressed', String(held === code));
+      if (at !== null) b.classList.add('placed');
+      b.append(thumbFor(code, 'ft'));
+      if (at !== null) b.append(el('span', 'ft-check', '✓'));
+      item.append(b); return item;
+    }));
+    for (const s of slotEls) {
+      const key = s.dataset.slot === 'L' ? 'L' : Number(s.dataset.slot);
+      const code = key === 'L' ? leader : slots[key as number];
+      s.replaceChildren(...(key === 'L' ? [el('span', 'slot-lbl', 'Leader')] : []));
+      s.classList.toggle('filled', !!code);
+      s.classList.toggle('holding', !!code && code === held);
+      delete s.dataset.code;
+      const base = key === 'L' ? 'Leader spot' : `Tile ${data.tileNames[key as number]}`;
+      if (code) { s.dataset.code = code; s.append(thumbFor(code, 'ft')); s.title = byCode.get(code)!.dataset.name!; s.setAttribute('aria-label', `${base}: ${byCode.get(code)!.dataset.name}`); }
+      else { s.removeAttribute('title'); s.setAttribute('aria-label', `${base}: empty`); }
+    }
+    benchEl.classList.toggle('drop', !!held && spotOf(held) !== null);
+    heldEl.textContent = held ? `${byCode.get(held)!.dataset.name}: choose a spot${spotOf(held) !== null ? ', or the row to take them off' : ''}. Esc cancels.` : '';
+  }
+  function formationChanged(msg?: string) { held = null; renderFormation(); renderPins(); renderSummary(); writeUrl(); if (msg) heldEl.textContent = msg; }
+  /** Drop or tap target: a slot key ('L' or tile index), 'row', or null. */
+  function targetAt(x: number, y: number): string | number | null {
+    const e = document.elementFromPoint(x, y) as HTMLElement | null;
+    const s = e?.closest<HTMLElement>('#formation .slot'); if (s) return s.dataset.slot === 'L' ? 'L' : Number(s.dataset.slot);
+    if (e?.closest('#bench')) return 'row';
+    return null;
+  }
+  function drop(code: string, to: string | number | null) {
+    if (to === null) { formationChanged(); return; }
+    if (to === 'row') { unplace(code); formationChanged(); return; }
+    const ok = place(code, to);
+    formationChanged(ok ? undefined : `All ${data.gridMax} tiles in use: move someone back to the row first, or drop onto an occupied tile to swap.`);
+  }
+  // taps (and keyboard): pick up, then put down
+  document.getElementById('formation')!.addEventListener('click', (e) => {
+    if (dragJustEnded) { dragJustEnded = false; return; }
+    const t = e.target as HTMLElement;
+    const b = t.closest<HTMLElement>('.bth'); const s = t.closest<HTMLElement>('.slot');
+    if (b) {
+      const code = b.dataset.code!;
+      if (held === code) { held = null; renderFormation(); return; }
+      if (held && spotOf(held) !== null) { drop(held, 'row'); return; }
+      held = code; renderFormation(); return;
+    }
+    if (s) {
+      const key = s.dataset.slot === 'L' ? 'L' : Number(s.dataset.slot);
+      if (held) { drop(held, key); return; }
+      if (s.dataset.code) { held = s.dataset.code; renderFormation(); }
+      return;
+    }
+    if (held && t.closest('#bench')) drop(held, 'row');
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && held) { held = null; renderFormation(); } });
+  // dragging with pointer events: mouse, finger and pen alike
+  let drag: { code: string; x: number; y: number; ghost: HTMLElement | null; id: number } | null = null;
+  let dragJustEnded = false;
+  document.getElementById('formation')!.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    const src = (e.target as HTMLElement).closest<HTMLElement>('.bth, .slot.filled');
+    if (!src) return;
+    drag = { code: src.dataset.code!, x: e.clientX, y: e.clientY, ghost: null, id: e.pointerId };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.ghost) {
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+      drag.ghost = thumbFor(drag.code, 'ft ghost'); document.body.append(drag.ghost);
+      held = drag.code; renderFormation();
+    }
+    e.preventDefault();
+    drag.ghost.style.left = `${e.clientX}px`; drag.ghost.style.top = `${e.clientY}px`;
+    const to = targetAt(e.clientX, e.clientY);
+    for (const s of slotEls) s.classList.toggle('over', s.dataset.slot === String(to));
+    benchEl.classList.toggle('over', to === 'row');
+  }, { passive: false });
+  function endDrag(e: PointerEvent, cancel: boolean) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    if (!d.ghost) return; // a plain tap: the click handler deals with it
+    d.ghost.remove(); dragJustEnded = true; setTimeout(() => { dragJustEnded = false; }, 0);
+    for (const s of slotEls) s.classList.remove('over'); benchEl.classList.remove('over');
+    drop(d.code, cancel ? null : targetAt(e.clientX, e.clientY));
+  }
+  window.addEventListener('pointerup', (e) => endDrag(e, false));
+  window.addEventListener('pointercancel', (e) => endDrag(e, true));
+
   function renderPins() {
     tipHide();
+    renderFormation();
     const list = document.getElementById('pins')!;
     list.replaceChildren(...team.map((code) => {
       const li = byCode.get(code)!;
@@ -399,7 +553,7 @@ const teamData = JSON.stringify({
       const lead = el('button', 'tag', 'Leader'); lead.type = 'button';
       lead.setAttribute('aria-pressed', String(leader === code));
       lead.setAttribute('aria-label', `${leader === code ? 'Remove leader tag from' : 'Tag as leader:'} ${li.dataset.name}`);
-      lead.addEventListener('click', () => { leader = leader === code ? null : code; pickChanged(); });
+      lead.addEventListener('click', () => { if (leader === code) leader = null; else place(code, 'L'); pickChanged(); });
       const rm = el('button', 'rm', '×'); rm.type = 'button'; rm.setAttribute('aria-label', `Remove ${li.dataset.name}`);
       rm.addEventListener('click', () => toggle(code));
       row.append(thumb, who, lead, rm);
@@ -606,13 +760,13 @@ const teamData = JSON.stringify({
   function pickChanged() { renderPickState(); renderPins(); renderSummary(); writeUrl(); }
   function toggle(code: string) {
     const i = team.indexOf(code);
-    if (i >= 0) { team.splice(i, 1); delete loadout[code]; if (leader === code) leader = null; }
+    if (i >= 0) { unplace(code); team.splice(i, 1); delete loadout[code]; if (leader === code) leader = null; }
     else if (team.length < MAX) team.push(code);
     pickChanged();
   }
 
   for (const li of items) li.querySelector('.pick')!.addEventListener('click', () => toggle(li.dataset.code!));
-  document.getElementById('clear-team')!.addEventListener('click', () => { team.length = 0; leader = null; for (const k of Object.keys(loadout)) delete loadout[k]; pickChanged(); });
+  document.getElementById('clear-team')!.addEventListener('click', () => { team.length = 0; leader = null; slots.fill(null); held = null; for (const k of Object.keys(loadout)) delete loadout[k]; pickChanged(); });
   // Clear filters resets everything except Sort, as on the Effect Finder
   document.querySelectorAll('.clear').forEach((b) => b.addEventListener('click', () => {
     q.value = ''; fxSel.value = ''; state.rarity = state.attr = state.role = state.tier = state.target = null; update(); q.focus();
@@ -725,6 +879,42 @@ const teamData = JSON.stringify({
   #sum .how { color: var(--muted); font-size: 13px; }
   #sum .cond { flex-basis: 100%; font-size: 13px; color: var(--crimson-dark); }
   #sum .badge { padding: 1px 8px; border-radius: 999px; background: var(--brass); font: 700 11px var(--body); color: var(--ink); }
+  /* formation: row of picked wizards, leader spot, 3×3 tiles (front on the right) */
+  #formation { margin: 14px 0 4px; }
+  #formation[hidden] { display: none; }
+  #formation .form-h { font-size: 18px; margin: 0; }
+  #formation .form-help { margin: 4px 0 10px; }
+  #formation .bench { list-style: none; margin: 0; padding: 8px; display: flex; flex-wrap: wrap; gap: 8px; min-height: 72px; border-radius: 14px; border: 2px dashed transparent; background: #F3E8D2; }
+  #formation .bench.drop { border-color: var(--brass); }
+  #formation .bench.over { border-color: var(--crimson); background: #FBE9DE; }
+  #formation .bth { position: relative; padding: 0; border: 0; background: none; border-radius: 12px; cursor: grab; touch-action: none; }
+  #formation .bth[aria-pressed='true'] .ft { outline: 3px solid var(--crimson); outline-offset: 2px; }
+  #formation .bth.placed .ft { opacity: .45; }
+  #formation .ft-check { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%; background: var(--crimson); color: #fff; font: 700 12px/20px var(--body); text-align: center; }
+  #formation .held { min-height: 1.4em; margin: 6px 0; font-size: 13px; color: var(--crimson-dark); font-weight: 600; }
+  #formation .field { display: flex; align-items: center; gap: 14px; }
+  #formation .tiles { display: grid; grid-template-columns: repeat(3, 64px); gap: 8px; }
+  #formation .slot { position: relative; width: 64px; height: 64px; padding: 0; border-radius: 12px; border: 2px dashed var(--line); background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  #formation .slot.filled { border-style: solid; cursor: grab; touch-action: none; }
+  #formation .slot.over { border-color: var(--crimson); background: #FBE9DE; }
+  #formation .slot.holding .ft { outline: 3px solid var(--crimson); outline-offset: 2px; }
+  #formation .lead-slot { width: 72px; height: 88px; flex-direction: column; justify-content: flex-end; padding-bottom: 4px; border-color: var(--brass); background: #FFF6E0; }
+  #formation .lead-slot .ft { position: absolute; top: 6px; left: 50%; margin-left: -28px; }
+  #formation .lead-slot .slot-lbl { font: 700 10px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--timber); }
+  #formation .lead-slot:not(.filled) { justify-content: center; padding: 0; }
+  #formation .front { writing-mode: vertical-rl; font: 700 11px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .ft { position: relative; display: block; width: 56px; height: 56px; border-radius: 10px; overflow: visible; background: rgba(0,0,0,.05); border: 2px solid var(--c); }
+  .ft img:first-child { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
+  .ft .ft-ini { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; font: 400 15px var(--heading); color: var(--c); }
+  .ft .ft-kanji { position: absolute; left: -5px; top: -5px; width: 20px; height: 20px; border-radius: 50%; color: #fff; font: 700 11px/20px var(--body); text-align: center; box-shadow: 0 0 0 2px #fff; }
+  .ft .ft-role { position: absolute; left: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .ft.ghost { position: fixed; z-index: 30; margin: -28px 0 0 -28px; pointer-events: none; box-shadow: 0 8px 20px rgba(40,25,15,.3); }
+  @media (max-width: 420px) {
+    #formation .tiles { grid-template-columns: repeat(3, 58px); gap: 6px; }
+    #formation .slot { width: 58px; height: 58px; }
+    #formation .field { gap: 8px; }
+    #formation .lead-slot { width: 64px; }
+  }
   /* lacrimas on each pin */
   #pins .pin { flex-wrap: wrap; }
   #pins .pin-lac { flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 2px; }
