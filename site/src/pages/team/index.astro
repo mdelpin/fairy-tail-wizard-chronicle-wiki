@@ -880,11 +880,12 @@ const teamData = JSON.stringify({
   #sum .cond { flex-basis: 100%; font-size: 13px; color: var(--crimson-dark); }
   #sum .badge { padding: 1px 8px; border-radius: 999px; background: var(--brass); font: 700 11px var(--body); color: var(--ink); }
   /* formation: row of picked wizards, leader spot, 3×3 tiles (front on the right) */
-  #formation { margin: 14px 0 4px; }
+  /* --t: tile size, as large as the width allows (leader spot, gaps and the Front label take about 170px on a phone) */
+  #formation { margin: 14px 0 4px; --t: min(88px, calc((100vw - 170px) / 3)); --b: min(72px, calc((100vw - 136px) / 4)); }
   #formation[hidden] { display: none; }
   #formation .form-h { font-size: 18px; margin: 0; }
   #formation .form-help { margin: 4px 0 10px; }
-  #formation .bench { list-style: none; margin: 0; padding: 8px; display: flex; flex-wrap: wrap; gap: 8px; min-height: 72px; border-radius: 14px; border: 2px dashed transparent; background: #F3E8D2; }
+  #formation .bench { list-style: none; margin: 0; padding: 8px; display: flex; flex-wrap: wrap; gap: 8px; min-height: calc(var(--b) + 16px); border-radius: 14px; border: 2px dashed transparent; background: #F3E8D2; }
   #formation .bench.drop { border-color: var(--brass); }
   #formation .bench.over { border-color: var(--crimson); background: #FBE9DE; }
   #formation .bth { position: relative; padding: 0; border: 0; background: none; border-radius: 12px; cursor: grab; touch-action: none; }
@@ -892,29 +893,25 @@ const teamData = JSON.stringify({
   #formation .bth.placed .ft { opacity: .45; }
   #formation .ft-check { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%; background: var(--crimson); color: #fff; font: 700 12px/20px var(--body); text-align: center; }
   #formation .held { min-height: 1.4em; margin: 6px 0; font-size: 13px; color: var(--crimson-dark); font-weight: 600; }
-  #formation .field { display: flex; align-items: center; gap: 14px; }
-  #formation .tiles { display: grid; grid-template-columns: repeat(3, 64px); gap: 8px; }
-  #formation .slot { position: relative; width: 64px; height: 64px; padding: 0; border-radius: 12px; border: 2px dashed var(--line); background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  #formation .field { display: flex; align-items: center; gap: 8px; }
+  #formation .tiles { display: grid; grid-template-columns: repeat(3, var(--t)); gap: 6px; }
+  #formation .bench .ft { width: var(--b); height: var(--b); }
+  #formation .slot .ft { width: calc(var(--t) - 8px); height: calc(var(--t) - 8px); }
+  #formation .slot { position: relative; width: var(--t); height: var(--t); padding: 0; border-radius: 12px; border: 2px dashed var(--line); background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   #formation .slot.filled { border-style: solid; cursor: grab; touch-action: none; }
   #formation .slot.over { border-color: var(--crimson); background: #FBE9DE; }
   #formation .slot.holding .ft { outline: 3px solid var(--crimson); outline-offset: 2px; }
-  #formation .lead-slot { width: 72px; height: 88px; flex-direction: column; justify-content: flex-end; padding-bottom: 4px; border-color: var(--brass); background: #FFF6E0; }
-  #formation .lead-slot .ft { position: absolute; top: 6px; left: 50%; margin-left: -28px; }
+  #formation .lead-slot { width: calc(var(--t) + 4px); height: calc(var(--t) + 26px); flex-direction: column; justify-content: flex-end; padding-bottom: 4px; border-color: var(--brass); background: #FFF6E0; }
+  #formation .lead-slot .ft { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); }
   #formation .lead-slot .slot-lbl { font: 700 10px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--timber); }
   #formation .lead-slot:not(.filled) { justify-content: center; padding: 0; }
   #formation .front { writing-mode: vertical-rl; font: 700 11px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .ft { position: relative; display: block; width: 56px; height: 56px; border-radius: 10px; overflow: visible; background: rgba(0,0,0,.05); border: 2px solid var(--c); }
   .ft img:first-child { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
   .ft .ft-ini { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; font: 400 15px var(--heading); color: var(--c); }
-  .ft .ft-kanji { position: absolute; left: -5px; top: -5px; width: 20px; height: 20px; border-radius: 50%; color: #fff; font: 700 11px/20px var(--body); text-align: center; box-shadow: 0 0 0 2px #fff; }
-  .ft .ft-role { position: absolute; left: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
-  .ft.ghost { position: fixed; z-index: 30; margin: -28px 0 0 -28px; pointer-events: none; box-shadow: 0 8px 20px rgba(40,25,15,.3); }
-  @media (max-width: 420px) {
-    #formation .tiles { grid-template-columns: repeat(3, 58px); gap: 6px; }
-    #formation .slot { width: 58px; height: 58px; }
-    #formation .field { gap: 8px; }
-    #formation .lead-slot { width: 64px; }
-  }
+  .ft .ft-kanji { position: absolute; left: -5px; top: -5px; width: 22px; height: 22px; border-radius: 50%; color: #fff; font: 700 12px/22px var(--body); text-align: center; box-shadow: 0 0 0 2px #fff; }
+  .ft .ft-role { position: absolute; left: -5px; bottom: -5px; width: 22px; height: 22px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .ft.ghost { position: fixed; z-index: 30; width: 72px; height: 72px; margin: -36px 0 0 -36px; pointer-events: none; box-shadow: 0 8px 20px rgba(40,25,15,.3); }
   /* lacrimas on each pin */
   #pins .pin { flex-wrap: wrap; }
   #pins .pin-lac { flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 2px; }
