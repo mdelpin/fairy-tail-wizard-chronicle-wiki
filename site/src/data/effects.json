@@ -1333,6 +1333,18 @@
   "gameText": null
  },
  {
+  "id": "super-bleed",
+  "name": "Super Bleed",
+  "family": "Bleed",
+  "direction": null,
+  "tier": "Super",
+  "polarity": "Harmful",
+  "mechanic": "Damage Over Time",
+  "value": null,
+  "secondary": null,
+  "gameText": null
+ },
+ {
   "id": "super-burn",
   "name": "Super Burn",
   "family": "Burn",

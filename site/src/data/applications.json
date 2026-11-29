@@ -89,6 +89,27 @@
   "gameText": null
  },
  {
+  "id": "action-impairment-barrier-self-30-3-sec",
+  "source": "unit",
+  "effect": "action-block-barrier",
+  "type": "Provides",
+  "target": "Self",
+  "trigger": {
+   "events": [
+    "normal skill hit"
+   ],
+   "everySeconds": null,
+   "raw": "Normal Skill Hit"
+  },
+  "chance": 0.3,
+  "durationSeconds": 3,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "additional-damage-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-450-atk",
   "source": "unit",
   "effect": "damage",
@@ -1578,6 +1599,35 @@
   "condition": null,
   "requires": null,
   "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "damage-all-enemies-every-8-sec-1100-of-own-atk-scales-per-heart-ally",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [],
+   "everySeconds": 8,
+   "raw": "Every 8 sec"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 1100,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Effect Value",
+   "increasePerUnit": 50,
+   "increaseValueUnit": "Percent",
+   "scalingBasis": "Heart Ally",
+   "maximumNumberOfIncreases": 7,
+   "maximumResult": 350
+  },
   "gameText": null
  },
  {
@@ -3369,6 +3419,30 @@
   "gameText": null
  },
  {
+  "id": "damage-single-enemy-normal-attack-200-of-own-atk",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "Single Enemy",
+  "trigger": {
+   "events": [
+    "normal attack"
+   ],
+   "everySeconds": null,
+   "raw": "Normal Attack"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 200,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "damage-single-enemy-normal-attack-70-of-own-atk",
   "source": "unit",
   "effect": "damage",
@@ -3831,6 +3905,34 @@
   "condition": null,
   "requires": null,
   "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "heal-block-each-target-hit-every-8-sec-5-sec-extended-per-heart-ally",
+  "source": "unit",
+  "effect": "heal-block",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 8,
+   "raw": "Every 8 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Duration",
+   "increasePerUnit": 0.5,
+   "increaseValueUnit": "Seconds",
+   "scalingBasis": "Heart Ally",
+   "maximumNumberOfIncreases": 7,
+   "maximumResult": 3.5
+  },
   "gameText": null
  },
  {
@@ -7461,6 +7563,27 @@
   "gameText": null
  },
  {
+  "id": "invincible-self-hp-50-once-only-5-sec",
+  "source": "unit",
+  "effect": "invincible",
+  "type": "Provides",
+  "target": "Self",
+  "trigger": {
+   "events": [
+    "hp reaches threshold"
+   ],
+   "everySeconds": null,
+   "raw": "HP Reaches Threshold"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": "Own HP ≤ 50%; once only",
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "invincible-self-while-giant-7-sec",
   "source": "unit",
   "effect": "invincible",
@@ -9588,6 +9711,34 @@
   "gameText": null
  },
  {
+  "id": "super-bleed-each-target-hit-every-8-sec-5-sec-extended-per-heart-ally",
+  "source": "unit",
+  "effect": "super-bleed",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 8,
+   "raw": "Every 8 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Duration",
+   "increasePerUnit": 0.5,
+   "increaseValueUnit": "Seconds",
+   "scalingBasis": "Heart Ally",
+   "maximumNumberOfIncreases": 7,
+   "maximumResult": 3.5
+  },
+  "gameText": null
+ },
+ {
   "id": "super-burn-each-target-hit-every-10-sec-50-5-sec-extended-per-technique-ally",
   "source": "unit",
   "effect": "super-burn",
@@ -11090,6 +11241,27 @@
   "durationSeconds": null,
   "valueOverride": null,
   "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "top-accuracy-increase-self-hp-50-once-only-5-sec",
+  "source": "unit",
+  "effect": "top-accuracy-increase",
+  "type": "Provides",
+  "target": "Self",
+  "trigger": {
+   "events": [
+    "hp reaches threshold"
+   ],
+   "everySeconds": null,
+   "raw": "HP Reaches Threshold"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": "Own HP ≤ 50%; once only",
   "requires": null,
   "scaling": null,
   "gameText": null
@@ -13588,6 +13760,27 @@
   "gameText": null
  },
  {
+  "id": "top-critical-rate-increase-self-hp-50-once-only-5-sec",
+  "source": "unit",
+  "effect": "top-critical-rate-increase",
+  "type": "Provides",
+  "target": "Self",
+  "trigger": {
+   "events": [
+    "hp reaches threshold"
+   ],
+   "everySeconds": null,
+   "raw": "HP Reaches Threshold"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": "Own HP ≤ 50%; once only",
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "top-critical-rate-increase-self-on-enemy-defeated-7-sec",
   "source": "unit",
   "effect": "top-critical-rate-increase",
@@ -15734,6 +15927,34 @@
   "gameText": null
  },
  {
+  "id": "top-paralysis-each-target-hit-every-8-sec-5-sec-extended-per-heart-ally",
+  "source": "unit",
+  "effect": "top-paralysis",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 8,
+   "raw": "Every 8 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Duration",
+   "increasePerUnit": 0.5,
+   "increaseValueUnit": "Seconds",
+   "scalingBasis": "Heart Ally",
+   "maximumNumberOfIncreases": 7,
+   "maximumResult": 3.5
+  },
+  "gameText": null
+ },
+ {
   "id": "top-paralysis-each-target-hit-every-8-sec-50-5-sec",
   "source": "unit",
   "effect": "top-paralysis",
@@ -15984,6 +16205,27 @@
   },
   "chance": 0.2,
   "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "top-shield-self-30-3-sec",
+  "source": "unit",
+  "effect": "top-shield",
+  "type": "Provides",
+  "target": "Self",
+  "trigger": {
+   "events": [
+    "normal skill hit"
+   ],
+   "everySeconds": null,
+   "raw": "Normal Skill Hit"
+  },
+  "chance": 0.3,
+  "durationSeconds": 3,
   "valueOverride": null,
   "condition": null,
   "requires": null,
@@ -16519,6 +16761,27 @@
   "gameText": null
  },
  {
+  "id": "heal-block-attacker-when-attacked-30-3-sec",
+  "source": "lacrima",
+  "effect": "heal-block",
+  "type": "Inflicts",
+  "target": "Attacker",
+  "trigger": {
+   "events": [
+    "when attacked"
+   ],
+   "everySeconds": null,
+   "raw": "When Attacked"
+  },
+  "chance": 0.3,
+  "durationSeconds": 3,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "heal-self-20-300-of-own-atk",
   "source": "lacrima",
   "effect": "heal",
@@ -16597,6 +16860,27 @@
   },
   "chance": null,
   "durationSeconds": null,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "high-atk-decrease-attacker-when-attacked-30-3-sec",
+  "source": "lacrima",
+  "effect": "high-atk-decrease",
+  "type": "Inflicts",
+  "target": "Attacker",
+  "trigger": {
+   "events": [
+    "when attacked"
+   ],
+   "everySeconds": null,
+   "raw": "When Attacked"
+  },
+  "chance": 0.3,
+  "durationSeconds": 3,
   "valueOverride": null,
   "condition": null,
   "requires": null,
@@ -17177,6 +17461,27 @@
   },
   "chance": 0.2,
   "durationSeconds": 2,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "high-paralysis-attacker-when-attacked-30-3-sec",
+  "source": "lacrima",
+  "effect": "high-paralysis",
+  "type": "Inflicts",
+  "target": "Attacker",
+  "trigger": {
+   "events": [
+    "when attacked"
+   ],
+   "everySeconds": null,
+   "raw": "When Attacked"
+  },
+  "chance": 0.3,
+  "durationSeconds": 3,
   "valueOverride": null,
   "condition": null,
   "requires": null,
