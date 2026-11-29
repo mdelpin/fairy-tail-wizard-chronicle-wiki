@@ -46,7 +46,7 @@ const effectOptions = GROUPS.map(([g]) => ({ group: g, items: fxList.filter((f) 
 const MAX_LACRIMAS = 5;
 // Lacrimas, keyed by short code. Rows use the wizard row shape, with kind -1 and the trigger wording in the last slot.
 // Effects only lacrimas provide are appended to fxList after the effect chooser was built, so the wizard chooser never offers them.
-interface LacData { n: string; id: string; sg: number; s: string; sn: string; i: number; t: string; r: Row[] }
+interface LacData { n: string; id: string; sg: number; s: string; sn: string; i: number; c: number; t: string; g: string; r: Row[] }
 const lacByCode: Record<string, LacData> = {};
 for (const l of lacrimas) {
   const rows: Row[] = [];
@@ -65,7 +65,8 @@ for (const l of lacrimas) {
   const owner = l.signatureFor ? unitById.get(l.signatureFor) : undefined;
   lacByCode[shortCode('lacrima', l.id)] = {
     n: l.name, id: l.id, sg: l.kind === 'signature' ? 1 : 0, s: owner ? shortCode('unit', owner.id) : '', sn: owner?.name ?? '', i: l.issues?.length ? 1 : 0,
-    t: [l.gameText ?? '', owner?.name ?? ''].join(' ').toLowerCase(), r: rows,
+    c: l.levelTextSource === 'Corrected from Japanese text' ? 1 : 0,
+    t: [l.gameText ?? '', owner?.name ?? ''].join(' ').toLowerCase(), g: l.gameText ?? '', r: rows,
   };
 }
 const lacOrder = lacrimas.map((l) => shortCode('lacrima', l.id)).sort((a, b) => lacByCode[a].n.localeCompare(lacByCode[b].n));
@@ -202,7 +203,7 @@ const teamData = JSON.stringify({
 <script>
   // [effect, target group, target wording, skill kind, condition note, scaling, tier, repeat sec, duration sec, chance %, skill name]
   type Row = [number, number, string, number, string, number, string, number | null, number | null, number | null, string];
-  interface LacData { n: string; id: string; sg: number; s: string; sn: string; i: number; t: string; r: Row[] }
+  interface LacData { n: string; id: string; sg: number; s: string; sn: string; i: number; c: number; t: string; g: string; r: Row[] }
   interface TeamData { max: number; maxLac: number; lac: Record<string, LacData>; lacOrder: string[]; lacUrl: string; fx: { k: string; l: string; g: string }[]; groups: [string, string][]; targets: string[]; kinds: string[]; tiers: string[]; rows: Record<string, Row[]>; }
   const data = JSON.parse(document.getElementById('team-data')!.textContent!) as TeamData;
   const MAX = data.max;
@@ -348,7 +349,41 @@ const teamData = JSON.stringify({
     }
   }
 
+  // ---- lacrima text popup on each pin chip: hover, keyboard focus or tap. One shared element, placed next to the chip.
+  const tip = el('div', 'lac-tip'); tip.id = 'lac-tip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true;
+  document.body.append(tip);
+  let tipFor: HTMLElement | null = null;
+  function tipShow(btn: HTMLElement, lc: string) {
+    const l = data.lac[lc];
+    tip.replaceChildren(el('strong', undefined, l.n), el('span', undefined, l.g || 'No text recorded.'));
+    if (l.c) tip.append(el('span', 'lac-tip-src', 'Corrected from Japanese text'));
+    tip.hidden = false; tipFor = btn; btn.setAttribute('aria-describedby', 'lac-tip'); btn.setAttribute('aria-expanded', 'true');
+    // below the chip, or above it when there is no room; kept inside the window
+    const r = btn.getBoundingClientRect(), t = tip.getBoundingClientRect();
+    const left = Math.max(8, Math.min(r.left, window.innerWidth - t.width - 8));
+    const below = r.bottom + 6 + t.height <= window.innerHeight - 8;
+    tip.style.left = `${left}px`; tip.style.top = `${below ? r.bottom + 6 : Math.max(8, r.top - 6 - t.height)}px`;
+  }
+  function tipHide() {
+    if (tipFor) { tipFor.removeAttribute('aria-describedby'); tipFor.setAttribute('aria-expanded', 'false'); }
+    tip.hidden = true; tipFor = null;
+  }
+  function tipOn(btn: HTMLElement, lc: string) {
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('mouseenter', () => tipShow(btn, lc));
+    btn.addEventListener('mouseleave', () => { if (document.activeElement !== btn) tipHide(); });
+    btn.addEventListener('focus', () => tipShow(btn, lc));
+    btn.addEventListener('blur', tipHide);
+    // a tap opens it (touch has no hover); tapping elsewhere, Escape or scrolling closes it
+    btn.addEventListener('click', (e) => { e.stopPropagation(); tipShow(btn, lc); });
+  }
+  document.addEventListener('click', (e) => { if (tipFor && !tip.contains(e.target as Node)) tipHide(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tipFor) tipHide(); });
+  window.addEventListener('scroll', () => { if (tipFor) tipHide(); }, { passive: true });
+  window.addEventListener('resize', () => { if (tipFor) tipHide(); });
+
   function renderPins() {
+    tipHide();
     const list = document.getElementById('pins')!;
     list.replaceChildren(...team.map((code) => {
       const li = byCode.get(code)!;
@@ -375,7 +410,9 @@ const teamData = JSON.stringify({
       line.append(open);
       lacs.forEach((lc) => {
         const chip = el('span', 'chip');
-        chip.append(el('span', undefined, data.lac[lc].n));
+        const nm = el('button', 'lac-nm', data.lac[lc].n); nm.type = 'button';
+        tipOn(nm, lc);
+        chip.append(nm);
         const x = el('button', undefined, '×'); x.type = 'button'; x.setAttribute('aria-label', `Remove ${data.lac[lc].n} from ${li.dataset.name}`);
         x.addEventListener('click', () => { unequip(code, lc); pickChanged(); });
         chip.append(x); line.append(chip);
@@ -660,7 +697,7 @@ const teamData = JSON.stringify({
   #pins .pin-thumb { width: 40px; height: 40px; flex: none; border-radius: 10px; overflow: hidden; background: rgba(0,0,0,.05); display: flex; align-items: center; justify-content: center; font: 400 14px var(--heading); color: var(--c); }
   #pins .pin-thumb img { width: 100%; height: 100%; object-fit: cover; }
   #pins .pin-who { min-width: 0; flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
-  #pins .pin-name { font: 400 16px var(--heading); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #pins .pin-name { font: 400 16px var(--heading); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #pins .pin-meta { font-size: 12px; color: var(--muted); }
   #pins .tag { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--ink); font: 600 12px var(--body); cursor: pointer; }
   #pins .tag[aria-pressed='true'] { background: var(--brass); border-color: var(--brass-dark); color: var(--ink); }
@@ -692,6 +729,12 @@ const teamData = JSON.stringify({
   #pins .lacbtn { min-height: 32px; padding: 0 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--cream); color: var(--ink); font: 600 12px var(--body); cursor: pointer; }
   #pins .lacbtn:hover { border-color: var(--brass); }
   #pins .chip { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; padding: 2px 4px 2px 10px; border-radius: 999px; background: #FBF6EC; border: 1px solid var(--line); font-size: 12px; }
+  #pins .chip .lac-nm { width: auto; height: auto; min-height: 24px; padding: 0; border-radius: 0; color: var(--ink); font: inherit; text-align: left; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; cursor: help; }
+  #pins .chip .lac-nm:hover, #pins .chip .lac-nm[aria-expanded='true'] { color: var(--crimson); }
+  #lac-tip { position: fixed; z-index: 20; max-width: min(320px, calc(100vw - 16px)); display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--brass-dark); background: #fff; color: var(--ink); font-size: 13px; line-height: 1.45; box-shadow: 0 6px 18px rgba(40, 25, 15, .18); }
+  #lac-tip[hidden] { display: none; }
+  #lac-tip strong { font: 400 15px var(--heading); }
+  #lac-tip .lac-tip-src { font-size: 12px; color: var(--crimson-dark); }
   #pins .chip button { width: 24px; height: 24px; border: 0; border-radius: 50%; background: none; color: var(--muted); font: 600 15px/1 var(--body); cursor: pointer; }
   #pins .chip button:hover { color: var(--crimson); }
   #sum .via { flex-basis: 100%; color: var(--timber); }

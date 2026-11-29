@@ -105,6 +105,8 @@ export interface Banner {
 export interface Lacrima {
   id: string; name: string; kind: 'signature' | 'generic'; signatureFor: string | null;
   gameText: string | null; applications: string[];
+  /** Where gameText came from: 'In game' or 'Corrected from Japanese text'. */
+  levelTextSource?: string | null;
   /** Editor's note (not game text), e.g. behaviour tested in play. */
   notes?: string | null;
   /** Live reported faults in this lacrima's text or effect. */
