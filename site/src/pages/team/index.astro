@@ -98,6 +98,7 @@ const teamData = JSON.stringify({
         <h2 id="sel-h">Selection <span class="count" id="count" aria-live="polite">0 of {MAX_TEAM}</span></h2>
         <button type="button" class="link" id="clear-team" hidden>Clear selection</button>
       </div>
+      <p class="hint dupe" id="dupe-msg" hidden></p>
       <p class="muted hint" id="pins-empty">No wizards picked yet. Choose an effect or filter the roster below, then add wizards.</p>
       <div class="formation" id="formation" hidden>
         <h3 class="heading form-h">Formation</h3>
@@ -192,7 +193,7 @@ const teamData = JSON.stringify({
         <li data-code={shortCode('unit', u.id)} data-id={u.id} data-name={u.name} data-attr={u.attribute} data-role={u.role} data-rarity={u.rarity}
             data-color={ATTR[u.attribute].color} data-search={searchKey(`${u.name} ${u.identity ?? ''}`)}
             data-href={url(`characters/${u.id}/`)} data-thumb={portraits.has(u.id) ? url(`portraits/${u.id}.webp`) : ''}
-            data-kanji={ATTR[u.attribute].kanji} data-ricon={roleIcon(u.role) ?? ''}>
+            data-kanji={ATTR[u.attribute].kanji} data-ricon={roleIcon(u.role) ?? ''} data-ident={u.identity ?? u.id}>
           <button type="button" class="pick" aria-pressed="false" style={`--c:${ATTR[u.attribute].color}`}>
             <span class="thumb">
               {portraits.has(u.id)
@@ -260,9 +261,18 @@ const teamData = JSON.stringify({
   const loadout: Record<string, string[]> = {};
   const MAXL = data.maxLac;
   const sigHolder = (lc: string) => team.find((w) => (loadout[w] ?? []).includes(lc));
+  // The game allows one version of a character per team (same identity, e.g. Minerva Orland and Neo Minerva).
+  const identOf = (code: string) => byCode.get(code)?.dataset.ident ?? code;
+  const sameIdent = (code: string) => team.find((c) => c !== code && identOf(c) === identOf(code));
+  /** The link's t entries in order, null where one was left out; f= counts places in this list. */
+  const linkOrder: (string | null)[] = [];
+  const leftOut: [string, string][] = []; // [left-out code, the version kept]
   for (const entry of (params.get('t') ?? '').split(',')) {
     const [code, lacs] = entry.split(':');
-    if (!byCode.has(code) || team.includes(code) || team.length >= MAX) continue;
+    const twin = byCode.has(code) ? sameIdent(code) : undefined;
+    if (twin && !team.includes(code)) leftOut.push([code, twin]);
+    if (!byCode.has(code) || team.includes(code) || twin || team.length >= MAX) { linkOrder.push(null); continue; }
+    linkOrder.push(code);
     team.push(code);
     for (const lc of (lacs ?? '').split('.')) {
       const l = data.lac[lc];
@@ -274,7 +284,7 @@ const teamData = JSON.stringify({
   // Formation: f= one character per tile, 0 for empty, else the wizard's 1-based place in t. Links without f open with everyone unplaced.
   const slots: (string | null)[] = Array(data.grid).fill(null);
   [...(params.get('f') ?? '')].slice(0, data.grid).forEach((ch, i) => {
-    const code = team[Number(ch) - 1];
+    const code = linkOrder[Number(ch) - 1];
     if (code && code !== leader && !slots.includes(code) && slots.filter(Boolean).length < data.gridMax) slots[i] = code;
   });
 
@@ -415,10 +425,13 @@ const teamData = JSON.stringify({
       const picked = team.includes(li.dataset.code!);
       const btn = li.querySelector<HTMLButtonElement>('.pick')!;
       const full = !picked && team.length >= MAX;
+      const twin = picked ? undefined : sameIdent(li.dataset.code!);
       btn.setAttribute('aria-pressed', String(picked));
-      btn.disabled = full;
-      btn.setAttribute('aria-label', `${picked ? 'Remove' : 'Add'} ${li.dataset.name}${full ? ' (team is full)' : ''}`);
-      btn.querySelector('.act')!.textContent = picked ? 'Picked ✓' : full ? 'Full' : 'Add';
+      btn.disabled = full || !!twin;
+      const why = twin ? ` (same character as ${byCode.get(twin)!.dataset.name}, already picked)` : full ? ' (team is full)' : '';
+      btn.setAttribute('aria-label', `${picked ? 'Remove' : 'Add'} ${li.dataset.name}${why}`);
+      btn.querySelector('.act')!.textContent = picked ? 'Picked ✓' : twin ? 'Same character' : full ? 'Full' : 'Add';
+      btn.title = twin ? `Same character as ${byCode.get(twin)!.dataset.name}, already in the team` : '';
     }
   }
 
@@ -804,11 +817,11 @@ const teamData = JSON.stringify({
   /** A filter changed: rebuild the roster. */
   function update() { renderRoster(); renderPins(); renderSummary(); writeUrl(); }
   /** The team changed: leave the roster order and provider rows alone, refresh button states, pins and summary. */
-  function pickChanged() { renderPickState(); renderPins(); renderSummary(); writeUrl(); }
+  function pickChanged() { document.getElementById('dupe-msg')!.hidden = true; renderPickState(); renderPins(); renderSummary(); writeUrl(); }
   function toggle(code: string) {
     const i = team.indexOf(code);
     if (i >= 0) { unplace(code); team.splice(i, 1); delete loadout[code]; if (leader === code) leader = null; }
-    else if (team.length < MAX) team.push(code);
+    else if (team.length < MAX && !sameIdent(code)) team.push(code);
     pickChanged();
   }
 
@@ -826,6 +839,12 @@ const teamData = JSON.stringify({
   q.addEventListener('input', update);
   fxSel.addEventListener('change', () => { state.tier = state.target = null; update(); });
   update();
+  // a link made before the one-version rule may hold two versions of a character: say who was left out
+  if (leftOut.length) {
+    const m = document.getElementById('dupe-msg')!;
+    m.textContent = `Left out of this link: ${leftOut.map(([c, k]) => `${byCode.get(c)!.dataset.name} (same character as ${byCode.get(k)!.dataset.name})`).join('; ')}. The game allows one version of a character per team.`;
+    m.hidden = false;
+  }
 </script>
 
 <style>
@@ -839,6 +858,7 @@ const teamData = JSON.stringify({
   .count { font: 600 14px var(--mono); color: var(--muted); margin-left: 8px; }
   .hint { margin: 10px 0 0; }
   .fine { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+  .dupe { color: var(--crimson-dark); font-weight: 600; }
   .link { padding: 0; border: 0; background: none; color: var(--crimson); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
   .link:hover { color: var(--crimson-dark); }
 
