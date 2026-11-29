@@ -1340,9 +1340,12 @@
   "tier": "Super",
   "polarity": "Harmful",
   "mechanic": "Damage Over Time",
-  "value": null,
+  "value": {
+   "amount": 105,
+   "unit": "Percent of ATK per sec"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "HP -105% ATK per sec"
  },
  {
   "id": "super-burn",

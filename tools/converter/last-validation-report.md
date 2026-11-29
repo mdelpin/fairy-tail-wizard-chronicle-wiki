@@ -1,6 +1,6 @@
 # Validation report
 
-161 units, 120 lacrimas, 121 effects in 29 families, 874 effect applications, 57 banners, 63 banner arts, 50 companions, 67 companion effect applications, 15 enemies, 57 enemy skills, 76 enemy effect applications, 1 events, 48 live game issues. 138 issues in 15 categories.
+161 units, 120 lacrimas, 121 effects in 29 families, 874 effect applications, 57 banners, 63 banner arts, 50 companions, 67 companion effect applications, 15 enemies, 57 enemy skills, 76 enemy effect applications, 1 events, 48 live game issues. 137 issues in 14 categories.
 
 ## Release cards missing (no Debut Card linked) (59)
 
@@ -180,8 +180,4 @@
 ## Release cards (1)
 
 - 'erza-red-black-twin-blades': card is 867x1106, not 3:4
-
-## Portraits added (new wizards; check they look right) (1)
-
-- erza-red-black-twin-blades
 
