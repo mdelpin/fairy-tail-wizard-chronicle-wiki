@@ -67,6 +67,8 @@ a.chip:hover { border-color: var(--brass); text-decoration: none; }
 .chip .count { font: 500 12px var(--mono); color: var(--muted); }
 .kanji { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--cream); font-weight: 700; flex: none; }
 .tier { display: inline-block; min-width: 40px; text-align: center; padding: 3px 9px; border-radius: 999px; font: 700 12px var(--mono); }
+/* Super (超級) ranks above Top: darker, with the same gold ring. */
+.tier-Super { background: #5A1418; color: #F3D27A; box-shadow: inset 0 0 0 2px var(--brass); }
 .tier-Top { background: var(--crimson); color: var(--cream); box-shadow: inset 0 0 0 2px var(--brass); }
 .tier-High { background: var(--brass); color: var(--ink); }
 .tier-Mid { background: #E7D3AD; color: var(--timber); box-shadow: inset 0 0 0 1px #C9AE7E; }

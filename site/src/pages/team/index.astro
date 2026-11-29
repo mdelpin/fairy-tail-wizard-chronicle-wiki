@@ -22,7 +22,7 @@ const fxIndex = new Map<string, number>();
 const fxList: { k: string; l: string; g: string }[] = [];
 // Per wizard (keyed by short code): one compact row per effect it applies:
 // [effect index, target group index, exact target wording, skill kind index, condition note, has scaling,
-//  tier, repeat seconds, duration seconds, chance percent, skill name]
+//  tier, repeat seconds, duration seconds, chance percent, skill name (lacrima rows: trigger wording), trigger wording]
 type Row = (string | number | null)[];
 const rowsByCode: Record<string, Row[]> = {};
 const fxByUnit = new Map<string, string[]>();
@@ -38,6 +38,7 @@ for (const u of units) {
     const row: Row = [
       i, TARGET_GROUPS.indexOf(targetGroup(app.target)), app.target ?? '', KIND_ORDER.indexOf(skill.kind), needNote(app) ?? '', app.scaling ? 1 : 0,
       effect.tier ?? '', app.trigger?.everySeconds || null, app.durationSeconds ?? null, app.chance != null ? Math.round(app.chance * 100) : null, skill.name ?? skill.kind,
+      app.trigger?.raw ?? '',
     ];
     const sig = JSON.stringify(row);
     if (seen.has(sig)) continue;
@@ -46,6 +47,37 @@ for (const u of units) {
   rowsByCode[shortCode('unit', u.id)] = rows;
   fxByUnit.set(u.id, [...new Set(rows.map((r) => fxList[r[0] as number].k))]);
 }
+// "Uses": a skill or lacrima that does more when an ailment is already on the target (the application's requires).
+// [effect index of the ailment, what it adds, skill kind index (-1 lacrima), skill or lacrima name, target wording, trigger wording, chance percent]
+type Use = (string | number | null)[];
+const ailmentIndex = (fam: string) => {
+  const k = fam.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  let i = fxIndex.get(k);
+  if (i === undefined) { i = fxList.length; fxIndex.set(k, i); fxList.push({ k, l: fam, g: 'Status ailments' }); }
+  return i;
+};
+const gainOf = (app: NonNullable<ReturnType<typeof applications.get>>) => {
+  const e = app.effect ? effects.get(app.effect) : undefined;
+  const v = app.valueOverride;
+  if (e?.family === 'Damage' || app.effect === 'damage') return v?.amount != null ? `${v.amount}% ATK damage` : 'extra damage';
+  // the site's short form: tier and family label (e.g. "Super|Critical Defense ↓"), split again on the page
+  const fm = e && familyKey(e);
+  return fm ? `${e!.tier ?? ''}|${fm.label}` : e?.name ?? app.effect ?? '';
+};
+const usesOf = (ids: string[], kind: number, name: string) => {
+  const out: Use[] = []; const seen = new Set<string>();
+  for (const id of ids) {
+    const app = applications.get(id); if (!app?.requires?.families?.length) continue;
+    for (const fam of app.requires.families) {
+      const u: Use = [ailmentIndex(fam), gainOf(app), kind, name, app.target ?? '', app.trigger?.raw ?? '', app.chance != null ? Math.round(app.chance * 100) : null];
+      const sig = JSON.stringify(u); if (!seen.has(sig)) { seen.add(sig); out.push(u); }
+    }
+  }
+  return out;
+};
+const usesByCode: Record<string, Use[]> = {};
+for (const u of units) usesByCode[shortCode('unit', u.id)] = u.skills.flatMap((sk) => usesOf(sk.applications, KIND_ORDER.indexOf(sk.kind), sk.name ?? sk.kind));
+
 // Effect chooser: only effects some wizard provides, in the Effect Finder's groups
 const effectOptions = GROUPS.map(([g]) => ({ group: g, items: fxList.filter((f) => f.g === g).sort((a, b) => a.l.localeCompare(b.l)) })).filter((g) => g.items.length);
 
@@ -53,7 +85,7 @@ const effectOptions = GROUPS.map(([g]) => ({ group: g, items: fxList.filter((f) 
 const MAX_LACRIMAS = 5;
 // Lacrimas, keyed by short code. Rows use the wizard row shape, with kind -1 and the trigger wording in the last slot.
 // Effects only lacrimas provide are appended to fxList after the effect chooser was built, so the wizard chooser never offers them.
-interface LacData { n: string; id: string; sg: number; s: string; sn: string; i: number; c: number; t: string; g: string; r: Row[] }
+interface LacData { n: string; id: string; sg: number; s: string; sn: string; i: number; c: number; t: string; g: string; r: Row[]; u: Use[] }
 const lacByCode: Record<string, LacData> = {};
 for (const l of lacrimas) {
   const rows: Row[] = [];
@@ -73,14 +105,14 @@ for (const l of lacrimas) {
   lacByCode[shortCode('lacrima', l.id)] = {
     n: l.name, id: l.id, sg: l.kind === 'signature' ? 1 : 0, s: owner ? shortCode('unit', owner.id) : '', sn: owner?.name ?? '', i: l.issues?.length ? 1 : 0,
     c: l.levelTextSource === 'Corrected from Japanese text' ? 1 : 0,
-    t: [l.gameText ?? '', owner?.name ?? ''].join(' ').toLowerCase(), g: l.gameText ?? '', r: rows,
+    t: [l.gameText ?? '', owner?.name ?? ''].join(' ').toLowerCase(), g: l.gameText ?? '', r: rows, u: usesOf(l.applications, -1, l.name),
   };
 }
 const lacOrder = lacrimas.map((l) => shortCode('lacrima', l.id)).sort((a, b) => lacByCode[a].n.localeCompare(lacByCode[b].n));
 
 const teamData = JSON.stringify({
   max: MAX_TEAM, maxLac: MAX_LACRIMAS, noteMax: NOTE_MAX, grid: GRID_SIZE, gridMax: GRID_MAX, tileNames: TILE_NAMES, fx: fxList, groups: GROUPS, targets: TARGET_GROUPS, kinds: KIND_ORDER, tiers: TIER_ORDER,
-  rows: rowsByCode, lac: lacByCode, lacOrder, lacUrl: url('lacrimas/'),
+  rows: rowsByCode, uses: usesByCode, lac: lacByCode, lacOrder, lacUrl: url('lacrimas/'),
 }).replace(/</g, '\\u003c');
 ---
 <Base title="Team Overview" section="team" description="Pick up to seven wizards and see which effects they provide together, and who provides them. A reference view: it does not rank or recommend teams.">
@@ -132,9 +164,10 @@ const teamData = JSON.stringify({
 
     <section class="panel pad summary" id="summary" aria-labelledby="sum-h">
       <h2 id="sum-h">What the selection provides</h2>
+      <p class="sum-key"><span class="c-ap"><span class="c-ic">＋</span><b>Applies</b></span> puts the effect on someone (shown: who it hits). <span class="c-us"><span class="c-ic">↗</span><b>Uses</b></span> does more when the effect is already on the target. <span class="lac-k">Purple</span> = from a lacrima; <i>if…</i> = has a condition. Open an effect for skill, chance, duration, trigger and conditions.</p>
       <p class="muted hint" id="sum-empty">Pick wizards to see their effects here.</p>
       <div id="sum"></div>
-      <p class="fine">Effects are shown as recorded for each wizard's skills. Conditions are listed as written and are not checked against the rest of the team. Basic damage and transformations are not listed. Lacrima effects are listed under the wizard wearing them. Your picks are kept in the page address: bookmark or share it to keep them.</p>
+      <p class="fine">Effects are shown as recorded for each wizard's skills and equipped lacrimas, at Lv.3. Conditions are listed as written and are not checked against the rest of the team. Basic damage and transformations are not listed. Your picks are kept in the page address: bookmark or share it to keep them.</p>
     </section>
 
     <div class="section-title"><h2>Wizards</h2><p><span id="shown">{units.length}</span> of {units.length}</p></div>
@@ -239,9 +272,11 @@ const teamData = JSON.stringify({
 <script>
   import { searchKey } from '../../lib/search-key';
   // [effect, target group, target wording, skill kind, condition note, scaling, tier, repeat sec, duration sec, chance %, skill name]
-  type Row = [number, number, string, number, string, number, string, number | null, number | null, number | null, string];
-  interface LacData { n: string; id: string; sg: number; s: string; sn: string; i: number; c: number; t: string; g: string; r: Row[] }
-  interface TeamData { max: number; maxLac: number; noteMax: number; grid: number; gridMax: number; tileNames: string[]; lac: Record<string, LacData>; lacOrder: string[]; lacUrl: string; fx: { k: string; l: string; g: string }[]; groups: [string, string][]; targets: string[]; kinds: string[]; tiers: string[]; rows: Record<string, Row[]>; }
+  type Row = [number, number, string, number, string, number, string, number | null, number | null, number | null, string, string?];
+  // [ailment effect index, what it adds, skill kind index (-1 lacrima), skill or lacrima name, target wording, trigger wording, chance percent]
+  type Use = [number, string, number, string, string, string, number | null];
+  interface LacData { n: string; id: string; sg: number; s: string; sn: string; i: number; c: number; t: string; g: string; r: Row[]; u: Use[] }
+  interface TeamData { max: number; maxLac: number; noteMax: number; grid: number; gridMax: number; tileNames: string[]; lac: Record<string, LacData>; lacOrder: string[]; lacUrl: string; fx: { k: string; l: string; g: string }[]; groups: [string, string][]; targets: string[]; kinds: string[]; tiers: string[]; rows: Record<string, Row[]>; uses: Record<string, Use[]>; }
   const data = JSON.parse(document.getElementById('team-data')!.textContent!) as TeamData;
   const MAX = data.max;
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
@@ -641,70 +676,184 @@ const teamData = JSON.stringify({
     document.getElementById('dock')!.hidden = team.length === 0;
   }
 
-  // ---- union summary: effect -> target group -> wizards. Counts and facts only; nothing is scored or ranked.
-  interface Entry { code: string; targets: Set<string>; kinds: Set<number>; notes: Set<string>; scaling: boolean; via: Map<string, { n: number; trig: string }> }
+  // ---- summary: effects down, wizards across (a list per effect on narrow screens). Facts only: nothing is scored, ranked or flagged as missing.
+  /** One thing a wizard does with an effect. Applies = puts it on someone; Uses = does more when it is already on the target. */
+  interface Hit {
+    use: boolean; tg: string; tier: string; src: string; lac: string; name: string;
+    ch: number | null; du: number | null; ev: number | null; trig: string; on: string; note: string; gain: string;
+  }
+  const SHORT_TG: Record<string, string> = { 'Single enemy': '1 enemy', 'Multiple enemies': 'All enemies', Self: 'Self', Allies: 'Allies', Other: 'Other' };
+  const shortName = (code: string) => byCode.get(code)!.dataset.name!.split(' -')[0].replace(/^(Pajama Party! |Starry Night Reunion |Master Enchant |Otherworld Adventure |Academy |Bunny |Block |Cyberpunk |Egg Hunt |Holy Night |Midsummer Sorcerer |Moonlit Reverie |Parallel World |Pure White Oath |Rock'n Magic |Sweet Gift |Swayed by the Evening Breeze |Swaying in the Summer Night |Twin Moon Halloween |White Gift |Blazing Beach Vacation |Fairy Harvest Festival |First Dream |Contractor of the Twelve Gates |Dark Mage |Emperor Spriggan |Fairy Tactician |Noir )/, '');
+  const openFx = new Set<number>();
+  function collect() {
+    const byFx = new Map<number, Map<string, Hit[]>>();
+    const add = (fi: number, code: string, h: Hit) => {
+      const m = byFx.get(fi) ?? byFx.set(fi, new Map()).get(fi)!;
+      const list = m.get(code) ?? m.set(code, []).get(code)!;
+      if (!list.some((x) => JSON.stringify(x) === JSON.stringify(h))) list.push(h);
+    };
+    for (const code of team) {
+      for (const r of data.rows[code] ?? []) add(r[0], code, {
+        use: false, tg: data.targets[r[1]], tier: r[6], src: data.kinds[r[3]] ?? '', lac: '', name: r[10],
+        ch: r[9], du: r[8], ev: r[7], trig: r[11] ?? '', on: r[2], note: r[4], gain: '',
+      });
+      for (const u of data.uses[code] ?? []) add(u[0], code, {
+        use: true, tg: '', tier: '', src: data.kinds[u[2]] ?? '', lac: '', name: u[3], ch: u[6], du: null, ev: null, trig: u[5], on: u[4], note: '', gain: u[1],
+      });
+      for (const lc of new Set(loadout[code] ?? [])) {
+        const l = data.lac[lc];
+        for (const r of l.r) add(r[0], code, {
+          use: false, tg: data.targets[r[1]], tier: r[6], src: 'Lacrima', lac: l.n, name: l.n,
+          ch: r[9], du: r[8], ev: r[7], trig: r[10], on: r[2], note: r[4], gain: '',
+        });
+        for (const u of l.u) add(u[0], code, {
+          use: true, tg: '', tier: '', src: 'Lacrima', lac: l.n, name: l.n, ch: u[6], du: null, ev: null, trig: u[5], on: u[4], note: '', gain: u[1],
+        });
+      }
+    }
+    return byFx;
+  }
+  const facts = (h: Hit) => [h.tier, h.src, h.ch != null ? `${h.ch}%` : '', h.du != null ? `${h.du}s` : '', h.ev ? `every ${h.ev}s` : ''].filter(Boolean).join(' · ');
+  const condShort = (note: string) => (note.startsWith('Needs ') ? 'needs ' + note.slice(6).replace(/ on (the target|each enemy hit)$/, '') : note ? 'condition: see details' : '');
+  /** What shows in a cell (or a line on phones): Applies with who it hits, or Uses. Numbers live in the drop-down. */
+  function cellParts(hits: Hit[]) {
+    const parts: HTMLElement[] = [];
+    const ap = hits.filter((h) => !h.use), us = hits.filter((h) => h.use);
+    if (ap.length) {
+      const c = el('div', 'c-ap' + (ap.every((h) => h.lac) ? ' lac' : ''));
+      c.append(el('span', 'c-ic', '＋'), el('span', 'c-tg', [...new Set(ap.map((h) => SHORT_TG[h.tg] ?? h.tg))].join(' / ')));
+      if (ap.some((h) => h.lac) && !ap.every((h) => h.lac)) c.append(el('span', 'c-lacdot', '+ lacrima'));
+      if (ap.some((h) => h.note)) c.append(el('span', 'c-if', 'if…'));
+      parts.push(c);
+    }
+    if (us.length) {
+      const c = el('div', 'c-us' + (us.every((h) => h.lac) ? ' lac' : ''));
+      c.append(el('span', 'c-ic', '↗'), el('span', 'c-tg', 'Uses'));
+      parts.push(c);
+    }
+    return parts;
+  }
+  /** A "Uses" payoff in the site's short form: tier badge + effect label, or plain text such as "450% ATK damage". */
+  function gainEl(gain: string) {
+    const [tier, label] = gain.includes('|') ? gain.split('|') : ['', gain];
+    const w = el('span', 'g-item');
+    if (tier) w.append(el('span', `tier tier-${tier}`, tier));
+    w.append(el('span', undefined, label)); return w;
+  }
+  const gainText = (gain: string) => (gain.includes('|') ? gain.split('|').filter(Boolean).join(' ') : gain);
+  /** Connections: for each ailment, who on the team applies it and who does more when it is there. Only where both are in the team. */
+  function connections(byFx: Map<number, Map<string, Hit[]>>) {
+    const box = el('div', 'links');
+    const fis = [...byFx.keys()].filter((fi) => {
+      const m = byFx.get(fi)!; const hs = [...m.values()].flat();
+      return hs.some((h) => h.use) && hs.some((h) => !h.use);
+    }).sort((a, b) => data.fx[a].l.localeCompare(data.fx[b].l));
+    if (!fis.length) return null;
+    box.append(el('h3', 'heading', 'How they connect'));
+    const who = (code: string) => {
+      const li = byCode.get(code)!; const w = el('span', 'l-who'); w.style.setProperty('--c', li.dataset.color!);
+      if (li.dataset.thumb) { const img = el('img'); img.src = li.dataset.thumb; img.alt = ''; w.append(img); }
+      w.append(el('span', undefined, shortName(code))); w.title = li.dataset.name!; return w;
+    };
+    for (const fi of fis) {
+      const m = byFx.get(fi)!;
+      const row = el('div', 'l-row');
+      row.append(el('span', 'l-fx', data.fx[fi].l));
+      const ap = el('div', 'l-side'); ap.append(el('span', 'l-lbl', 'Applied by'));
+      for (const code of team) if ((m.get(code) ?? []).some((h) => !h.use)) ap.append(who(code));
+      const us = el('div', 'l-side'); us.append(el('span', 'l-lbl', 'Does more when it is there'));
+      for (const code of team) {
+        const u = (m.get(code) ?? []).filter((h) => h.use); if (!u.length) continue;
+        const item = el('div', 'l-use'); const g = el('span', 'l-gain');
+        for (const gain of new Set(u.map((h) => h.gain))) g.append(gainEl(gain));
+        item.append(who(code), g); us.append(item);
+      }
+      row.append(ap, el('span', 'l-arrow', '→'), us);
+      box.append(row);
+    }
+    return box;
+  }
+  /** The drop-down: nice-to-know details for every wizard on this effect. */
+  function detailList(fi: number, m: Map<string, Hit[]>) {
+    const ul = el('ul', 'd-list');
+    for (const code of team) for (const h of m.get(code) ?? []) {
+      const li = el('li');
+      li.append(el('b', undefined, shortName(code)), el('span', 'd-k', h.use ? 'Uses' : 'Applies'));
+      const what = h.use ? `${gainText(h.gain)} on ${h.on.toLowerCase()} that has ${data.fx[fi].l}` : `${[h.tier, data.fx[fi].l].filter(Boolean).join(' ')} → ${h.on}`;
+      li.append(el('span', 'd-what', what));
+      li.append(el('span', 'd-src', h.lac ? `Lacrima: ${h.lac}` : `${h.src}: ${h.name}`));
+      const num = [h.ch != null ? `${h.ch}% chance` : '', h.du != null ? `${h.du} sec` : ''].filter(Boolean).join(' · ');
+      if (num) li.append(el('span', 'd-num', num));
+      if (h.trig || h.ev) li.append(el('span', 'd-trig', [h.trig, h.ev ? `every ${h.ev} sec` : ''].filter(Boolean).join(' · ')));
+      if (h.note) li.append(el('span', 'd-note', h.note));
+      ul.append(li);
+    }
+    return ul;
+  }
   function renderSummary() {
     const out = document.getElementById('sum')!;
-    const byFx = new Map<number, Map<number, Map<string, Entry>>>();
-    // a wizard's own rows, then each equipped lacrima's rows; a lacrima's "Self" is the wizard wearing it
-    for (const code of team) {
-      const sources: [Row, string | null][] = [
-        ...(data.rows[code] ?? []).map((r): [Row, null] => [r, null]),
-        ...[...new Set(loadout[code] ?? [])].flatMap((lc) => data.lac[lc].r.map((r): [Row, string] => [r, lc])),
-      ];
-      for (const [r, lc] of sources) {
-        const [fi, gi, target, ki, note, scaling] = r;
-        const g = (byFx.get(fi) ?? byFx.set(fi, new Map()).get(fi)!);
-        const w = (g.get(gi) ?? g.set(gi, new Map()).get(gi)!);
-        const e = w.get(code) ?? w.set(code, { code, targets: new Set(), kinds: new Set(), notes: new Set(), scaling: false, via: new Map() }).get(code)!;
-        if (lc) e.via.set(lc, { n: (loadout[code] ?? []).filter((x) => x === lc).length, trig: r[10] });
-        if (target) e.targets.add(target);
-        if (ki >= 0) e.kinds.add(ki);
-        if (note) e.notes.add(note);
-        if (scaling) e.scaling = true;
-      }
-    }
+    const byFx = collect();
     document.getElementById('sum-empty')!.hidden = team.length > 0;
-    if (team.length && !byFx.size) { out.replaceChildren(el('p', 'muted hint', 'No effects are recorded for the picked wizards yet.')); return; }
-    const sections: HTMLElement[] = [];
-    for (const [gname, blurb] of data.groups) {
-      const fis = [...byFx.keys()].filter((fi) => data.fx[fi].g === gname).sort((a, b) => data.fx[a].l.localeCompare(data.fx[b].l));
-      if (!fis.length) continue;
-      const sec = el('section', 'grp');
-      const h = el('h3', 'heading', gname); h.append(el('span', 'muted', ' ' + blurb));
-      sec.append(h);
-      for (const fi of fis) {
-        const groups = byFx.get(fi)!;
-        const all = new Set<string>(); for (const w of groups.values()) for (const c of w.keys()) all.add(c);
-        const det = el('details', 'fx');
-        const sum = el('summary');
-        const split = [...groups.keys()].sort((a, b) => a - b).map((gi) => `${data.targets[gi]} ${groups.get(gi)!.size}`).join(' · ');
-        sum.append(el('span', 'fx-name', data.fx[fi].l), el('span', 'fx-n', `${all.size} ${all.size === 1 ? 'wizard' : 'wizards'}`), el('span', 'fx-split', split));
-        det.append(sum);
-        for (const gi of [...groups.keys()].sort((a, b) => a - b)) {
-          const tg = el('div', 'tg'); tg.append(el('h4', undefined, data.targets[gi]));
-          const ul = el('ul');
-          for (const e of groups.get(gi)!.values()) {
-            const li = byCode.get(e.code)!;
-            const item = el('li');
-            const a = el('a', 'u', li.dataset.name!); a.href = li.dataset.href!;
-            item.append(a);
-            if (leader === e.code) item.append(el('span', 'badge', 'Leader'));
-            const how = [[...e.targets].join(', '), [...e.kinds].sort().map((k) => data.kinds[k]).join(', ')].filter(Boolean).join(' · ');
-            if (how) item.append(el('span', 'how', how));
-            for (const [lc, v] of e.via) item.append(el('span', 'how via', `Lacrima: ${data.lac[lc].n}${v.n > 1 ? ` ×${v.n}` : ''}${v.trig ? ` (${v.trig})` : ''}`));
-            for (const n of e.notes) item.append(el('span', 'cond', n));
-            if (e.scaling) item.append(el('span', 'cond', 'Scales: see the skill text'));
-            ul.append(item);
-          }
-          tg.append(ul); det.append(tg);
-        }
-        sec.append(det);
-      }
-      sections.push(sec);
+    if (!team.length) { out.replaceChildren(); return; }
+    if (!byFx.size) { out.replaceChildren(el('p', 'muted hint', 'No effects are recorded for the picked wizards yet.')); return; }
+    const groups = data.groups.map(([g, blurb]) => ({ g, blurb, fis: [...byFx.keys()].filter((fi) => data.fx[fi].g === g).sort((a, b) => data.fx[a].l.localeCompare(data.fx[b].l)) })).filter((x) => x.fis.length);
+    const toggle = (fi: number) => { if (openFx.has(fi)) openFx.delete(fi); else openFx.add(fi); renderSummary(); };
+    const fxBtn = (fi: number) => {
+      const b = el('button', 'fx-btn'); b.type = 'button'; b.setAttribute('aria-expanded', String(openFx.has(fi)));
+      b.append(el('span', 'car', openFx.has(fi) ? '▾' : '▸'), el('span', undefined, data.fx[fi].l));
+      b.addEventListener('click', () => toggle(fi)); return b;
+    };
+    // wide screens: table
+    const wrap = el('div', 'mx-wrap');
+    const table = el('table', 'mx');
+    const thead = el('thead'); const hr = el('tr');
+    hr.append(el('th', 'mx-fx', 'Effect'));
+    for (const code of team) {
+      const li = byCode.get(code)!; const th = el('th', 'mx-wz'); th.style.setProperty('--c', li.dataset.color!);
+      if (li.dataset.thumb) { const img = el('img'); img.src = li.dataset.thumb; img.alt = ''; th.append(img); }
+      const a = el('a', undefined, shortName(code)); a.href = li.dataset.href!; a.title = li.dataset.name!; th.append(a);
+      if (leader === code) th.append(el('span', 'badge', 'Leader'));
+      hr.append(th);
     }
-    out.replaceChildren(...sections);
+    thead.append(hr); table.append(thead);
+    const tbody = el('tbody');
+    for (const { g, blurb, fis } of groups) {
+      const gr = el('tr', 'mx-gr'); const gth = el('th'); gth.colSpan = team.length + 1;
+      gth.append(el('span', 'heading', g), el('span', 'muted', ' ' + blurb)); gr.append(gth); tbody.append(gr);
+      for (const fi of fis) {
+        const m = byFx.get(fi)!;
+        const tr = el('tr', openFx.has(fi) ? 'open' : undefined);
+        const th = el('th', 'mx-fx'); th.scope = 'row'; th.append(fxBtn(fi)); tr.append(th);
+        for (const code of team) { const td = el('td'); const hits = m.get(code); if (hits) td.append(...cellParts(hits)); else td.append(el('span', 'dash', '—')); tr.append(td); }
+        tbody.append(tr);
+        if (openFx.has(fi)) { const dr = el('tr', 'mx-det'); const td = el('td'); td.colSpan = team.length + 1; const box = el('div', 'd-box'); box.append(detailList(fi, m)); td.append(box); dr.append(td); tbody.append(dr); }
+      }
+    }
+    table.append(tbody); wrap.append(table);
+    // narrow screens: one block per effect, a line per wizard
+    const list = el('div', 'fx-list');
+    for (const { g, blurb, fis } of groups) {
+      const h = el('h3', 'heading', g); h.append(el('span', 'muted', ' ' + blurb)); list.append(h);
+      for (const fi of fis) {
+        const m = byFx.get(fi)!;
+        const card = el('section', 'fx-card'); card.append(fxBtn(fi));
+        for (const code of team) {
+          const hits = m.get(code); if (!hits) continue;
+          const row = el('div', 'fx-line'); const li = byCode.get(code)!;
+          const who = el('div', 'fx-who'); who.style.setProperty('--c', li.dataset.color!);
+          if (li.dataset.thumb) { const img = el('img'); img.src = li.dataset.thumb; img.alt = ''; who.append(img); }
+          const a = el('a', undefined, shortName(code)); a.href = li.dataset.href!; a.title = li.dataset.name!; who.append(a);
+          const body = el('div', 'fx-body'); body.append(...cellParts(hits));
+          row.append(who, body); card.append(row);
+        }
+        if (openFx.has(fi)) { const box = el('div', 'd-box'); box.append(detailList(fi, m)); card.append(box); }
+        list.append(card);
+      }
+    }
+    const links = connections(byFx);
+    out.replaceChildren(...(links ? [links] : []), wrap, list);
   }
+
 
   // ---- lacrima picker (one dialog, reused for whichever wizard opened it)
   const dlg = document.getElementById('lac-dlg') as HTMLDialogElement;
@@ -923,26 +1072,68 @@ const teamData = JSON.stringify({
   #pins .tag[aria-pressed='true'] { background: var(--brass); border-color: var(--brass-dark); color: var(--ink); }
   #pins .rm { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); background: #fff; color: var(--muted); font: 600 18px/1 var(--body); cursor: pointer; }
   #pins .rm:hover { color: var(--crimson); border-color: var(--crimson); }
-  #sum .grp { margin-top: 18px; }
-  #sum .grp h3 { font-size: 19px; }
-  #sum .grp h3 .muted { font: 400 13px var(--body); }
-  #sum .fx { margin-top: 8px; background: #fff; border: 2px solid var(--line); border-radius: 14px; }
-  #sum .fx[open] { border-color: var(--brass); }
-  #sum .fx summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 14px; cursor: pointer; list-style: none; }
-  #sum .fx summary::-webkit-details-marker { display: none; }
-  #sum .fx summary::before { content: '▸'; color: var(--muted); }
-  #sum .fx[open] summary::before { content: '▾'; }
-  #sum .fx-name { font-weight: 700; }
-  #sum .fx-n { font: 600 12px var(--mono); color: var(--muted); }
-  #sum .fx-split { font-size: 13px; color: var(--muted); }
-  #sum .tg { padding: 0 14px 10px 30px; }
-  #sum .tg h4 { margin: 8px 0 4px; font: 700 12px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--timber); }
-  #sum .tg ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  #sum .tg li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 14px; }
-  #sum .u { font-weight: 600; }
-  #sum .how { color: var(--muted); font-size: 13px; }
-  #sum .cond { flex-basis: 100%; font-size: 13px; color: var(--crimson-dark); }
+  /* summary: table on wide screens, a block per effect on narrow ones (same data, same cells) */
+  .sum-key { font-size: 13px; color: var(--muted); margin: 4px 0 12px; line-height: 1.6; }
+  .sum-key .lac-k { color: #6B4A9B; font-weight: 600; }
+  .c-ap, .c-us { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 5px; }
+  #sum .c-ap, #sum .c-us { display: flex; }
+  .c-ap { color: #2D6B4B; } .c-ap.lac { color: #6B4A9B; } .c-us { color: #8A5A12; }
+  .c-ic { display: inline-flex; width: 18px; height: 18px; align-items: center; justify-content: center; border-radius: 5px; border: 1.5px solid currentColor; font: 700 11px var(--body); }
+  #sum .c-tg { color: var(--ink); font-weight: 600; }
+  #sum .c-meta { color: var(--muted); font-size: 12px; margin: 1px 0 3px 23px; line-height: 1.35; }
+  #sum .c-meta.lac { color: #6B4A9B; }
   #sum .badge { padding: 1px 8px; border-radius: 999px; background: var(--brass); font: 700 11px var(--body); color: var(--ink); }
+  #sum .fx-btn { all: unset; cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; font-weight: 700; color: var(--ink); }
+  #sum .fx-btn:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; border-radius: 4px; }
+  #sum .fx-btn .car { color: var(--muted); font-size: 11px; }
+  #sum .fx-btn[aria-expanded='true'] { color: var(--crimson); }
+  #sum .dash { color: #C9B48A; }
+  #sum .mx-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  #sum table.mx { border-collapse: separate; border-spacing: 0; font-size: 13px; width: 100%; }
+  #sum .mx th, #sum .mx td { padding: 8px; border-bottom: 1px solid #EFE3C8; vertical-align: top; text-align: left; }
+  #sum .mx thead th { background: #FBF6EC; }
+  #sum .mx-wz { min-width: 112px; }
+  #sum .mx-wz img { display: block; width: 44px; height: 44px; border-radius: 10px; border: 2px solid var(--c); object-fit: cover; margin-bottom: 4px; }
+  #sum .mx-wz a { display: block; font: 400 14px var(--heading); }
+  #sum .mx-fx { position: sticky; left: 0; z-index: 1; background: #fff; min-width: 120px; box-shadow: 4px 0 6px -5px rgba(0,0,0,.2); }
+  #sum thead .mx-fx { background: #FBF6EC; font-weight: 700; }
+  #sum .mx-gr th { background: #F3E8D2; position: sticky; left: 0; }
+  #sum .mx-gr .heading { font-size: 16px; } #sum .mx-gr .muted { font-size: 12px; }
+  #sum .mx tr.open > * { background: #FFFBF2; }
+  #sum .mx-det td { background: #FBF6EC; padding: 0; }
+  #sum .d-box { position: sticky; left: 0; max-width: min(100%, calc(100vw - 80px)); padding: 10px 12px; }
+  #sum .d-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  #sum .d-list li { display: flex; flex-wrap: wrap; gap: 2px 10px; padding-bottom: 6px; border-bottom: 1px solid #EFE3C8; }
+  #sum .d-k { font-weight: 700; color: var(--timber); }
+  #sum .d-what { color: var(--ink); } #sum .d-src, #sum .d-trig { color: var(--muted); } #sum .d-note { flex-basis: 100%; color: var(--crimson-dark); }
+  #sum .c-ap, #sum .c-us { font-size: 13px; font-weight: 600; }
+  #sum .c-lacdot { color: #6B4A9B; font-size: 11px; font-weight: 600; }
+  #sum .c-if { color: var(--crimson-dark); font-size: 11px; font-style: italic; }
+  #sum .d-num { color: var(--ink); }
+  #sum .links { margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; background: #fff; border: 2px solid var(--brass); }
+  #sum .links h3 { font-size: 18px; margin: 0 0 6px; }
+  #sum .l-row { display: grid; grid-template-columns: 110px 1fr auto 1fr; gap: 6px 12px; align-items: start; padding: 8px 0; border-top: 1px solid #EFE3C8; }
+  #sum .l-fx { font-weight: 700; padding-top: 4px; }
+  #sum .l-arrow { color: var(--muted); font-size: 18px; padding-top: 2px; }
+  #sum .l-side { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  #sum .l-lbl { flex-basis: 100%; font: 700 10.5px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--timber); }
+  #sum .l-who { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 2px; border-radius: 999px; background: #FBF6EC; border: 1px solid var(--line); font-size: 13px; font-weight: 600; flex-wrap: wrap; }
+  #sum .l-who img { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--c); object-fit: cover; }
+  #sum .l-use { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; flex-basis: 100%; }
+  #sum .l-gain { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; font-weight: 600; color: var(--ink); }
+  #sum .g-item { display: inline-flex; align-items: center; gap: 4px; }
+  #sum .g-item .tier { min-width: 0; padding: 1px 7px; font-size: 10.5px; }
+  @media (max-width: 760px) { #sum .l-row { grid-template-columns: 1fr; } #sum .l-arrow { display: none; } }
+  #sum .fx-list { display: none; }
+  #sum .fx-list h3 { font-size: 18px; margin: 16px 0 6px; } #sum .fx-list h3 .muted { font: 400 12px var(--body); }
+  #sum .fx-card { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+  #sum .fx-line { display: flex; gap: 10px; padding: 8px 0 2px; border-top: 1px solid #EFE3C8; margin-top: 8px; }
+  #sum .fx-who { flex: 0 0 74px; display: flex; flex-direction: column; gap: 3px; }
+  #sum .fx-who img { width: 40px; height: 40px; border-radius: 9px; border: 2px solid var(--c); object-fit: cover; }
+  #sum .fx-who a { font: 400 13px var(--heading); line-height: 1.2; }
+  #sum .fx-body { flex: 1; min-width: 0; }
+  #sum .fx-card .d-box { position: static; max-width: none; padding: 8px 0 0; margin-top: 8px; border-top: 2px solid var(--line); }
+  @media (max-width: 760px) { #sum .mx-wrap { display: none; } #sum .fx-list { display: block; } }
   /* formation: row of picked wizards, leader spot, 3×3 tiles (front on the right) */
   /* --t: tile size, as large as the width allows (leader spot, gaps and the Front label take about 170px on a phone) */
   #formation { margin: 14px 0 4px; --t: min(88px, calc((100vw - 170px) / 3)); --b: min(72px, calc((100vw - 136px) / 4)); }
@@ -1002,7 +1193,6 @@ const teamData = JSON.stringify({
   #lac-tip .corrected { align-self: flex-start; }
   #pins .chip button { width: 24px; height: 24px; border: 0; border-radius: 50%; background: none; color: var(--muted); font: 600 15px/1 var(--body); cursor: pointer; }
   #pins .chip button:hover { color: var(--crimson); }
-  #sum .via { flex-basis: 100%; color: var(--timber); }
   /* lacrima dialog */
   #lac-dlg { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 16px 18px; border: 3px solid var(--brass-dark); border-radius: 16px; background: var(--panel, #fff); color: var(--ink); overflow: auto; }
   #lac-dlg::backdrop { background: rgba(40, 25, 15, .55); }
