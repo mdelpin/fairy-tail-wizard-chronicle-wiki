@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Kanji from '../../components/Kanji.astro';
 import Pennant from '../../components/Pennant.astro';
+import { searchKey } from '../../lib/search-key';
 import {
   units, unitById, lacrimas, lacrimaRows, applications, effects, familyKey, GROUPS, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TARGET_GROUPS, TIER_ORDER, raritiesIn,
   url, initials, portraits, roleIcon, shortCode, targetGroup, needNote,
@@ -154,7 +155,7 @@ const teamData = JSON.stringify({
     <ul class="roster" id="roster">
       {units.map((u) => (
         <li data-code={shortCode('unit', u.id)} data-id={u.id} data-name={u.name} data-attr={u.attribute} data-role={u.role} data-rarity={u.rarity}
-            data-color={ATTR[u.attribute].color} data-search={`${u.name} ${u.identity ?? ''}`.toLowerCase()}
+            data-color={ATTR[u.attribute].color} data-search={searchKey(`${u.name} ${u.identity ?? ''}`)}
             data-href={url(`characters/${u.id}/`)} data-thumb={portraits.has(u.id) ? url(`portraits/${u.id}.webp`) : ''}>
           <button type="button" class="pick" aria-pressed="false" style={`--c:${ATTR[u.attribute].color}`}>
             <span class="thumb">
@@ -200,6 +201,7 @@ const teamData = JSON.stringify({
 </Base>
 
 <script>
+  import { searchKey } from '../../lib/search-key';
   // [effect, target group, target wording, skill kind, condition note, scaling, tier, repeat sec, duration sec, chance %, skill name]
   type Row = [number, number, string, number, string, number, string, number | null, number | null, number | null, string];
   interface LacData { n: string; id: string; sg: number; s: string; sn: string; i: number; t: string; r: Row[] }
@@ -313,7 +315,7 @@ const teamData = JSON.stringify({
     const fi = fxSel.value ? fxIndex.get(fxSel.value) : undefined;
     syncChips(fi);
     rosterEl.classList.toggle('fx', fi !== undefined);
-    const text = q.value.trim().toLowerCase();
+    const text = searchKey(q.value);
     const visible: { li: HTMLLIElement; key: number }[] = [];
     for (const li of items) {
       li.querySelector('.prov')?.remove();
