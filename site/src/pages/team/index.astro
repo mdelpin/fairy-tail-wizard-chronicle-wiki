@@ -12,6 +12,8 @@ import {
 const MAX_TEAM = 7;
 /** Formation: the leader stands apart; the other wizards stand on a 3×3 grid, at most six of them. Index = row × 3 + column; column 2 faces the enemy. */
 const GRID_SIZE = 9;
+/** A short player note saved in the link (n=). Plain text; shown behind a tap when it came in with a link. */
+const NOTE_MAX = 200;
 const GRID_MAX = 6;
 const TILE_NAMES = ['top, back', 'top, middle', 'top, front', 'middle, back', 'centre', 'middle, front', 'bottom, back', 'bottom, middle', 'bottom, front'];
 
@@ -77,7 +79,7 @@ for (const l of lacrimas) {
 const lacOrder = lacrimas.map((l) => shortCode('lacrima', l.id)).sort((a, b) => lacByCode[a].n.localeCompare(lacByCode[b].n));
 
 const teamData = JSON.stringify({
-  max: MAX_TEAM, maxLac: MAX_LACRIMAS, grid: GRID_SIZE, gridMax: GRID_MAX, tileNames: TILE_NAMES, fx: fxList, groups: GROUPS, targets: TARGET_GROUPS, kinds: KIND_ORDER, tiers: TIER_ORDER,
+  max: MAX_TEAM, maxLac: MAX_LACRIMAS, noteMax: NOTE_MAX, grid: GRID_SIZE, gridMax: GRID_MAX, tileNames: TILE_NAMES, fx: fxList, groups: GROUPS, targets: TARGET_GROUPS, kinds: KIND_ORDER, tiers: TIER_ORDER,
   rows: rowsByCode, lac: lacByCode, lacOrder, lacUrl: url('lacrimas/'),
 }).replace(/</g, '\\u003c');
 ---
@@ -108,6 +110,21 @@ const teamData = JSON.stringify({
             {TILE_NAMES.map((n, i) => <button type="button" class="slot tile" data-slot={i} aria-label={`Tile ${n}`}></button>)}
           </div>
           <span class="front" aria-hidden="true">Front →</span>
+        </div>
+      </div>
+      <div class="tnote" id="tnote" hidden>
+        <button type="button" class="tn-btn" id="tn-add">Add a note</button>
+        <p class="tn-closed" id="tn-closed" hidden>This team link includes a note. <button type="button" class="tn-btn" id="tn-show">Show note</button></p>
+        <div class="tn-box" id="tn-box" hidden>
+          <span class="tn-lbl">Note saved with this team link</span>
+          <p class="tn-text" id="tn-text"></p>
+          <button type="button" class="tn-btn" id="tn-edit">Edit</button>
+        </div>
+        <div class="tn-form" id="tn-form" hidden>
+          <label class="tn-lbl" for="tn-input">Team note</label>
+          <textarea id="tn-input" maxlength={NOTE_MAX} rows="2" placeholder="Something that makes this team work, e.g. a lacrima a wizard needs."></textarea>
+          <div class="tn-row"><span class="muted fine" id="tn-count" aria-live="polite"></span><button type="button" class="tn-btn" id="tn-done">Done</button><button type="button" class="link" id="tn-del">Delete note</button></div>
+          <p class="muted fine tn-help">Saved in the page address with the team, so bookmarks and shared links keep it.</p>
         </div>
       </div>
       <ul class="pins" id="pins" aria-label="Picked wizards"></ul>
@@ -224,7 +241,7 @@ const teamData = JSON.stringify({
   // [effect, target group, target wording, skill kind, condition note, scaling, tier, repeat sec, duration sec, chance %, skill name]
   type Row = [number, number, string, number, string, number, string, number | null, number | null, number | null, string];
   interface LacData { n: string; id: string; sg: number; s: string; sn: string; i: number; c: number; t: string; g: string; r: Row[] }
-  interface TeamData { max: number; maxLac: number; grid: number; gridMax: number; tileNames: string[]; lac: Record<string, LacData>; lacOrder: string[]; lacUrl: string; fx: { k: string; l: string; g: string }[]; groups: [string, string][]; targets: string[]; kinds: string[]; tiers: string[]; rows: Record<string, Row[]>; }
+  interface TeamData { max: number; maxLac: number; noteMax: number; grid: number; gridMax: number; tileNames: string[]; lac: Record<string, LacData>; lacOrder: string[]; lacUrl: string; fx: { k: string; l: string; g: string }[]; groups: [string, string][]; targets: string[]; kinds: string[]; tiers: string[]; rows: Record<string, Row[]>; }
   const data = JSON.parse(document.getElementById('team-data')!.textContent!) as TeamData;
   const MAX = data.max;
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
@@ -261,6 +278,34 @@ const teamData = JSON.stringify({
     if (code && code !== leader && !slots.includes(code) && slots.filter(Boolean).length < data.gridMax) slots[i] = code;
   });
 
+  // ---- team note: plain text, one line, at most noteMax characters. A note that arrives in a link stays folded until the reader asks for it.
+  const cleanNote = (t: string) => t.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trimStart().slice(0, data.noteMax);
+  let note = cleanNote(params.get('n') ?? '').trim();
+  let noteMode: 'none' | 'closed' | 'shown' | 'editing' = note ? 'closed' : 'none';
+  const tn = (id: string) => document.getElementById(id)!;
+  const tnInput = tn('tn-input') as HTMLTextAreaElement;
+  function renderNote() {
+    if (!note && noteMode !== 'editing') noteMode = 'none';
+    tn('tnote').hidden = team.length === 0 && !note;
+    tn('tn-add').hidden = noteMode !== 'none';
+    tn('tn-closed').hidden = noteMode !== 'closed';
+    tn('tn-box').hidden = noteMode !== 'shown';
+    tn('tn-form').hidden = noteMode !== 'editing';
+    tn('tn-text').textContent = note;
+    tn('tn-count').textContent = `${tnInput.value.length} of ${data.noteMax}`;
+  }
+  function editNote() { noteMode = 'editing'; tnInput.value = note; renderNote(); tnInput.focus(); }
+  tn('tn-add').addEventListener('click', editNote);
+  tn('tn-edit').addEventListener('click', editNote);
+  tn('tn-show').addEventListener('click', () => { noteMode = 'shown'; renderNote(); });
+  tnInput.addEventListener('input', () => {
+    const v = cleanNote(tnInput.value); if (v !== tnInput.value) tnInput.value = v;
+    note = v.trim(); renderNote(); writeUrl();
+  });
+  tnInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); tn('tn-done').click(); } });
+  tn('tn-done').addEventListener('click', () => { noteMode = note ? 'shown' : 'none'; renderNote(); });
+  tn('tn-del').addEventListener('click', () => { note = ''; tnInput.value = ''; noteMode = 'none'; renderNote(); writeUrl(); });
+
   // ---- roster filters
   const q = document.getElementById('f-q') as HTMLInputElement;
   const fxSel = document.getElementById('f-fx') as HTMLSelectElement;
@@ -288,6 +333,7 @@ const teamData = JSON.stringify({
     if (team.length) p.set('t', team.map((c) => (loadout[c]?.length ? `${c}:${loadout[c].join('.')}` : c)).join(','));
     if (leader) p.set('l', leader);
     if (slots.some(Boolean)) p.set('f', slots.map((c) => (c ? team.indexOf(c) + 1 : 0)).join(''));
+    if (note) p.set('n', note);
     const s = p.toString().replace(/%2C/g, ',').replace(/%3A/g, ':');
     history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
   }
@@ -540,6 +586,7 @@ const teamData = JSON.stringify({
   function renderPins() {
     tipHide();
     renderFormation();
+    renderNote();
     const list = document.getElementById('pins')!;
     list.replaceChildren(...team.map((code) => {
       const li = byCode.get(code)!;
@@ -766,7 +813,7 @@ const teamData = JSON.stringify({
   }
 
   for (const li of items) li.querySelector('.pick')!.addEventListener('click', () => toggle(li.dataset.code!));
-  document.getElementById('clear-team')!.addEventListener('click', () => { team.length = 0; leader = null; slots.fill(null); held = null; for (const k of Object.keys(loadout)) delete loadout[k]; pickChanged(); });
+  document.getElementById('clear-team')!.addEventListener('click', () => { team.length = 0; leader = null; slots.fill(null); held = null; note = ''; noteMode = 'none'; for (const k of Object.keys(loadout)) delete loadout[k]; pickChanged(); });
   // Clear filters resets everything except Sort, as on the Effect Finder
   document.querySelectorAll('.clear').forEach((b) => b.addEventListener('click', () => {
     q.value = ''; fxSel.value = ''; state.rarity = state.attr = state.role = state.tier = state.target = null; update(); q.focus();
@@ -912,6 +959,19 @@ const teamData = JSON.stringify({
   .ft .ft-kanji { position: absolute; left: -5px; top: -5px; width: 22px; height: 22px; border-radius: 50%; color: #fff; font: 700 12px/22px var(--body); text-align: center; box-shadow: 0 0 0 2px #fff; }
   .ft .ft-role { position: absolute; left: -5px; bottom: -5px; width: 22px; height: 22px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
   .ft.ghost { position: fixed; z-index: 30; width: 72px; height: 72px; margin: -36px 0 0 -36px; pointer-events: none; box-shadow: 0 8px 20px rgba(40,25,15,.3); }
+  /* team note: the player's words, set apart from the wiki's own Note and Known issue boxes */
+  #tnote { margin: 12px 0 4px; }
+  #tnote [hidden] { display: none !important; }
+  #tnote .tn-btn { min-height: 32px; padding: 0 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--cream); color: var(--ink); font: 600 12px var(--body); cursor: pointer; }
+  #tnote .tn-btn:hover { border-color: var(--brass); }
+  #tnote .tn-closed { margin: 0; font-size: 13px; color: var(--muted); }
+  #tnote .tn-box, #tnote .tn-form { padding: 10px 12px; border-radius: 12px; border: 2px dashed var(--brass); background: #fff; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  #tnote .tn-lbl { font: 700 11px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--timber); }
+  #tnote .tn-text { margin: 0; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #tnote textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--line); font: 14px/1.45 var(--body); color: var(--ink); resize: vertical; }
+  #tnote .tn-row { display: flex; align-items: center; gap: 10px; width: 100%; }
+  #tnote .tn-row .fine { margin: 0 auto 0 0; }
+  #tnote .tn-help { margin: 0; }
   /* lacrimas on each pin */
   #pins .pin { flex-wrap: wrap; }
   #pins .pin-lac { flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 2px; }
