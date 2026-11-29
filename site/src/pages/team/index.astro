@@ -12,7 +12,7 @@ import {
 const MAX_TEAM = 7;
 /** Formation: the leader stands apart; the other wizards stand on a 3×3 grid, at most six of them. Index = row × 3 + column; column 2 faces the enemy. */
 const GRID_SIZE = 9;
-/** A short player note saved in the link (n=). Plain text; shown behind a tap when it came in with a link. */
+/** A short player note saved in the link (n=). Plain text; always shown, labelled as saved with the link. */
 const NOTE_MAX = 200;
 const GRID_MAX = 6;
 const TILE_NAMES = ['top, back', 'top, middle', 'top, front', 'middle, back', 'centre', 'middle, front', 'bottom, back', 'bottom, middle', 'bottom, front'];
@@ -115,7 +115,6 @@ const teamData = JSON.stringify({
       </div>
       <div class="tnote" id="tnote" hidden>
         <button type="button" class="tn-btn" id="tn-add">Add a note</button>
-        <p class="tn-closed" id="tn-closed" hidden>This team link includes a note. <button type="button" class="tn-btn" id="tn-show">Show note</button></p>
         <div class="tn-box" id="tn-box" hidden>
           <span class="tn-lbl">Note saved with this team link</span>
           <p class="tn-text" id="tn-text"></p>
@@ -288,17 +287,16 @@ const teamData = JSON.stringify({
     if (code && code !== leader && !slots.includes(code) && slots.filter(Boolean).length < data.gridMax) slots[i] = code;
   });
 
-  // ---- team note: plain text, one line, at most noteMax characters. A note that arrives in a link stays folded until the reader asks for it.
+  // ---- team note: plain text, one line, at most noteMax characters. Always shown, labelled as the player's note, never as wiki content.
   const cleanNote = (t: string) => t.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trimStart().slice(0, data.noteMax);
   let note = cleanNote(params.get('n') ?? '').trim();
-  let noteMode: 'none' | 'closed' | 'shown' | 'editing' = note ? 'closed' : 'none';
+  let noteMode: 'none' | 'shown' | 'editing' = note ? 'shown' : 'none';
   const tn = (id: string) => document.getElementById(id)!;
   const tnInput = tn('tn-input') as HTMLTextAreaElement;
   function renderNote() {
     if (!note && noteMode !== 'editing') noteMode = 'none';
     tn('tnote').hidden = team.length === 0 && !note;
     tn('tn-add').hidden = noteMode !== 'none';
-    tn('tn-closed').hidden = noteMode !== 'closed';
     tn('tn-box').hidden = noteMode !== 'shown';
     tn('tn-form').hidden = noteMode !== 'editing';
     tn('tn-text').textContent = note;
@@ -307,7 +305,6 @@ const teamData = JSON.stringify({
   function editNote() { noteMode = 'editing'; tnInput.value = note; renderNote(); tnInput.focus(); }
   tn('tn-add').addEventListener('click', editNote);
   tn('tn-edit').addEventListener('click', editNote);
-  tn('tn-show').addEventListener('click', () => { noteMode = 'shown'; renderNote(); });
   tnInput.addEventListener('input', () => {
     const v = cleanNote(tnInput.value); if (v !== tnInput.value) tnInput.value = v;
     note = v.trim(); renderNote(); writeUrl();
@@ -984,7 +981,6 @@ const teamData = JSON.stringify({
   #tnote [hidden] { display: none !important; }
   #tnote .tn-btn { min-height: 32px; padding: 0 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--cream); color: var(--ink); font: 600 12px var(--body); cursor: pointer; }
   #tnote .tn-btn:hover { border-color: var(--brass); }
-  #tnote .tn-closed { margin: 0; font-size: 13px; color: var(--muted); }
   #tnote .tn-box, #tnote .tn-form { padding: 10px 12px; border-radius: 12px; border: 2px dashed var(--brass); background: #fff; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   #tnote .tn-lbl { font: 700 11px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--timber); }
   #tnote .tn-text { margin: 0; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
