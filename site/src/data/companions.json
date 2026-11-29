@@ -57,7 +57,7 @@
   "ownedStart": 100,
   "ownedStep": 100,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 15 sec, deals damage to all enemies equal to 500% of the party's average ATK. Additionally, for 5 sec, inflicts Darkness, [Top] Burn, and Heal Block on the targets.",
    "Lv2": "Every 15 sec, deals damage to all enemies equal to 600% of the party's average ATK. Additionally, for 6 sec, inflicts Darkness, [Top] Burn, and Heal Block on the targets.",
@@ -91,7 +91,7 @@
   "ownedStart": 100,
   "ownedStep": 100,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec, heals the ally with the lowest HP for 500% of the party's average ATK, and grants all allies for 2 sec, [High] Continuous Heal.",
    "Lv2": "Every 6 sec, heals the ally with the lowest HP for 550% of the party's average ATK, and grants all allies for 3 sec, [High] Continuous Heal.",
@@ -160,7 +160,7 @@
   "ownedStart": 100,
   "ownedStep": 100,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec, grants all allies for 2 sec, [Top] ATK Increase and [Top] Critical Damage Increase.",
    "Lv2": "Every 6 sec, grants all allies for 3 sec, [Top] ATK Increase and [Top] Critical Damage Increase.",
@@ -192,7 +192,7 @@
   "ownedStart": 100,
   "ownedStep": 100,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec, inflicts all enemies with [Top] Evasion Decrease and [Top] Critical Rate Decrease for 2 sec.",
    "Lv2": "Every 6 sec, inflicts all enemies with [Top] Evasion Decrease and [Top] Critical Rate Decrease for 3 sec.",
@@ -224,7 +224,7 @@
   "ownedStart": 100,
   "ownedStep": 100,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec, grants all allies for 2 sec, [Top] DEF Increase and [Top] Critical Defense Increase.",
    "Lv2": "Every 6 sec, grants all allies for 3 sec, [Top] DEF Increase and [Top] Critical Defense Increase.",
@@ -334,7 +334,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec., grants all allies [Top] ATK Increase, [Top] DEF Increase, and [Top] Accuracy Increase for 2 sec.",
    "Lv2": "Every 6 sec., grants all allies [Top] ATK Increase, [Top] DEF Increase, and [Top] Accuracy Increase for 3 sec.",
@@ -367,7 +367,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6s, grants all allies for 2s: [High] ATK Increase and [High] DEF Increase.",
    "Lv2": "Every 6s, grants all allies for 3s: [High] ATK Increase and [High] DEF Increase.",
@@ -399,7 +399,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 12 seconds, deal damage equal to 300% of the average ATK of all allies to all enemies. Additionally, apply to all enemies for 3 seconds [Top] Paralysis and [Top] Evasion Decrease."
   },
@@ -430,7 +430,7 @@
   "ownedStart": 100,
   "ownedStep": 100,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 12 sec, deals damage equal to 300% of all allies' average ATK to all enemies. Also grants all allies [Top] Critical Damage Increase and [Top] Continuous Heal for 3 sec."
   },
@@ -461,7 +461,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec, heals the ally with the lowest HP for 200% of the target's ATK.",
    "Lv2": "Every 6 sec, heals the ally with the lowest HP for 250% of the target's ATK.",
@@ -492,7 +492,7 @@
   "ownedStart": 100,
   "ownedStep": null,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 seconds, inflict all enemies for 2 seconds with Silence and [Top] DEF Decrease."
   },
@@ -522,7 +522,7 @@
   "ownedStart": 100,
   "ownedStep": null,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 15 sec, deals damage equal to 450% of all allies' average ATK to all enemies.\nAlso inflicts [Top] Burn,[Top] ATK Decrease,[Top] Critical Damage Decrease on targets for 5 sec."
   },
@@ -554,7 +554,7 @@
   "ownedStart": 100,
   "ownedStep": 100,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 15 sec, deals damage to all enemies equal to 450% of the party's average ATK.\nAdditionally, for 5 sec, inflicts [Top] Burn and Silence on the targets.",
    "Lv2": "Every 15 sec, deals damage to all enemies equal to 550% of the party's average ATK.\nAdditionally, for 6 sec, inflicts [Top] Burn and Silence on the targets.",
@@ -627,7 +627,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec., inflicts all enemies with [Top] Critical Resistance Decrease and [Top] Critical Damage Decrease for 2 sec."
   },
@@ -657,7 +657,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec, inflicts on all enemies for 2 sec, Silence.",
    "Lv2": "Every 6 sec, inflicts on all enemies for 3 sec, Silence.",
@@ -688,7 +688,7 @@
   "ownedStart": 100,
   "ownedStep": 100,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 12 sec, deals damage equal to 300% of all allies' average ATK to all enemies. Also inflicts all enemies with [Top] DEF Decrease and Heal Block for 3 sec.",
    "Lv2": "Every 12 sec, deals damage equal to 400% of all allies' average ATK to all enemies. Also inflicts all enemies with [Top] DEF Decrease and Heal Block for 4 sec.",
@@ -760,7 +760,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec, grants all allies for 2 sec, [High] DEF Increase.",
    "Lv2": "Every 6 sec, grants all allies for 3 sec, [High] DEF Increase.",
@@ -791,7 +791,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 15 sec, deals damage to all enemies equal to 300% of the party's average ATK. Additionally, for 3 sec, inflicts [High] Bleed on the targets.",
    "Lv2": "Every 15 sec, deals damage to all enemies equal to 400% of the party's average ATK. Additionally, for 4 sec, inflicts [High] Bleed on the targets.",
@@ -823,7 +823,7 @@
   "ownedStart": 100,
   "ownedStep": 100,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 15 sec, deals damage equal to 450% of the average ATK of all allies to all enemies.\nAdditionally inflicts Silence and Heal Block on the targets for 5 sec.",
    "Lv2": "Every 15 sec, deals damage equal to 550% of the average ATK of all allies to all enemies.\nAdditionally inflicts Silence and Heal Block on the targets for 6 sec.",
@@ -856,7 +856,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec, inflicts on all enemies for 2 sec, [High] Accuracy Decrease.",
    "Lv2": "Every 6 sec, inflicts on all enemies for 3 sec, [High] Accuracy Decrease.",
@@ -887,7 +887,7 @@
   "ownedStart": 100,
   "ownedStep": 100,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Deals damage equal to 300% of the allies' average ATK to all enemies every 12 seconds. Additionally, applies the following effects to all enemies for 3 seconds: [Top] Bleed and [Top] DEF Decrease.",
    "Lv2": "Deals damage equal to 400% of the allies' average ATK to all enemies every 12 seconds. Additionally, applies the following effects to all enemies for 4 seconds: [Top] Bleed and [Top] DEF Decrease.",
@@ -959,7 +959,7 @@
   "ownedStart": 100,
   "ownedStep": 100,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 12 sec, deals damage equal to 300% of all allies' average ATK to all enemies. Then inflicts Heal Block and [Top] DEF Decrease on all enemies for 3 sec."
   },
@@ -990,7 +990,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Deals damage equal to 300% of the average ATK of all allies to all enemies every 12 seconds. Also inflicts [Top] Paralysis and [Top] DEF Decrease on all enemies for 3 seconds."
   },
@@ -1021,7 +1021,7 @@
   "ownedStart": 100,
   "ownedStep": 100,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Deals damage equal to 300% of all allies' average ATK to all enemies every 12 sec. Also inflicts [Top] Bleed and [Top] ATK Decrease on all enemies for 3 sec.",
    "Lv2": "Deals damage equal to 400% of all allies' average ATK to all enemies every 12 sec. Also inflicts [Top] Bleed and [Top] ATK Decrease on all enemies for 4 sec.",
@@ -1093,7 +1093,7 @@
   "ownedStart": 100,
   "ownedStep": null,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 12 sec, deals damage equal to 300% of all allies average ATK to all enemies. Grants all allies [Top] ATK Increase and [Top] Accuracy Increase, [Top] Shield for 3 sec."
   },
@@ -1125,7 +1125,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec, grants all allies for 2 sec, [High] ATK Increase.",
    "Lv2": "Every 6 sec, grants all allies for 3 sec, [High] ATK Increase.",
@@ -1156,7 +1156,7 @@
   "ownedStart": 100,
   "ownedStep": 100,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 12 sec, deals damage equal to 300% of all allies' average ATK to all enemies. Also grants all allies [Top] DEF Increase and Action Block Barrier for 3 sec.",
    "Lv2": "Every 12 sec, deals damage equal to 400% of all allies' average ATK to all enemies. Also grants all allies [Top] DEF Increase and Action Block Barrier for 4 sec.",
@@ -1264,7 +1264,7 @@
   "ownedStart": 100,
   "ownedStep": 100,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 12 sec, deals damage equal to 300% of all allies' average ATK to all enemies. Also inflicts all enemies with [Top] Critical Defense Decrease and [Top] Bleed for 3 sec.",
    "Lv2": "Every 12 sec, deals damage equal to 400% of all allies' average ATK to all enemies. Also inflicts all enemies with [Top] Critical Defense Decrease and [Top] Bleed for 4 sec.",
@@ -1408,7 +1408,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec, inflicts [Top] ATK Decrease, [Top] Critical Rate Decrease, and [Top] DEF Decrease on all enemies for 3 sec."
   },
@@ -1439,7 +1439,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec, inflicts all enemies with [High] Paralysis, [Top] Critical Resistance Decrease, and [Top] Evasion Decrease for 3 sec."
   },
@@ -1508,7 +1508,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec., inflicts all enemies with [Top] Evasion Rate Decrease and [Top] Critical Rate Decrease for 2 sec."
   },
@@ -1538,7 +1538,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 12 seconds, deals damage to all enemies equal to 200% of the average attack power of all allies. Furthermore, grants all allies the [Advanced] Attack Power Up buff for 3 seconds.",
    "Lv2": "Every 12 seconds, deals damage to all enemies equal to 300% of the average attack power of all allies. Furthermore, grants all allies the [Advanced] Attack Power Up buff for 4 seconds.",
@@ -1570,7 +1570,7 @@
   "ownedStart": 50,
   "ownedStep": 50,
   "stepConfirmed": null,
-  "levelTextSource": "in-game",
+  "levelTextSource": "In game",
   "gameText": {
    "Lv1": "Every 6 sec., grants all allies [Top] Critical Resistance Increase and [High] Continuous Heal for 2 sec.",
    "Lv2": "Every 6 sec., grants all allies [Top] Critical Resistance Increase and [High] Continuous Heal for 3 sec.",
