@@ -6,7 +6,7 @@ import { banners, unitById, companionById, url, portraits, initials, bannerDates
 // A release timeline: which wizards each banner introduced. Newest first; undated banners last.
 const dated = banners.filter((b) => b.start).slice().reverse();
 const undated = banners.filter((b) => !b.start);
-const TYPE_LABEL: Record<string, string> = { Regular: 'Regular', MadoFes: 'MadoFes', Pickup: 'Pickup', Special: 'Special', 'Half Anniversary Fest': 'Half Anniversary' };
+const TYPE_LABEL: Record<string, string> = { Regular: 'Regular', MadoFes: 'MadoFes', Pickup: 'Pickup', Special: 'Special', 'Half Anniversary Fes': 'Half Anniversary', '1st Anniversary Fes': '1st Anniversary' };
 ---
 <Base title="Banners" section="banners" description="Every FAIRY TAIL Wizard Chronicle banner and the wizards and companions it introduced, with dates in Japan time.">
   <div class="wrap" data-pagefind-body>
@@ -101,7 +101,7 @@ const TYPE_LABEL: Record<string, string> = { Regular: 'Regular', MadoFes: 'MadoF
   .type { flex: none; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: #EFE5D3; color: var(--timber); }
   .type-MadoFes { background: var(--crimson); color: var(--cream); }
   .type-Pickup { background: #2F5D8A; color: var(--cream); }
-  .type-HalfAnniversaryFest, .type-Special { background: var(--brass); color: var(--ink); }
+  .type-HalfAnniversaryFes, .type-1stAnniversaryFes, .type-Special { background: var(--brass); color: var(--ink); }
   .when { font: 500 13px var(--mono); color: var(--muted); }
   .units { list-style: none; padding: 0; margin: 2px 0 0; display: flex; flex-direction: column; gap: 6px; }
   .units a { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 14px; font-weight: 500; }
