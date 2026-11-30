@@ -1,8 +1,8 @@
 # Validation report
 
-161 units, 120 lacrimas, 121 effects in 29 families, 874 effect applications, 57 banners, 63 banner arts, 50 companions, 67 companion effect applications, 15 enemies, 57 enemy skills, 76 enemy effect applications, 1 events, 48 live game issues. 130 issues in 12 categories.
+162 units, 121 lacrimas, 121 effects in 29 families, 888 effect applications, 58 banners, 63 banner arts, 50 companions, 67 companion effect applications, 15 enemies, 57 enemy skills, 76 enemy effect applications, 1 events, 48 live game issues. 132 issues in 13 categories.
 
-## Release cards missing (no Debut Card linked) (59)
+## Release cards missing (no Debut Card linked) (60)
 
 - academy-lisanna
 - ajeel
@@ -17,6 +17,7 @@
 - cobra
 - dark-guild-underling
 - dimaria-yesta
+- dragon-king-acnologia
 - elite-mage
 - erigor
 - erza-scarlet-sr
@@ -123,24 +124,20 @@
 - Companion 'Pajama Party! Aries'
 - Companion 'Skiadrum'
 
+## Missing required values (5)
+
+- Character 'Dragon King Acnologia': identity is empty
+- EnemyEffectApplication 'Silence → Brave Allies – 3 sec': activationInterval is empty
+- EnemyEffectApplication 'Silence → Heart Allies – 3 sec': activationInterval is empty
+- EnemyEffectApplication 'Silence → Mind Allies – 3 sec': activationInterval is empty
+- EnemyEffectApplication 'Silence → Technique Allies – 15% / 3 sec': activationInterval is empty
+
 ## Companion applications and skills disagree (4)
 
 - 'Damage → All Enemies – Every 15 sec / 450% of Party's Average ATK': What Friends Are For Happy is listed on the application only
 - 'Top Bleed → All Enemies – Every 15 sec / 5 sec': What Friends Are For Happy is listed on the application only
 - 'Top DEF Decrease → All Enemies – Every 15 sec / 5 sec': What Friends Are For Happy is listed on the application only
 - 'Top Paralysis → All Enemies – Every 15 sec / 5 sec': What Friends Are For Happy is listed on the application only
-
-## Missing required values (4)
-
-- EnemyEffectApplication 'Silence → Brave Allies – 3 sec': activationInterval is empty
-- EnemyEffectApplication 'Silence → Heart Allies – 3 sec': activationInterval is empty
-- EnemyEffectApplication 'Silence → Mind Allies – 3 sec': activationInterval is empty
-- EnemyEffectApplication 'Silence → Technique Allies – 15% / 3 sec': activationInterval is empty
-
-## Skipped records (2)
-
-- Character 'Dragon King Acnologia' (file 'Dragon King Acnologia'): no rarity or attribute, treated as a template
-- Character 'Unit Curation' (file 'Untitled'): no rarity or attribute, treated as a template
 
 ## Banner covers (2)
 
@@ -164,7 +161,15 @@
 
 - Companion 'What Friends Are For Happy': no companionType yet
 
+## Skipped records (1)
+
+- Character 'Unit Curation' (file 'Untitled'): no rarity or attribute, treated as a template
+
 ## Event date sources need review (1)
 
 - Event 'Guild Raid – Deliora': Dates from the in-game Guild Raid notice: November 5, 2026 at 06:00 – November 13, 2026 at 05:59 UTC, equivalent to November 5 at 15:00 – November 13 at 14:59 JST. Deliora is the featured boss. The official @madochro_en launch post, dated November 5, instead states an end of November 12 at 14:59 JST; the preview post visible in the supplied X screenshot gives the same earlier end. The date properties follow the in-game notice; the conflicting end dates remain unresolved.
+
+## Portraits added (new wizards; check they look right) (1)
+
+- dragon-king-acnologia
 

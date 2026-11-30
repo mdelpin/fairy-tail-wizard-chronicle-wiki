@@ -3928,6 +3928,271 @@
   ]
  },
  {
+  "id": "dragon-king-acnologia",
+  "name": "Dragon King Acnologia",
+  "identity": null,
+  "collection": "Wings of Darkness",
+  "rarity": "UR",
+  "collectionBonusStat": "DEF",
+  "newForm": false,
+  "debutBanner": "1st-anniversary-fes",
+  "availableFrom": "2026-11-30",
+  "bannerArt": null,
+  "attribute": "Brave",
+  "role": "Ranged",
+  "portrait": "Dragon King Acnologia.png",
+  "card": null,
+  "signatureLacrima": "dragon-king-acnologia-lacrima",
+  "skills": [
+   {
+    "kind": "Normal",
+    "name": "Normal Attack (Ranged)",
+    "attackRange": "Ranged",
+    "gameText": {
+     "Lv1": "Deals 140% ATK damage to the target.\n\nWhen a critical hit occurs, grants all Courage-type allies [High] Critical Damage Increase and [High] DEF Increase, [High] Critical DEF Increase for 3 sec.",
+     "Lv2": "Deals 160% ATK damage to the target.\n\nWhen a critical hit occurs, grants all Courage-type allies [High] Critical Damage Increase and [High] DEF Increase, [High] Critical DEF Increase for 3 sec.",
+     "Lv3": "Deals 190% ATK damage to the target.\n\nWhen a critical hit occurs, grants all Courage-type allies [High] Critical Damage Increase and [High] DEF Increase, [High] Critical DEF Increase for 3 sec."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Normal Attack",
+      "target": "Single Enemy",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "190% ATK",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Critical Hit",
+      "target": "Brave Allies",
+      "effect": "Critical Damage Increase",
+      "tier": "High",
+      "chance": null,
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Critical Hit",
+      "target": "Brave Allies",
+      "effect": "DEF Increase",
+      "tier": "High",
+      "chance": null,
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Critical Hit",
+      "target": "Brave Allies",
+      "effect": "Critical DEF Increase",
+      "tier": "High",
+      "chance": null,
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     }
+    ],
+    "icon": 5,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "high-critical-damage-increase-brave-allies-3-sec",
+     "high-def-increase-brave-allies-critical-hit-3-sec",
+     "high-critical-defense-increase-brave-allies-critical-hit-3-sec",
+     "damage-single-enemy-normal-attack-190-of-own-atk"
+    ]
+   },
+   {
+    "kind": "Special",
+    "name": "Dragon Slayer's Power",
+    "attackRange": null,
+    "gameText": {
+     "Lv1": "After a Normal Skill hits, has a 30% chance to deal 400% damage to targets within range.\n\nIf the target is affected by Burn, Paralysis, or Bleed when the attack hits, deals an additional 400% ATK damage and inflicts [Super] Critical DEF Decrease and [Super] DEF Decrease, Blind on the target for 3 sec.",
+     "Lv2": "After a Normal Skill hits, has a 30% chance to deal 450% damage to targets within range.\n\nIf the target is affected by Burn, Paralysis, or Bleed when the attack hits, deals an additional 450% ATK damage and inflicts [Super] Critical DEF Decrease and [Super] DEF Decrease, Blind on the target for 4 sec.",
+     "Lv3": "After a Normal Skill hits, has a 30% chance to deal 500% damage to targets within range.\n\nIf the target is affected by Burn, Paralysis, or Bleed when the attack hits, deals an additional 500% ATK damage and inflicts [Super] Critical DEF Decrease and [Super] DEF Decrease, Blind on the target for 5 sec."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Enemies in Range",
+      "effect": "Damage",
+      "tier": null,
+      "chance": "30%",
+      "duration": null,
+      "value": "500% ATK",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Special Skill Hit",
+      "target": "Each Target Hit",
+      "effect": "Additional Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "500% ATK",
+      "condition": "Target has Burn, Paralysis, or Bleed",
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Special Skill Hit",
+      "target": "Each Target Hit",
+      "effect": "Critical DEF Decrease",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": "Target has Burn, Paralysis, or Bleed",
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Special Skill Hit",
+      "target": "Each Target Hit",
+      "effect": "DEF Decrease",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": "Target has Burn, Paralysis, or Bleed",
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Special Skill Hit",
+      "target": "Each Target Hit",
+      "effect": "Blind",
+      "tier": null,
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": "Target has Burn, Paralysis, or Bleed",
+      "notes": null
+     }
+    ],
+    "icon": 30,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "damage-enemies-in-range-normal-skill-hit-30-500-of-own-atk",
+     "additional-damage-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-500-atk",
+     "super-critical-defense-decrease-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-5-sec",
+     "super-def-decrease-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-5-sec",
+     "blind-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-5-sec"
+    ]
+   },
+   {
+    "kind": "Ultimate",
+    "name": "Demon Dragon's Roar",
+    "attackRange": null,
+    "gameText": {
+     "Lv1": "Every 10 sec, deals 850% ATK damage to all enemies. Increases damage by 50% for each Courage-type ally (up to 350%).\n\nAfter the attack hits, inflicts [Super] Burn and [Super] Bleed, [Super] Paralysis on the target for 3 sec, sets back the accumulated Ultimate Skill Gauge by 1.2 sec, and removes all buffs from the target.",
+     "Lv2": "Every 10 sec, deals 950% ATK damage to all enemies. Increases damage by 50% for each Courage-type ally (up to 350%).\n\nAfter the attack hits, inflicts [Super] Burn and [Super] Bleed, [Super] Paralysis on the target for 4 sec, sets back the accumulated Ultimate Skill Gauge by 1.3 sec, and removes all buffs from the target.",
+     "Lv3": "Every 10 sec, deals 1050% ATK damage to all enemies. Increases damage by 50% for each Courage-type ally (up to 350%).\n\nAfter the attack hits, inflicts [Super] Burn and [Super] Bleed, [Super] Paralysis on the target for 5 sec, sets back the accumulated Ultimate Skill Gauge by 1.4 sec, and removes all buffs from the target."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Every 10 sec",
+      "target": "All Enemies",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "1050% ATK",
+      "condition": null,
+      "notes": "Damage increases by 50% per Courage-type ally (up to 350%)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Burn",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Bleed",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Paralysis",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Push Back Ultimate Skill Gauge",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "1.4 sec",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Remove All Buffs",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": null,
+      "condition": null,
+      "notes": null
+     }
+    ],
+    "icon": 36,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "damage-all-enemies-every-10-sec-1050-of-own-atk-scales-per-brave-ally",
+     "super-burn-each-target-hit-every-10-sec-5-sec",
+     "super-bleed-each-target-hit-every-10-sec-5-sec",
+     "super-paralysis-each-target-hit-every-10-sec-5-sec",
+     "push-back-ultimate-skill-gauge-each-target-hit-every-10-sec-1-4-sec",
+     "remove-all-buffs-each-target-hit-every-10-sec"
+    ]
+   }
+  ]
+ },
+ {
   "id": "egg-hunt-brandish",
   "name": "Egg Hunt Brandish",
   "identity": "Brandish",
@@ -10915,7 +11180,7 @@
   "role": "Disrupt",
   "portrait": "Larcade Dragneel.png",
   "card": "larcade-dragneel.webp",
-  "signatureLacrima": null,
+  "signatureLacrima": "meredy-lacrima",
   "skills": [
    {
     "kind": "Normal",
