@@ -27,6 +27,12 @@ The unfinished Banner named `Untitled` is ignored, including in validation.
   starting `Dates from the in-game ` is read for date validation only; an unresolved discrepancy
   sets `dateSource: Conflicting`. Source prose, links, notice screenshots and every Enemy page
   body (including unverified stat tables) are dropped. Character page text is always private.
+- **Wizards entered ahead of release**: a Character with no Attribute (or no skills) is held back, and one with
+  neither Rarity nor Attribute is skipped as a template. Either way its signature lacrima is held back too, and
+  so is every effect application only it uses; none of them get an address in `slugs.json` yet. Applications
+  it shares with a released wizard stay. Held records are listed under "Not published yet" in the report.
+- **Signature lacrimas** list every linked signature wizard in `signatureFor`. Each one brings a copy, so the
+  team builder lets a team equip the lacrima that many times (Meredy's: Meredy and Larcade).
 - **Enemies**: named skills have no levels and support Normal, Special, Ultimate and Additional.
   Their applications share Effect definitions but use `source: enemy` and a separate site lookup;
   they do not enter wizard Effect Finder counts. `Constant` with no duration displays as permanent;

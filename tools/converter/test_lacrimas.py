@@ -1,4 +1,4 @@
-"""Signature lacrimas: one shared by two wizards publishes both, so the team builder allows two copies."""
+"""Signature lacrimas: shared ones list every wizard; an unreleased wizard's lacrima is held back with him."""
 import json
 import subprocess
 import sys
@@ -9,12 +9,14 @@ from pathlib import Path
 from test_issues import record
 
 
-def wizard(root, name, lacrima=None):
-    record(root, "Characters", name, rarity="UR", attribute="Technique", identity=name, collection="Test",
+def wizard(root, name, lacrima=None, apps=(), released=True):
+    fields = {"rarity": "UR", "attribute": "Technique"} if released else {}
+    record(root, "Characters", name, identity=name, collection="Test",
            skills=[f"[[{name} — {k}]]" for k in ("Normal", "Special", "Ultimate")],
-           **({"signatureLacrima": f"[[{lacrima}]]"} if lacrima else {}))
+           **fields, **({"signatureLacrima": f"[[{lacrima}]]"} if lacrima else {}))
     for kind in ("Normal", "Special", "Ultimate"):
-        record(root, "Skills", f"{name} — {kind}", unit=f"[[{name}]]", kind=kind, skillName=kind)
+        record(root, "Skills", f"{name} — {kind}", unit=f"[[{name}]]", kind=kind, skillName=kind,
+               **({"effectApplications": [f"[[{a}]]" for a in apps]} if kind == "Normal" and apps else {}))
 
 
 class LacrimaConverterTest(unittest.TestCase):
@@ -41,6 +43,33 @@ class LacrimaConverterTest(unittest.TestCase):
             self.assertEqual(lac["Stat Lacrima"]["signatureFor"], [])
             self.assertEqual(unit["Mage One"]["signatureLacrima"], shared["id"])
             self.assertEqual(unit["Mage Two"]["signatureLacrima"], shared["id"])
+
+    def test_unreleased_wizard_holds_back_his_lacrima_and_own_applications(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, output = Path(directory) / "export", Path(directory) / "json"
+            record(root, "EffectFamilies", "ATK", mechanic="Stat Modifier")
+            record(root, "Effects", "ATK Up", effectFamily=["[[ATK]]"], direction="Up")
+            # one application shared with a released wizard (it lists both), one only the new wizard uses
+            record(root, "EffectApplications", "Shared ATK Up", effect="[[ATK Up]]",
+                   character=["[[Old Mage]]", "[[New Mage]]"])
+            record(root, "EffectApplications", "New ATK Up", effect="[[ATK Up]]", character=["[[New Mage]]"])
+            record(root, "LacrimaEffectApplications", "New Lacrima ATK Up", effect="[[ATK Up]]",
+                   lacrima=["[[✨ New Lacrima]]"])
+            wizard(root, "Old Mage", apps=["Shared ATK Up"])
+            wizard(root, "New Mage", "✨ New Lacrima", apps=["Shared ATK Up", "New ATK Up"], released=False)
+            record(root, "Lacrimas", "✨ New Lacrima", gameText="ATK + 9", signatureCharacter="[[New Mage]]",
+                   lacrimaEffectApplications=["[[New Lacrima ATK Up]]"])
+            subprocess.run([sys.executable, "-O", str(Path(__file__).with_name("convert.py")), str(root),
+                            str(output), str(output / "slugs.json")], check=True, capture_output=True)
+            read = lambda name: json.loads((output / f"{name}.json").read_text())
+            self.assertEqual([u["name"] for u in read("units")], ["Old Mage"])
+            self.assertEqual(read("lacrimas"), [])
+            published = "".join(p.read_text() for p in output.glob("*.json"))
+            self.assertNotIn("New Lacrima", published)
+            # the shared application stays (Old Mage uses it); his own one is held back
+            self.assertEqual([a["id"] for a in read("applications")], ["shared-atk-up"])
+            report = (output / "validation-report.md").read_text()
+            self.assertIn("Lacrima '✨ New Lacrima': its signature wizard isn't published yet", report)
 
 
 if __name__ == "__main__":
