@@ -1375,9 +1375,12 @@
   "tier": "Super",
   "polarity": "Harmful",
   "mechanic": "Stat Modifier",
-  "value": null,
+  "value": {
+   "amount": 55,
+   "unit": "Percent"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "Critical Defense decreases by 55%"
  },
  {
   "id": "super-critical-resistance-decrease",
@@ -1402,9 +1405,12 @@
   "tier": "Super",
   "polarity": "Harmful",
   "mechanic": "Stat Modifier",
-  "value": null,
+  "value": {
+   "amount": 55,
+   "unit": "Percent"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "DEF decreases by 55%"
  },
  {
   "id": "super-evasion-decrease",

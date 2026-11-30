@@ -361,6 +361,23 @@
   ]
  },
  {
+  "id": "dragon-king-acnologia-lacrima",
+  "name": "Dragon King Acnologia Lacrima",
+  "kind": "signature",
+  "signatureFor": [
+   "dragon-king-acnologia"
+  ],
+  "gameText": "While on the field, inflicts [High] Burn and [High] Critical Rate Decrease, [High] DEF Decrease, [High] Evasion Rate Decrease on all enemies.",
+  "levelTextSource": "In game",
+  "notes": null,
+  "applications": [
+   "high-burn-all-enemies-while-on-the-field-2",
+   "high-critical-rate-decrease-all-enemies-while-on-the-field",
+   "high-def-decrease-all-enemies-while-on-the-field-2",
+   "high-evasion-decrease-all-enemies-while-on-the-field"
+  ]
+ },
+ {
   "id": "egg-hunt-brandish-lacrima",
   "name": "Egg Hunt Brandish Lacrima",
   "kind": "signature",
@@ -992,11 +1009,12 @@
   "name": "Meredy Lacrima",
   "kind": "signature",
   "signatureFor": [
-   "meredy"
+   "meredy",
+   "larcade-dragneel"
   ],
   "gameText": "After the battle starts, grants all allies Mid ATK Up for 3 sec.",
   "levelTextSource": "In game",
-  "notes": null,
+  "notes": "Larcade Dragneel also has Meredy Lacrima as his signature lacrima, in both the English and Japanese clients. Each of them brings its own copy, so a team can equip it twice.",
   "applications": [
    "mid-atk-increase-all-allies-start-of-battle-3-sec"
   ]
