@@ -1,6 +1,6 @@
 # Validation report
 
-161 units, 120 lacrimas, 121 effects in 29 families, 874 effect applications, 57 banners, 63 banner arts, 50 companions, 67 companion effect applications, 15 enemies, 57 enemy skills, 76 enemy effect applications, 1 events, 48 live game issues. 130 issues in 12 categories.
+161 units, 120 lacrimas, 121 effects in 29 families, 874 effect applications, 57 banners, 63 banner arts, 50 companions, 67 companion effect applications, 15 enemies, 57 enemy skills, 76 enemy effect applications, 1 events, 48 live game issues. 131 issues in 12 categories.
 
 ## Release cards missing (no Debut Card linked) (59)
 
@@ -137,6 +137,11 @@
 - EnemyEffectApplication 'Silence → Mind Allies – 3 sec': activationInterval is empty
 - EnemyEffectApplication 'Silence → Technique Allies – 15% / 3 sec': activationInterval is empty
 
+## Not published yet (entry incomplete; published once filled in) (2)
+
+- Companion 'What Friends Are For Happy': no companionType yet
+- Lacrima '✨ Dragon King Acnologia Lacrima': its signature wizard isn't published yet
+
 ## Skipped records (2)
 
 - Character 'Dragon King Acnologia' (file 'Dragon King Acnologia'): no rarity or attribute, treated as a template
@@ -159,10 +164,6 @@
 ## Companion skills without effects (placeholder skills are expected here) (1)
 
 - Companion 'Twin Moon Halloween Aquarius'
-
-## Not published yet (entry incomplete; published once filled in) (1)
-
-- Companion 'What Friends Are For Happy': no companionType yet
 
 ## Event date sources need review (1)
 

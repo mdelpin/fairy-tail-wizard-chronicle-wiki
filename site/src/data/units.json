@@ -10915,7 +10915,7 @@
   "role": "Disrupt",
   "portrait": "Larcade Dragneel.png",
   "card": "larcade-dragneel.webp",
-  "signatureLacrima": null,
+  "signatureLacrima": "meredy-lacrima",
   "skills": [
    {
     "kind": "Normal",

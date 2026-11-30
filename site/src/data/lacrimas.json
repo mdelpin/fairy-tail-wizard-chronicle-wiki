@@ -992,7 +992,8 @@
   "name": "Meredy Lacrima",
   "kind": "signature",
   "signatureFor": [
-   "meredy"
+   "meredy",
+   "larcade-dragneel"
   ],
   "gameText": "After the battle starts, grants all allies Mid ATK Up for 3 sec.",
   "levelTextSource": "In game",
