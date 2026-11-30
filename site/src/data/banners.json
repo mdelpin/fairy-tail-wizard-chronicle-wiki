@@ -383,7 +383,7 @@
  {
   "id": "half-anniversary-fes",
   "name": "Half Anniversary Fes",
-  "type": "Half Anniversary Fest",
+  "type": "Half Anniversary Fes",
   "start": "2026-06-01",
   "end": "2026-06-07",
   "dateSource": "Confirmed",
@@ -802,5 +802,18 @@
   ],
   "companions": [],
   "cover": "what-friends-are-for-i-banner.webp"
+ },
+ {
+  "id": "1st-anniversary-fes",
+  "name": "1st Anniversary Fes",
+  "type": "1st Anniversary Fes",
+  "start": "2026-11-30",
+  "end": "2026-12-07",
+  "dateSource": "Game Notice",
+  "units": [
+   "dragon-king-acnologia"
+  ],
+  "companions": [],
+  "cover": "dragon-king-aconologia-madofes-dec-banner.webp"
  }
 ]

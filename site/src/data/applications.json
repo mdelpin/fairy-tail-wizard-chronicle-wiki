@@ -325,6 +325,40 @@
   "gameText": null
  },
  {
+  "id": "additional-damage-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-500-atk",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "special skill hit"
+   ],
+   "everySeconds": null,
+   "raw": "Special Skill Hit"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 500,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": {
+   "families": [
+    "Bleed",
+    "Burn",
+    "Paralysis"
+   ],
+   "match": "Any",
+   "subject": "Target Hit",
+   "timing": "At Attack Hit",
+   "state": "Present"
+  },
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "additional-damage-each-target-hit-status-affected-350-of-own-atk",
   "source": "unit",
   "effect": "damage",
@@ -1240,6 +1274,37 @@
   "gameText": null
  },
  {
+  "id": "blind-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-5-sec",
+  "source": "unit",
+  "effect": "blind",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "special skill hit"
+   ],
+   "everySeconds": null,
+   "raw": "Special Skill Hit"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": {
+   "families": [
+    "Bleed",
+    "Burn",
+    "Paralysis"
+   ],
+   "match": "Any",
+   "subject": "Target Hit",
+   "timing": "At Attack Hit",
+   "state": "Present"
+  },
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "critical-shield-all-allies-every-8-sec-50-5-sec",
   "source": "unit",
   "effect": "critical-shield",
@@ -1347,6 +1412,35 @@
    "increasePerUnit": 50,
    "increaseValueUnit": "Percent",
    "scalingBasis": "Mind Ally",
+   "maximumNumberOfIncreases": 7,
+   "maximumResult": 350
+  },
+  "gameText": null
+ },
+ {
+  "id": "damage-all-enemies-every-10-sec-1050-of-own-atk-scales-per-brave-ally",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [],
+   "everySeconds": 10,
+   "raw": "Every 10 sec"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 1050,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Effect Value",
+   "increasePerUnit": 50,
+   "increaseValueUnit": "Percent",
+   "scalingBasis": "Brave Ally",
    "maximumNumberOfIncreases": 7,
    "maximumResult": 350
   },
@@ -2063,6 +2157,30 @@
   "durationSeconds": null,
   "valueOverride": {
    "amount": 450,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "damage-enemies-in-range-normal-skill-hit-30-500-of-own-atk",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "Enemies in Range",
+  "trigger": {
+   "events": [
+    "normal skill hit"
+   ],
+   "everySeconds": null,
+   "raw": "Normal Skill Hit"
+  },
+  "chance": 0.3,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 500,
    "unit": "Percent of Own ATK"
   },
   "condition": null,
@@ -5996,6 +6114,27 @@
   "gameText": null
  },
  {
+  "id": "high-critical-defense-increase-brave-allies-critical-hit-3-sec",
+  "source": "unit",
+  "effect": "high-critical-defense-increase",
+  "type": "Provides",
+  "target": "Brave Allies",
+  "trigger": {
+   "events": [
+    "critical hit"
+   ],
+   "everySeconds": null,
+   "raw": "Critical Hit"
+  },
+  "chance": null,
+  "durationSeconds": 3,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "high-critical-defense-increase-self-30-3-sec",
   "source": "unit",
   "effect": "high-critical-defense-increase",
@@ -6775,6 +6914,27 @@
   },
   "chance": 0.3,
   "durationSeconds": 7,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "high-def-increase-brave-allies-critical-hit-3-sec",
+  "source": "unit",
+  "effect": "high-def-increase",
+  "type": "Provides",
+  "target": "Brave Allies",
+  "trigger": {
+   "events": [
+    "critical hit"
+   ],
+   "everySeconds": null,
+   "raw": "Critical Hit"
+  },
+  "chance": null,
+  "durationSeconds": 3,
   "valueOverride": null,
   "condition": null,
   "requires": null,
@@ -8962,6 +9122,30 @@
   "gameText": null
  },
  {
+  "id": "push-back-ultimate-skill-gauge-each-target-hit-every-10-sec-1-4-sec",
+  "source": "unit",
+  "effect": "push-back-ultimate-skill-gauge",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 10,
+   "raw": "Every 10 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 1.4,
+   "unit": "Seconds"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "push-back-ultimate-skill-gauge-each-target-hit-every-10-sec-50-0-7-sec",
   "source": "unit",
   "effect": "push-back-ultimate-skill-gauge",
@@ -9711,6 +9895,27 @@
   "gameText": null
  },
  {
+  "id": "super-bleed-each-target-hit-every-10-sec-5-sec",
+  "source": "unit",
+  "effect": "super-bleed",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 10,
+   "raw": "Every 10 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "super-bleed-each-target-hit-every-8-sec-5-sec-extended-per-heart-ally",
   "source": "unit",
   "effect": "super-bleed",
@@ -9739,6 +9944,27 @@
   "gameText": null
  },
  {
+  "id": "super-burn-each-target-hit-every-10-sec-5-sec",
+  "source": "unit",
+  "effect": "super-burn",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 10,
+   "raw": "Every 10 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "super-burn-each-target-hit-every-10-sec-50-5-sec-extended-per-technique-ally",
   "source": "unit",
   "effect": "super-burn",
@@ -9764,6 +9990,37 @@
    "maximumNumberOfIncreases": 6,
    "maximumResult": 3
   },
+  "gameText": null
+ },
+ {
+  "id": "super-critical-defense-decrease-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-5-sec",
+  "source": "unit",
+  "effect": "super-critical-defense-decrease",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "special skill hit"
+   ],
+   "everySeconds": null,
+   "raw": "Special Skill Hit"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": {
+   "families": [
+    "Bleed",
+    "Burn",
+    "Paralysis"
+   ],
+   "match": "Any",
+   "subject": "Target Hit",
+   "timing": "At Attack Hit",
+   "state": "Present"
+  },
+  "scaling": null,
   "gameText": null
  },
  {
@@ -9848,6 +10105,37 @@
   "gameText": null
  },
  {
+  "id": "super-def-decrease-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-5-sec",
+  "source": "unit",
+  "effect": "super-def-decrease",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "special skill hit"
+   ],
+   "everySeconds": null,
+   "raw": "Special Skill Hit"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": {
+   "families": [
+    "Bleed",
+    "Burn",
+    "Paralysis"
+   ],
+   "match": "Any",
+   "subject": "Target Hit",
+   "timing": "At Attack Hit",
+   "state": "Present"
+  },
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "super-evasion-decrease-all-enemies-while-on-the-field",
   "source": "unit",
   "effect": "super-evasion-decrease",
@@ -9894,6 +10182,27 @@
    "maximumNumberOfIncreases": 6,
    "maximumResult": 3
   },
+  "gameText": null
+ },
+ {
+  "id": "super-paralysis-each-target-hit-every-10-sec-5-sec",
+  "source": "unit",
+  "effect": "super-paralysis",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 10,
+   "raw": "Every 10 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
   "gameText": null
  },
  {
@@ -17012,6 +17321,27 @@
   "gameText": null
  },
  {
+  "id": "high-burn-all-enemies-while-on-the-field-2",
+  "source": "lacrima",
+  "effect": "high-burn",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [
+    "while on the field"
+   ],
+   "everySeconds": null,
+   "raw": "While on the Field"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "high-burn-attacker-20-2-sec",
   "source": "lacrima",
   "effect": "high-burn",
@@ -17356,6 +17686,27 @@
   },
   "chance": null,
   "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "high-evasion-decrease-all-enemies-while-on-the-field",
+  "source": "lacrima",
+  "effect": "high-evasion-decrease",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [
+    "while on the field"
+   ],
+   "everySeconds": null,
+   "raw": "While on the Field"
+  },
+  "chance": null,
+  "durationSeconds": null,
   "valueOverride": null,
   "condition": null,
   "requires": null,
