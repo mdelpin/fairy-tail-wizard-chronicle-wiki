@@ -728,6 +728,7 @@ def main(root, out, slugs_path=None, public_dir=None):
     # ---------- lacrimas
     lacrimas = []
     lac_slug = {}
+    held_lacrima_apps, held_lacrimas = set(), []
     for stem, r in sorted(L.items()):
         f = r["fm"]
         t = clean(f.get("title")) or stem
@@ -736,14 +737,24 @@ def main(root, out, slugs_path=None, public_dir=None):
         f = r["fm"]
         t = clean(f.get("title")) or stem
         where = f"Lacrima '{t}'"
-        owner = ref(f.get("signatureCharacter"), "Characters", where, "signatureCharacter")
+        # A signature lacrima can belong to more than one wizard (Larcade comes with his own copy of
+        # Meredy's). Each signature wizard brings one copy, so the team builder allows that many.
+        linked = list(dict.fromkeys(ref(f.get("signatureCharacter"), "Characters", where,
+                                        "signatureCharacter", many=True)))
+        owners = [o for o in linked if o in unit_slug]
         apps = ref(f.get("lacrimaEffectApplications"), "LacrimaEffectApplications", where,
                    "lacrimaEffectApplications", many=True, required=True)
+        # The signature lacrima of a wizard entered ahead of release is held back with him.
+        if linked and not owners:
+            issue(HELD_BACK, f"{where}: its signature wizard isn't published yet")
+            held_lacrima_apps.update(app_slug[("lacrima", a)] for a in apps)
+            held_lacrimas.append(stem)
+            continue
         source = text_source(f, where)
         lacrimas.append({
             "id": lac_slug[stem], "name": re.sub(r"^[^\w]+", "", t).strip(),
-            "kind": "signature" if owner else "generic",
-            "signatureFor": unit_slug.get(owner) if owner else None,
+            "kind": "signature" if owners else "generic",
+            "signatureFor": [unit_slug[o] for o in owners if o in unit_slug],
             "gameText": clean(f.get("gameText")),
             "levelTextSource": source,
             # editor's note, e.g. behaviour tested in play that the game text leaves out
@@ -754,6 +765,20 @@ def main(root, out, slugs_path=None, public_dir=None):
     for u in units:
         sig = u.pop("_sig")
         u["signatureLacrima"] = lac_slug.get(sig) if sig else None
+    # Applications used only by held-back wizards and lacrimas are held back too. Shared ones stay, and so do
+    # applications no skill links to (those are reported above).
+    shown = ({a for u in units for sk in u["skills"] for a in sk["applications"]}
+             | {a for lac in lacrimas for a in lac["applications"]})
+    held_units = {norm_title(clean(r["fm"].get("title")) or stem) for stem, r in C.items() if stem not in unit_slug}
+    held_apps = {app_slug[("unit", a)] for sk in skill_by_title.values()
+                 if norm_title(sk["unit"] or "") in held_units for a in sk["_apps"]} | held_lacrima_apps
+    dropped = held_apps - shown
+    applications[:] = [a for a in applications if a["id"] not in dropped]
+    # and their addresses are not recorded yet, so slugs.json names nothing of an unreleased wizard
+    for key in [k for k, v in slugs.get("application", {}).items() if v in dropped]:
+        del slugs["application"][key]
+    for stem in held_lacrimas:
+        slugs.get("lacrima", {}).pop(stem, None)
 
     # ---------- banners
     banners = []

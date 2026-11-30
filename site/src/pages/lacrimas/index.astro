@@ -43,12 +43,12 @@ const pct = (c: number | null) => (c != null ? `${Math.round(c * 100)}%` : null)
         <div class="section-title"><Pennant /><h2>{title as string}</h2></div>
         <ul class="list">
           {(list as typeof lacrimas).map((l) => {
-            const owner = l.signatureFor ? unitById.get(l.signatureFor) : undefined;
+            const owners = l.signatureFor.map((id) => unitById.get(id)).filter((u) => u !== undefined);
             return (
-              <li class="item" data-trigger={[...new Set(rowsOf.get(l.id)!.map((r) => r.group))].filter(Boolean).join('|')} data-target={[...new Set(rowsOf.get(l.id)!.map((r) => r.app.target))].filter(Boolean).join('|')} data-effect={[...new Set(rowsOf.get(l.id)!.map((r) => r.label))].filter(Boolean).join('|')} data-text={[l.name, owner?.name, l.gameText].filter(Boolean).join(' ').toLowerCase()}>
+              <li class="item" data-trigger={[...new Set(rowsOf.get(l.id)!.map((r) => r.group))].filter(Boolean).join('|')} data-target={[...new Set(rowsOf.get(l.id)!.map((r) => r.app.target))].filter(Boolean).join('|')} data-effect={[...new Set(rowsOf.get(l.id)!.map((r) => r.label))].filter(Boolean).join('|')} data-text={[l.name, ...owners.map((o) => o.name), l.gameText].filter(Boolean).join(' ').toLowerCase()}>
                 <h3 id={l.id} class="heading nm">{l.name}</h3>
                 {l.levelTextSource === CORRECTED && <span class="corrected" data-pagefind-ignore>Corrected from Japanese text</span>}
-                {owner && <a class="owner" href={url(`characters/${owner.id}/`)}>{owner.name}</a>}
+                {owners.length > 0 && <div class="owners">{owners.map((o, i) => <>{i > 0 && ' and '}<a class="owner" href={url(`characters/${o.id}/`)}>{o.name}</a></>)}</div>}
                 {l.gameText && <p>{l.gameText}</p>}
                 {rowsOf.get(l.id)!.length > 0 && (
                   <ul class="tags">
@@ -121,6 +121,7 @@ const pct = (c: number | null) => (c != null ? `${Math.round(c * 100)}%` : null)
   .nm { scroll-margin-top: 16px; }
   .item:has(.nm:target) { box-shadow: 0 0 0 3px var(--crimson); }
   .nm { font-size: 18px; }
+  .owners { font-size: 13px; color: var(--muted); }
   .owner { font-size: 13px; font-weight: 600; }
   .item p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
   .item p.notes { margin-top: 4px; padding: 8px 10px; border-radius: 8px; background: #FBF4E7; border-left: 3px solid var(--brass); font-size: 13px; }
