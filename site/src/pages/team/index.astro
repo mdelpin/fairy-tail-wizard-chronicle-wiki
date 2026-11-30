@@ -85,7 +85,7 @@ const effectOptions = GROUPS.map(([g]) => ({ group: g, items: fxList.filter((f) 
 const MAX_LACRIMAS = 5;
 // Lacrimas, keyed by short code. Rows use the wizard row shape, with kind -1 and the trigger wording in the last slot.
 // Effects only lacrimas provide are appended to fxList after the effect chooser was built, so the wizard chooser never offers them.
-interface LacData { n: string; id: string; sg: number; s: string; sn: string; i: number; c: number; t: string; g: string; r: Row[]; u: Use[] }
+interface LacData { n: string; id: string; sg: number; k: number; sn: string; i: number; c: number; t: string; g: string; r: Row[]; u: Use[] }
 const lacByCode: Record<string, LacData> = {};
 for (const l of lacrimas) {
   const rows: Row[] = [];
@@ -101,11 +101,12 @@ for (const l of lacrimas) {
     const sig = JSON.stringify(row);
     if (!seen.has(sig)) { seen.add(sig); rows.push(row); }
   }
-  const owner = l.signatureFor ? unitById.get(l.signatureFor) : undefined;
+  const owners = l.signatureFor.map((id) => unitById.get(id)).filter((u) => u !== undefined);
+  const ownerNames = owners.map((o) => o.name);
   lacByCode[shortCode('lacrima', l.id)] = {
-    n: l.name, id: l.id, sg: l.kind === 'signature' ? 1 : 0, s: owner ? shortCode('unit', owner.id) : '', sn: owner?.name ?? '', i: l.issues?.length ? 1 : 0,
+    n: l.name, id: l.id, sg: l.kind === 'signature' ? 1 : 0, k: l.kind === 'signature' ? Math.max(1, owners.length) : 0, sn: ownerNames.join(' and '), i: l.issues?.length ? 1 : 0,
     c: l.levelTextSource === 'Corrected from Japanese text' ? 1 : 0,
-    t: [l.gameText ?? '', owner?.name ?? ''].join(' ').toLowerCase(), g: l.gameText ?? '', r: rows, u: usesOf(l.applications, -1, l.name),
+    t: [l.gameText ?? '', ...ownerNames].join(' ').toLowerCase(), g: l.gameText ?? '', r: rows, u: usesOf(l.applications, -1, l.name),
   };
 }
 const lacOrder = lacrimas.map((l) => shortCode('lacrima', l.id)).sort((a, b) => lacByCode[a].n.localeCompare(lacByCode[b].n));
@@ -275,7 +276,7 @@ const teamData = JSON.stringify({
   type Row = [number, number, string, number, string, number, string, number | null, number | null, number | null, string, string?];
   // [ailment effect index, what it adds, skill kind index (-1 lacrima), skill or lacrima name, target wording, trigger wording, chance percent]
   type Use = [number, string, number, string, string, string, number | null];
-  interface LacData { n: string; id: string; sg: number; s: string; sn: string; i: number; c: number; t: string; g: string; r: Row[]; u: Use[] }
+  interface LacData { n: string; id: string; sg: number; k: number; sn: string; i: number; c: number; t: string; g: string; r: Row[]; u: Use[] }
   interface TeamData { max: number; maxLac: number; noteMax: number; grid: number; gridMax: number; tileNames: string[]; lac: Record<string, LacData>; lacOrder: string[]; lacUrl: string; fx: { k: string; l: string; g: string }[]; groups: [string, string][]; targets: string[]; kinds: string[]; tiers: string[]; rows: Record<string, Row[]>; uses: Record<string, Use[]>; }
   const data = JSON.parse(document.getElementById('team-data')!.textContent!) as TeamData;
   const MAX = data.max;
@@ -291,10 +292,15 @@ const teamData = JSON.stringify({
 
   // ---- selection. The address carries codes only: t=code,code,..., l=leader code and f=formation (see below). A code may later grow ":lacrima.lacrima" without breaking old links.
   const team: string[] = [];
-  /** wizard code -> equipped lacrima codes, in order. A signature lacrima can sit on one wizard only; a stat lacrima can repeat. */
+  /** wizard code -> equipped lacrima codes, in order. A stat lacrima can repeat. A signature lacrima has one copy per
+   *  signature wizard (k): usually one, but Meredy's has two (hers and Larcade's), and the copies are separate items,
+   *  so both may even sit on the same wizard. */
   const loadout: Record<string, string[]> = {};
   const MAXL = data.maxLac;
-  const sigHolder = (lc: string) => team.find((w) => (loadout[w] ?? []).includes(lc));
+  /** Copies of a lacrima equipped across the team, and the wizards holding them. */
+  const sigUsed = (lc: string) => team.reduce((n, w) => n + (loadout[w] ?? []).filter((c) => c === lc).length, 0);
+  const sigHolders = (lc: string) => team.filter((w) => (loadout[w] ?? []).includes(lc));
+  const sigFull = (lc: string) => { const l = data.lac[lc]; return !!l.sg && sigUsed(lc) >= l.k; };
   // The game allows one version of a character per team (same identity, e.g. Minerva Orland and Neo Minerva).
   const identOf = (code: string) => byCode.get(code)?.dataset.ident ?? code;
   const sameIdent = (code: string) => team.find((c) => c !== code && identOf(c) === identOf(code));
@@ -310,7 +316,7 @@ const teamData = JSON.stringify({
     team.push(code);
     for (const lc of (lacs ?? '').split('.')) {
       const l = data.lac[lc];
-      if (!l || (loadout[code] ?? []).length >= MAXL || (l.sg && sigHolder(lc))) continue;
+      if (!l || (loadout[code] ?? []).length >= MAXL || sigFull(lc)) continue;
       (loadout[code] ??= []).push(lc);
     }
   }
@@ -844,7 +850,7 @@ const teamData = JSON.stringify({
 
   function equip(w: string, lc: string) {
     const l = (loadout[w] ??= []);
-    if (l.length >= MAXL || (data.lac[lc].sg && sigHolder(lc))) return;
+    if (l.length >= MAXL || sigFull(lc)) return;
     l.push(lc);
   }
   function unequip(w: string, lc: string) {
@@ -870,7 +876,7 @@ const teamData = JSON.stringify({
       const name = el('span', 'heading nm', l.n);
       top.append(name, el('span', 'badge2', l.sg ? 'Signature' : 'Stat'));
       li.append(top);
-      if (l.sg) li.append(el('div', 'lr-sub', `Signature: ${l.sn}`));
+      if (l.sg) li.append(el('div', 'lr-sub', `Signature: ${l.sn}${l.k > 1 ? ` · ${l.k} copies` : ''}`));
       for (const r of l.r) {
         const facts = [r[2], r[10] || null, r[7] ? `every ${r[7]} sec` : null, r[8] != null ? `${r[8]} sec` : null, r[9] != null ? `${r[9]}%` : null].filter(Boolean).join(' · ');
         const line = el('div', 'lr-fx');
@@ -891,7 +897,8 @@ const teamData = JSON.stringify({
 
   function lacToggle(code: string) {
     if (!lacFor) return;
-    if (data.lac[code].sg && (loadout[lacFor] ?? []).includes(code)) unequip(lacFor, code); else equip(lacFor, code);
+    // A one-copy signature lacrima toggles; anything with more copies adds one, and Remove takes one off.
+    if (data.lac[code].k === 1 && (loadout[lacFor] ?? []).includes(code)) unequip(lacFor, code); else equip(lacFor, code);
     pickChanged(); lacRefresh();
   }
 
@@ -899,7 +906,7 @@ const teamData = JSON.stringify({
   function lacRefresh() {
     if (!lacFor) return;
     const mine = loadout[lacFor] ?? [];
-    document.getElementById('lac-sub')!.textContent = `${nameOf(lacFor)} · ${mine.length} of ${MAXL} slots used. A signature lacrima can go on one wizard in the team; stat lacrimas can repeat.`;
+    document.getElementById('lac-sub')!.textContent = `${nameOf(lacFor)} · ${mine.length} of ${MAXL} slots used. A signature lacrima comes with one copy per signature wizard; stat lacrimas can repeat.`;
     const text = lacQ.value.trim().toLowerCase(); const fx = lacFx.value === '' ? -1 : Number(lacFx.value);
     let shown = 0;
     for (const li of lacList.children as unknown as HTMLElement[]) {
@@ -907,15 +914,20 @@ const teamData = JSON.stringify({
       const ok = (!text || (l.n.toLowerCase() + ' ' + l.t).includes(text)) && (fx < 0 || l.r.some((r) => r[0] === fx));
       li.hidden = !ok; if (ok) shown++;
       const n = mine.filter((c) => c === code).length;
-      const holder = l.sg ? sigHolder(code) : undefined;
       const add = li.querySelector<HTMLButtonElement>('.lr-add')!, minus = li.querySelector<HTMLButtonElement>('.lr-minus')!;
-      const elsewhere = holder && holder !== lacFor;
+      const left = l.sg ? l.k - sigUsed(code) : Infinity;
+      // Every copy is in use and none of them on this wizard.
+      const elsewhere = !!l.sg && left <= 0 && n === 0;
       const full = mine.length >= MAXL && n === 0;
-      add.textContent = elsewhere ? `On ${nameOf(holder!)}` : l.sg ? (n ? 'Equipped ✓' : full ? 'Full' : 'Equip') : full ? 'Full' : n ? `Add another (${n})` : 'Add';
-      add.disabled = !!elsewhere || (!l.sg && mine.length >= MAXL) || (l.sg && full);
+      const slotsFull = mine.length >= MAXL;
+      if (elsewhere) add.textContent = `On ${sigHolders(code).map(nameOf).join(' and ')}`;
+      else if (l.sg && l.k === 1) add.textContent = n ? 'Equipped ✓' : full ? 'Full' : 'Equip';
+      else if (l.sg) add.textContent = n ? (left > 0 && !slotsFull ? `Add another (${n})` : `Equipped ✓ (${n})`) : full ? 'Full' : left < l.k ? `Equip (${left} left)` : 'Equip';
+      else add.textContent = full ? 'Full' : n ? `Add another (${n})` : 'Add';
+      add.disabled = elsewhere || (l.sg && l.k === 1 ? full : slotsFull || left <= 0);
       add.setAttribute('aria-pressed', String(n > 0));
       add.setAttribute('aria-label', `${add.textContent} ${l.n}`);
-      minus.hidden = !(n > 0 && !l.sg);
+      minus.hidden = !(n > 0 && !(l.sg && l.k === 1));
       li.classList.toggle('on', n > 0);
     }
     document.getElementById('lac-none')!.hidden = shown > 0;

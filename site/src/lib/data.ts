@@ -105,7 +105,9 @@ export interface Banner {
   cover?: string | null;
 }
 export interface Lacrima {
-  id: string; name: string; kind: 'signature' | 'generic'; signatureFor: string | null;
+  /** signatureFor: the wizards this lacrima is a signature for. Each brings its own copy, so a team can
+   *  equip it once per entry (Meredy's lacrima: Meredy and Larcade). Empty for stat lacrimas. */
+  id: string; name: string; kind: 'signature' | 'generic'; signatureFor: string[];
   gameText: string | null; applications: string[];
   /** Where gameText came from: 'In game' or 'Corrected from Japanese text'. */
   levelTextSource?: string | null;

@@ -736,14 +736,17 @@ def main(root, out, slugs_path=None, public_dir=None):
         f = r["fm"]
         t = clean(f.get("title")) or stem
         where = f"Lacrima '{t}'"
-        owner = ref(f.get("signatureCharacter"), "Characters", where, "signatureCharacter")
+        # A signature lacrima can belong to more than one wizard (Larcade comes with his own copy of
+        # Meredy's). Each signature wizard brings one copy, so the team builder allows that many.
+        owners = list(dict.fromkeys(ref(f.get("signatureCharacter"), "Characters", where,
+                                        "signatureCharacter", many=True)))
         apps = ref(f.get("lacrimaEffectApplications"), "LacrimaEffectApplications", where,
                    "lacrimaEffectApplications", many=True, required=True)
         source = text_source(f, where)
         lacrimas.append({
             "id": lac_slug[stem], "name": re.sub(r"^[^\w]+", "", t).strip(),
-            "kind": "signature" if owner else "generic",
-            "signatureFor": unit_slug.get(owner) if owner else None,
+            "kind": "signature" if owners else "generic",
+            "signatureFor": [unit_slug[o] for o in owners if o in unit_slug],
             "gameText": clean(f.get("gameText")),
             "levelTextSource": source,
             # editor's note, e.g. behaviour tested in play that the game text leaves out
