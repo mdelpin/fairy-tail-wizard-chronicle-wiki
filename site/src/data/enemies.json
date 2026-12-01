@@ -826,7 +826,7 @@
     "gameText": "Deals 110% ATK damage to the target area.",
     "levelTextSource": "In game",
     "applications": [
-     "damage-all-enemies-normal-attack-110-of-own-atk"
+     "damage-enemies-in-target-area-normal-attack-110-of-own-atk"
     ]
    },
    {
