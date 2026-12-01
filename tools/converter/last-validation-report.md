@@ -1,6 +1,6 @@
 # Validation report
 
-162 units, 121 lacrimas, 121 effects in 29 families, 888 effect applications, 58 banners, 63 banner arts, 50 companions, 67 companion effect applications, 15 enemies, 57 enemy skills, 76 enemy effect applications, 1 events, 48 live game issues. 131 issues in 13 categories.
+162 units, 121 lacrimas, 121 effects in 29 families, 888 effect applications, 58 banners, 63 banner arts, 50 companions, 67 companion effect applications, 16 enemies, 61 enemy skills, 82 enemy effect applications, 1 events, 49 live game issues. 131 issues in 12 categories.
 
 ## Release cards missing (no Debut Card linked) (60)
 
@@ -65,7 +65,7 @@
 - yukino-agria
 - zancrow
 
-## Live game issues (48)
+## Live game issues (49)
 
 - Issue 'Academy Capricorn Skill: English description is cut off before the second effect and the duration' → Academy Capricorn — Skill
 - Issue 'Aera Frosch Skill: Critical Damage Decrease mistranslation' → Aera Frosch — Skill
@@ -99,6 +99,7 @@
 - Issue 'Natsu Dragion Ultimate: damage drops at Lv.3 (600% / 700% / 600%)' → Natsu Dragion — Ultimate
 - Issue 'Otherworld Adventure Gemini Skill: English description is cut off before the third effect and the duration' → Otherworld Adventure Gemini — Skill
 - Issue 'Pure White Oath Lyra Skill: English description is cut off before the second effect' → Pure White Oath Lyra — Skill
+- Issue 'Rock Dragon Ultimate: English omits the 8-second interval' → Rock Dragon — Ultimate Skill
 - Issue 'Rock'n Magic Juvia Normal: Lv.3 damage is 170% in English, 160% in Japanese' → Rock'n Magic Juvia — Normal
 - Issue 'Rock'n Magic Virgo Skill: English description is cut off before the third effect and the duration' → Rock'n Magic Virgo — Skill
 - Issue 'Selene Skill: English description is cut off before the last effect' → Selene — Skill
@@ -167,8 +168,4 @@
 ## Event date sources need review (1)
 
 - Event 'Guild Raid – Deliora': Dates from the in-game Guild Raid notice: November 5, 2026 at 06:00 – November 13, 2026 at 05:59 UTC, equivalent to November 5 at 15:00 – November 13 at 14:59 JST. Deliora is the featured boss. The official @madochro_en launch post, dated November 5, instead states an end of November 12 at 14:59 JST; the preview post visible in the supplied X screenshot gives the same earlier end. The date properties follow the in-game notice; the conflicting end dates remain unresolved.
-
-## Portraits added (new wizards; check they look right) (1)
-
-- dragon-king-acnologia
 
