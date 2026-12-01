@@ -1626,7 +1626,7 @@
    "unit": "Percent"
   },
   "secondary": null,
-  "gameText": "Critical Defense Decreases by 50%"
+  "gameText": "Critical Defense decreases by 50%"
  },
  {
   "id": "top-critical-defense-increase",

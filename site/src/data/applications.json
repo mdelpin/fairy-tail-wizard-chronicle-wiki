@@ -22060,6 +22060,25 @@
   "gameText": null
  },
  {
+  "id": "top-bleed-brave-allies-every-8-sec-30-5-sec",
+  "source": "enemy",
+  "effect": "top-bleed",
+  "type": "Inflicts",
+  "target": "Brave Allies",
+  "trigger": {
+   "events": [],
+   "everySeconds": 8,
+   "raw": "Every 8 sec"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "top-bleed-each-target-hit-after-attack-hits-3-sec",
   "source": "enemy",
   "effect": "top-bleed",
@@ -22095,6 +22114,63 @@
   },
   "chance": null,
   "durationSeconds": 3,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "top-bleed-heart-allies-every-8-sec-5-sec",
+  "source": "enemy",
+  "effect": "top-bleed",
+  "type": "Inflicts",
+  "target": "Heart Allies",
+  "trigger": {
+   "events": [],
+   "everySeconds": 8,
+   "raw": "Every 8 sec"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "top-bleed-mind-allies-every-8-sec-5-sec",
+  "source": "enemy",
+  "effect": "top-bleed",
+  "type": "Inflicts",
+  "target": "Mind Allies",
+  "trigger": {
+   "events": [],
+   "everySeconds": 8,
+   "raw": "Every 8 sec"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "top-bleed-technique-allies-every-8-sec-5-sec",
+  "source": "enemy",
+  "effect": "top-bleed",
+  "type": "Inflicts",
+  "target": "Technique Allies",
+  "trigger": {
+   "events": [],
+   "everySeconds": 8,
+   "raw": "Every 8 sec"
+  },
+  "chance": null,
+  "durationSeconds": 5,
   "valueOverride": null,
   "condition": null,
   "requires": null,
@@ -22378,6 +22454,25 @@
   "gameText": null
  },
  {
+  "id": "top-critical-defense-increase-self-every-7-sec-3-sec",
+  "source": "enemy",
+  "effect": "top-critical-defense-increase",
+  "type": "Provides",
+  "target": "Self",
+  "trigger": {
+   "events": [],
+   "everySeconds": 7,
+   "raw": "Every 7 sec"
+  },
+  "chance": null,
+  "durationSeconds": 3,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "top-critical-rate-increase-self-every-4-sec-2-sec",
   "source": "enemy",
   "effect": "top-critical-rate-increase",
@@ -22571,6 +22666,25 @@
   },
   "chance": null,
   "durationSeconds": 2,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "top-def-increase-self-every-7-sec-3-sec",
+  "source": "enemy",
+  "effect": "top-def-increase",
+  "type": "Provides",
+  "target": "Self",
+  "trigger": {
+   "events": [],
+   "everySeconds": 7,
+   "raw": "Every 7 sec"
+  },
+  "chance": null,
+  "durationSeconds": 3,
   "valueOverride": null,
   "condition": null,
   "requires": null,

@@ -805,6 +805,75 @@
   ]
  },
  {
+  "id": "rock-dragon",
+  "name": "Rock Dragon",
+  "type": "Trial",
+  "role": "Boss",
+  "image": "rock-dragon.webp",
+  "goldenImage": null,
+  "defeatPoints": null,
+  "goldenDefeatPoints": null,
+  "immuneTo": [],
+  "events": [],
+  "trials": [
+   "vs Dragon"
+  ],
+  "skills": [
+   {
+    "kind": "Normal",
+    "name": "Normal attack",
+    "icon": 41,
+    "gameText": "Deals 110% ATK damage to the target area.",
+    "levelTextSource": "In game",
+    "applications": [
+     "damage-all-enemies-normal-attack-110-of-own-atk"
+    ]
+   },
+   {
+    "kind": "Special",
+    "name": "The Power of the Rock Dragon",
+    "icon": 9,
+    "gameText": "Every 7s, grants yourself for 3s: [Top] ATK Increase, [Top] DEF Increase, [Top] Critical Defense Increase.",
+    "levelTextSource": "In game",
+    "applications": [
+     "top-atk-increase-self-every-7-sec-3-sec",
+     "top-def-increase-self-every-7-sec-3-sec",
+     "top-critical-defense-increase-self-every-7-sec-3-sec"
+    ]
+   },
+   {
+    "kind": "Ultimate",
+    "name": "Roar of the Rock Dragon",
+    "icon": 36,
+    "gameText": "Every 8s, deals 400% ATK damage to all enemies. Additionally inflicts [Top] Bleed for 5s on non-Brave characters, and has a 30% chance to inflict it for 5s on Brave characters.",
+    "levelTextSource": "Corrected from Japanese text",
+    "applications": [
+     "damage-all-enemies-every-8-sec-400-of-own-atk",
+     "top-bleed-mind-allies-every-8-sec-5-sec",
+     "top-bleed-brave-allies-every-8-sec-30-5-sec",
+     "top-bleed-technique-allies-every-8-sec-5-sec",
+     "top-bleed-heart-allies-every-8-sec-5-sec"
+    ],
+    "issues": [
+     {
+      "problemType": "Missing Data",
+      "note": "The English description says the skill deals 400% ATK damage to all enemies and inflicts [Top] Bleed for 5 seconds on non-Brave characters, with a 30% chance on Brave characters. It gives no interval. The Japanese description says the damage is dealt every 8 seconds (8秒ごとに) and adds the Bleed to the same attack. The wiki records the 8-second interval."
+     }
+    ]
+   },
+   {
+    "kind": "Additional",
+    "name": "Action-inhibiting barrier",
+    "icon": 16,
+    "gameText": "Always grants yourself Action Inhibit Barrier.",
+    "levelTextSource": "In game",
+    "applications": [
+     "action-block-barrier-self-constant"
+    ]
+   }
+  ]
+ },
+ {
   "id": "what-are-friends-for-happy",
   "name": "What Friends Are For Happy",
   "type": "Grand Battle",
