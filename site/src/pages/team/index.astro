@@ -126,13 +126,14 @@ const teamData = JSON.stringify({
       </div>
     </div>
 
-    <section class="panel pad" aria-labelledby="sel-h">
+    <section class="panel pad" id="team" aria-labelledby="sel-h">
       <div class="bar">
         <h2 id="sel-h">Selection <span class="count" id="count" aria-live="polite">0 of {MAX_TEAM}</span></h2>
         <button type="button" class="link" id="clear-team" hidden>Clear selection</button>
       </div>
+      <button type="button" class="addbtn" id="add-wiz" aria-haspopup="dialog">＋ Add wizard</button>
       <p class="hint dupe" id="dupe-msg" hidden></p>
-      <p class="muted hint" id="pins-empty">No wizards picked yet. Choose an effect or filter the roster below, then add wizards.</p>
+      <p class="muted hint" id="pins-empty">No wizards picked yet. Use Add wizard to browse the roster: filter by effect, attribute, role or name.</p>
       <div class="formation" id="formation" hidden>
         <h3 class="heading form-h">Formation</h3>
         <p class="muted fine form-help">Drag a wizard from the row onto the leader spot or a tile, or tap a wizard and then a spot. Up to {GRID_MAX} wizards stand on the {GRID_SIZE} tiles; the right-hand column faces the enemy, as in the game. Dragging a wizard back to the row takes them off.</p>
@@ -171,8 +172,23 @@ const teamData = JSON.stringify({
       <p class="fine">Effects are shown as recorded for each wizard's skills and equipped lacrimas, at Lv.3. Conditions are listed as written and are not checked against the rest of the team. Basic damage and transformations are not listed. Your picks are kept in the page address: bookmark or share it to keep them.</p>
     </section>
 
-    <div class="section-title"><h2>Wizards</h2><p><span id="shown">{units.length}</span> of {units.length}</p></div>
-    <div class="filters panel">
+  </div>
+
+  <div class="dock" id="dock" hidden>
+    <span id="dock-count">0 of {MAX_TEAM}</span>
+    <button type="button" class="dock-add" id="dock-add" aria-haspopup="dialog">＋ Add wizard</button>
+    <a href="#team" class="dock-link">Team ↑</a>
+  </div>
+
+  <dialog id="wiz-dlg" aria-labelledby="wiz-h">
+    <div class="wiz-top lac-top">
+      <h2 id="wiz-h" class="heading">Add wizards</h2>
+      <button type="button" id="wiz-close" class="lac-x" aria-label="Close">×</button>
+    </div>
+    <p class="muted fine wiz-sub" id="wiz-sub"></p>
+    <div class="filters">
+      <label class="sr-only" for="f-q">Filter by name</label>
+      <input id="f-q" type="search" placeholder="Filter by name" />
       <div class="selrow">
         <label for="f-fx">Effect</label>
         <select id="f-fx">
@@ -180,6 +196,10 @@ const teamData = JSON.stringify({
           {effectOptions.map((g) => <optgroup label={g.group}>{g.items.map((f) => <option value={f.k}>{f.l}</option>)}</optgroup>)}
         </select>
       </div>
+      <!-- On phones the filters below fold behind this bar; the ones that are set stay visible as chips. On wider screens they are always open. -->
+      <button type="button" class="more" id="more" aria-expanded="false" aria-controls="more-box"><span id="more-lbl">Attribute, role, rarity</span><span class="more-n" id="more-n" hidden></span><span class="car" aria-hidden="true">▾</span></button>
+      <div class="fchips" id="fchips" hidden></div>
+      <div class="more-box" id="more-box">
       <div class="row" id="r-tier" role="group" aria-label="Tier" hidden>
         <span class="lbl">Tier</span>
         <button type="button" class="pill" data-filter="tier" data-value="" aria-pressed="true">All</button>
@@ -195,8 +215,6 @@ const teamData = JSON.stringify({
         <button type="button" class="pill" data-filter="sort" data-value="tier" aria-pressed="true">Tier</button>
         <button type="button" class="pill" data-filter="sort" data-value="fastest" aria-pressed="false">Fastest</button>
       </div>
-      <label class="sr-only" for="f-q">Filter by name</label>
-      <input id="f-q" type="search" placeholder="Filter by name" />
       {raritiesIn(units).length > 1 && (
         <div class="row" role="group" aria-label="Rarity">
           <span class="lbl">Rarity</span>
@@ -218,7 +236,8 @@ const teamData = JSON.stringify({
         <button type="button" class="pill" data-filter="role" data-value="" aria-pressed="true">All</button>
         {ROLES.map((r) => <button type="button" class="pill" data-filter="role" data-value={r} aria-pressed="false"><img class="ric" src={roleIcon(r)} alt="" width="24" height="24" />{r}</button>)}
       </div>
-      <p class="muted fine" id="active" hidden><button type="button" class="link clear">Clear filters</button></p>
+      </div>
+      <p class="muted fine shown-line"><span id="shown">{units.length}</span> of {units.length} wizards<span id="active" hidden> · <button type="button" class="link clear">Clear filters</button></span></p>
     </div>
 
     <ul class="roster" id="roster">
@@ -236,6 +255,7 @@ const teamData = JSON.stringify({
             <span class="who">
               <span class="heading nm">{u.name}</span>
               <span class="meta"><Kanji attr={u.attribute} size={18} />{u.attribute} · {u.role}{u.rarity ? ` · ${u.rarity}` : ''}</span>
+              <span class="sw" hidden></span>
             </span>
             <span class="act" aria-hidden="true">Add</span>
           </button>
@@ -244,12 +264,7 @@ const teamData = JSON.stringify({
       ))}
     </ul>
     <p id="none" class="muted" hidden>No wizards match. <button type="button" class="link clear">Clear filters</button></p>
-  </div>
-
-  <div class="dock" id="dock" hidden>
-    <span id="dock-count">0 of {MAX_TEAM}</span>
-    <a href="#summary" class="dock-link">Summary ↑</a>
-  </div>
+  </dialog>
 
   <dialog id="lac-dlg" aria-labelledby="lac-h">
     <div class="lac-top">
@@ -358,26 +373,14 @@ const teamData = JSON.stringify({
   const q = document.getElementById('f-q') as HTMLInputElement;
   const fxSel = document.getElementById('f-fx') as HTMLSelectElement;
   const pills = [...document.querySelectorAll<HTMLButtonElement>('.pill')];
-  const state: Record<string, string | null> = {
-    rarity: params.get('rarity'), attr: params.get('attr'), role: params.get('role'),
-    tier: params.get('tier'), target: params.get('target'), sort: params.get('sort') === 'fastest' ? 'fastest' : 'tier',
-  };
-  q.value = params.get('q') ?? '';
-  fxSel.value = params.get('fx') ?? '';
-  if (fxSel.value !== (params.get('fx') ?? '')) fxSel.value = '';
+  // Filters live in the wizard picker, which opens fresh every time; they are not kept in the link (older links that carry them are ignored).
+  const state: Record<string, string | null> = { rarity: null, attr: null, role: null, tier: null, target: null, sort: 'tier' };
+  function resetFilters() { q.value = ''; fxSel.value = ''; state.rarity = state.attr = state.role = state.tier = state.target = null; state.sort = 'tier'; }
+  resetFilters();
 
+  /** The link carries the team only: wizards with lacrimas, leader, formation and note. */
   function writeUrl() {
     const p = new URLSearchParams();
-    if (q.value.trim()) p.set('q', q.value.trim());
-    if (state.rarity) p.set('rarity', state.rarity);
-    if (state.attr) p.set('attr', state.attr);
-    if (state.role) p.set('role', state.role);
-    if (fxSel.value) {
-      p.set('fx', fxSel.value);
-      if (state.tier) p.set('tier', state.tier);
-      if (state.target) p.set('target', state.target);
-      if (state.sort === 'fastest') p.set('sort', 'fastest');
-    }
     if (team.length) p.set('t', team.map((c) => (loadout[c]?.length ? `${c}:${loadout[c].join('.')}` : c)).join(','));
     if (leader) p.set('l', leader);
     if (slots.some(Boolean)) p.set('f', slots.map((c) => (c ? team.indexOf(c) + 1 : 0)).join(''));
@@ -454,23 +457,88 @@ const teamData = JSON.stringify({
     document.getElementById('shown')!.textContent = String(visible.length);
     document.getElementById('none')!.hidden = visible.length > 0;
     document.getElementById('active')!.hidden = ![text, state.rarity, state.attr, state.role, fxSel.value].some(Boolean);
+    renderFolds();
     renderPickState();
   }
 
-  /** Add/Picked/Full on every row. Kept apart from renderRoster so picking never reorders the list or drops keyboard focus. */
+  // ---- folded filters (phones): a bar names what is behind it and counts what is set; each set filter shows as a chip with ×
+  const filtersEl = document.querySelector<HTMLElement>('#wiz-dlg .filters')!;
+  const moreBtn = document.getElementById('more')!;
+  const FOLD_NAMES: Record<string, string> = { tier: 'Tier', target: 'Target', sort: 'Sort', rarity: 'Rarity', attr: 'Attribute', role: 'Role' };
+  function setFold(open: boolean) { filtersEl.classList.toggle('open', open); moreBtn.setAttribute('aria-expanded', String(open)); }
+  moreBtn.addEventListener('click', () => setFold(!filtersEl.classList.contains('open')));
+  function renderFolds() {
+    const rows = [...document.querySelectorAll<HTMLElement>('#more-box .row')].filter((r) => !r.hidden);
+    const names = rows.map((r) => r.getAttribute('aria-label')!);
+    document.getElementById('more-lbl')!.textContent = [names[0], ...names.slice(1).map((n) => n.toLowerCase())].join(', ');
+    const set = Object.keys(FOLD_NAMES).filter((k) => (k === 'sort' ? state.sort === 'fastest' : !!state[k]));
+    const n = document.getElementById('more-n')!; n.hidden = !set.length; n.textContent = String(set.length);
+    n.setAttribute('aria-label', `${set.length} set`);
+    const chips = document.getElementById('fchips')!;
+    chips.hidden = !set.length;
+    chips.replaceChildren(...set.map((k) => {
+      const value = k === 'sort' ? 'Fastest' : state[k]!;
+      const c = el('span', 'fchip');
+      c.append(el('b', undefined, FOLD_NAMES[k]), document.createTextNode(` ${value}`));
+      const x = el('button', undefined, '×'); x.type = 'button'; x.setAttribute('aria-label', `Clear ${FOLD_NAMES[k]}: ${value}`);
+      x.addEventListener('click', () => { state[k] = k === 'sort' ? 'tier' : null; update(); });
+      c.append(x); return c;
+    }));
+  }
+
+  // ---- wizard picker: opened to add wizards, or to replace one picked wizard (the newcomer takes over its lacrimas, tile and Leader tag)
+  /** The wizard being replaced, or null when adding. */
+  let replacing: string | null = null;
+  /** What a tap on a roster row does now, and how the row's button reads. */
+  function pickAction(code: string): { act: 'add' | 'remove' | 'swap' | 'replace' | null; label: string; aria: string; title?: string; with?: string } {
+    const name = byCode.get(code)!.dataset.name!;
+    const picked = team.includes(code);
+    const twin = picked ? undefined : sameIdent(code);
+    const twinName = twin ? byCode.get(twin)!.dataset.name! : '';
+    if (replacing) {
+      const old = byCode.get(replacing)!.dataset.name!;
+      if (code === replacing) return { act: null, label: 'Being replaced', aria: `${name} (being replaced)` };
+      if (picked) return { act: null, label: 'In team', aria: `${name} (already in the team)` };
+      if (twin && twin !== replacing) return { act: null, label: 'Same character', aria: `${name} (same character as ${twinName}, already in the team)`, title: `Same character as ${twinName}, already in the team` };
+      if (twin) return { act: 'swap', label: '⇄ Swap', aria: `Swap ${twinName} for ${name}`, with: twinName };
+      return { act: 'replace', label: 'Choose', aria: `Replace ${old} with ${name}` };
+    }
+    if (picked) return { act: 'remove', label: 'Picked ✓', aria: `Remove ${name}` };
+    // Another version of someone in the team swaps in for them, as in the game. The team size does not change.
+    if (twin) return { act: 'swap', label: '⇄ Swap', aria: `Swap ${twinName} for ${name}`, with: twinName };
+    if (team.length >= MAX) return { act: null, label: 'Full', aria: `Add ${name} (team is full)` };
+    return { act: 'add', label: 'Add', aria: `Add ${name}` };
+  }
+  /** Row buttons for the current team and mode. Kept apart from renderRoster so picking never reorders the list or drops keyboard focus. */
   function renderPickState() {
     for (const li of items) {
-      const picked = team.includes(li.dataset.code!);
+      const code = li.dataset.code!;
+      const a = pickAction(code);
       const btn = li.querySelector<HTMLButtonElement>('.pick')!;
-      const full = !picked && team.length >= MAX;
-      const twin = picked ? undefined : sameIdent(li.dataset.code!);
-      btn.setAttribute('aria-pressed', String(picked));
-      btn.disabled = full || !!twin;
-      const why = twin ? ` (same character as ${byCode.get(twin)!.dataset.name}, already picked)` : full ? ' (team is full)' : '';
-      btn.setAttribute('aria-label', `${picked ? 'Remove' : 'Add'} ${li.dataset.name}${why}`);
-      btn.querySelector('.act')!.textContent = picked ? 'Picked ✓' : twin ? 'Same character' : full ? 'Full' : 'Add';
-      btn.title = twin ? `Same character as ${byCode.get(twin)!.dataset.name}, already in the team` : '';
+      btn.setAttribute('aria-pressed', String(team.includes(code)));
+      btn.disabled = a.act === null;
+      btn.classList.toggle('swap', a.act === 'swap');
+      btn.setAttribute('aria-label', a.aria);
+      btn.querySelector('.act')!.textContent = a.label;
+      btn.title = a.title ?? '';
+      // who a swap sends back, under the name: the game allows one version of a character per team
+      const sw = btn.querySelector('.sw')!;
+      sw.textContent = a.with ? `Swaps with ${a.with}, already in the team` : '';
+      (sw as HTMLElement).hidden = !a.with;
     }
+    const sub = document.getElementById('wiz-sub')!;
+    sub.textContent = replacing
+      ? `The wizard you choose takes ${byCode.get(replacing)!.dataset.name}'s place, with their lacrimas, formation spot and Leader tag.`
+      : `${team.length} of ${MAX} picked. Tap a picked wizard again to take them off.`;
+  }
+  /** Put a new wizard in an old one's place: same place in the team, same lacrimas, tile and Leader tag. */
+  function swapIn(old: string, nu: string) {
+    const i = team.indexOf(old); if (i < 0) return;
+    team[i] = nu;
+    if (loadout[old]) { loadout[nu] = loadout[old]; delete loadout[old]; }
+    const s = slots.indexOf(old); if (s >= 0) slots[s] = nu;
+    if (leader === old) leader = nu;
+    if (held === old) held = null;
   }
 
   // ---- lacrima text popup on each pin chip: hover, keyboard focus or tap. One shared element, placed next to the chip.
@@ -661,7 +729,11 @@ const teamData = JSON.stringify({
       open.dataset.lac = code;
       open.setAttribute('aria-label', `Choose lacrimas for ${li.dataset.name} (${lacs.length} of ${MAXL})`);
       open.addEventListener('click', () => openLacrimas(code));
-      line.append(open);
+      const rep = el('button', 'lacbtn repbtn', '⇄ Replace'); rep.type = 'button';
+      rep.dataset.rep = code; rep.setAttribute('aria-haspopup', 'dialog');
+      rep.setAttribute('aria-label', `Replace ${li.dataset.name}`);
+      rep.addEventListener('click', () => openPicker(code, rep));
+      line.append(open, rep);
       lacs.forEach((lc) => {
         const chip = el('span', 'chip');
         const nm = el('button', 'lac-nm', data.lac[lc].n); nm.type = 'button';
@@ -955,8 +1027,41 @@ const teamData = JSON.stringify({
   lacQ.addEventListener('input', lacRefresh);
   lacFx.addEventListener('change', lacRefresh);
 
-  /** A filter changed: rebuild the roster. */
-  function update() { renderRoster(); renderPins(); renderSummary(); writeUrl(); }
+  /** A filter changed: rebuild the roster. Filters touch nothing else. */
+  function update() { renderRoster(); }
+
+  const wiz = document.getElementById('wiz-dlg') as HTMLDialogElement;
+  let wizOpener: HTMLElement | null = null;
+  /** Open the roster: to add (code null) or to replace a picked wizard. Always starts with no filters. */
+  function openPicker(code: string | null, opener: HTMLElement) {
+    replacing = code; wizOpener = opener;
+    document.getElementById('wiz-h')!.textContent = code ? `Replace ${byCode.get(code)!.dataset.name}` : 'Add wizards';
+    resetFilters(); setFold(false); renderRoster();
+    wiz.showModal();
+    wiz.scrollTop = 0;
+  }
+  /** A tap on a roster row, in the current mode. */
+  function choose(code: string) {
+    const a = pickAction(code);
+    if (a.act === 'add' || a.act === 'remove') { toggle(code); return; }
+    if (a.act === 'swap' || a.act === 'replace') {
+      const old = replacing ?? sameIdent(code)!;
+      swapIn(old, code); pickChanged();
+      if (replacing) { replacing = null; wizOpener = null; wiz.close(); document.querySelector<HTMLElement>(`#pins [data-rep="${code}"]`)?.focus(); }
+    }
+  }
+  wiz.addEventListener('close', () => {
+    replacing = null; renderPickState();
+    if (wizOpener?.isConnected) wizOpener.focus();
+    wizOpener = null;
+  });
+  wiz.addEventListener('click', (e) => {
+    if (e.target !== wiz) return;
+    const { left, right, top, bottom } = wiz.getBoundingClientRect();
+    if (e.clientX < left || e.clientX >= right || e.clientY < top || e.clientY >= bottom) wiz.close();
+  });
+  document.getElementById('wiz-close')!.addEventListener('click', () => wiz.close());
+  for (const id of ['add-wiz', 'dock-add']) { const b = document.getElementById(id)!; b.addEventListener('click', () => openPicker(null, b)); }
   /** The team changed: leave the roster order and provider rows alone, refresh button states, pins and summary. */
   function pickChanged() { document.getElementById('dupe-msg')!.hidden = true; renderPickState(); renderPins(); renderSummary(); writeUrl(); }
   function toggle(code: string) {
@@ -966,7 +1071,7 @@ const teamData = JSON.stringify({
     pickChanged();
   }
 
-  for (const li of items) li.querySelector('.pick')!.addEventListener('click', () => toggle(li.dataset.code!));
+  for (const li of items) li.querySelector('.pick')!.addEventListener('click', () => choose(li.dataset.code!));
   document.getElementById('clear-team')!.addEventListener('click', () => { team.length = 0; leader = null; slots.fill(null); held = null; note = ''; noteMode = 'none'; for (const k of Object.keys(loadout)) delete loadout[k]; pickChanged(); });
   // Clear filters resets everything except Sort, as on the Effect Finder
   document.querySelectorAll('.clear').forEach((b) => b.addEventListener('click', () => {
@@ -979,7 +1084,8 @@ const teamData = JSON.stringify({
   });
   q.addEventListener('input', update);
   fxSel.addEventListener('change', () => { state.tier = state.target = null; update(); });
-  update();
+  renderRoster(); renderPins(); renderSummary();
+  writeUrl(); // drops filter parameters from older links
   // a link made before the one-version rule may hold two versions of a character: say who was left out
   if (leftOut.length) {
     const m = document.getElementById('dupe-msg')!;
@@ -1003,8 +1109,25 @@ const teamData = JSON.stringify({
   .link { padding: 0; border: 0; background: none; color: var(--crimson); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
   .link:hover { color: var(--crimson-dark); }
 
-  .section-title { margin-top: 36px; }
-  .filters { padding: 18px; border-width: 2px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 3px 0 var(--brass-dark); }
+  .addbtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; margin: 12px 0 0; padding: 0 20px; border-radius: 999px; border: 2px solid #EBD9B4; background: var(--crimson); color: var(--cream); font: 600 14px var(--body); cursor: pointer; }
+  .addbtn:hover { background: var(--crimson-dark); }
+  .filters { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; }
+  .shown-line { margin: 0; }
+  .more-box { display: flex; flex-direction: column; gap: 12px; }
+  .more, .fchips { display: none; }
+  .more { align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; color: var(--ink); font: 600 13px var(--body); text-align: left; cursor: pointer; }
+  .more span:first-child { flex: 1; min-width: 0; }
+  .more-n { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--crimson); color: #fff; font-size: 11px; }
+  .more-n[hidden] { display: none; }
+  .more .car { color: var(--muted); transition: transform .15s; }
+  .filters.open .more .car { transform: rotate(180deg); }
+  .fchips { flex-wrap: wrap; gap: 6px; }
+  .fchips :global(.fchip) { display: inline-flex; align-items: center; gap: 4px; padding: 2px 2px 2px 10px; border-radius: 999px; background: #FFF6E0; border: 1px solid var(--brass); font-size: 12px; font-weight: 600; }
+  .fchips :global(.fchip b) { font-weight: 400; color: var(--muted); }
+  .fchips :global(.fchip button) { width: 26px; height: 26px; border: 0; border-radius: 50%; background: none; color: var(--muted); font: 600 15px/1 var(--body); cursor: pointer; }
+  .pick.swap .act { background: #FFF6E0; border-color: var(--brass-dark); color: var(--crimson-dark); }
+  .sw { font-size: 12px; font-weight: 600; color: var(--crimson-dark); }
+  .sw[hidden] { display: none; }
   .filters input[type='search'] { height: 46px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--line); background: #fff; }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .row[hidden], .pill[hidden] { display: none; }
@@ -1037,8 +1160,12 @@ const teamData = JSON.stringify({
   .open { flex: none; width: 40px; display: flex; align-items: center; justify-content: center; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--muted); font-size: 16px; text-decoration: none; }
   .open:hover { text-decoration: none; border-color: var(--brass); color: var(--crimson); }
 
-  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px; background: var(--timber); color: var(--cream); border-top: 3px solid var(--crimson); font: 600 14px var(--mono); }
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 18px; background: var(--timber); color: var(--cream); border-top: 3px solid var(--crimson); font: 600 14px var(--mono); }
+  .dock[hidden] { display: none; }
   .dock-link { color: #F3D27A; font: 600 14px var(--body); }
+  .dock-add { min-height: 34px; padding: 0 16px; border-radius: 999px; border: 2px solid #F3D27A; background: none; color: #F3D27A; font: 600 14px var(--body); cursor: pointer; }
+  .dock-add:hover { background: rgba(243, 210, 122, .15); }
+  #team { scroll-margin-top: 12px; }
 
   @media (max-width: 600px) {
     .head h1 { font-size: 34px; }
@@ -1050,7 +1177,13 @@ const teamData = JSON.stringify({
     .pill { flex: none; min-height: 34px; padding: 0 14px 0 8px; }
     .pill:not(:has(.kanji, .ric)) { padding-left: 14px; }
     .selrow label { width: 64px; }
-    .dock:not([hidden]) { display: flex; }
+    .dock { padding: 8px 12px; }
+    .filters { gap: 10px; }
+    .more { display: flex; }
+    .more-box { display: none; }
+    .filters.open .more-box { display: flex; }
+    .fchips:not([hidden]) { display: flex; }
+    .filters.open .fchips { display: none; }
   }
 </style>
 
@@ -1203,7 +1336,21 @@ const teamData = JSON.stringify({
   #lac-list .lr-act .lr-add[aria-pressed='true'] { background: var(--crimson); border-color: #EBD9B4; color: var(--cream); }
   #lac-list .lr-act button:disabled { opacity: .55; cursor: not-allowed; }
   #lac-list .lr-act button[hidden] { display: none; }
+  /* wizard picker dialog: the roster and its filters */
+  #wiz-dlg { width: min(1000px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0 18px 18px; border: 3px solid var(--brass-dark); border-radius: 16px; background: var(--panel); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+  #wiz-dlg::backdrop { background: rgba(40, 25, 15, .55); }
+  #wiz-dlg .wiz-top { position: sticky; top: 0; z-index: 3; margin: 0 -18px; padding: 12px 18px 10px; background: var(--panel); border-bottom: 2px solid var(--line); }
+  #wiz-dlg .lac-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  #wiz-dlg h2 { font-size: 22px; margin: 0; }
+  #wiz-dlg .lac-x { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); background: #fff; font: 600 22px/1 var(--body); cursor: pointer; }
+  #wiz-dlg .wiz-sub { margin: 10px 0 0; }
+  #wiz-dlg .roster, #wiz-dlg .roster.fx { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+  #pins .repbtn { border-color: var(--brass); }
+  .site-footer { padding-bottom: 60px; }
   @media (max-width: 600px) {
+    #wiz-dlg { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; border-width: 0; padding: 0 16px 24px; }
+    #wiz-dlg .wiz-top { margin: 0 -16px; padding: 10px 16px 8px; }
+    #wiz-dlg h2 { font-size: 19px; }
     #lac-dlg { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; border-width: 0; padding: 14px 14px 24px; }
   }
   /* how each wizard provides the chosen effect */
@@ -1216,6 +1363,5 @@ const teamData = JSON.stringify({
   #roster .pnote { margin-top: 4px; color: var(--crimson-dark); }
   @media (max-width: 600px) {
     #pins { grid-template-columns: minmax(0, 1fr); }
-    .site-footer { padding-bottom: 52px; }
   }
 </style>
