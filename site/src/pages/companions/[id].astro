@@ -59,8 +59,15 @@ const introduced = [c.introducedVia, c.introducedOn && `${dayText(c.introducedOn
             </span>
           ) : <span class="muted">Details pending.</span>}
         </p>
+        {c.card && <button type="button" class="card-open" data-card-open aria-haspopup="dialog">View release card</button>}
       </div>
     </header>
+    {c.card && (
+      <dialog class="card-dialog" data-card-dialog aria-label={`${c.name} release card`} data-pagefind-ignore>
+        <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+        <img src={url(`companion-cards/${c.card}`)} alt={`${c.name} release card`} width={c.cardWidth ?? 960} height={c.cardHeight ?? 960} loading="lazy" />
+      </dialog>
+    )}
 
     <div class="cols">
       <div class="main">
@@ -145,5 +152,24 @@ const introduced = [c.introducedVia, c.introducedOn && `${dayText(c.introducedOn
   .summary { margin: 0 0 10px; }
   .pinboard { padding: 22px; border-radius: 18px; background: var(--ember); border: 3px solid var(--brass); display: flex; flex-direction: column; gap: 10px; }
   .pinboard .heading { color: #FFF3E0; font-size: 18px; }
+  .card-open { margin-top: 12px; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--brass); background: rgba(43,29,18,.86); color: var(--cream); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: zoom-in; }
+  .card-open:hover, .card-open:focus-visible { background: var(--crimson); }
+  .card-open:focus-visible { outline: 3px solid var(--crimson); outline-offset: 2px; }
+  /* companion cards are mostly square (960x960); 3:4 cards fit the same box by height */
+  .card-dialog { padding: 0; border: 3px solid var(--brass); border-radius: 18px; background: var(--timber); max-width: min(92vw, 720px); max-height: 94vh; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .card-dialog::backdrop { background: rgba(20,12,6,.78); }
+  .card-dialog img { display: block; width: auto; height: auto; max-width: 100%; max-height: 94vh; margin: 0 auto; }
+  .card-dialog .close { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--brass); background: rgba(43,29,18,.85); color: var(--cream); font-size: 24px; line-height: 1; cursor: pointer; }
+  .card-dialog .close:hover { background: var(--crimson); }
   .pin { padding: 10px 12px; border-radius: 6px; background: #FFFBF2; color: var(--ink); font-size: 14px; box-shadow: 0 2px 0 rgba(40,10,6,.4); }
 </style>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-card-dialog]');
+  const opener = document.querySelector<HTMLElement>('[data-card-open]');
+  if (dlg && opener) {
+    opener.addEventListener('click', () => dlg.showModal());
+    // a click on the dark backdrop (the dialog element itself, outside the image) closes it
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+</script>

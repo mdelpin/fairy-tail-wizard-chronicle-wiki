@@ -59,6 +59,10 @@ The unfinished Banner named `Untitled` is ignored, including in validation.
   To redo a portrait from Capacities, delete its file and run the converter again.
 - Companion cover images go to `public/companions/<id>.webp` (up to 320px, with transparency).
   The converter removes stale companion WebPs.
+- Companion release cards (the image linked as **Debut Card**) go to `public/companion-cards/<id>.webp`
+  (up to 960px; companion cards are square, 3:4 is accepted too). `companions.json` records `card`,
+  `cardWidth` and `cardHeight`; the companion page shows the card in a lightbox. Other shapes, unreadable
+  files and companions with no Debut Card are listed in the report. Stale card WebPs are removed.
 - Enemy and Event cover images go to `public/enemies/<id>.webp` (up to 640px) and
   `public/events/<id>.webp` (up to 800px), preserving transparency.
 

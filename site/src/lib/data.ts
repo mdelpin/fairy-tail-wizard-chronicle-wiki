@@ -56,6 +56,10 @@ export interface Companion {
   gameText: Record<string, string>;
   issues: KnownIssue[];
   applications: string[];
+  /** File name in public/companion-cards/: the release card linked as Debut Card (usually square), if recorded. */
+  card?: string | null;
+  /** Saved size of the card in pixels; null when the converter ran without a public folder. */
+  cardWidth?: number | null; cardHeight?: number | null;
 }
 export const COMPANION_TYPES = ['Celestial Spirit', 'Exceed', 'Dragon'] as const;
 export const MAX_COMPANION_STARS = 11;
