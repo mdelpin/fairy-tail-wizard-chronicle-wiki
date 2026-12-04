@@ -25,6 +25,9 @@ def sample(root):
     ImageDraw.Draw(portrait).rounded_rectangle((60, 140, 420, 500), radius=80, fill="#d9b97b")
     portrait.save(media / "fixture-companion.png")
     Image.new("RGB", (800, 450), "#4a2f1e").save(media / "fixture-event.png")
+    # release cards: companions' are square; a 3:4 card is accepted too
+    Image.new("RGB", (960, 960), "#7a4b2a").save(media / "fixture-card-square.jpg")
+    Image.new("RGB", (900, 1200), "#7a4b2a").save(media / "fixture-card-portrait.jpg")
     record(root, "Parameters", "Attack", displayName="ATK")
     record(root, "Parameters", "HP", displayName="HP")
     record(root, "EffectFamilies", "ATK", mechanic="Stat Modifier", affectedStats=["[[Attack]]"])
@@ -46,7 +49,8 @@ def sample(root):
            bonusStat=["[[Attack]]"], ownedStart=50, ownedStep=50, companionSkill=["[[Block Happy — Skill]]"],
            owned=True, numberOfStars=11, stepConfirmed=True, introducedOn="2026-11-01T00:00:00.000Z",
            introducedVia="Event", introducedBanner=[f"[[{banner}]]"],
-           coverImage="[Fixture portrait](../Images/Media/fixture-companion.png)")
+           coverImage="[Fixture portrait](../Images/Media/fixture-companion.png)",
+           debutCard="[Block Happy - Release Card](../Images/Media/fixture-card-square.jpg)")
     record(root, "CompanionSkills", "Block Happy — Skill",
            body="**Lv.1** Every 6 sec, grants all allies [High] ATK Increase for 2 sec.\n\n"
                 "**Lv.2** Every 6 sec, grants all allies [High] ATK Increase for 3 sec.\n\n"
@@ -55,7 +59,8 @@ def sample(root):
            effectApplications=apps, notes="private editor note: the step is inferred")
     # an unowned card: Lv.1 only, step unknown
     record(root, "Companions", "Sample Spirit", identity="Sample", companionType="Celestial Spirit", rarity="SR",
-           bonusStat=["[[HP]]"], ownedStart=0, owned=False, companionSkill=["[[Sample Spirit — Skill]]"])
+           bonusStat=["[[HP]]"], ownedStart=0, owned=False, companionSkill=["[[Sample Spirit — Skill]]"],
+           debutCard="[Sample Spirit - Release Card](../Images/Media/fixture-card-portrait.jpg)")
     record(root, "CompanionSkills", "Sample Spirit — Skill", body="**Lv.1** Every 6 sec, grants a buff.\n",
            skillName="Sample skill", companion=["[[Sample Spirit]]"], levelTextSource="in-game",
            effectApplications=[apps[1]])
@@ -86,6 +91,11 @@ class CompanionConverterTest(unittest.TestCase):
             (public / "companions").mkdir(parents=True)
             stale = public / "companions" / "retired.webp"
             stale.touch()
+            (public / "companion-cards").mkdir(parents=True)
+            stale_card = public / "companion-cards" / "retired.webp"
+            stale_card.touch()
+            (public / "cards").mkdir(parents=True)
+            wizard_card = public / "cards" / "test-wizard.webp"  # the wizard card folder is cleaned by wizard rules only
             read = self.run_converter(root, output, public)
             happy, placeholder, spirit = sorted(read("companions"), key=lambda c: c["name"])
 
@@ -135,7 +145,18 @@ class CompanionConverterTest(unittest.TestCase):
             with Image.open(public / "companions" / happy["image"]) as image:
                 self.assertEqual(image.size, (240, 320))
                 self.assertEqual(image.mode, "RGBA")
+            # release cards: square kept square (960 cap), 3:4 kept 3:4, a companion with none gets none
+            self.assertEqual((happy["card"], happy["cardWidth"], happy["cardHeight"]), ("block-happy.webp", 960, 960))
+            self.assertEqual((spirit["card"], spirit["cardWidth"], spirit["cardHeight"]), ("sample-spirit.webp", 720, 960))
+            self.assertIsNone(placeholder["card"])
+            with Image.open(public / "companion-cards" / happy["card"]) as image:
+                self.assertEqual((image.format, image.size), ("WEBP", (960, 960)))
+            self.assertFalse(stale_card.exists())
+            self.assertFalse((public / "cards" / happy["card"]).exists())
+            self.assertNotIn("_cardSrc", (output / "companions.json").read_text())
             report = (output / "validation-report.md").read_text()
+            self.assertIn("Companion release cards missing (no Debut Card linked) (1)", report)  # Placeholder Spirit
+            self.assertNotIn("not square or 3:4", report)
             self.assertIn("Owned step unknown", report)  # Sample Spirit
             self.assertIn("placeholder skills are expected", report)  # Placeholder Spirit
             self.assertNotIn("Missing required values", report)

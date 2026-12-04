@@ -621,6 +621,9 @@ def main(root, out, slugs_path=None, public_dir=None):
         image = re.search(r"\]\(\.\./Images/Media/(.+?)\)(?=['\"\]]|\s*$)", str(f.get("coverImage") or ""))
         if image:
             companion_images[slug] = urllib.parse.unquote(image.group(1))
+        # the release card linked as Debut Card (companion cards are square, 960x960)
+        cm = re.search(r"\]\(\.\./Images/Media/(.+?)\)(?=['\"\]]|\s*$)", str(f.get("debutCard") or ""))
+        card_src = urllib.parse.unquote(cm.group(1)) if cm else None
         companions.append({
             "id": slug, "name": name, "type": kind, "rarity": rarity, "image": None, "identity": identity,
             "introducedOn": day, "introducedVia": via, "introducedBanner": ban_slug.get(banner),
@@ -629,6 +632,9 @@ def main(root, out, slugs_path=None, public_dir=None):
             "levelTextSource": source, "gameText": text,
             "issues": companion_skill_issues.get(skill_stem, []) if skill_stem else [],
             "applications": [a["id"] for a in apps],
+            # file in public/companion-cards/, with its saved size so the page can lay out square or 3:4 cards
+            "card": f"{slug}.webp" if card_src else None, "cardWidth": None, "cardHeight": None,
+            "_cardSrc": card_src,
         })
 
     # banner art: each BannerArt names one unit (bannerUnit) and one image
@@ -1029,6 +1035,38 @@ def main(root, out, slugs_path=None, public_dir=None):
             for m in missing:
                 issue("Release cards missing (no Debut Card linked)", m)
 
+        # companion release cards: square (most) or 3:4, shown in a lightbox on the companion page.
+        # Their own folder, so the wizard card clean-up above never touches them and slugs can't collide.
+        qdest = os.path.join(public_dir, "companion-cards")
+        os.makedirs(qdest, exist_ok=True)
+        for c in companions:
+            if not c["card"]:
+                continue
+            src = os.path.realpath(os.path.join(media, c["_cardSrc"]))
+            if os.path.dirname(src) != os.path.realpath(media) or not os.path.isfile(src):
+                issue("Companion release cards", f"'{c['id']}': card image '{c['_cardSrc']}' is not in the export")
+                c["card"] = None
+                continue
+            try:
+                with Image.open(src) as original:
+                    im = original.convert("RGB")
+            except OSError:
+                issue("Companion release cards", f"'{c['id']}': could not read card image '{c['_cardSrc']}'")
+                c["card"] = None
+                continue
+            ratio = im.width / im.height
+            if abs(ratio - 1) > 0.03 and abs(ratio - 0.75) > 0.03:
+                issue("Companion release cards", f"'{c['id']}': card is {im.width}x{im.height}, not square or 3:4")
+            im.thumbnail((960, 960), Image.LANCZOS)
+            im.save(os.path.join(qdest, c["card"]), "WEBP", quality=82, method=6)
+            c["cardWidth"], c["cardHeight"] = im.size
+        for old in os.scandir(qdest):
+            if old.is_file() and old.name not in {c["card"] for c in companions if c["card"]}:
+                os.remove(old.path)
+        for c in companions:
+            if not c["card"]:
+                issue("Companion release cards missing (no Debut Card linked)", c["id"])
+
         # portraits: only for wizards that don't have one yet; hand-made portraits are never replaced
         pdest = os.path.join(public_dir, "portraits")
         os.makedirs(pdest, exist_ok=True)
@@ -1116,6 +1154,8 @@ def main(root, out, slugs_path=None, public_dir=None):
         b.pop("_coverSrc", None)
     for u in units:
         u.pop("_cardSrc", None)
+    for c in companions:
+        c.pop("_cardSrc", None)
     payload = {"effects": effects, "families": families_out, "applications": applications + list(companion_apps.values()),
                "units": units, "lacrimas": lacrimas, "banners": banners, "companions": companions,
                "enemies": enemies, "events": events}
