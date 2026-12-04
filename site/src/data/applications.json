@@ -21781,12 +21781,16 @@
   "gameText": null
  },
  {
-  "id": "silence-brave-allies-3-sec",
+  "id": "silence-brave-allies-every-8-sec-3-sec",
   "source": "enemy",
   "effect": "silence",
   "type": "Inflicts",
   "target": "Brave Allies",
-  "trigger": null,
+  "trigger": {
+   "events": [],
+   "everySeconds": 8,
+   "raw": "Every 8 sec"
+  },
   "chance": null,
   "durationSeconds": 3,
   "valueOverride": null,
@@ -21796,12 +21800,16 @@
   "gameText": null
  },
  {
-  "id": "silence-heart-allies-3-sec",
+  "id": "silence-heart-allies-every-8-sec-3-sec",
   "source": "enemy",
   "effect": "silence",
   "type": "Inflicts",
   "target": "Heart Allies",
-  "trigger": null,
+  "trigger": {
+   "events": [],
+   "everySeconds": 8,
+   "raw": "Every 8 sec"
+  },
   "chance": null,
   "durationSeconds": 3,
   "valueOverride": null,
@@ -21811,12 +21819,16 @@
   "gameText": null
  },
  {
-  "id": "silence-mind-allies-3-sec",
+  "id": "silence-mind-allies-every-8-sec-3-sec",
   "source": "enemy",
   "effect": "silence",
   "type": "Inflicts",
   "target": "Mind Allies",
-  "trigger": null,
+  "trigger": {
+   "events": [],
+   "everySeconds": 8,
+   "raw": "Every 8 sec"
+  },
   "chance": null,
   "durationSeconds": 3,
   "valueOverride": null,
@@ -21826,12 +21838,16 @@
   "gameText": null
  },
  {
-  "id": "silence-technique-allies-15-3-sec",
+  "id": "silence-technique-allies-every-8-sec-15-3-sec",
   "source": "enemy",
   "effect": "silence",
   "type": "Inflicts",
   "target": "Technique Allies",
-  "trigger": null,
+  "trigger": {
+   "events": [],
+   "everySeconds": 8,
+   "raw": "Every 8 sec"
+  },
   "chance": 0.15,
   "durationSeconds": 3,
   "valueOverride": null,

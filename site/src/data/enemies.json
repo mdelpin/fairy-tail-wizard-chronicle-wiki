@@ -731,14 +731,20 @@
     "kind": "Ultimate",
     "name": "The Roar of the Adamantite Dragon",
     "icon": 36,
-    "gameText": "Deals 400% ATK damage to all enemies. Additionally inflicts Silence for 3s on non-Skill characters, and has a 15% chance to inflict it for 3 s on Skill Characters.",
-    "levelTextSource": "In game",
+    "gameText": "Every 8s, deals 400% ATK damage to all enemies. Additionally inflicts Silence for 3s on non-Skill characters, and has a 15% chance to inflict it for 3s on Skill characters.",
+    "levelTextSource": "Corrected from Japanese text",
     "applications": [
      "damage-all-enemies-every-8-sec-400-of-own-atk",
-     "silence-mind-allies-3-sec",
-     "silence-heart-allies-3-sec",
-     "silence-technique-allies-15-3-sec",
-     "silence-brave-allies-3-sec"
+     "silence-mind-allies-every-8-sec-3-sec",
+     "silence-heart-allies-every-8-sec-3-sec",
+     "silence-technique-allies-every-8-sec-15-3-sec",
+     "silence-brave-allies-every-8-sec-3-sec"
+    ],
+    "issues": [
+     {
+      "problemType": "Missing Data",
+      "note": "The English description says the skill deals 400% ATK damage to all enemies and inflicts Silence for 3 seconds on non-Skill characters, with a 15% chance on Skill characters. It gives no interval. The Japanese description says the damage is dealt every 8 seconds (8秒ごとに) and adds the Silence to the same attack. The wiki records the 8-second interval."
+     }
     ]
    },
    {
