@@ -800,7 +800,9 @@
    "erza-red-black-twin-blades",
    "lucy-aquarius-form"
   ],
-  "companions": [],
+  "companions": [
+   "what-friends-are-for-happy"
+  ],
   "cover": "what-friends-are-for-i-banner.webp"
  },
  {

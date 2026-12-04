@@ -1,8 +1,8 @@
 # Validation report
 
-162 units, 121 lacrimas, 121 effects in 29 families, 888 effect applications, 58 banners, 63 banner arts, 50 companions, 67 companion effect applications, 16 enemies, 61 enemy skills, 82 enemy effect applications, 1 events, 49 live game issues. 131 issues in 12 categories.
+162 units, 121 lacrimas, 121 effects in 29 families, 888 effect applications, 58 banners, 63 banner arts, 51 companions, 67 companion effect applications, 16 enemies, 61 enemy skills, 82 enemy effect applications, 1 events, 50 live game issues. 135 issues in 10 categories.
 
-## Release cards missing (no Debut Card linked) (60)
+## Release cards missing (no Debut Card linked) (59)
 
 - academy-lisanna
 - ajeel
@@ -17,7 +17,6 @@
 - cobra
 - dark-guild-underling
 - dimaria-yesta
-- dragon-king-acnologia
 - elite-mage
 - erigor
 - erza-scarlet-sr
@@ -65,7 +64,7 @@
 - yukino-agria
 - zancrow
 
-## Live game issues (49)
+## Live game issues (50)
 
 - Issue 'Academy Capricorn Skill: English description is cut off before the second effect and the duration' → Academy Capricorn — Skill
 - Issue 'Aera Frosch Skill: Critical Damage Decrease mistranslation' → Aera Frosch — Skill
@@ -96,6 +95,7 @@
 - Issue 'Mercphobia Skill: English description is cut off before the last effect and the duration' → Mercphobia — Skill
 - Issue 'Minerva Lacrima: English says it triggers on a critical hit, Japanese says a normal skill hit (20%)' → ✨ Minerva Lacrima
 - Issue 'Mirajane -Satan Soul- Normal: English says Evasion Increase, Japanese says Accuracy Increase' → Mirajane -Satan Soul- — Normal
+- Issue 'Motherglare Ultimate: English omits the 8-second interval' → Motherglare — Ultimate Skill
 - Issue 'Natsu Dragion Ultimate: damage drops at Lv.3 (600% / 700% / 600%)' → Natsu Dragion — Ultimate
 - Issue 'Otherworld Adventure Gemini Skill: English description is cut off before the third effect and the duration' → Otherworld Adventure Gemini — Skill
 - Issue 'Pure White Oath Lyra Skill: English description is cut off before the second effect' → Pure White Oath Lyra — Skill
@@ -117,6 +117,22 @@
 - Issue 'White Gift Leo Skill: English description is cut off before the second effect and the duration' → White Gift Leo — Skill
 - Issue 'Zirconis Ultimate: English omits the 8-second interval' → Zirconis — Ultimate Skill
 
+## Companion release cards missing (no Debut Card linked) (13)
+
+- acnologia
+- aera-lector
+- aquarius
+- carla
+- fishing-happy
+- frosch
+- happy
+- igneel-sr
+- lector
+- panther-lily
+- swordsman-panther-lily
+- taurus
+- virgo
+
 ## Owned step unknown (the page shows the start value only) (5)
 
 - Companion 'Aries'
@@ -124,20 +140,6 @@
 - Companion 'Dorma Anim Black Sky'
 - Companion 'Pajama Party! Aries'
 - Companion 'Skiadrum'
-
-## Companion applications and skills disagree (4)
-
-- 'Damage → All Enemies – Every 15 sec / 450% of Party's Average ATK': What Friends Are For Happy is listed on the application only
-- 'Top Bleed → All Enemies – Every 15 sec / 5 sec': What Friends Are For Happy is listed on the application only
-- 'Top DEF Decrease → All Enemies – Every 15 sec / 5 sec': What Friends Are For Happy is listed on the application only
-- 'Top Paralysis → All Enemies – Every 15 sec / 5 sec': What Friends Are For Happy is listed on the application only
-
-## Missing required values (4)
-
-- EnemyEffectApplication 'Silence → Brave Allies – 3 sec': activationInterval is empty
-- EnemyEffectApplication 'Silence → Heart Allies – 3 sec': activationInterval is empty
-- EnemyEffectApplication 'Silence → Mind Allies – 3 sec': activationInterval is empty
-- EnemyEffectApplication 'Silence → Technique Allies – 15% / 3 sec': activationInterval is empty
 
 ## Banner covers (2)
 
@@ -156,10 +158,6 @@
 ## Companion skills without effects (placeholder skills are expected here) (1)
 
 - Companion 'Twin Moon Halloween Aquarius'
-
-## Not published yet (entry incomplete; published once filled in) (1)
-
-- Companion 'What Friends Are For Happy': no companionType yet
 
 ## Skipped records (1)
 

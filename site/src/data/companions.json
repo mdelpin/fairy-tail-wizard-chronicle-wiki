@@ -35,7 +35,10 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-burn-all-enemies-every-12-sec-3-sec",
    "top-critical-resistance-decrease-all-enemies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "academy-capricorn.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "acnologia",
@@ -69,7 +72,10 @@
    "blind-all-enemies-every-15-sec-5-sec",
    "top-burn-all-enemies-every-15-sec-5-sec",
    "heal-block-all-enemies-every-15-sec-5-sec"
-  ]
+  ],
+  "card": null,
+  "cardWidth": null,
+  "cardHeight": null
  },
  {
   "id": "aera-carla",
@@ -101,7 +107,10 @@
   "applications": [
    "heal-lowest-hp-ally-every-6-sec-500-of-party-s-average-atk",
    "high-continuous-heal-all-allies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": "aera-carla.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "aera-frosch",
@@ -138,7 +147,10 @@
   "applications": [
    "top-atk-decrease-all-enemies-every-6-sec-2-sec",
    "top-critical-rate-decrease-all-enemies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": "aera-frosch.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "aera-happy",
@@ -170,7 +182,10 @@
   "applications": [
    "top-atk-increase-all-allies-every-6-sec-2-sec",
    "top-critical-damage-increase-all-allies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": "aera-happy.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "aera-lector",
@@ -202,7 +217,10 @@
   "applications": [
    "top-evasion-decrease-all-enemies-every-6-sec-2-sec",
    "top-critical-rate-decrease-all-enemies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": null,
+  "cardWidth": null,
+  "cardHeight": null
  },
  {
   "id": "aera-panther-lily",
@@ -234,7 +252,10 @@
   "applications": [
    "top-def-increase-all-allies-every-6-sec-2-sec",
    "top-critical-defense-increase-all-allies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": "aera-panther-lily.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "aquarius",
@@ -272,7 +293,10 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-atk-increase-all-allies-every-12-sec-3-sec",
    "top-critical-rate-increase-all-allies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": null,
+  "cardWidth": null,
+  "cardHeight": null
  },
  {
   "id": "aries",
@@ -312,7 +336,10 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-atk-decrease-all-enemies-every-12-sec-3-sec",
    "top-critical-rate-decrease-all-enemies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "aries.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "blazing-beach-vacation-happy",
@@ -345,7 +372,10 @@
    "top-atk-increase-all-allies-every-6-sec-2-sec",
    "top-def-increase-all-allies-every-6-sec-2-sec",
    "top-accuracy-increase-all-allies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": "blazing-beach-vacation-happy.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "block-happy",
@@ -377,7 +407,10 @@
   "applications": [
    "high-atk-increase-all-allies-every-6-sec-2-sec",
    "high-def-increase-all-allies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": "block-happy.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "bunny-virgo",
@@ -408,7 +441,10 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-paralysis-all-enemies-every-12-sec-3-sec",
    "top-evasion-decrease-all-enemies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "bunny-virgo.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "capricorn",
@@ -439,7 +475,10 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-critical-damage-increase-all-allies-every-12-sec-3-sec",
    "top-continuous-heal-all-allies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "capricorn.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "carla",
@@ -470,7 +509,10 @@
   "issues": [],
   "applications": [
    "heal-lowest-hp-ally-every-6-sec-200-of-target-s-atk"
-  ]
+  ],
+  "card": null,
+  "cardWidth": null,
+  "cardHeight": null
  },
  {
   "id": "cyberpunk-frosch",
@@ -500,7 +542,10 @@
   "applications": [
    "silence-all-enemies-every-6-sec-2-sec",
    "top-def-decrease-all-enemies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": "cyberpunk-frosch.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "dorma-anim-black-sky",
@@ -532,7 +577,10 @@
    "top-burn-all-enemies-every-15-sec-5-sec",
    "top-atk-decrease-all-enemies-every-15-sec-5-sec",
    "top-critical-damage-decrease-all-enemies-every-15-sec-5-sec"
-  ]
+  ],
+  "card": "dorma-anim-black-sky.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "fire-dragon-king-igneel",
@@ -565,7 +613,10 @@
    "damage-all-enemies-every-15-sec-450-of-party-s-average-atk",
    "top-burn-all-enemies-every-15-sec-5-sec",
    "silence-all-enemies-every-15-sec-5-sec"
-  ]
+  ],
+  "card": "fire-dragon-king-igneel.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "first-dream-aquarius",
@@ -605,7 +656,10 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-accuracy-increase-all-allies-every-12-sec-3-sec",
    "top-shield-all-allies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "first-dream-aquarius.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "fishing-happy",
@@ -635,7 +689,10 @@
   "applications": [
    "top-critical-resistance-decrease-all-enemies-every-6-sec-2-sec",
    "top-critical-damage-decrease-all-enemies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": null,
+  "cardWidth": null,
+  "cardHeight": null
  },
  {
   "id": "frosch",
@@ -666,7 +723,10 @@
   "issues": [],
   "applications": [
    "silence-all-enemies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": null,
+  "cardWidth": null,
+  "cardHeight": null
  },
  {
   "id": "gemini",
@@ -699,7 +759,10 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-def-decrease-all-enemies-every-12-sec-3-sec",
    "heal-block-all-enemies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "gemini.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "grandeeney",
@@ -738,7 +801,10 @@
    "top-bleed-all-enemies-every-15-sec-5-sec",
    "top-critical-rate-decrease-all-enemies-every-15-sec-5-sec",
    "top-def-decrease-all-enemies-every-15-sec-5-sec"
-  ]
+  ],
+  "card": "grandeeney.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "happy",
@@ -769,7 +835,10 @@
   "issues": [],
   "applications": [
    "high-def-increase-all-allies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": null,
+  "cardWidth": null,
+  "cardHeight": null
  },
  {
   "id": "igneel-sr",
@@ -801,7 +870,10 @@
   "applications": [
    "damage-all-enemies-every-15-sec-300-of-party-s-average-atk",
    "high-bleed-all-enemies-every-15-sec-3-sec"
-  ]
+  ],
+  "card": null,
+  "cardWidth": null,
+  "cardHeight": null
  },
  {
   "id": "irene-dragon-form",
@@ -834,7 +906,10 @@
    "damage-all-enemies-every-15-sec-450-of-party-s-average-atk",
    "silence-all-enemies-every-15-sec-5-sec",
    "heal-block-all-enemies-every-15-sec-5-sec"
-  ]
+  ],
+  "card": "irene-dragon-form.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "lector",
@@ -865,7 +940,10 @@
   "issues": [],
   "applications": [
    "high-accuracy-decrease-all-enemies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": null,
+  "cardWidth": null,
+  "cardHeight": null
  },
  {
   "id": "leo",
@@ -898,7 +976,10 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-bleed-all-enemies-every-12-sec-3-sec",
    "top-def-decrease-all-enemies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "leo.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "mercphobia-the-water-dragon-god",
@@ -937,7 +1018,10 @@
    "top-critical-defense-decrease-all-enemies-every-15-sec-5-sec",
    "top-def-decrease-all-enemies-every-15-sec-5-sec",
    "silence-all-enemies-every-15-sec-5-sec"
-  ]
+  ],
+  "card": "mercphobia-the-water-dragon-god.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "midsummer-sorcerer-virgo",
@@ -968,7 +1052,10 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "heal-block-all-enemies-every-12-sec-3-sec",
    "top-def-decrease-all-enemies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "midsummer-sorcerer-virgo.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "moonlit-reverie-aries",
@@ -999,7 +1086,10 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-paralysis-all-enemies-every-12-sec-3-sec",
    "top-def-decrease-all-enemies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "moonlit-reverie-aries.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "nikora",
@@ -1032,7 +1122,10 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-bleed-all-enemies-every-12-sec-3-sec",
    "top-atk-decrease-all-enemies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "nikora.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "otherworld-adventure-gemini",
@@ -1071,7 +1164,10 @@
    "top-continuous-heal-all-allies-every-12-sec-3-sec",
    "top-critical-rate-increase-all-allies-every-12-sec-3-sec",
    "top-atk-increase-all-allies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "otherworld-adventure-gemini.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "pajama-party-aries",
@@ -1103,7 +1199,10 @@
    "top-atk-increase-all-allies-every-12-sec-3-sec",
    "top-accuracy-increase-all-allies-every-12-sec-3-sec",
    "top-shield-all-allies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "pajama-party-aries.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "panther-lily",
@@ -1134,7 +1233,10 @@
   "issues": [],
   "applications": [
    "high-atk-increase-all-allies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": null,
+  "cardWidth": null,
+  "cardHeight": null
  },
  {
   "id": "pisces",
@@ -1167,7 +1269,10 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-def-increase-all-allies-every-12-sec-3-sec",
    "action-block-barrier-all-allies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "pisces.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "pure-white-oath-lyra",
@@ -1205,7 +1310,10 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-continuous-heal-all-allies-every-12-sec-3-sec",
    "top-def-increase-all-allies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "pure-white-oath-lyra.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "rock-n-magic-virgo",
@@ -1242,7 +1350,10 @@
    "top-paralysis-all-enemies-every-12-sec-3-sec",
    "top-critical-rate-decrease-all-enemies-every-12-sec-3-sec",
    "top-atk-decrease-all-enemies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "rock-n-magic-virgo.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "scorpio",
@@ -1275,7 +1386,10 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-critical-defense-decrease-all-enemies-every-12-sec-3-sec",
    "top-bleed-all-enemies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "scorpio.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "selene-the-moon-dragon-god",
@@ -1312,7 +1426,10 @@
    "top-paralysis-all-enemies-every-15-sec-5-sec",
    "top-critical-resistance-decrease-all-enemies-every-15-sec-5-sec",
    "top-evasion-decrease-all-enemies-every-15-sec-5-sec"
-  ]
+  ],
+  "card": "selene-the-moon-dragon-god.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "shagotte",
@@ -1350,7 +1467,10 @@
    "heal-lowest-hp-ally-every-6-sec-650-of-party-s-average-atk",
    "top-atk-increase-all-allies-every-6-sec-2-sec",
    "top-critical-rate-increase-all-allies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": "shagotte.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "skiadrum",
@@ -1386,7 +1506,10 @@
    "damage-all-enemies-every-15-sec-450-of-party-s-average-atk",
    "top-bleed-all-enemies-every-15-sec-5-sec",
    "top-def-decrease-all-enemies-every-15-sec-5-sec"
-  ]
+  ],
+  "card": "skiadrum.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "swayed-by-the-evening-breeze-panther-lily",
@@ -1417,7 +1540,10 @@
    "top-atk-decrease-all-enemies-every-6-sec-3-sec",
    "top-critical-rate-decrease-all-enemies-every-6-sec-3-sec",
    "top-def-decrease-all-enemies-every-6-sec-3-sec"
-  ]
+  ],
+  "card": "swayed-by-the-evening-breeze-panther-lily.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "swaying-in-the-summer-night-carla",
@@ -1448,7 +1574,10 @@
    "high-paralysis-all-enemies-every-6-sec-3-sec",
    "top-critical-resistance-decrease-all-enemies-every-6-sec-3-sec",
    "top-evasion-decrease-all-enemies-every-6-sec-3-sec"
-  ]
+  ],
+  "card": "swaying-in-the-summer-night-carla.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "sweet-gift-carla",
@@ -1486,7 +1615,10 @@
    "heal-lowest-hp-ally-every-6-sec-550-of-party-s-average-atk",
    "top-atk-increase-all-allies-every-6-sec-2-sec",
    "top-critical-rate-increase-all-allies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": "sweet-gift-carla.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "swordsman-panther-lily",
@@ -1516,7 +1648,10 @@
   "applications": [
    "top-evasion-decrease-all-enemies-every-6-sec-2-sec",
    "top-critical-rate-decrease-all-enemies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": null,
+  "cardWidth": null,
+  "cardHeight": null
  },
  {
   "id": "taurus",
@@ -1548,7 +1683,10 @@
   "applications": [
    "damage-all-enemies-every-12-sec-200-of-party-s-average-atk",
    "high-atk-increase-all-allies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": null,
+  "cardWidth": null,
+  "cardHeight": null
  },
  {
   "id": "tea-time-carla",
@@ -1580,7 +1718,10 @@
   "applications": [
    "top-critical-resistance-increase-all-allies-every-6-sec-2-sec",
    "high-continuous-heal-all-allies-every-6-sec-2-sec"
-  ]
+  ],
+  "card": "tea-time-carla.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "twin-moon-halloween-aquarius",
@@ -1612,7 +1753,10 @@
     "note": "The card shows the skill name \"Punk the Rock\" and a description (300% damage every 12 sec, then [Top] Paralysis, [Top] Critical Rate Decrease and [Top] ATK Decrease for 3 sec) that belong to Rock'n Magic Virgo. The English and the Japanese client show the same thing, so this is not a translation problem. The card's owned bonus (+100% Attack) is its own. Because the card's real skill is unknown, the wiki shows no skill for it until the game shows the card's own."
    }
   ],
-  "applications": []
+  "applications": [],
+  "card": "twin-moon-halloween-aquarius.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "virgo",
@@ -1650,7 +1794,45 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-critical-resistance-increase-all-allies-every-12-sec-3-sec",
    "top-continuous-heal-all-allies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": null,
+  "cardWidth": null,
+  "cardHeight": null
+ },
+ {
+  "id": "what-friends-are-for-happy",
+  "name": "What Friends Are For Happy",
+  "type": "Dragon",
+  "rarity": "UR",
+  "image": "what-friends-are-for-happy.webp",
+  "identity": "Happy",
+  "introducedOn": "2026-12-04",
+  "introducedVia": "Event",
+  "introducedBanner": "what-friends-are-for-i",
+  "skillName": "Cat Fire Dragon's Roar",
+  "skillLevelFromStars": [
+   0,
+   1,
+   7
+  ],
+  "ownedStat": "HP",
+  "ownedStart": 100,
+  "ownedStep": 100,
+  "stepConfirmed": null,
+  "levelTextSource": "In game",
+  "gameText": {
+   "Lv1": "Every 15 sec, deals damage equal to 450% of all allies' average ATK to all enemies.\nAlso inflicts [Top] Bleed and[Top] Paralysis,[Top] DEF Decrease on targets for 5 sec."
+  },
+  "issues": [],
+  "applications": [
+   "damage-all-enemies-every-15-sec-450-of-party-s-average-atk",
+   "top-bleed-all-enemies-every-15-sec-5-sec",
+   "top-paralysis-all-enemies-every-15-sec-5-sec",
+   "top-def-decrease-all-enemies-every-15-sec-5-sec"
+  ],
+  "card": "what-friends-are-for-happy.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "white-gift-leo",
@@ -1688,6 +1870,9 @@
    "damage-all-enemies-every-12-sec-300-of-party-s-average-atk",
    "top-atk-increase-all-allies-every-12-sec-3-sec",
    "top-shield-all-allies-every-12-sec-3-sec"
-  ]
+  ],
+  "card": "white-gift-leo.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  }
 ]
