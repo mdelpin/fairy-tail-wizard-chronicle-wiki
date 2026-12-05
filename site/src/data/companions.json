@@ -1821,7 +1821,9 @@
   "stepConfirmed": null,
   "levelTextSource": "In game",
   "gameText": {
-   "Lv1": "Every 15 sec, deals damage equal to 450% of all allies' average ATK to all enemies.\nAlso inflicts [Top] Bleed and[Top] Paralysis,[Top] DEF Decrease on targets for 5 sec."
+   "Lv1": "Every 15 sec, deals damage equal to 450% of all allies' average ATK to all enemies.\nAlso inflicts [Top] Bleed and[Top] Paralysis,[Top] DEF Decrease on targets for 5 sec.",
+   "Lv2": "Every 15 sec, deals damage equal to 550% of all allies' average ATK to all enemies.\nAlso inflicts [Top] Bleed and[Top] Paralysis,[Top] DEF Decrease on targets for 6 sec.",
+   "Lv3": "Every 15 sec, deals damage equal to 650% of all allies' average ATK to all enemies.\nAlso inflicts [Top] Bleed and[Top] Paralysis,[Top] DEF Decrease on targets for 7 sec."
   },
   "issues": [],
   "applications": [
