@@ -216,6 +216,7 @@ const segs = (t: string) => t.split(rx).map((s, i) => ({ s, hit: i % 2 === 1 }))
     {byCompanion.size > 0 && (
       <section id="companions">
         <div class="section-title"><h2>Companions</h2></div>
+        <p class="lac-more"><a href={url(`companions/?effect=${encodeURIComponent(m.label)}`)}>Filter these by type and rarity →</a></p>
         <div class="lac-list">
           {[...byCompanion.values()].map((rows) => (
             <div class="companion-match">

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Pennant from '../../components/Pennant.astro';
-import { companions, COMPANION_TYPES, raritiesIn, url, initials } from '../../lib/data';
+import { companions, companionApplications, effects, familyKey, COMPANION_TYPES, raritiesIn, url, initials } from '../../lib/data';
 
 // Newest first (Introduced On), then by name.
 const list = companions.slice().sort((a, b) => (b.introducedOn ?? '').localeCompare(a.introducedOn ?? '') || a.name.localeCompare(b.name));
@@ -16,6 +16,14 @@ const filters = [
   { key: 'stat', label: 'Bonus', values: stats },
   { key: 'via', label: 'Introduced via', values: vias },
 ].filter((f) => f.values.length > 1);
+// Effect Finder families (tiers merged, Damage left out), so the menu matches the Effect pages.
+const effectsOf = new Map(list.map((c) => [c.id, [...new Set(c.applications.flatMap((id) => {
+  const app = companionApplications.get(id);
+  const e = app?.effect ? effects.get(app.effect) : undefined;
+  const fm = e ? familyKey(e) : null;
+  return fm ? [fm.label] : [];
+}))]]));
+const effectLabels = [...new Set([...effectsOf.values()].flat())].sort((a, b) => a.localeCompare(b));
 ---
 <Base title="Companions" section="companions" description="Every Celestial Spirit, Exceed and Dragon in FAIRY TAIL Wizard Chronicle, filterable by type, rarity, bonus stat and how it was introduced.">
   <div class="wrap">
@@ -38,11 +46,17 @@ const filters = [
           {f.values.map((v) => <button type="button" class="pill" data-filter={f.key} data-value={v} aria-pressed="false">{v}</button>)}
         </div>
       ))}
+      {effectLabels.length > 0 && (
+        <div class="row">
+          <label class="lbl" for="f-effect">Effect</label>
+          <select id="f-effect"><option value="">Any effect</option>{effectLabels.map((e) => <option value={e}>{e}</option>)}</select>
+        </div>
+      )}
     </div>
 
     <ul class="cards" id="cards">
       {list.map((c) => (
-        <li data-name={`${c.name} ${c.identity ?? ''}`.toLowerCase()} data-type={c.type ?? ''} data-rarity={c.rarity ?? ''} data-stat={c.ownedStat ?? ''} data-via={c.introducedVia ?? ''}>
+        <li data-name={`${c.name} ${c.identity ?? ''}`.toLowerCase()} data-type={c.type ?? ''} data-rarity={c.rarity ?? ''} data-stat={c.ownedStat ?? ''} data-via={c.introducedVia ?? ''} data-effect={effectsOf.get(c.id)!.join('|')}>
           <a class="card" href={url(`companions/${c.id}/`)}>
             <span class="art">
               {c.image ? <img src={url(`companions/${c.image}`)} alt="" width="320" height="320" loading="lazy" /> : <span aria-hidden="true" class="heading placeholder">{initials(c.name)}</span>}
@@ -69,28 +83,35 @@ const filters = [
   const params = new URLSearchParams(location.search);
   const state: Record<string, string | null> = Object.fromEntries(keys.map((k) => [k, params.get(k)]));
   q.value = params.get('q') ?? '';
+  // Effect is a menu, not pills; a companion can apply several, so match against its list.
+  const effect = document.getElementById('f-effect') as HTMLSelectElement | null;
+  state.effect = params.get('effect');
   function apply() {
     const text = q.value.trim().toLowerCase();
     let n = 0;
     for (const li of items) {
-      const ok = (!text || li.dataset.name!.includes(text)) && keys.every((k) => !state[k] || li.dataset[k] === state[k]);
+      const ok = (!text || li.dataset.name!.includes(text)) && keys.every((k) => !state[k] || li.dataset[k] === state[k])
+        && (!state.effect || li.dataset.effect!.split('|').includes(state.effect));
       li.hidden = !ok;
       if (ok) n++;
     }
     for (const p of pills) p.setAttribute('aria-pressed', String((state[p.dataset.filter!] ?? '') === p.dataset.value));
+    if (effect) effect.value = state.effect ?? '';
     document.getElementById('shown')!.textContent = String(n);
     document.getElementById('none')!.hidden = n > 0;
     // Offer Clear only while something narrows the list; keep the address bar in step with the page.
-    document.getElementById('active')!.hidden = !(text || keys.some((k) => state[k])) || n === 0;
+    document.getElementById('active')!.hidden = !(text || state.effect || keys.some((k) => state[k])) || n === 0;
     const next = new URLSearchParams();
     if (q.value.trim()) next.set('q', q.value.trim());
     for (const k of keys) if (state[k]) next.set(k, state[k]!);
+    if (state.effect) next.set('effect', state.effect);
     const s = next.toString();
     history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
   }
   document.querySelectorAll('.clear').forEach((b) => b.addEventListener('click', () => {
     q.value = '';
     for (const k of keys) state[k] = null;
+    state.effect = null;
     apply();
     q.focus();
   }));
@@ -99,6 +120,7 @@ const filters = [
     apply();
   });
   q.addEventListener('input', apply);
+  effect?.addEventListener('change', () => { state.effect = effect.value || null; apply(); });
   apply();
 </script>
 
@@ -115,6 +137,7 @@ const filters = [
   .lbl { width: 110px; font-size: 13px; font-weight: 700; color: var(--timber); }
   .pill { min-height: 38px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--ink); font: 600 13px var(--body); cursor: pointer; }
   .pill[aria-pressed='true'] { background: var(--crimson); border-color: #EBD9B4; color: var(--cream); }
+  #f-effect { min-height: 38px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font: 600 13px var(--body); color: var(--ink); }
   .cards { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
   .card { display: flex; flex-direction: column; height: 100%; border: 2px solid var(--line); border-top: 5px solid var(--brass); border-radius: 16px; overflow: hidden; background: #fff; color: var(--ink); box-shadow: 0 3px 0 var(--brass); }
   .card:hover { text-decoration: none; transform: translateY(-2px); }
