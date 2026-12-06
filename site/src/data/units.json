@@ -23291,12 +23291,12 @@
     ],
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": "The Japanese tooltip puts buff removal in the same sentence as the 50% per-target chance for Bind and Top DEF Decrease. Whether buff removal shares that roll remains unverified in combat.",
+    "notes": "Combat testing shows Bind, DEF Decrease and buff removal landing together or not at all: one shared 50% chance per target.",
     "applications": [
      "damage-all-enemies-every-8-sec-1050-of-own-atk",
      "bind-each-target-hit-every-8-sec-50-5-sec",
      "top-def-decrease-each-target-hit-every-8-sec-50-5-sec",
-     "remove-all-buffs-each-target-hit-every-8-sec"
+     "remove-all-buffs-each-target-hit-every-8-sec-50"
     ]
    }
   ]

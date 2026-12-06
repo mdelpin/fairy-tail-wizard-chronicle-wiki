@@ -9380,6 +9380,27 @@
   "gameText": null
  },
  {
+  "id": "remove-all-buffs-each-target-hit-every-8-sec-50",
+  "source": "unit",
+  "effect": "remove-all-buffs",
+  "type": "Removes",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 8,
+   "raw": "Every 8 sec, After Attack Hits"
+  },
+  "chance": 0.5,
+  "durationSeconds": null,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "remove-all-buffs-each-target-hit-special-skill-hit-burn-paralysis-or-bleed",
   "source": "unit",
   "effect": "remove-all-buffs",
