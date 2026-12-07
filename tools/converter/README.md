@@ -61,8 +61,9 @@ The unfinished Banner named `Untitled` is ignored, including in validation.
   The converter removes stale companion WebPs.
 - Companion release cards (the image linked as **Debut Card**) go to `public/companion-cards/<id>.webp`
   (up to 960px; companion cards are square, 3:4 is accepted too). `companions.json` records `card`,
-  `cardWidth` and `cardHeight`; the companion page shows the card in a lightbox. Other shapes, unreadable
-  files and companions with no Debut Card are listed in the report. Stale card WebPs are removed.
+  `cardWidth` and `cardHeight`; the companion page shows the card in a lightbox. Other shapes and unreadable
+  files are listed in the report. A wizard or companion with no Debut Card is normal (most never get a
+  release card) and is not reported. Stale card WebPs are removed.
 - Enemy and Event cover images go to `public/enemies/<id>.webp` (up to 640px) and
   `public/events/<id>.webp` (up to 800px), preserving transparency.
 

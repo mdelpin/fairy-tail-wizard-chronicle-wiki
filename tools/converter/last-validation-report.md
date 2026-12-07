@@ -1,68 +1,6 @@
 # Validation report
 
-162 units, 121 lacrimas, 121 effects in 29 families, 889 effect applications, 58 banners, 63 banner arts, 51 companions, 67 companion effect applications, 16 enemies, 61 enemy skills, 82 enemy effect applications, 1 events, 50 live game issues. 135 issues in 10 categories.
-
-## Release cards missing (no Debut Card linked) (59)
-
-- academy-lisanna
-- ajeel
-- alzack-connell
-- azuma
-- bacchus-groh
-- bickslow
-- bisca-connell
-- blazing-beach-vacation-natsu
-- bloodman
-- bluenote-stinger
-- cobra
-- dark-guild-underling
-- dimaria-yesta
-- elite-mage
-- erigor
-- erza-scarlet-sr
-- eve
-- evergreen
-- ezail
-- flare-corona
-- god-serena
-- gray-fullbuster-sr
-- hibiki
-- hoteye
-- invel-yura
-- jackal
-- jenny
-- jose-porla
-- kyoka
-- lisanna
-- lucy-heartfilia-sr
-- macao
-- mage
-- mage-evil
-- master-zero
-- meredy
-- mest
-- midnight
-- millianna
-- natsu-dragneel
-- natsu-dragneel-sr
-- racer
-- rufus
-- seilah
-- sherry-blendy
-- soldier
-- sting-dragon-force
-- suzaku
-- swayed-by-the-evening-breeze-mystogan
-- tempester
-- tenrou-beast
-- thug
-- torafuzar
-- ultear
-- wahl-icht
-- wakaba-mine
-- wandering-spirit
-- yukino-agria
-- zancrow
+162 units, 121 lacrimas, 121 effects in 29 families, 889 effect applications, 58 banners, 63 banner arts, 51 companions, 67 companion effect applications, 16 enemies, 61 enemy skills, 82 enemy effect applications, 1 events, 50 live game issues. 63 issues in 8 categories.
 
 ## Live game issues (50)
 
@@ -116,22 +54,6 @@
 - Issue 'White Gift Gray Lacrima: English says Special Skill Gauge, Japanese says Ultimate Skill Gauge' → ✨ White Gift Gray Lacrima
 - Issue 'White Gift Leo Skill: English description is cut off before the second effect and the duration' → White Gift Leo — Skill
 - Issue 'Zirconis Ultimate: English omits the 8-second interval' → Zirconis — Ultimate Skill
-
-## Companion release cards missing (no Debut Card linked) (13)
-
-- acnologia
-- aera-lector
-- aquarius
-- carla
-- fishing-happy
-- frosch
-- happy
-- igneel-sr
-- lector
-- panther-lily
-- swordsman-panther-lily
-- taurus
-- virgo
 
 ## Owned step unknown (the page shows the start value only) (5)
 
