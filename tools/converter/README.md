@@ -27,7 +27,9 @@ The unfinished Banner named `Untitled` is ignored, including in validation.
   starting `Dates from the in-game ` is read for date validation only; an unresolved discrepancy
   sets `dateSource: Conflicting`. Source prose, links, notice screenshots and every Enemy page
   body (including unverified stat tables) are dropped. Character page text is always private.
-- **Wizards entered ahead of release**: a Character with no Attribute (or no skills) is held back, and one with
+- **Wizards entered ahead of release**: a Character tagged `Unreleased` in Capacities (any case; the export writes
+  `tags: [Unreleased]`) is held back even with its Attribute and skills filled in; remove the tag at release. Tags
+  are never published. As a safety net, a Character with no Attribute (or no skills) is held back too, and one with
   neither Rarity nor Attribute is skipped as a template. Either way its signature lacrima is held back too, and
   so is every effect application only it uses; none of them get an address in `slugs.json` yet. Applications
   it shares with a released wizard stay. Held records are listed under "Not published yet" in the report.
