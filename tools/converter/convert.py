@@ -17,9 +17,10 @@ import sys
 import unicodedata
 import urllib.parse
 from datetime import date
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import links, load, norm_title, resolve, title_index  # noqa: E402
+from common import links, load, norm_title, read, resolve, title_index  # noqa: E402
 
 # Fields that must never appear in published output (checked at the end as a guard)
 PERSONAL = {"ownedUnit", "currentStars", "owned", "numberOfStars", "lacrimasEquipped", "equippedBy",
@@ -74,6 +75,60 @@ def tag_names(value):
             if name:
                 names.add(name.lower())
     return names
+
+
+def write_roster_thumbnails(root, public_dir, character_titles, unit_slugs):
+    from PIL import Image
+
+    images = Path(root) / "Images"
+    media = (images / "Media").resolve()
+    candidates = collections.defaultdict(list)
+    has_collection = False
+    for path in sorted(images.glob("*.md")):
+        fields, body = read(path)
+        collection = fields.get("collections") or []
+        if isinstance(collection, str):
+            collection = [name.strip() for name in collection.split(",")]
+        if "Roster Thumbnails" not in collection:
+            continue
+        has_collection = True
+        title = clean(fields.get("title")) or path.stem
+        characters = character_titles.get(norm_title(title), [])
+        if len(characters) != 1:
+            issue("Roster thumbnails", f"Image '{title}': expected one Character with the same title")
+            continue
+        slug = unit_slugs.get(characters[0])
+        if slug:
+            candidates[slug].append((title, body))
+    if not has_collection:
+        return
+
+    destination = Path(public_dir) / "roster-thumbnails"
+    destination.mkdir(parents=True, exist_ok=True)
+    written = set()
+    for slug, records in candidates.items():
+        title, body = records[0]
+        if len(records) != 1:
+            issue("Roster thumbnails", f"Character '{title}': more than one image in Roster Thumbnails")
+            continue
+        link = re.search(r"^Media: !\[.*?\]\(\./Media/(.+)\)\s*$", body, re.M)
+        source = (media / urllib.parse.unquote(link.group(1))).resolve() if link else None
+        if not source or source.parent != media or not source.is_file():
+            issue("Roster thumbnails", f"Image '{title}': media file is missing from the export")
+            continue
+        target = destination / f"{slug}.webp"
+        try:
+            with Image.open(source) as image:
+                thumbnail = image.convert("RGBA")
+            thumbnail.thumbnail((256, 256), Image.LANCZOS)
+            thumbnail.save(target, "WEBP", quality=82, method=6)
+        except OSError:
+            issue("Roster thumbnails", f"Image '{title}': media file could not be converted")
+            continue
+        written.add(target)
+    for path in destination.glob("*.webp"):
+        if path.is_file() and path not in written:
+            path.unlink()
 
 
 def text_source(f, where):
@@ -532,8 +587,16 @@ def main(root, out, slugs_path=None, public_dir=None):
 
     # ---------- banners (slugs first: units and banners point at each other)
     ban_slug = {}
+    held_banners = set()
     for stem, r in sorted(B.items()):
-        ban_slug[stem] = slug_for("banner", stem, clean(r["fm"].get("title")) or stem)
+        fields = r["fm"]
+        title = clean(fields.get("title")) or stem
+        if UNRELEASED_TAG in tag_names(fields.get("tags")):
+            held_banners.add(stem)
+            continue
+        ban_slug[stem] = slug_for("banner", stem, title)
+    if held_banners:
+        issue(HELD_BACK, f"Banners tagged Unreleased: {len(held_banners)}")
 
     # ---------- companions (separate applications, shared effect definitions)
     companion_slug = {}
@@ -658,7 +721,20 @@ def main(root, out, slugs_path=None, public_dir=None):
 
     # banner art: each BannerArt names one unit (bannerUnit) and one image
     art_by_unit = collections.defaultdict(list)  # character stem -> [(art stem, image file)]
+    held_art = set()
+    if held_banners:
+        # Keep the links for comparison without reporting private banner names.
+        art_by_banner = {}
+        for stem, r in B.items():
+            art_by_banner[stem] = {
+                art for link in links(r["fm"].get("bannerArts"))
+                if (art := resolve(link, BA, idx["BannerArts"])[0])
+            }
+        held_art = set().union(*(art_by_banner[s] for s in held_banners))
+        held_art.difference_update(*(art_by_banner[s] for s in ban_slug))
     for stem, r in sorted(BA.items()):
+        if stem in held_art:
+            continue
         f = r["fm"]
         where = f"BannerArt '{clean(f.get('title')) or stem}'"
         unit = ref(f.get("bannerUnit"), "Characters", where, "bannerUnit", required=True)
@@ -815,6 +891,8 @@ def main(root, out, slugs_path=None, public_dir=None):
     debut_of = {u["id"]: u["debutBanner"] for u in units}
     introduction_of = {c["id"]: c["introducedBanner"] for c in companions}
     for stem, r in sorted(B.items()):
+        if stem not in ban_slug:
+            continue
         f = r["fm"]
         t = clean(f.get("title")) or stem
         where = f"Banner '{t}'"
@@ -1097,10 +1175,13 @@ def main(root, out, slugs_path=None, public_dir=None):
             if not os.path.exists(src):
                 issue("Portraits", f"'{u['id']}': cover image '{u['portrait']}' is not in the export")
                 continue
-            im = Image.open(src).convert("RGB")
+            with Image.open(src) as original:
+                im = original.convert("RGBA" if "A" in original.getbands() or "transparency" in original.info else "RGB")
             im.thumbnail((640, 640))
             im.save(out_p, "WEBP", quality=80, method=6)
             issue("Portraits added (new wizards; check they look right)", u["id"])
+
+        write_roster_thumbnails(root, public_dir, idx["Characters"], unit_slug)
 
         for folder, records, images, size in [("companions", companions, companion_images, 320),
                                                ("enemies", enemies, enemy_images, 640),

@@ -3,7 +3,9 @@ import Base from '../../layouts/Base.astro';
 import Kanji from '../../components/Kanji.astro';
 import Pennant from '../../components/Pennant.astro';
 import { searchKey } from '../../lib/search-key';
-import { units, raritiesIn, ATTR, ATTR_ORDER, ROLES, url, initials, portraits, roleIcon } from '../../lib/data';
+import { units, raritiesIn, ATTR, ATTR_ORDER, ROLES, url, initials, rosterPortrait, roleIcon } from '../../lib/data';
+
+const roster = units.map((unit) => ({ unit, image: rosterPortrait(unit.id) }));
 ---
 <Base title="Wizard Roster" section="characters" description="Every wizard in FAIRY TAIL Wizard Chronicle, filterable by rarity, attribute and role.">
   <div class="wrap">
@@ -42,12 +44,12 @@ import { units, raritiesIn, ATTR, ATTR_ORDER, ROLES, url, initials, portraits, r
     </div>
 
     <ul class="cards" id="cards">
-      {units.map((u) => (
+      {roster.map(({ unit: u, image }) => (
         <li data-name={searchKey(`${u.name} ${u.identity ?? ''}`)} data-attr={u.attribute} data-role={u.role} data-rarity={u.rarity}>
           <a class="card" href={url(`characters/${u.id}/`)} style={`--c:${ATTR[u.attribute].color};--t:${ATTR[u.attribute].tint}`}>
             <span class="art">
-              {portraits.has(u.id)
-                ? <img src={url(`portraits/${u.id}.webp`)} alt="" loading="lazy" width="320" height="320" />
+              {image
+                ? <img src={image} alt="" loading="lazy" width="320" height="320" />
                 : <span class="ph heading">{initials(u.name)}</span>}
               <span class={`ur rarity rarity-${u.rarity}`}>{u.rarity}</span>
             </span>
