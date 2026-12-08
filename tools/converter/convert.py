@@ -57,6 +57,25 @@ def clean(v):
     return v
 
 
+UNRELEASED_TAG = "unreleased"
+
+
+def tag_names(value):
+    """Tag names of a record, lower-cased. The export writes `tags: [Name, ...]`; links, '#Name' and a single
+    string are tolerated too."""
+    if not value:
+        return set()
+    names = set()
+    for v in value if isinstance(value, list) else [value]:
+        for part in str(v).split(",") if not isinstance(value, list) else [v]:
+            ln = links(str(part).strip())
+            name = ln[0][0] if ln else ""
+            name = name.strip().strip("'\"").lstrip("#").strip()
+            if name:
+                names.add(name.lower())
+    return names
+
+
 def text_source(f, where):
     """Level Text Source, checked against the allowed options; reported when empty or unknown."""
     source = clean(f.get("levelTextSource"))
@@ -658,6 +677,11 @@ def main(root, out, slugs_path=None, public_dir=None):
     for stem, r in sorted(C.items()):
         f = r["fm"]
         t = clean(f.get("title")) or stem
+        # Maria tags a leaked wizard "Unreleased" in Capacities and removes the tag at release. It holds him back
+        # even when his Attribute is filled in (her private Team Builder needs it). The tag is never published.
+        if UNRELEASED_TAG in tag_names(f.get("tags")):
+            issue(HELD_BACK, f"Character '{t}': tagged Unreleased")
+            continue
         if not f.get("rarity") and not f.get("attribute"):
             issue("Skipped records", f"Character '{t}' (file '{stem}'): no rarity or attribute, treated as a template")
             continue

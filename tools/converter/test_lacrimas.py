@@ -9,8 +9,10 @@ from pathlib import Path
 from test_issues import record
 
 
-def wizard(root, name, lacrima=None, apps=(), released=True):
+def wizard(root, name, lacrima=None, apps=(), released=True, tags=None):
     fields = {"rarity": "UR", "attribute": "Technique"} if released else {}
+    if tags is not None:
+        fields["tags"] = tags
     record(root, "Characters", name, identity=name, collection="Test",
            skills=[f"[[{name} — {k}]]" for k in ("Normal", "Special", "Ultimate")],
            **fields, **({"signatureLacrima": f"[[{lacrima}]]"} if lacrima else {}))
@@ -70,6 +72,35 @@ class LacrimaConverterTest(unittest.TestCase):
             self.assertEqual([a["id"] for a in read("applications")], ["shared-atk-up"])
             report = (output / "validation-report.md").read_text()
             self.assertIn("Lacrima '✨ New Lacrima': its signature wizard isn't published yet", report)
+
+    def test_wizard_tagged_unreleased_is_held_back_with_attribute_filled_in(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, output = Path(directory) / "export", Path(directory) / "json"
+            record(root, "EffectFamilies", "ATK", mechanic="Stat Modifier")
+            record(root, "Effects", "ATK Up", effectFamily=["[[ATK]]"], direction="Up")
+            record(root, "EffectApplications", "Shared ATK Up", effect="[[ATK Up]]",
+                   character=["[[Old Mage]]", "[[Leaked Mage]]"])
+            record(root, "EffectApplications", "Leaked ATK Up", effect="[[ATK Up]]", character=["[[Leaked Mage]]"])
+            wizard(root, "Old Mage", apps=["Shared ATK Up"], tags=["AppliesAtkIncrease"])
+            # Attribute and Rarity filled in; only the tag holds him back. Spelling and case as typed vary.
+            wizard(root, "Leaked Mage", "✨ Leaked Lacrima", apps=["Shared ATK Up", "Leaked ATK Up"],
+                   tags=["AppliesAtkIncrease", "UNRELEASED"])
+            wizard(root, "Link Mage", tags=["[[Unreleased]]"])
+            wizard(root, "Hash Mage", tags="#unreleased")
+            record(root, "Lacrimas", "✨ Leaked Lacrima", gameText="ATK + 9", signatureCharacter="[[Leaked Mage]]")
+            subprocess.run([sys.executable, "-O", str(Path(__file__).with_name("convert.py")), str(root),
+                            str(output), str(output / "slugs.json")], check=True, capture_output=True)
+            read = lambda name: json.loads((output / f"{name}.json").read_text())
+            self.assertEqual([u["name"] for u in read("units")], ["Old Mage"])
+            self.assertEqual(read("lacrimas"), [])
+            self.assertEqual([a["id"] for a in read("applications")], ["shared-atk-up"])
+            published = "".join(p.read_text() for p in output.glob("*.json"))
+            for text in ("Leaked", "Link Mage", "Hash Mage", "nreleased", "NRELEASED"):
+                self.assertNotIn(text, published)
+            report = (output / "validation-report.md").read_text()
+            for name in ("Leaked Mage", "Link Mage", "Hash Mage"):
+                self.assertIn(f"Character '{name}': tagged Unreleased", report)
+            self.assertIn("Lacrima '✨ Leaked Lacrima': its signature wizard isn't published yet", report)
 
 
 if __name__ == "__main__":
