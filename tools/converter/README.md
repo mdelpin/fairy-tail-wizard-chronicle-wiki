@@ -59,6 +59,12 @@ The unfinished Banner named `Untitled` is ignored, including in validation.
 - Wizards without a portrait in `public/portraits/` get one made from their Cover Image (640px WebP).
   Existing portraits are never replaced, so hand-edited ones (e.g. Cyberpunk Rogue's backdrop) are safe.
   To redo a portrait from Capacities, delete its file and run the converter again.
+- The Wizard Roster uses 256px WebPs from `public/roster-thumbnails/`, generated from the Capacities
+  **Roster Thumbnails** Image collection. Match each image title to the exact Character title, including
+  `(SR)` where applicable. The converter reads the image's media link, since Capacities can suffix a
+  filename when a full portrait has the same title. Cards without a thumbnail use the full portrait.
+- A Banner tagged **Unreleased** is omitted, including its cover and any Banner Art used only by held
+  banners. Remove the tag at release to publish it on the next export.
 - Companion cover images go to `public/companions/<id>.webp` (up to 320px, with transparency).
   The converter removes stale companion WebPs.
 - Companion release cards (the image linked as **Debut Card**) go to `public/companion-cards/<id>.webp`

@@ -198,6 +198,15 @@ export const portraits = new Set(
   fs.existsSync('public/portraits') ? fs.readdirSync('public/portraits').map((f) => f.replace(/\.webp$/, '')) : [],
 );
 
+const rosterThumbnails = new Set(
+  fs.existsSync('public/roster-thumbnails')
+    ? fs.readdirSync('public/roster-thumbnails').filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5))
+    : [],
+);
+export const rosterPortrait = (id: string) => rosterThumbnails.has(id)
+  ? url(`roster-thumbnails/${id}.webp`)
+  : portraits.has(id) ? url(`portraits/${id}.webp`) : null;
+
 // ---------- attributes ----------
 export const ATTR: Record<Attribute, { kanji: string; color: string; text: string; tint: string; alt: string }> = {
   Brave: { kanji: '勇', color: '#B83A26', text: '#9E3020', tint: '184,58,38', alt: 'also shown in game as Valor, Courage or Brv' },
