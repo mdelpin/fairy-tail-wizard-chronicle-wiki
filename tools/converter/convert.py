@@ -1054,10 +1054,7 @@ def main(root, out, slugs_path=None, public_dir=None):
         for old in os.listdir(kdest):
             if old not in {u["card"] for u in units if u["card"]}:
                 os.remove(os.path.join(kdest, old))
-        missing = [u["id"] for u in units if not u["card"]]
-        if missing:
-            for m in missing:
-                issue("Release cards missing (no Debut Card linked)", m)
+        # No report for wizards without a card: most never get one (cards come from X/Twitter posts)
 
         # companion release cards: square (most) or 3:4, shown in a lightbox on the companion page.
         # Their own folder, so the wizard card clean-up above never touches them and slugs can't collide.
@@ -1087,9 +1084,7 @@ def main(root, out, slugs_path=None, public_dir=None):
         for old in os.scandir(qdest):
             if old.is_file() and old.name not in {c["card"] for c in companions if c["card"]}:
                 os.remove(old.path)
-        for c in companions:
-            if not c["card"]:
-                issue("Companion release cards missing (no Debut Card linked)", c["id"])
+        # No report for companions without a card either, for the same reason
 
         # portraits: only for wizards that don't have one yet; hand-made portraits are never replaced
         pdest = os.path.join(public_dir, "portraits")

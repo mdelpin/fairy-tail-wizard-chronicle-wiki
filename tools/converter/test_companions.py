@@ -155,7 +155,7 @@ class CompanionConverterTest(unittest.TestCase):
             self.assertFalse((public / "cards" / happy["card"]).exists())
             self.assertNotIn("_cardSrc", (output / "companions.json").read_text())
             report = (output / "validation-report.md").read_text()
-            self.assertIn("Companion release cards missing (no Debut Card linked) (1)", report)  # Placeholder Spirit
+            self.assertNotIn("release cards missing", report)  # Placeholder Spirit has no card, and that is normal
             self.assertNotIn("not square or 3:4", report)
             self.assertIn("Owned step unknown", report)  # Sample Spirit
             self.assertIn("placeholder skills are expected", report)  # Placeholder Spirit
