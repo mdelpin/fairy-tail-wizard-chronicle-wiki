@@ -5,8 +5,10 @@ import Pennant from '../../components/Pennant.astro';
 import { searchKey } from '../../lib/search-key';
 import {
   units, unitById, lacrimas, lacrimaRows, applications, effects, familyKey, GROUPS, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TARGET_GROUPS, TIER_ORDER, raritiesIn,
-  url, initials, portraits, roleIcon, shortCode, targetGroup, needNote,
+  url, initials, rosterPortrait, roleIcon, shortCode, targetGroup, needNote,
 } from '../../lib/data';
+
+const wizardRoster = units.map((unit) => ({ unit, image: rosterPortrait(unit.id) }));
 
 /** A team is six wizards plus a leader. */
 const MAX_TEAM = 7;
@@ -241,15 +243,15 @@ const teamData = JSON.stringify({
     </div>
 
     <ul class="roster" id="roster">
-      {units.map((u) => (
+      {wizardRoster.map(({ unit: u, image }) => (
         <li data-code={shortCode('unit', u.id)} data-id={u.id} data-name={u.name} data-attr={u.attribute} data-role={u.role} data-rarity={u.rarity}
             data-color={ATTR[u.attribute].color} data-search={searchKey(`${u.name} ${u.identity ?? ''}`)}
-            data-href={url(`characters/${u.id}/`)} data-thumb={portraits.has(u.id) ? url(`portraits/${u.id}.webp`) : ''}
+            data-href={url(`characters/${u.id}/`)} data-thumb={image ?? ''}
             data-kanji={ATTR[u.attribute].kanji} data-ricon={roleIcon(u.role) ?? ''} data-ident={u.identity ?? u.id}>
           <button type="button" class="pick" aria-pressed="false" style={`--c:${ATTR[u.attribute].color}`}>
             <span class="thumb">
-              {portraits.has(u.id)
-                ? <img src={url(`portraits/${u.id}.webp`)} alt="" loading="lazy" width="96" height="96" />
+              {image
+                ? <img src={image} alt="" loading="lazy" width="96" height="96" />
                 : <span class="ph heading">{initials(u.name)}</span>}
             </span>
             <span class="who">
