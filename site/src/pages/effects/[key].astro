@@ -5,8 +5,8 @@ import MagicCircle from '../../components/MagicCircle.astro';
 import Kanji from '../../components/Kanji.astro';
 import {
   buildFinderIndex, buildCounterIndex, familyBlurb, families, raritiesIn, effects, CORRECTED, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TIER_ORDER, url, portraits, initials, tierRank,
-  TARGET_GROUPS, targetGroup, needNote,
-  type FamilyMeta, type Match, type LacrimaMatch, type CompanionMatch, type Unit, type Skill, type Application, type CounterLink,
+  TARGET_GROUPS, targetGroup, needNote, scalingDisplay,
+  type FamilyMeta, type Match, type LacrimaMatch, type CompanionMatch, type Unit, type Skill, type Application, type CounterLink, type Effect,
 } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -65,7 +65,16 @@ const reliability = (a: Application) => (a.condition ? 3 : a.chance != null ? 2 
 const kindsPresent = new Set(cards.flatMap((c) => c.rows.map((r) => r.skill.kind)));
 const showSkillFilter = kindsPresent.has('Ultimate') && kindsPresent.size > 1;
 
-const facts = (a: Application) => [a.target, a.trigger?.everySeconds ? `every ${a.trigger.everySeconds} sec` : null, a.durationSeconds != null ? `${a.durationSeconds} sec` : null, a.chance != null ? `${Math.round(a.chance * 100)}%` : null].filter(Boolean).join(' · ');
+const facts = (app: Application, effect: Effect) => {
+  const scaling = scalingDisplay(app, effect);
+  return [
+    app.target,
+    app.trigger?.everySeconds ? `every ${app.trigger.everySeconds} sec` : null,
+    app.durationSeconds != null && !scaling?.isDuration ? `${app.durationSeconds} sec` : null,
+    app.chance != null ? `${Math.round(app.chance * 100)}%` : null,
+    scaling?.text,
+  ].filter(Boolean).join(' · ');
+};
 // Highlight "[Tier] Name" mentions of this effect in game text
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const fam = m.family.replace(/^Critical /, 'Crit(?:ical)? ');
@@ -196,7 +205,7 @@ const segs = (t: string) => t.split(rx).map((s, i) => ({ s, hit: i % 2 === 1 }))
             {rows.map(({ skill, app, effect }) => (
               <div class="hit" data-tier={effect.tier ?? ''} data-kind={skill.kind} data-target={targetGroup(app.target)} data-interval={app.trigger?.everySeconds ?? ''} data-chance={app.chance ?? ''} data-rel={reliability(app)}>
                 <div class="hit-head"><span class={`kind kind-${skill.kind}`}>{skill.kind}</span><span class="heading sk">{skill.name ?? skill.kind}</span>{skill.levelTextSource === CORRECTED && <span class="corrected" data-pagefind-ignore>Corrected from Japanese text</span>}</div>
-                <div class="match"><span class={`tier tier-${effect.tier ?? 'none'}`}>{effect.tier ?? '—'}</span><strong>{m.label}</strong><span>{facts(app)}</span></div>
+                <div class="match"><span class={`tier tier-${effect.tier ?? 'none'}`}>{effect.tier ?? '—'}</span><strong>{m.label}</strong><span>{facts(app, effect)}</span></div>
                 {needNote(app) && <p class="need">{needNote(app)}</p>}
                 {skill.gameText?.Lv3 && (
                   <p class="lv"><span class="lvl">Lv.3</span><span>{segs(skill.gameText.Lv3).map((x) => x.hit ? <mark class="mark">{x.s}</mark> : x.s)}</span></p>
@@ -225,7 +234,7 @@ const segs = (t: string) => t.split(rx).map((s, i) => ({ s, hit: i % 2 === 1 }))
                 <div class="match">
                   <span class={`tier tier-${effect.tier ?? 'none'}`}>{effect.tier ?? '—'}</span>
                   <strong>{app.type ?? m.label}</strong>
-                  <span>{[app.trigger?.raw, app.target].filter(Boolean).join(' · ')}</span>
+                  <span>{[app.trigger?.raw, app.target, scalingDisplay(app, effect)?.text].filter(Boolean).join(' · ')}</span>
                 </div>
               ))}
             </div>
@@ -242,7 +251,7 @@ const segs = (t: string) => t.split(rx).map((s, i) => ({ s, hit: i % 2 === 1 }))
           {[...new Map(lac.map((l) => [l.lacrima.id, l])).values()].map(({ lacrima, effect, app }) => (
             <div class="lac" data-tier={effect.tier ?? ''}>
               <a class="heading" href={url(`lacrimas/#${lacrima.id}`)}>{lacrima.name}</a>
-              <div class="match"><span class={`tier tier-${effect.tier ?? 'none'}`}>{effect.tier ?? '—'}</span><strong>{m.label}</strong><span>{[app.trigger?.raw, facts(app)].filter(Boolean).join(' · ')}</span></div>
+              <div class="match"><span class={`tier tier-${effect.tier ?? 'none'}`}>{effect.tier ?? '—'}</span><strong>{m.label}</strong><span>{[app.trigger?.raw, facts(app, effect)].filter(Boolean).join(' · ')}</span></div>
             </div>
           ))}
         </div>

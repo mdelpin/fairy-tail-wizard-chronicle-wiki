@@ -5,7 +5,7 @@ import Pennant from '../../components/Pennant.astro';
 import { searchKey } from '../../lib/search-key';
 import {
   units, unitById, lacrimas, lacrimaRows, applications, effects, familyKey, GROUPS, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TARGET_GROUPS, TIER_ORDER, raritiesIn,
-  url, initials, rosterPortrait, roleIcon, shortCode, targetGroup, needNote,
+  url, initials, rosterPortrait, roleIcon, shortCode, targetGroup, needNote, scalingDisplay,
 } from '../../lib/data';
 
 const wizardRoster = units.map((unit) => ({ unit, image: rosterPortrait(unit.id) }));
@@ -23,8 +23,8 @@ const TILE_NAMES = ['top, back', 'top, middle', 'top, front', 'middle, back', 'c
 const fxIndex = new Map<string, number>();
 const fxList: { k: string; l: string; g: string }[] = [];
 // Per wizard (keyed by short code): one compact row per effect it applies:
-// [effect index, target group index, exact target wording, skill kind index, condition note, has scaling,
-//  tier, repeat seconds, duration seconds, chance percent, skill name (lacrima rows: trigger wording), trigger wording]
+// [effect index, target group index, exact target wording, skill kind index, condition note, scaling text,
+//  tier, repeat seconds, unscaled duration seconds, chance percent, skill name (lacrima rows: trigger wording), trigger wording]
 type Row = (string | number | null)[];
 const rowsByCode: Record<string, Row[]> = {};
 const fxByUnit = new Map<string, string[]>();
@@ -37,9 +37,10 @@ for (const u of units) {
     const fm = effect && familyKey(effect); if (!fm) continue;
     let i = fxIndex.get(fm.key);
     if (i === undefined) { i = fxList.length; fxIndex.set(fm.key, i); fxList.push({ k: fm.key, l: fm.label, g: fm.group }); }
+    const scaling = scalingDisplay(app, effect);
     const row: Row = [
-      i, TARGET_GROUPS.indexOf(targetGroup(app.target)), app.target ?? '', KIND_ORDER.indexOf(skill.kind), needNote(app) ?? '', app.scaling ? 1 : 0,
-      effect.tier ?? '', app.trigger?.everySeconds || null, app.durationSeconds ?? null, app.chance != null ? Math.round(app.chance * 100) : null, skill.name ?? skill.kind,
+      i, TARGET_GROUPS.indexOf(targetGroup(app.target)), app.target ?? '', KIND_ORDER.indexOf(skill.kind), needNote(app) ?? '', scaling?.text ?? '',
+      effect.tier ?? '', app.trigger?.everySeconds || null, scaling?.isDuration ? null : app.durationSeconds ?? null, app.chance != null ? Math.round(app.chance * 100) : null, skill.name ?? skill.kind,
       app.trigger?.raw ?? '',
     ];
     const sig = JSON.stringify(row);
@@ -96,9 +97,10 @@ for (const l of lacrimas) {
     const fm = effect && familyKey(effect); if (!fm || !effect) continue;
     let i = fxIndex.get(fm.key);
     if (i === undefined) { i = fxList.length; fxIndex.set(fm.key, i); fxList.push({ k: fm.key, l: fm.label, g: fm.group }); }
+    const scaling = scalingDisplay(app, effect);
     const row: Row = [
-      i, TARGET_GROUPS.indexOf(targetGroup(app.target)), app.target ?? '', -1, needNote(app) ?? '', app.scaling ? 1 : 0,
-      effect.tier ?? '', app.trigger?.everySeconds || null, app.durationSeconds ?? null, app.chance != null ? Math.round(app.chance * 100) : null, app.trigger?.raw ?? '',
+      i, TARGET_GROUPS.indexOf(targetGroup(app.target)), app.target ?? '', -1, needNote(app) ?? '', scaling?.text ?? '',
+      effect.tier ?? '', app.trigger?.everySeconds || null, scaling?.isDuration ? null : app.durationSeconds ?? null, app.chance != null ? Math.round(app.chance * 100) : null, app.trigger?.raw ?? '',
     ];
     const sig = JSON.stringify(row);
     if (!seen.has(sig)) { seen.add(sig); rows.push(row); }
@@ -289,8 +291,8 @@ const teamData = JSON.stringify({
 
 <script>
   import { searchKey } from '../../lib/search-key';
-  // [effect, target group, target wording, skill kind, condition note, scaling, tier, repeat sec, duration sec, chance %, skill name]
-  type Row = [number, number, string, number, string, number, string, number | null, number | null, number | null, string, string?];
+  // [effect, target group, target wording, skill kind, condition note, scaling text, tier, repeat sec, unscaled duration sec, chance %, skill name, trigger]
+  type Row = [number, number, string, number, string, string, string, number | null, number | null, number | null, string, string?];
   // [ailment effect index, what it adds, skill kind index (-1 lacrima), skill or lacrima name, target wording, trigger wording, chance percent]
   type Use = [number, string, number, string, string, string, number | null];
   interface LacData { n: string; id: string; sg: number; k: number; sn: string; i: number; c: number; t: string; g: string; r: Row[]; u: Use[] }
@@ -424,7 +426,7 @@ const teamData = JSON.stringify({
       l2.append(el('strong', undefined, data.fx[fi].l), el('span', 'pfacts', facts));
       row.append(l1, l2);
       if (r[4]) row.append(el('div', 'pnote', r[4]));
-      if (r[5]) row.append(el('div', 'pnote', 'Scales: see the skill text'));
+      if (r[5]) row.append(el('div', 'pnote', r[5]));
       box.append(row);
     }
     return box;
@@ -760,7 +762,7 @@ const teamData = JSON.stringify({
   /** One thing a wizard does with an effect. Applies = puts it on someone; Uses = does more when it is already on the target. */
   interface Hit {
     use: boolean; tg: string; tier: string; src: string; lac: string; name: string;
-    ch: number | null; du: number | null; ev: number | null; trig: string; on: string; note: string; gain: string;
+    ch: number | null; du: number | null; ev: number | null; trig: string; on: string; note: string; gain: string; scaling?: string;
   }
   const SHORT_TG: Record<string, string> = { 'Single enemy': '1 enemy', 'Multiple enemies': 'All enemies', Self: 'Self', Allies: 'Allies', Other: 'Other' };
   const shortName = (code: string) => byCode.get(code)!.dataset.name!.split(' -')[0].replace(/^(Pajama Party! |Starry Night Reunion |Master Enchant |Otherworld Adventure |Academy |Bunny |Block |Cyberpunk |Egg Hunt |Holy Night |Midsummer Sorcerer |Moonlit Reverie |Parallel World |Pure White Oath |Rock'n Magic |Sweet Gift |Swayed by the Evening Breeze |Swaying in the Summer Night |Twin Moon Halloween |White Gift |Blazing Beach Vacation |Fairy Harvest Festival |First Dream |Contractor of the Twelve Gates |Dark Mage |Emperor Spriggan |Fairy Tactician |Noir )/, '');
@@ -775,7 +777,7 @@ const teamData = JSON.stringify({
     for (const code of team) {
       for (const r of data.rows[code] ?? []) add(r[0], code, {
         use: false, tg: data.targets[r[1]], tier: r[6], src: data.kinds[r[3]] ?? '', lac: '', name: r[10],
-        ch: r[9], du: r[8], ev: r[7], trig: r[11] ?? '', on: r[2], note: r[4], gain: '',
+        ch: r[9], du: r[8], ev: r[7], trig: r[11] ?? '', on: r[2], note: r[4], gain: '', scaling: r[5],
       });
       for (const u of data.uses[code] ?? []) add(u[0], code, {
         use: true, tg: '', tier: '', src: data.kinds[u[2]] ?? '', lac: '', name: u[3], ch: u[6], du: null, ev: null, trig: u[5], on: u[4], note: '', gain: u[1],
@@ -784,7 +786,7 @@ const teamData = JSON.stringify({
         const l = data.lac[lc];
         for (const r of l.r) add(r[0], code, {
           use: false, tg: data.targets[r[1]], tier: r[6], src: 'Lacrima', lac: l.n, name: l.n,
-          ch: r[9], du: r[8], ev: r[7], trig: r[10], on: r[2], note: r[4], gain: '',
+          ch: r[9], du: r[8], ev: r[7], trig: r[10], on: r[2], note: r[4], gain: '', scaling: r[5],
         });
         for (const u of l.u) add(u[0], code, {
           use: true, tg: '', tier: '', src: 'Lacrima', lac: l.n, name: l.n, ch: u[6], du: null, ev: null, trig: u[5], on: u[4], note: '', gain: u[1],
@@ -803,9 +805,9 @@ const teamData = JSON.stringify({
       const c = el('div', 'c-ap' + (ap.every((h) => h.lac) ? ' lac' : ''));
       c.append(el('span', 'c-ic', '＋'), el('b', undefined, 'Applies'), el('span', 'c-tg', [...new Set(ap.map((h) => SHORT_TG[h.tg] ?? h.tg))].join(' / ')));
       parts.push(c);
-      // One short line per source: tier · skill type or lacrima name · chance · duration · interval · needs X
+      // One line per source: tier · skill type or lacrima name · chance · duration · interval · condition · scaling
       const lines = new Map<string, boolean>();
-      for (const h of ap) { const line = [facts(h), condShort(h.note)].filter(Boolean).join(' · '); lines.set(line, (lines.get(line) ?? true) && !!h.lac); }
+      for (const h of ap) { const line = [facts(h), condShort(h.note), h.scaling].filter(Boolean).join(' · '); lines.set(line, (lines.get(line) ?? true) && !!h.lac); }
       for (const [line, lac] of lines) parts.push(el('div', 'c-meta' + (lac ? ' lac' : ''), line));
     }
     if (us.length) {
@@ -871,6 +873,7 @@ const teamData = JSON.stringify({
       if (num) li.append(el('span', 'd-num', num));
       if (h.trig || h.ev) li.append(el('span', 'd-trig', [h.trig, h.ev ? `every ${h.ev} sec` : ''].filter(Boolean).join(' · ')));
       if (h.note) li.append(el('span', 'd-note', h.note));
+      if (h.scaling) li.append(el('span', 'd-note', h.scaling));
       ul.append(li);
     }
     return ul;
@@ -958,6 +961,7 @@ const teamData = JSON.stringify({
         line.append(el('strong', undefined, data.fx[r[0]].l), el('span', 'pfacts', facts));
         li.append(line);
         if (r[4]) li.append(el('div', 'pnote', r[4]));
+        if (r[5]) li.append(el('div', 'pnote', r[5]));
       }
       const acts = el('div', 'lr-act');
       const add = el('button', 'lr-add', 'Add'); add.type = 'button';
