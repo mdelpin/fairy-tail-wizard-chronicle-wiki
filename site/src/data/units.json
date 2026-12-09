@@ -3182,7 +3182,7 @@
     "levelTextSource": "In game",
     "notes": null,
     "applications": [
-     "damage-enemies-in-range-every-10-sec-1000-of-own-atk",
+     "damage-enemies-in-range-every-10-sec-1000-of-own-atk-scales-per-technique-ally",
      "top-bleed-each-target-hit-every-10-sec-40-5-sec",
      "top-burn-each-target-hit-every-10-sec-40-5-sec",
      "top-atk-decrease-each-target-hit-every-10-sec-40-5-sec"
@@ -10725,7 +10725,7 @@
     "levelTextSource": "In game",
     "notes": null,
     "applications": [
-     "damage-enemies-in-target-area-every-10-sec-900-of-own-atk",
+     "damage-enemies-in-target-area-every-10-sec-900-of-own-atk-scales-per-brave-ally",
      "top-def-decrease-each-target-hit-every-10-sec-silence-or-burn-7-sec",
      "top-critical-resistance-decrease-each-target-hit-every-10-sec-silence-or-burn-7-sec",
      "top-critical-defense-decrease-each-target-hit-every-10-sec-silence-or-burn-7-sec",
@@ -13633,7 +13633,7 @@
     "levelTextSource": "In game",
     "notes": null,
     "applications": [
-     "damage-all-enemies-every-9-sec-1000-of-own-atk",
+     "damage-all-enemies-every-9-sec-1000-of-own-atk-scales-per-technique-ally",
      "top-atk-increase-all-allies-every-9-sec-5-sec-extended-per-technique-ally",
      "action-impairment-barrier-all-allies-every-9-sec-5-sec-extended-per-technique-ally",
      "high-shield-all-allies-every-9-sec-5-sec-extended-per-technique-ally",
@@ -14253,7 +14253,7 @@
     "levelTextSource": "In game",
     "notes": null,
     "applications": [
-     "damage-enemies-in-range-every-10-sec-850-of-own-atk",
+     "damage-enemies-in-range-every-10-sec-850-of-own-atk-scales-per-enemy-debuff-or-status-ailment",
      "top-bleed-each-target-hit-every-10-sec-7-sec",
      "top-paralysis-each-target-hit-every-10-sec-7-sec"
     ]
@@ -14828,9 +14828,9 @@
     "levelTextSource": "In game",
     "notes": null,
     "applications": [
-     "top-critical-damage-increase-all-allies-30-5-sec",
+     "top-critical-damage-increase-all-allies-30-5-sec-extended-per-technique-ally",
      "top-accuracy-increase-all-allies-30-5-sec-extended-per-technique-ally",
-     "mid-shield-all-allies-30-5-sec"
+     "mid-shield-all-allies-30-5-sec-extended-per-technique-ally"
     ]
    },
    {
@@ -20978,7 +20978,7 @@
     "applications": [
      "damage-all-enemies-every-10-sec-950-of-own-atk",
      "blind-each-target-hit-every-10-sec-30-5-sec-extended-per-mind-ally",
-     "top-critical-defense-decrease-each-target-hit-every-10-sec-30-5-sec"
+     "top-critical-defense-decrease-each-target-hit-every-10-sec-30-5-sec-extended-per-mind-ally"
     ]
    }
   ]
@@ -21175,7 +21175,7 @@
     "levelTextSource": "In game",
     "notes": null,
     "applications": [
-     "damage-enemies-in-target-area-every-10-sec-950-of-own-atk",
+     "damage-enemies-in-target-area-every-10-sec-950-of-own-atk-scales-per-technique-ally",
      "top-def-decrease-each-target-hit-every-10-sec-bleed-5-sec",
      "top-critical-resistance-decrease-each-target-hit-every-10-sec-bleed-5-sec",
      "heal-block-each-target-hit-every-10-sec-bleed-5-sec"
@@ -21652,7 +21652,7 @@
     "levelTextSource": "In game",
     "notes": null,
     "applications": [
-     "damage-enemies-in-range-every-10-sec-900-of-own-atk",
+     "damage-enemies-in-range-every-10-sec-900-of-own-atk-scales-per-enemy-debuff-or-status-ailment",
      "bind-each-target-hit-every-10-sec-30-7-sec",
      "top-paralysis-each-target-hit-every-10-sec-30-7-sec"
     ]
@@ -21853,7 +21853,7 @@
     "applications": [
      "damage-enemies-in-target-area-every-10-sec-950-of-own-atk",
      "top-atk-increase-all-allies-every-10-sec-5-sec-extended-per-heart-ally",
-     "top-shield-all-allies-every-10-sec-5-sec",
+     "top-shield-all-allies-every-10-sec-5-sec-extended-per-heart-ally",
      "advance-ultimate-skill-gauge-current-ultimate-skill-gauge-every-10-sec-0-7-sec"
     ]
    }
@@ -23779,7 +23779,7 @@
     "notes": null,
     "applications": [
      "damage-all-enemies-every-10-sec-950-of-own-atk",
-     "top-freeze-each-target-hit-every-10-sec-30-5-sec"
+     "top-freeze-each-target-hit-every-10-sec-30-5-sec-extended-per-brave-ally"
     ]
    }
   ]

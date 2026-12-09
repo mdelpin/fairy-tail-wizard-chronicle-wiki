@@ -1769,6 +1769,35 @@
   "gameText": null
  },
  {
+  "id": "damage-all-enemies-every-9-sec-1000-of-own-atk-scales-per-technique-ally",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [],
+   "everySeconds": 9,
+   "raw": "Every 9 sec"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 1000,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Effect Value",
+   "increasePerUnit": 50,
+   "increaseValueUnit": "Percent",
+   "scalingBasis": "Technique Ally",
+   "maximumNumberOfIncreases": 7,
+   "maximumResult": 350
+  },
+  "gameText": null
+ },
+ {
   "id": "damage-all-enemies-every-9-sec-700-of-own-atk",
   "source": "unit",
   "effect": "damage",
@@ -1888,6 +1917,35 @@
   "gameText": null
  },
  {
+  "id": "damage-enemies-in-range-every-10-sec-1000-of-own-atk-scales-per-technique-ally",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "Enemies in Range",
+  "trigger": {
+   "events": [],
+   "everySeconds": 10,
+   "raw": "Every 10 sec"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 1000,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Effect Value",
+   "increasePerUnit": 50,
+   "increaseValueUnit": "Percent",
+   "scalingBasis": "Technique Ally",
+   "maximumNumberOfIncreases": 7,
+   "maximumResult": 350
+  },
+  "gameText": null
+ },
+ {
   "id": "damage-enemies-in-range-every-10-sec-850-of-own-atk",
   "source": "unit",
   "effect": "damage",
@@ -1910,6 +1968,35 @@
   "gameText": null
  },
  {
+  "id": "damage-enemies-in-range-every-10-sec-850-of-own-atk-scales-per-enemy-debuff-or-status-ailment",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "Enemies in Range",
+  "trigger": {
+   "events": [],
+   "everySeconds": 10,
+   "raw": "Every 10 sec"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 850,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Effect Value",
+   "increasePerUnit": 5,
+   "increaseValueUnit": "Percent",
+   "scalingBasis": "Enemy Debuff or Status Ailment",
+   "maximumNumberOfIncreases": 60,
+   "maximumResult": 300
+  },
+  "gameText": null
+ },
+ {
   "id": "damage-enemies-in-range-every-10-sec-900-of-own-atk",
   "source": "unit",
   "effect": "damage",
@@ -1929,6 +2016,35 @@
   "condition": null,
   "requires": null,
   "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "damage-enemies-in-range-every-10-sec-900-of-own-atk-scales-per-enemy-debuff-or-status-ailment",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "Enemies in Range",
+  "trigger": {
+   "events": [],
+   "everySeconds": 10,
+   "raw": "Every 10 sec"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 900,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Effect Value",
+   "increasePerUnit": 10,
+   "increaseValueUnit": "Percent",
+   "scalingBasis": "Enemy Debuff or Status Ailment",
+   "maximumNumberOfIncreases": 50,
+   "maximumResult": 500
+  },
   "gameText": null
  },
  {
@@ -2389,6 +2505,35 @@
   "gameText": null
  },
  {
+  "id": "damage-enemies-in-target-area-every-10-sec-900-of-own-atk-scales-per-brave-ally",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "Enemies in Target Area",
+  "trigger": {
+   "events": [],
+   "everySeconds": 10,
+   "raw": "Every 10 sec"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 900,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Effect Value",
+   "increasePerUnit": 50,
+   "increaseValueUnit": "Percent",
+   "scalingBasis": "Brave Ally",
+   "maximumNumberOfIncreases": 7,
+   "maximumResult": 350
+  },
+  "gameText": null
+ },
+ {
   "id": "damage-enemies-in-target-area-every-10-sec-950-of-own-atk",
   "source": "unit",
   "effect": "damage",
@@ -2408,6 +2553,35 @@
   "condition": null,
   "requires": null,
   "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "damage-enemies-in-target-area-every-10-sec-950-of-own-atk-scales-per-technique-ally",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "Enemies in Target Area",
+  "trigger": {
+   "events": [],
+   "everySeconds": 10,
+   "raw": "Every 10 sec"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 950,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Effect Value",
+   "increasePerUnit": 50,
+   "increaseValueUnit": "Percent",
+   "scalingBasis": "Technique Ally",
+   "maximumNumberOfIncreases": 7,
+   "maximumResult": 350
+  },
   "gameText": null
  },
  {
@@ -9049,7 +9223,7 @@
   "gameText": null
  },
  {
-  "id": "mid-shield-all-allies-30-5-sec",
+  "id": "mid-shield-all-allies-30-5-sec-extended-per-technique-ally",
   "source": "unit",
   "effect": "mid-shield",
   "type": "Provides",
@@ -12596,7 +12770,7 @@
   "gameText": null
  },
  {
-  "id": "top-critical-damage-increase-all-allies-30-5-sec",
+  "id": "top-critical-damage-increase-all-allies-30-5-sec-extended-per-technique-ally",
   "source": "unit",
   "effect": "top-critical-damage-increase",
   "type": "Provides",
@@ -13079,7 +13253,7 @@
   "gameText": null
  },
  {
-  "id": "top-critical-defense-decrease-each-target-hit-every-10-sec-30-5-sec",
+  "id": "top-critical-defense-decrease-each-target-hit-every-10-sec-30-5-sec-extended-per-mind-ally",
   "source": "unit",
   "effect": "top-critical-defense-decrease",
   "type": "Inflicts",
@@ -16105,7 +16279,7 @@
   "gameText": null
  },
  {
-  "id": "top-freeze-each-target-hit-every-10-sec-30-5-sec",
+  "id": "top-freeze-each-target-hit-every-10-sec-30-5-sec-extended-per-brave-ally",
   "source": "unit",
   "effect": "top-freeze",
   "type": "Inflicts",
@@ -16411,7 +16585,7 @@
   "gameText": null
  },
  {
-  "id": "top-shield-all-allies-every-10-sec-5-sec",
+  "id": "top-shield-all-allies-every-10-sec-5-sec-extended-per-heart-ally",
   "source": "unit",
   "effect": "top-shield",
   "type": "Provides",
