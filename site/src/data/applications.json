@@ -19514,7 +19514,7 @@
    "raw": "Normal Skill Hit"
   },
   "chance": null,
-  "durationSeconds": null,
+  "durationSeconds": 3,
   "valueOverride": null,
   "condition": null,
   "requires": {
@@ -19646,7 +19646,7 @@
    "raw": "Normal Skill Hit"
   },
   "chance": null,
-  "durationSeconds": null,
+  "durationSeconds": 3,
   "valueOverride": null,
   "condition": null,
   "requires": {

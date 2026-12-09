@@ -1,8 +1,8 @@
 # Validation report
 
-162 units, 121 lacrimas, 121 effects in 29 families, 889 effect applications, 58 banners, 63 banner arts, 51 companions, 67 companion effect applications, 16 enemies, 61 enemy skills, 82 enemy effect applications, 1 events, 50 live game issues. 64 issues in 9 categories.
+162 units, 121 lacrimas, 121 effects in 29 families, 889 effect applications, 58 banners, 63 banner arts, 51 companions, 67 companion effect applications, 16 enemies, 61 enemy skills, 82 enemy effect applications, 1 events, 51 live game issues. 65 issues in 9 categories.
 
-## Live game issues (50)
+## Live game issues (51)
 
 - Issue 'Academy Capricorn Skill: English description is cut off before the second effect and the duration' → Academy Capricorn — Skill
 - Issue 'Aera Frosch Skill: Critical Damage Decrease mistranslation' → Aera Frosch — Skill
@@ -12,6 +12,7 @@
 - Issue 'Atlas Flame Ultimate: English omits the 8-second interval' → Atlas Flame — Ultimate Skill
 - Issue 'Blazing Beach Vacation Laxus Special: English says Special Skill Gauge, Japanese says Ultimate Skill Gauge' → Blazing Beach Vacation Laxus — Special
 - Issue 'Blazing Beach Vacation Laxus Ultimate: healing drops at Lv.3 (750% / 850% / 750%)' → Blazing Beach Vacation Laxus — Ultimate
+- Issue 'Block Lucy Lacrima: English omits the 3 sec duration given in Japanese' → ✨ Block Lucy Lacrima
 - Issue 'Block Lucy Normal: English lists [Top] Critical Rate Increase, Japanese lists [High]' → Block Lucy — Normal
 - Issue 'Celestial King Ultimate: English name is Meteor Raid, Japanese name is Meteor Blade' → Celestial King — Ultimate Skill
 - Issue 'Celestial King Ultimate: English omits the 8-second interval' → Celestial King — Ultimate Skill

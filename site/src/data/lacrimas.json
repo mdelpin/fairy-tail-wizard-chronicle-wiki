@@ -223,12 +223,18 @@
   "signatureFor": [
    "block-lucy"
   ],
-  "gameText": "After a normal skill hits, if the target is affected with Paralysis, applies: [Top] DEF Decrease and [Top] Critical Defense Decrease.",
-  "levelTextSource": "In game",
+  "gameText": "After a normal skill hits, if the target is affected with Paralysis, applies [Top] DEF Decrease and [Top] Critical Defense Decrease for 3 sec.",
+  "levelTextSource": "Corrected from Japanese text",
   "notes": null,
   "applications": [
    "top-critical-defense-decrease-single-enemy-paralysis",
    "top-def-decrease-single-enemy-paralysis"
+  ],
+  "issues": [
+   {
+    "problemType": "Missing Data",
+    "note": "The English description says that after a normal skill hits a target affected by Paralysis, the Lacrima applies [Top] DEF Decrease and [Top] Critical Defense Decrease, but gives no duration. The Japanese description specifies that both effects last 3 sec. The wiki records that duration for both effects."
+   }
   ]
  },
  {
