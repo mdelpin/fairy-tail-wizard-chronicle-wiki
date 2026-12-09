@@ -47,6 +47,7 @@ def load(root):
 
 LINK_WIKI = re.compile(r"^\[\[(.*)\]\]$")
 LINK_MD = re.compile(r"^\[(.*)\]\(\.\./(\w+)/(.*)\.md\)$")
+LINK_MD_LOCAL = re.compile(r"^\[(.*)\]\(\./([^/]+)\.md\)$")
 
 
 def links(value):
@@ -61,6 +62,10 @@ def links(value):
         m = LINK_MD.match(v)
         if m:
             res.append((m.group(1), m.group(2), urllib.parse.unquote(m.group(3))))
+            continue
+        m = LINK_MD_LOCAL.match(v)
+        if m:
+            res.append((m.group(1), None, urllib.parse.unquote(m.group(2))))
             continue
         m = LINK_WIKI.match(v)
         if m:

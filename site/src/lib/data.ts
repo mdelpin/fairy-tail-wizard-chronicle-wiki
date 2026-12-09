@@ -28,6 +28,14 @@ export interface EffectFamily {
   /** 'Debuffs' or 'Buffs' for the Remove All families; null otherwise. */
   removes: string | null;
 }
+export interface ApplicationScaling {
+  scalingAttribute?: string | null;
+  scalingBasis?: string | null;
+  increasePerUnit?: number | null;
+  increaseValueUnit?: string | null;
+  maximumNumberOfIncreases?: number | null;
+  maximumResult?: number | null;
+}
 export interface Application {
   id: string; source: 'unit' | 'lacrima' | 'enemy'; effect: string | null; type: string | null; target: string | null;
   trigger: { events: string[]; everySeconds: number | null; raw: string } | null;
@@ -35,11 +43,11 @@ export interface Application {
   valueOverride: { amount: number; unit: string } | null;
   condition: string | null;
   requires: { families: string[]; match: string | null; subject?: string | null } | null;
-  /** Set when the effect grows with something on the team (e.g. allies of an attribute); the numbers are in the skill text. */
-  scaling?: Record<string, unknown> | null;
+  /** How the base value or duration changes with a count, such as qualifying allies. */
+  scaling?: ApplicationScaling | null;
   gameText: string | null;
 }
-export interface CompanionApplication extends Pick<Application, 'id' | 'effect' | 'type' | 'target' | 'trigger' | 'chance' | 'durationSeconds' | 'valueOverride' | 'condition' | 'gameText'> {
+export interface CompanionApplication extends Pick<Application, 'id' | 'effect' | 'type' | 'target' | 'trigger' | 'chance' | 'durationSeconds' | 'valueOverride' | 'condition' | 'gameText' | 'scaling'> {
   source: 'companion';
 }
 export interface Companion {
@@ -256,6 +264,30 @@ export function valueText(a: Pick<Application, 'valueOverride'>, e: Effect | und
     parts.push(`${s.stat} ${s.direction === 'Down' ? '−' : '+'}${s.amount}${short(s.unit)}`);
   }
   return parts.join(' · ') || '—';
+}
+
+/** Display the recorded bonus, without computing an adjusted value or duration. */
+export function scalingDisplay(app: Pick<Application, 'scaling' | 'durationSeconds' | 'valueOverride'>, effect: Effect | undefined) {
+  const scaling = app.scaling;
+  if (!scaling) return null;
+
+  const isDuration = scaling.scalingAttribute === 'Duration';
+  const base = isDuration
+    ? (app.durationSeconds == null ? '—' : `${app.durationSeconds} sec`)
+    : valueText(app, effect);
+  const basis = scaling.scalingBasis?.trim();
+  const { increasePerUnit: step, increaseValueUnit: unit, maximumResult: cap } = scaling;
+  let rule = 'See the skill text for scaling';
+  if (basis && step != null && Number.isFinite(step) && unit) {
+    const per = basis === 'Enemy Debuff or Status Ailment'
+      ? 'enemy debuff or status ailment across all enemies'
+      : basis.replace(/ Ally$/, ' ally');
+    const suffix = unit === 'Seconds' ? ' sec' : short(unit);
+    const bonus = (n: number) => `${n >= 0 ? '+' : ''}${n}${suffix}`;
+    rule = `${bonus(step)} per ${per}`;
+    if (cap != null && Number.isFinite(cap)) rule += `, up to ${bonus(cap)}`;
+  }
+  return { isDuration, text: base === '—' ? rule : `${base} base · ${rule}` };
 }
 
 // ---------- effect families for the finder ----------
