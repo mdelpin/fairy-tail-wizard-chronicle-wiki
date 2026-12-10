@@ -81,6 +81,29 @@ const usesOf = (ids: string[], kind: number, name: string) => {
 const usesByCode: Record<string, Use[]> = {};
 for (const u of units) usesByCode[shortCode('unit', u.id)] = u.skills.flatMap((sk) => usesOf(sk.applications, KIND_ORDER.indexOf(sk.kind), sk.name ?? sk.kind));
 
+// The scaling summary includes Damage, even though the Effect Finder has no Damage category.
+const scalingRules = (ids: string[]) => {
+  const byText = new Map<string, Set<string>>();
+  for (const id of ids) {
+    const app = applications.get(id);
+    const effect = app?.effect ? effects.get(app.effect) : undefined;
+    if (!app || !effect) continue;
+    const scaling = scalingDisplay(app, effect);
+    if (!scaling) continue;
+    const labels = byText.get(scaling.text) ?? new Set<string>();
+    labels.add(effect.name);
+    byText.set(scaling.text, labels);
+  }
+  return [...byText].map(([text, labels]) => ({ text, effects: [...labels] }));
+};
+const scalingByCode = Object.fromEntries(units.flatMap((u) => {
+  const sources = u.skills.flatMap((skill) => {
+    const rules = scalingRules(skill.applications);
+    return rules.length ? [{ kind: skill.kind, name: skill.name, rules }] : [];
+  });
+  return sources.length ? [[shortCode('unit', u.id), sources] as const] : [];
+}));
+
 // Effect chooser: only effects some wizard provides, in the Effect Finder's groups
 const effectOptions = GROUPS.map(([g]) => ({ group: g, items: fxList.filter((f) => f.g === g).sort((a, b) => a.l.localeCompare(b.l)) })).filter((g) => g.items.length);
 
@@ -88,7 +111,7 @@ const effectOptions = GROUPS.map(([g]) => ({ group: g, items: fxList.filter((f) 
 const MAX_LACRIMAS = 5;
 // Lacrimas, keyed by short code. Rows use the wizard row shape, with kind -1 and the trigger wording in the last slot.
 // Effects only lacrimas provide are appended to fxList after the effect chooser was built, so the wizard chooser never offers them.
-interface LacData { n: string; id: string; sg: number; k: number; sn: string; i: number; c: number; t: string; g: string; r: Row[]; u: Use[] }
+interface LacData { n: string; id: string; sg: number; k: number; sn: string; i: number; c: number; t: string; g: string; r: Row[]; u: Use[]; scaling?: ReturnType<typeof scalingRules> }
 const lacByCode: Record<string, LacData> = {};
 for (const l of lacrimas) {
   const rows: Row[] = [];
@@ -107,17 +130,19 @@ for (const l of lacrimas) {
   }
   const owners = l.signatureFor.map((id) => unitById.get(id)).filter((u) => u !== undefined);
   const ownerNames = owners.map((o) => o.name);
+  const scaling = scalingRules(l.applications);
   lacByCode[shortCode('lacrima', l.id)] = {
     n: l.name, id: l.id, sg: l.kind === 'signature' ? 1 : 0, k: l.kind === 'signature' ? Math.max(1, owners.length) : 0, sn: ownerNames.join(' and '), i: l.issues?.length ? 1 : 0,
     c: l.levelTextSource === 'Corrected from Japanese text' ? 1 : 0,
     t: [l.gameText ?? '', ...ownerNames].join(' ').toLowerCase(), g: l.gameText ?? '', r: rows, u: usesOf(l.applications, -1, l.name),
+    scaling: scaling.length ? scaling : undefined,
   };
 }
 const lacOrder = lacrimas.map((l) => shortCode('lacrima', l.id)).sort((a, b) => lacByCode[a].n.localeCompare(lacByCode[b].n));
 
 const teamData = JSON.stringify({
   max: MAX_TEAM, maxLac: MAX_LACRIMAS, noteMax: NOTE_MAX, grid: GRID_SIZE, gridMax: GRID_MAX, tileNames: TILE_NAMES, fx: fxList, groups: GROUPS, targets: TARGET_GROUPS, kinds: KIND_ORDER, tiers: TIER_ORDER,
-  rows: rowsByCode, uses: usesByCode, lac: lacByCode, lacOrder, lacUrl: url('lacrimas/'),
+  rows: rowsByCode, uses: usesByCode, scaling: scalingByCode, lac: lacByCode, lacOrder, lacUrl: url('lacrimas/'),
 }).replace(/</g, '\\u003c');
 ---
 <Base title="Team Overview" section="team" description="Pick up to seven wizards and see which effects they provide together, and who provides them. A reference view: it does not rank or recommend teams.">
@@ -295,8 +320,10 @@ const teamData = JSON.stringify({
   type Row = [number, number, string, number, string, string, string, number | null, number | null, number | null, string, string?];
   // [ailment effect index, what it adds, skill kind index (-1 lacrima), skill or lacrima name, target wording, trigger wording, chance percent]
   type Use = [number, string, number, string, string, string, number | null];
-  interface LacData { n: string; id: string; sg: number; k: number; sn: string; i: number; c: number; t: string; g: string; r: Row[]; u: Use[] }
-  interface TeamData { max: number; maxLac: number; noteMax: number; grid: number; gridMax: number; tileNames: string[]; lac: Record<string, LacData>; lacOrder: string[]; lacUrl: string; fx: { k: string; l: string; g: string }[]; groups: [string, string][]; targets: string[]; kinds: string[]; tiers: string[]; rows: Record<string, Row[]>; uses: Record<string, Use[]>; }
+  interface ScalingRule { text: string; effects: string[] }
+  interface ScalingSource { kind: string; name: string | null; rules: ScalingRule[] }
+  interface LacData { n: string; id: string; sg: number; k: number; sn: string; i: number; c: number; t: string; g: string; r: Row[]; u: Use[]; scaling?: ScalingRule[] }
+  interface TeamData { max: number; maxLac: number; noteMax: number; grid: number; gridMax: number; tileNames: string[]; lac: Record<string, LacData>; lacOrder: string[]; lacUrl: string; fx: { k: string; l: string; g: string }[]; groups: [string, string][]; targets: string[]; kinds: string[]; tiers: string[]; rows: Record<string, Row[]>; uses: Record<string, Use[]>; scaling: Record<string, ScalingSource[]>; }
   const data = JSON.parse(document.getElementById('team-data')!.textContent!) as TeamData;
   const MAX = data.max;
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
@@ -860,6 +887,40 @@ const teamData = JSON.stringify({
     }
     return box;
   }
+  /** Show the recorded rules for the current selection, without applying them to the team. */
+  function scalingSummary() {
+    const panel = el('section', 'links scaling-summary');
+    for (const code of team) {
+      const sources = [...(data.scaling[code] ?? [])];
+      for (const lc of new Set(loadout[code] ?? [])) {
+        const lac = data.lac[lc];
+        if (lac.scaling?.length) sources.push({ kind: 'Lacrima', name: lac.n, rules: lac.scaling });
+      }
+      if (!sources.length) continue;
+
+      const wizard = byCode.get(code)!;
+      const row = el('div', 'scaling-wizard');
+      const name = el('a', 'scaling-name', wizard.dataset.name);
+      name.href = wizard.dataset.href!;
+      const details = el('div');
+      for (const source of sources) {
+        const heading = el('h4', 'scaling-source', source.name ?? source.kind);
+        if (source.name) heading.append(el('span', 'muted', ` · ${source.kind}`));
+        const list = el('ul', 'scaling-rules');
+        for (const rule of source.rules) {
+          const item = el('li');
+          item.append(el('strong', undefined, `${rule.effects.join(' / ')}: `), rule.text);
+          list.append(item);
+        }
+        details.append(heading, list);
+      }
+      row.append(name, details);
+      panel.append(row);
+    }
+    if (!panel.childElementCount) return null;
+    panel.prepend(el('h3', 'heading', 'Scaling'));
+    return panel;
+  }
   /** The drop-down: nice-to-know details for every wizard on this effect. */
   function detailList(fi: number, m: Map<string, Hit[]>) {
     const ul = el('ul', 'd-list');
@@ -880,10 +941,11 @@ const teamData = JSON.stringify({
   }
   function renderSummary() {
     const out = document.getElementById('sum')!;
-    const byFx = collect();
     document.getElementById('sum-empty')!.hidden = team.length > 0;
     if (!team.length) { out.replaceChildren(); return; }
-    if (!byFx.size) { out.replaceChildren(el('p', 'muted hint', 'No effects are recorded for the picked wizards yet.')); return; }
+    const byFx = collect();
+    const scaling = scalingSummary();
+    if (!byFx.size) { out.replaceChildren(scaling ?? el('p', 'muted hint', 'No effects are recorded for the picked wizards yet.')); return; }
     const groups = data.groups.map(([g, blurb]) => ({ g, blurb, fis: [...byFx.keys()].filter((fi) => data.fx[fi].g === g).sort((a, b) => data.fx[a].l.localeCompare(data.fx[b].l)) })).filter((x) => x.fis.length);
     const toggle = (fi: number) => { if (openFx.has(fi)) openFx.delete(fi); else openFx.add(fi); renderSummary(); };
     const fxBtn = (fi: number) => {
@@ -912,7 +974,7 @@ const teamData = JSON.stringify({
       }
     }
     const links = connections(byFx);
-    out.replaceChildren(...(links ? [links] : []), list);
+    out.replaceChildren(...[links, scaling, list].filter((section) => section !== null));
   }
 
 
@@ -1233,6 +1295,13 @@ const teamData = JSON.stringify({
   #sum .d-num { color: var(--ink); }
   #sum .links { margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; background: #fff; border: 2px solid var(--brass); }
   #sum .links h3 { font-size: 18px; margin: 0 0 6px; }
+  #sum .scaling-wizard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 6px 12px; padding: 8px 0; border-top: 1px solid #EFE3C8; }
+  #sum .scaling-name, #sum .scaling-source { font-weight: 700; }
+  #sum .scaling-source { margin: 0; font-size: 14px; }
+  #sum .scaling-source .muted { font-weight: 400; }
+  #sum .scaling-rules { list-style: none; padding: 0; margin: 3px 0 0; font-size: 13px; line-height: 1.5; }
+  #sum .scaling-rules + .scaling-source { margin-top: 8px; }
+  @media (max-width: 600px) { #sum .scaling-wizard { grid-template-columns: minmax(0, 1fr); } }
   #sum .l-row { display: grid; grid-template-columns: 110px 1fr auto 1fr; gap: 6px 12px; align-items: start; padding: 8px 0; border-top: 1px solid #EFE3C8; }
   #sum .l-fx { font-weight: 700; padding-top: 4px; }
   #sum .l-arrow { color: var(--muted); font-size: 18px; padding-top: 2px; }
