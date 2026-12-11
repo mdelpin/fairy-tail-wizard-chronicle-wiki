@@ -1727,6 +1727,22 @@
   ]
  },
  {
+  "id": "wendy-belserion-lacrima",
+  "name": "Wendy Belserion Lacrima",
+  "kind": "signature",
+  "signatureFor": [
+   "wendy-belserion"
+  ],
+  "gameText": "At the start of battle, inflicts [High] Bleed and [High] Critical DEF Decrease, [High] Critical Resistance Decrease on all enemies for 5 sec.",
+  "levelTextSource": "In game",
+  "notes": null,
+  "applications": [
+   "high-bleed-all-enemies-start-of-battle-5-sec",
+   "high-critical-defense-decrease-all-enemies-start-of-battle-5-sec",
+   "high-critical-resistance-decrease-all-enemies-start-of-battle-5-sec"
+  ]
+ },
+ {
   "id": "wendy-lacrima",
   "name": "Wendy Lacrima",
   "kind": "signature",

@@ -1,6 +1,6 @@
 # Validation report
 
-162 units, 121 lacrimas, 121 effects in 29 families, 895 effect applications, 58 banners, 63 banner arts, 51 companions, 67 companion effect applications, 16 enemies, 61 enemy skills, 82 enemy effect applications, 1 events, 51 live game issues. 65 issues in 9 categories.
+163 units, 122 lacrimas, 127 effects in 29 families, 905 effect applications, 59 banners, 64 banner arts, 51 companions, 67 companion effect applications, 16 enemies, 61 enemy skills, 82 enemy effect applications, 1 events, 51 live game issues. 71 issues in 10 categories.
 
 ## Live game issues (51)
 
@@ -56,6 +56,14 @@
 - Issue 'White Gift Leo Skill: English description is cut off before the second effect and the duration' → White Gift Leo — Skill
 - Issue 'Zirconis Ultimate: English omits the 8-second interval' → Zirconis — Ultimate Skill
 
+## Not published yet (entry incomplete; published once filled in) (5)
+
+- Characters held back by Unreleased: 1
+- Companions held back by Unreleased: 1
+- Enemies held back by Unreleased: 2
+- Events held back by Unreleased: 1
+- Signature lacrimas held back by Unreleased: 1
+
 ## Owned step unknown (the page shows the start value only) (5)
 
 - Companion 'Aries'
@@ -64,23 +72,20 @@
 - Companion 'Pajama Party! Aries'
 - Companion 'Skiadrum'
 
+## Near-duplicate values (typo or inconsistent spelling?) (3)
+
+- Effect title: 'Super Critical Defense Decrease' vs 'Top Critical Defense Decrease'
+- Effect title: 'Super Critical Defense Increase' vs 'Top Critical Defense Increase'
+- Effect title: 'Super Critical Resistance Decrease' vs 'Top Critical Resistance Decrease'
+
 ## Banner covers (2)
 
 - 'pickup-dark-mage-zeref': 794x1060 is not close to 16:9 (the card crops it to fit)
 - 'pickup-mavis-vermillion': 900x1200 is not close to 16:9 (the card crops it to fit)
 
-## Near-duplicate values (typo or inconsistent spelling?) (2)
-
-- Effect title: 'Super Critical Defense Decrease' vs 'Top Critical Defense Decrease'
-- Effect title: 'Super Critical Resistance Decrease' vs 'Top Critical Resistance Decrease'
-
 ## Effect families without a Mechanic (shown without one on the site) (1)
 
 - Transformation
-
-## Not published yet (entry incomplete; published once filled in) (1)
-
-- Banners tagged Unreleased: 1
 
 ## Companion skills without effects (placeholder skills are expected here) (1)
 
@@ -93,4 +98,8 @@
 ## Event date sources need review (1)
 
 - Event 'Guild Raid – Deliora': Dates from the in-game Guild Raid notice: November 5, 2026 at 06:00 – November 13, 2026 at 05:59 UTC, equivalent to November 5 at 15:00 – November 13 at 14:59 JST. Deliora is the featured boss. The official @madochro_en launch post, dated November 5, instead states an end of November 12 at 14:59 JST; the preview post visible in the supplied X screenshot gives the same earlier end. The date properties follow the in-game notice; the conflicting end dates remain unresolved.
+
+## Portraits added (new wizards; check they look right) (1)
+
+- wendy-belserion
 

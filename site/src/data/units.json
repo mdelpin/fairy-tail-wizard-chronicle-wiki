@@ -24499,6 +24499,219 @@
   ]
  },
  {
+  "id": "wendy-belserion",
+  "name": "Wendy Belserion",
+  "identity": "Wendy Marvell",
+  "collection": "What Friends Are For II",
+  "rarity": "UR",
+  "collectionBonusStat": "ATK",
+  "newForm": false,
+  "debutBanner": "what-friends-are-for-ii",
+  "availableFrom": "2026-12-11",
+  "bannerArt": "wendy-belserion.webp",
+  "attribute": "Brave",
+  "role": "Ranged",
+  "portrait": "Wendy Belserion.png",
+  "card": "wendy-belserion.webp",
+  "signatureLacrima": "wendy-belserion-lacrima",
+  "skills": [
+   {
+    "kind": "Normal",
+    "name": "Normal Attack (Ranged)",
+    "attackRange": "Ranged",
+    "gameText": {
+     "Lv1": "Deals 130% ATK damage to the target.\n\nWhen a critical hit occurs, grants all Courage-type allies [Top] Critical Damage Increase and [Top] Accuracy Increase for 3 sec.",
+     "Lv2": "Deals 150% ATK damage to the target.\n\nWhen a critical hit occurs, grants all Courage-type allies [Top] Critical Damage Increase and [Top] Accuracy Increase for 3 sec.",
+     "Lv3": "Deals 180% ATK damage to the target.\n\nWhen a critical hit occurs, grants all Courage-type allies [Top] Critical Damage Increase and [Top] Accuracy Increase for 3 sec."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Normal Attack",
+      "target": "Single Enemy",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "180% ATK",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Critical Hit",
+      "target": "Brave Allies",
+      "effect": "Critical Damage Increase",
+      "tier": "Top",
+      "chance": null,
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Critical Hit",
+      "target": "Brave Allies",
+      "effect": "Accuracy Increase",
+      "tier": "Top",
+      "chance": null,
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     }
+    ],
+    "icon": 5,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "damage-single-enemy-normal-attack-180-of-own-atk",
+     "top-critical-damage-increase-brave-allies-critical-hit-3-sec",
+     "top-accuracy-increase-brave-allies-critical-hit-3-sec"
+    ]
+   },
+   {
+    "kind": "Special",
+    "name": "Enchant: Curse Wind",
+    "attackRange": null,
+    "gameText": {
+     "Lv1": "After a Normal Skill hits, if enemies within the target's area are affected by Silence, Bleed, or Burn, inflicts [Super] Paralysis and [Super] DEF Decrease, [Super] Critical Rate Decrease on each affected enemy for 3 sec.",
+     "Lv2": "After a Normal Skill hits, if enemies within the target's area are affected by Silence, Bleed, or Burn, inflicts [Super] Paralysis and [Super] DEF Decrease, [Super] Critical Rate Decrease on each affected enemy for 4 sec.",
+     "Lv3": "After a Normal Skill hits, if enemies within the target's area are affected by Silence, Bleed, or Burn, inflicts [Super] Paralysis and [Super] DEF Decrease, [Super] Critical Rate Decrease on each affected enemy for 5 sec."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Enemies in Target Area",
+      "effect": "Paralysis",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": "IF affected by Silence, Bleed, or Burn",
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Enemies in Target Area",
+      "effect": "DEF Decrease",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": "IF affected by Silence, Bleed, or Burn",
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Enemies in Target Area",
+      "effect": "Critical Rate Decrease",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": "IF affected by Silence, Bleed, or Burn",
+      "notes": null
+     }
+    ],
+    "icon": 29,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "super-paralysis-enemies-in-target-area-silence-bleed-or-burn-5-sec",
+     "super-def-decrease-enemies-in-target-area-silence-bleed-or-burn-5-sec",
+     "super-critical-rate-decrease-enemies-in-target-area-silence-bleed-or-burn-5-sec"
+    ]
+   },
+   {
+    "kind": "Ultimate",
+    "name": "Scarlet Despair",
+    "attackRange": null,
+    "gameText": {
+     "Lv1": "Every 10 sec, deals 850% ATK damage to all enemies. Increases damage by 50% for each Courage-type ally (up to 350%).\n\nAfter the attack hits, grants all allies [Super] ATK Increase and [Super] Critical Rate Increase, [Super] Critical DEF Increase, [Super] Continuous Healing for 3 sec. Extends the duration of these additional effects by 0.5 sec for each Courage-type ally (up to 3 sec).",
+     "Lv2": "Every 10 sec, deals 950% ATK damage to all enemies. Increases damage by 50% for each Courage-type ally (up to 350%).\n\nAfter the attack hits, grants all allies [Super] ATK Increase and [Super] Critical Rate Increase, [Super] Critical DEF Increase, [Super] Continuous Healing for 4 sec. Extends the duration of these additional effects by 0.5 sec for each Courage-type ally (up to 3 sec).",
+     "Lv3": "Every 10 sec, deals 1050% ATK damage to all enemies. Increases damage by 50% for each Courage-type ally (up to 350%).\n\nAfter the attack hits, grants all allies [Super] ATK Increase and [Super] Critical Rate Increase, [Super] Critical DEF Increase, [Super] Continuous Healing for 5 sec. Extends the duration of these additional effects by 0.5 sec for each Courage-type ally (up to 3 sec)."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Every 10 sec",
+      "target": "All Enemies",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "1050% ATK",
+      "condition": null,
+      "notes": "Damage increases by 50% per Courage-type ally (up to 350%)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "All Allies",
+      "effect": "ATK Increase",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration extended by 0.5 sec per Courage-type ally (up to 3 sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "All Allies",
+      "effect": "Critical Rate Increase",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration extended by 0.5 sec per Courage-type ally (up to 3 sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "All Allies",
+      "effect": "Critical DEF Increase",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration extended by 0.5 sec per Courage-type ally (up to 3 sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "All Allies",
+      "effect": "Continuous Heal",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration extended by 0.5 sec per Courage-type ally (up to 3 sec)."
+     }
+    ],
+    "icon": 30,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "damage-all-enemies-every-10-sec-1050-of-own-atk-scales-per-brave-ally",
+     "super-atk-increase-all-allies-every-10-sec-5-sec-extended-per-brave-ally",
+     "super-critical-rate-increase-all-allies-every-10-sec-5-sec-extended-per-brave-ally",
+     "super-critical-defense-increase-all-allies-every-10-sec-5-sec-extended-per-brave-ally",
+     "super-continuous-heal-all-allies-every-10-sec-5-sec-extended-per-brave-ally"
+    ]
+   }
+  ]
+ },
+ {
   "id": "wendy-marvell",
   "name": "Wendy Marvell",
   "identity": "Wendy Marvell",
