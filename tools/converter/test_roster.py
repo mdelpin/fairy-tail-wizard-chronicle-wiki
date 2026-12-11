@@ -16,6 +16,29 @@ def record(root, folder, title, body="", stem=None, **fields):
 
 
 class RosterExportTests(unittest.TestCase):
+    def test_unreleased_records_stay_off_released_pages(self):
+        converter = Path(__file__).with_name("convert.py")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            record(root, "Banners", "Current Banner", companions=["[[Secret Companion]]"])
+            record(root, "Companions", "Secret Companion", tags=["#Unreleased"], companionType="Dragon", rarity="UR")
+            record(root, "Enemies", "Secret Enemy", tags=["[[Unreleased]]"], events=["[[Current Event]]"])
+            record(root, "Events", "Secret Event", tags=["unRELEASED"], enemies=["[[Current Enemy]]"])
+            record(root, "Enemies", "Current Enemy", events=["[[Secret Event]]"])
+            record(root, "Events", "Current Event", enemies=["[[Secret Enemy]]"])
+            record(root, "EnemySkills", "Secret Skill", enemies=["[[Secret Enemy]]"])
+            record(root, "EnemyEffectApplications", "Secret Application", enemy=["[[Secret Enemy]]"])
+            record(root, "Effects", "Secret Effect", tags=["Unreleased"])
+            out = root / "output"
+            subprocess.run([sys.executable, "-I", str(converter), str(root), str(out)],
+                           check=True, capture_output=True)
+            self.assertEqual(json.loads((out / "banners.json").read_text())[0]["companions"], [])
+            self.assertEqual(json.loads((out / "enemies.json").read_text())[0]["events"], [])
+            self.assertEqual(json.loads((out / "events.json").read_text())[0]["enemies"], [])
+            for path in out.iterdir():
+                self.assertNotIn("secret", path.read_text().lower(), path.name)
+            self.assertNotIn("Broken or ambiguous links", (out / "validation-report.md").read_text())
+
     def test_collection_titles_and_unreleased_banner(self):
         converter = Path(__file__).with_name("convert.py")
         with tempfile.TemporaryDirectory() as directory:
