@@ -1333,6 +1333,18 @@
   "gameText": null
  },
  {
+  "id": "super-atk-increase",
+  "name": "Super ATK Increase",
+  "family": "ATK",
+  "direction": "Up",
+  "tier": "Super",
+  "polarity": "Beneficial",
+  "mechanic": "Stat Modifier",
+  "value": null,
+  "secondary": null,
+  "gameText": null
+ },
+ {
   "id": "super-bleed",
   "name": "Super Bleed",
   "family": "Bleed",
@@ -1368,6 +1380,30 @@
   "gameText": "HP -75% ATK per sec + ATK -35%"
  },
  {
+  "id": "super-continuous-heal",
+  "name": "Super Continuous Heal",
+  "family": "Continuous Heal",
+  "direction": null,
+  "tier": "Super",
+  "polarity": "Beneficial",
+  "mechanic": "Heal Over Time",
+  "value": null,
+  "secondary": null,
+  "gameText": null
+ },
+ {
+  "id": "super-critical-damage-decrease",
+  "name": "Super Critical Damage Decrease",
+  "family": "Critical Damage",
+  "direction": "Down",
+  "tier": "Super",
+  "polarity": "Harmful",
+  "mechanic": "Stat Modifier",
+  "value": null,
+  "secondary": null,
+  "gameText": null
+ },
+ {
   "id": "super-critical-defense-decrease",
   "name": "Super Critical Defense Decrease",
   "family": "Critical Defense",
@@ -1381,6 +1417,42 @@
   },
   "secondary": null,
   "gameText": "Critical Defense decreases by 55%"
+ },
+ {
+  "id": "super-critical-defense-increase",
+  "name": "Super Critical Defense Increase",
+  "family": "Critical Defense",
+  "direction": "Up",
+  "tier": "Super",
+  "polarity": "Beneficial",
+  "mechanic": "Stat Modifier",
+  "value": null,
+  "secondary": null,
+  "gameText": null
+ },
+ {
+  "id": "super-critical-rate-decrease",
+  "name": "Super Critical Rate Decrease",
+  "family": "Critical Rate",
+  "direction": "Down",
+  "tier": "Super",
+  "polarity": "Harmful",
+  "mechanic": "Stat Modifier",
+  "value": null,
+  "secondary": null,
+  "gameText": null
+ },
+ {
+  "id": "super-critical-rate-increase",
+  "name": "Super Critical Rate Increase",
+  "family": "Critical Rate",
+  "direction": "Up",
+  "tier": "Super",
+  "polarity": "Beneficial",
+  "mechanic": "Stat Modifier",
+  "value": null,
+  "secondary": null,
+  "gameText": null
  },
  {
   "id": "super-critical-resistance-decrease",

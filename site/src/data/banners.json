@@ -817,5 +817,18 @@
   ],
   "companions": [],
   "cover": "dragon-king-acnologia-madofes-dec-banner.webp"
+ },
+ {
+  "id": "what-friends-are-for-ii",
+  "name": "What Friends Are For II",
+  "type": "Anniversary",
+  "start": "2026-12-11",
+  "end": "2026-12-25",
+  "dateSource": "Confirmed",
+  "units": [
+   "wendy-belserion"
+  ],
+  "companions": [],
+  "cover": "what-friends-are-for-ii-banner.webp"
  }
 ]
