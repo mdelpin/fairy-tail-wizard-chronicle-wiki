@@ -880,6 +880,57 @@
   ]
  },
  {
+  "id": "what-friends-are-for-carla",
+  "name": "What Friends Are For Carla",
+  "type": "Grand Battle",
+  "role": "Boss",
+  "image": "what-friends-are-for-carla.webp",
+  "goldenImage": null,
+  "defeatPoints": null,
+  "goldenDefeatPoints": null,
+  "immuneTo": [],
+  "events": [],
+  "trials": [],
+  "skills": [
+   {
+    "kind": "Normal",
+    "name": "Normal attack",
+    "icon": 41,
+    "gameText": "Deals 150% ATK damage to the target.",
+    "levelTextSource": "In game",
+    "applications": [
+     "damage-single-enemy-normal-attack-150-of-own-atk-2"
+    ]
+   },
+   {
+    "kind": "Special",
+    "name": "Cat Wind Dragon's Power",
+    "icon": 35,
+    "gameText": "Every 4 sec, grants self the following effects for 2 sec: [Top] ATK Increase, [Top] Critical Resistance Increase, [Top] DEF Increase, and Action Impairment Barrier.",
+    "levelTextSource": "In game",
+    "applications": [
+     "top-atk-increase-self-every-4-sec-2-sec",
+     "top-critical-resistance-increase-self-every-4-sec-2-sec",
+     "top-def-increase-self-every-4-sec-2-sec",
+     "action-block-barrier-self-every-4-sec-2-sec"
+    ]
+   },
+   {
+    "kind": "Ultimate",
+    "name": "Cat Wind Dragon's Wingbeat",
+    "icon": 36,
+    "gameText": "Deals 550% ATK damage to all enemies. After the attack hits, inflicts [Top] Burn and Heal Block, [Top] Critical Resistance Decrease on the target for 3 sec.",
+    "levelTextSource": "In game",
+    "applications": [
+     "damage-all-enemies-every-15-sec-550-of-own-atk",
+     "top-burn-each-target-hit-every-15-sec-3-sec",
+     "heal-block-each-target-hit-every-15-sec-3-sec",
+     "top-critical-resistance-decrease-each-target-hit-every-15-sec-3-sec"
+    ]
+   }
+  ]
+ },
+ {
   "id": "what-are-friends-for-happy",
   "name": "What Friends Are For Happy",
   "type": "Grand Battle",

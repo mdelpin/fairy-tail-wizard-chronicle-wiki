@@ -22204,6 +22204,25 @@
   "gameText": null
  },
  {
+  "id": "heal-block-each-target-hit-every-15-sec-3-sec",
+  "source": "enemy",
+  "effect": "heal-block",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [],
+   "everySeconds": 15,
+   "raw": "Every 15 sec"
+  },
+  "chance": null,
+  "durationSeconds": 3,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "heal-block-each-target-hit-every-8-sec-4-sec",
   "source": "enemy",
   "effect": "heal-block",
@@ -22716,6 +22735,25 @@
   "gameText": null
  },
  {
+  "id": "top-burn-each-target-hit-every-15-sec-3-sec",
+  "source": "enemy",
+  "effect": "top-burn",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [],
+   "everySeconds": 15,
+   "raw": "Every 15 sec"
+  },
+  "chance": null,
+  "durationSeconds": 3,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "top-burn-each-target-hit-every-8-sec-4-sec",
   "source": "enemy",
   "effect": "top-burn",
@@ -22980,6 +23018,25 @@
    "events": [],
    "everySeconds": 7,
    "raw": "Every 7 sec"
+  },
+  "chance": null,
+  "durationSeconds": 3,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "top-critical-resistance-decrease-each-target-hit-every-15-sec-3-sec",
+  "source": "enemy",
+  "effect": "top-critical-resistance-decrease",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [],
+   "everySeconds": 15,
+   "raw": "Every 15 sec"
   },
   "chance": null,
   "durationSeconds": 3,
