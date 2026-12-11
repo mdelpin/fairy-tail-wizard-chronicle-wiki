@@ -1,6 +1,6 @@
 # Validation report
 
-163 units, 122 lacrimas, 127 effects in 29 families, 905 effect applications, 59 banners, 64 banner arts, 51 companions, 67 companion effect applications, 16 enemies, 61 enemy skills, 82 enemy effect applications, 1 events, 51 live game issues. 70 issues in 9 categories.
+163 units, 122 lacrimas, 127 effects in 29 families, 905 effect applications, 59 banners, 64 banner arts, 51 companions, 67 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 1 events, 51 live game issues. 71 issues in 9 categories.
 
 ## Live game issues (51)
 
@@ -56,11 +56,12 @@
 - Issue 'White Gift Leo Skill: English description is cut off before the second effect and the duration' → White Gift Leo — Skill
 - Issue 'Zirconis Ultimate: English omits the 8-second interval' → Zirconis — Ultimate Skill
 
-## Not published yet (entry incomplete; published once filled in) (5)
+## Not published yet (entry incomplete; published once filled in) (6)
 
 - Characters held back by Unreleased: 1
+- CompanionSkills held back by Unreleased: 1
 - Companions held back by Unreleased: 1
-- Enemies held back by Unreleased: 2
+- Enemies held back by Unreleased: 1
 - Events held back by Unreleased: 1
 - Signature lacrimas held back by Unreleased: 1
 
