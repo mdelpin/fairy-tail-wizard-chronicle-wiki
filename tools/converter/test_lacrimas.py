@@ -98,9 +98,8 @@ class LacrimaConverterTest(unittest.TestCase):
             for text in ("Leaked", "Link Mage", "Hash Mage", "nreleased", "NRELEASED"):
                 self.assertNotIn(text, published)
             report = (output / "validation-report.md").read_text()
-            for name in ("Leaked Mage", "Link Mage", "Hash Mage"):
-                self.assertIn(f"Character '{name}': tagged Unreleased", report)
-            self.assertIn("Lacrima '✨ Leaked Lacrima': its signature wizard isn't published yet", report)
+            self.assertIn("Characters held back by Unreleased: 3", report)
+            self.assertIn("Signature lacrimas held back by Unreleased: 1", report)
 
 
 if __name__ == "__main__":

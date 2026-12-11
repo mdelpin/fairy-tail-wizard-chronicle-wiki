@@ -264,13 +264,43 @@ def companion_number(fields, prop, where, required=True):
 
 def main(root, out, slugs_path=None, public_dir=None):
     os.makedirs(out, exist_ok=True)
-    data = load(root)
-    data["Banners"] = {s: r for s, r in data["Banners"].items() if clean(r["fm"].get("title")) != "Untitled"}
+    source_data = load(root)
+    source_data["Banners"] = {
+        s: r for s, r in source_data["Banners"].items() if clean(r["fm"].get("title")) != "Untitled"
+    }
+    idx = {k: title_index(v) for k, v in source_data.items()}
+    unreleased = {
+        folder: {stem for stem, r in records.items() if UNRELEASED_TAG in tag_names(r["fm"].get("tags"))}
+        for folder, records in source_data.items()
+    }
+    # These records can be shared across owners. Hold them back only when every
+    # named owner is unreleased; published owners can still use shared records.
+    for folder, prop, owners in (
+        ("CompanionSkills", "companion", "Companions"),
+        ("CompanionEffectApplications", "companion", "Companions"),
+        ("EnemySkills", "enemies", "Enemies"),
+        ("EnemyEffectApplications", "enemy", "Enemies"),
+    ):
+        if not unreleased[owners]:
+            continue
+        for stem, r in source_data[folder].items():
+            linked = {resolve(link, source_data[owners], idx[owners])[0] for link in links(r["fm"].get(prop))}
+            if linked and linked <= unreleased[owners]:
+                unreleased[folder].add(stem)
+    # Characters and banners have existing holdback logic for signature
+    # lacrimas, applications, and banner art that needs to see their records.
+    data = {
+        folder: {stem: r for stem, r in records.items() if stem not in unreleased[folder]}
+        if folder not in ("Characters", "Banners") else records
+        for folder, records in source_data.items()
+    }
+    for folder, stems in unreleased.items():
+        if stems and folder != "Banners":
+            issue(HELD_BACK, f"{folder} held back by Unreleased: {len(stems)}")
     C, S, E, EA, L, LEA, B, BA, SI = (data[k] for k in ["Characters", "Skills", "Effects", "EffectApplications",
                                                          "Lacrimas", "LacrimaEffectApplications", "Banners",
                                                          "BannerArts", "SkillIcons"])
     FAM, PAR = data["EffectFamilies"], data["Parameters"]
-    idx = {k: title_index(v) for k, v in data.items()}
     companions_src = data["Companions"]
     companion_skills_src = data["CompanionSkills"]
     companion_apps_src = data["CompanionEffectApplications"]
@@ -342,10 +372,10 @@ def main(root, out, slugs_path=None, public_dir=None):
     def ref(prop_value, folder, where, prop, many=False, required=False):
         res = []
         for ln in links(prop_value):
-            stem, prob = resolve(ln, data[folder], idx[folder])
+            stem, prob = resolve(ln, source_data[folder], idx[folder])
             if prob:
                 issue("Broken or ambiguous links", f"{where} → {prop}: {prob}")
-            else:
+            elif stem in data[folder]:
                 res.append(stem)
         if required and not res:
             issue("Missing required values", f"{where}: {prop} is empty")
@@ -755,8 +785,7 @@ def main(root, out, slugs_path=None, public_dir=None):
         t = clean(f.get("title")) or stem
         # Maria tags a leaked wizard "Unreleased" in Capacities and removes the tag at release. It holds him back
         # even when his Attribute is filled in (her private Team Builder needs it). The tag is never published.
-        if UNRELEASED_TAG in tag_names(f.get("tags")):
-            issue(HELD_BACK, f"Character '{t}': tagged Unreleased")
+        if stem in unreleased["Characters"]:
             continue
         if not f.get("rarity") and not f.get("attribute"):
             issue("Skipped records", f"Character '{t}' (file '{stem}'): no rarity or attribute, treated as a template")
@@ -780,13 +809,14 @@ def main(root, out, slugs_path=None, public_dir=None):
         where = f"Character '{t}'"
         sig = ref(f.get("signatureLacrima"), "Lacrimas", where, "signatureLacrima")
         sk = []
-        for ln in links(f.get("skills")):
-            s = skill_by_title.get(norm_title(ln[0]))
+        for skill_stem in ref(f.get("skills"), "Skills", where, "skills", many=True):
+            skill_title = clean(S[skill_stem]["fm"].get("title")) or skill_stem
+            s = skill_by_title.get(norm_title(skill_title))
             if s is None:
-                issue("Skill links", f"{where}: skills lists '{ln[0]}', which doesn't exist")
+                issue("Skill links", f"{where}: skills lists '{skill_title}', which doesn't exist")
                 continue
             if norm_title(s["unit"] or "") != norm_title(t):
-                issue("Skill links", f"{where}: skill '{ln[0]}' says its unit is '{s['unit']}'")
+                issue("Skill links", f"{where}: skill '{skill_title}' says its unit is '{s['unit']}'")
             s = dict(s)
             s["applications"] = [app_slug[("unit", a)] for a in s.pop("_apps")]
             s.pop("unit")
@@ -835,6 +865,7 @@ def main(root, out, slugs_path=None, public_dir=None):
     lacrimas = []
     lac_slug = {}
     held_lacrima_apps, held_lacrimas = set(), []
+    unreleased_signature_lacrimas = 0
     for stem, r in sorted(L.items()):
         f = r["fm"]
         t = clean(f.get("title")) or stem
@@ -852,7 +883,10 @@ def main(root, out, slugs_path=None, public_dir=None):
                    "lacrimaEffectApplications", many=True, required=True)
         # The signature lacrima of a wizard entered ahead of release is held back with him.
         if linked and not owners:
-            issue(HELD_BACK, f"{where}: its signature wizard isn't published yet")
+            if any(owner in unreleased["Characters"] for owner in linked):
+                unreleased_signature_lacrimas += 1
+            else:
+                issue(HELD_BACK, f"{where}: its signature wizard isn't published yet")
             held_lacrima_apps.update(app_slug[("lacrima", a)] for a in apps)
             held_lacrimas.append(stem)
             continue
@@ -885,6 +919,8 @@ def main(root, out, slugs_path=None, public_dir=None):
         del slugs["application"][key]
     for stem in held_lacrimas:
         slugs.get("lacrima", {}).pop(stem, None)
+    if unreleased_signature_lacrimas:
+        issue(HELD_BACK, f"Signature lacrimas held back by Unreleased: {unreleased_signature_lacrimas}")
 
     # ---------- banners
     banners = []
