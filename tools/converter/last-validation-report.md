@@ -1,6 +1,6 @@
 # Validation report
 
-163 units, 122 lacrimas, 127 effects in 29 families, 905 effect applications, 59 banners, 64 banner arts, 51 companions, 67 companion effect applications, 16 enemies, 61 enemy skills, 82 enemy effect applications, 1 events, 51 live game issues. 71 issues in 10 categories.
+163 units, 122 lacrimas, 127 effects in 29 families, 905 effect applications, 59 banners, 64 banner arts, 51 companions, 67 companion effect applications, 16 enemies, 61 enemy skills, 82 enemy effect applications, 1 events, 51 live game issues. 70 issues in 9 categories.
 
 ## Live game issues (51)
 
@@ -98,8 +98,4 @@
 ## Event date sources need review (1)
 
 - Event 'Guild Raid – Deliora': Dates from the in-game Guild Raid notice: November 5, 2026 at 06:00 – November 13, 2026 at 05:59 UTC, equivalent to November 5 at 15:00 – November 13 at 14:59 JST. Deliora is the featured boss. The official @madochro_en launch post, dated November 5, instead states an end of November 12 at 14:59 JST; the preview post visible in the supplied X screenshot gives the same earlier end. The date properties follow the in-game notice; the conflicting end dates remain unresolved.
-
-## Portraits added (new wizards; check they look right) (1)
-
-- wendy-belserion
 

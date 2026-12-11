@@ -1340,9 +1340,12 @@
   "tier": "Super",
   "polarity": "Beneficial",
   "mechanic": "Stat Modifier",
-  "value": null,
+  "value": {
+   "amount": 55,
+   "unit": "Percent"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "ATK increases by 55%"
  },
  {
   "id": "super-bleed",
@@ -1387,9 +1390,12 @@
   "tier": "Super",
   "polarity": "Beneficial",
   "mechanic": "Heal Over Time",
-  "value": null,
+  "value": {
+   "amount": 125,
+   "unit": "Percent of ATK per sec"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "Recovers 125% of ATK per sec"
  },
  {
   "id": "super-critical-damage-decrease",
@@ -1426,9 +1432,12 @@
   "tier": "Super",
   "polarity": "Beneficial",
   "mechanic": "Stat Modifier",
-  "value": null,
+  "value": {
+   "amount": 55,
+   "unit": "Percent"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "Critical Defense Increases by 55%"
  },
  {
   "id": "super-critical-rate-decrease",
@@ -1438,9 +1447,12 @@
   "tier": "Super",
   "polarity": "Harmful",
   "mechanic": "Stat Modifier",
-  "value": null,
+  "value": {
+   "amount": 35,
+   "unit": "Percent"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "Critical Rate decreases by 35%"
  },
  {
   "id": "super-critical-rate-increase",
@@ -1450,9 +1462,12 @@
   "tier": "Super",
   "polarity": "Beneficial",
   "mechanic": "Stat Modifier",
-  "value": null,
+  "value": {
+   "amount": 35,
+   "unit": "Percent"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "Critical Rate increases by 35%"
  },
  {
   "id": "super-critical-resistance-decrease",
