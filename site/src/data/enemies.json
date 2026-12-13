@@ -13,6 +13,7 @@
   "trials": [
    "vs Dragon"
   ],
+  "banners": [],
   "skills": [
    {
     "kind": "Normal",
@@ -82,6 +83,7 @@
   "trials": [
    "Training with the Celestial King"
   ],
+  "banners": [],
   "skills": [
    {
     "kind": "Normal",
@@ -152,6 +154,7 @@
    "guild-raid-deliora"
   ],
   "trials": [],
+  "banners": [],
   "skills": [
    {
     "kind": "Normal",
@@ -220,6 +223,7 @@
   "trials": [
    "Trial of Edolas"
   ],
+  "banners": [],
   "skills": [
    {
     "kind": "Normal",
@@ -282,6 +286,9 @@
   "immuneTo": [],
   "events": [],
   "trials": [],
+  "banners": [
+   "parallel-world-part-2"
+  ],
   "skills": [
    {
     "kind": "Normal",
@@ -335,6 +342,7 @@
    "guild-raid-deliora"
   ],
   "trials": [],
+  "banners": [],
   "skills": [
    {
     "kind": "Normal",
@@ -394,6 +402,7 @@
    "guild-raid-deliora"
   ],
   "trials": [],
+  "banners": [],
   "skills": [
    {
     "kind": "Normal",
@@ -454,6 +463,7 @@
    "guild-raid-deliora"
   ],
   "trials": [],
+  "banners": [],
   "skills": [
    {
     "kind": "Normal",
@@ -516,6 +526,7 @@
    "guild-raid-deliora"
   ],
   "trials": [],
+  "banners": [],
   "skills": [
    {
     "kind": "Normal",
@@ -579,6 +590,7 @@
    "guild-raid-deliora"
   ],
   "trials": [],
+  "banners": [],
   "skills": [
    {
     "kind": "Normal",
@@ -642,6 +654,7 @@
   "trials": [
    "vs Master Hades"
   ],
+  "banners": [],
   "skills": [
    {
     "kind": "Normal",
@@ -705,6 +718,7 @@
   "trials": [
    "vs Dragon"
   ],
+  "banners": [],
   "skills": [
    {
     "kind": "Normal",
@@ -771,6 +785,9 @@
   "immuneTo": [],
   "events": [],
   "trials": [],
+  "banners": [
+   "pajama-party-dreaming-girls"
+  ],
   "skills": [
    {
     "kind": "Normal",
@@ -824,6 +841,7 @@
   "trials": [
    "vs Dragon"
   ],
+  "banners": [],
   "skills": [
    {
     "kind": "Normal",
@@ -891,6 +909,9 @@
   "immuneTo": [],
   "events": [],
   "trials": [],
+  "banners": [
+   "what-friends-are-for-ii"
+  ],
   "skills": [
    {
     "kind": "Normal",
@@ -942,6 +963,9 @@
   "immuneTo": [],
   "events": [],
   "trials": [],
+  "banners": [
+   "what-friends-are-for-i"
+  ],
   "skills": [
    {
     "kind": "Normal",
@@ -995,6 +1019,7 @@
   "trials": [
    "vs Dragon"
   ],
+  "banners": [],
   "skills": [
    {
     "kind": "Normal",

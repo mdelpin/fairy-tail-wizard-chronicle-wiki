@@ -3,11 +3,13 @@ import Base from '../layouts/Base.astro';
 import MagicCircle from '../components/MagicCircle.astro';
 import Pennant from '../components/Pennant.astro';
 import Kanji from '../components/Kanji.astro';
-import { units, companions, enemies, lacrimas, ATTR, ATTR_ORDER, ROLES, url, buildFinderIndex } from '../lib/data';
+import { units, companions, enemies, lacrimas, ATTR, ATTR_ORDER, ROLES, url, buildFinderIndex, raritiesIn, dayText } from '../lib/data';
+import { newArrivals, newBosses, newFeatures } from '../lib/bulletin';
 
 const byAttr = Object.fromEntries(ATTR_ORDER.map((a) => [a, units.filter((u) => u.attribute === a).length]));
 const byRole = ROLES.map((r) => [r, units.filter((u) => u.role === r).length] as const).sort((a, b) => b[1] - a[1]);
 const { meta } = buildFinderIndex();
+const [arrivals, bosses, features] = [newArrivals(), newBosses(), newFeatures()];
 const quick = ['burn', 'paralysis', 'bleed', 'heal-block', 'shield', 'cleanse'].filter((k) => meta.has(k));
 ---
 <Base title="Home" section="home">
@@ -60,21 +62,25 @@ const quick = ['burn', 'paralysis', 'bleed', 'heal-block', 'shield', 'cleanse'].
     </div>
 
     <div class="grid lower">
-      <section class="board">
-        <h2>Request board</h2>
+      <section class="board" aria-labelledby="weekly-h">
+        <h2 id="weekly-h">Sorcerer Weekly</h2>
         <div class="grid notes">
-          <div class="note" style="transform:rotate(-1deg)"><span class="muted small">Now</span><strong>All currently available wizards</strong><span class="small">UR, SR, R and N. Kits, skills and effects.</span></div>
-          {companions.length > 0
-            ? <div class="note" style="transform:rotate(-.5deg)">
-                <span class="muted small">Now</span>
-                <strong><a href={url('companions/')}>Dragons, Exceeds and Celestial Spirits</a></strong>
-                <span class="small">{companions.length} recorded. Skills, star progression and introductions.</span>
-              </div>
-            : <div class="note" style="transform:rotate(-.5deg)">
-                <span class="muted small">Coming up</span>
-                <strong>Dragons, Exceeds and Celestial Spirits</strong>
-                <span class="small">Not covered yet.</span>
-              </div>}
+          <div class="note" style="transform:rotate(-1deg)">
+            <span class="muted small label">New wizards &amp; companions</span>
+            <ul>{arrivals.map((i) => <li><a href={i.href}>{i.name}</a><span class="muted small">{i.label}</span></li>)}</ul>
+            <span class="muted small foot"><a href={url('characters/')}>{units.length} wizards</a> ({raritiesIn(units).join(', ')}) · <a href={url('companions/')}>{companions.length} companions</a></span>
+          </div>
+          {bosses.length > 0 && (
+            <div class="note" style="transform:rotate(.6deg)">
+              <span class="muted small label">New bosses</span>
+              <ul>{bosses.map((i) => <li><a href={i.href}>{i.name}</a><span class="muted small">{i.label}</span></li>)}</ul>
+              <span class="muted small foot"><a href={url('enemies/')}>All enemies</a></span>
+            </div>
+          )}
+          <div class="note" style="transform:rotate(-.5deg)">
+            <span class="muted small label">New on the wiki</span>
+            <ul>{features.map((f) => <li><a href={f.href}>{f.name}</a><span class="small">{f.text}</span><span class="muted small">{dayText(f.day)}</span></li>)}</ul>
+          </div>
         </div>
       </section>
     </div>
@@ -103,7 +109,12 @@ const quick = ['burn', 'paralysis', 'bleed', 'heal-block', 'shield', 'cleanse'].
   .board { padding: 28px; border-radius: 20px; background: var(--ember); border: 4px solid var(--brass); box-shadow: inset 0 0 0 3px #6E1F17, 0 4px 0 #6E1F17; }
   .board h2 { color: #FFF3E0; font-size: 26px; margin-bottom: 18px; }
   .notes { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
-  .note { display: flex; flex-direction: column; gap: 6px; }
+  .note { display: flex; flex-direction: column; gap: 10px; }
+  .note .label { text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .note ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .note li { display: flex; flex-direction: column; line-height: 1.35; }
+  .note li a { font-weight: 600; }
+  .note .foot { border-top: 1px dashed var(--line); padding-top: 8px; }
   .small { font-size: 13px; }
   @media (max-width: 600px) { .hero { padding: 32px 20px; } }
 </style>

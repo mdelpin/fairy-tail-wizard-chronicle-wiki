@@ -1015,6 +1015,8 @@ def main(root, out, slugs_path=None, public_dir=None):
                 issue("Enemy links", f"{where}: skill '{s}' does not name this enemy")
         enemy_events[stem] = ref(f.get("events"), "Events", where, "events", many=True)
         trials = ref(f.get("trial"), "Trials", where, "trial", many=True)
+        # The banner whose event challenge this boss is (Grand Battle, Event Hard Challenge); held banners drop out.
+        challenge_of = ref(f.get("bannerChallenge"), "Banners", where, "bannerChallenge", many=True)
         immune = ref(f.get("immuneTo"), "Effects", where, "immuneTo", many=True)
         for prop in ("type_", "role"):
             if not f.get(prop):
@@ -1049,6 +1051,7 @@ def main(root, out, slugs_path=None, public_dir=None):
             "goldenDefeatPoints": gdp, "immuneTo": [eff_slug[e] for e in immune],
             "events": [event_slug[e] for e in enemy_events[stem]],
             "trials": [trial_names[t] for t in trials],
+            "banners": [ban_slug[b] for b in challenge_of if b in ban_slug],
             "skills": sorted([enemy_skills[s] for s in skills],
                              key=lambda s: enemy_kinds.index(s["kind"]) if s["kind"] in enemy_kinds else 99),
         })
