@@ -46,6 +46,7 @@ export function newBosses(): BulletinItem[] {
 /** New site features, newest first. Add one in the same pull request that ships the feature.
  *  day: the JST day it went live (YYYY-MM-DD). Keep `text` to one short sentence; no rankings or advice. */
 export const FEATURES: { name: string; path: string; text: string; day: string }[] = [
+  { name: 'Save or share a team', path: 'team/', text: 'Bookmark a team to keep it, or send the link so others see the same team.', day: '2026-12-13' },
   { name: 'Team Overview', path: 'team/', text: 'Pick up to 7 wizards and see which effects they provide together.', day: '2026-11-11' },
   { name: 'Companions', path: 'companions/', text: 'Every Celestial Spirit, Exceed and Dragon, with skills and star progression.', day: '2026-11-10' },
   { name: 'Events and Guild Raid', path: 'events/', text: 'Event dates and enemies, and how Guild Raid works.', day: '2026-11-05' },
