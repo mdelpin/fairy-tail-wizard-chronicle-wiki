@@ -174,7 +174,15 @@ const teamData = JSON.stringify({
         <h2 id="sel-h">Selection <span class="count" id="count" aria-live="polite">0 of {MAX_TEAM}</span></h2>
         <button type="button" class="link" id="clear-team" hidden>Clear selection</button>
       </div>
-      <button type="button" class="addbtn" id="add-wiz" aria-haspopup="dialog">＋ Add wizard</button>
+      <div class="actions">
+        <button type="button" class="addbtn" id="add-wiz" aria-haspopup="dialog">＋ Add wizard</button>
+        <button type="button" class="sharebtn" id="share-team" hidden>Save or share team</button>
+        <span class="share-msg" id="share-msg" role="status"></span>
+      </div>
+      <div class="share-help" id="share-help" hidden>
+        <p><b>Save:</b> bookmark this page. Each bookmark keeps one team, with its lacrimas, leader, formation and note, and team links don't expire.</p>
+        <p><b>Share:</b> send the page link. Anyone who opens it sees the same team.</p>
+      </div>
       <p class="hint dupe" id="dupe-msg" hidden></p>
       <p class="muted hint" id="pins-empty">No wizards picked yet. Use Add wizard to browse the roster: filter by effect, attribute, role or name.</p>
       <div class="formation" id="formation" hidden>
@@ -212,7 +220,7 @@ const teamData = JSON.stringify({
       <p class="sum-key"><span class="c-ap"><span class="c-ic">＋</span><b>Applies</b></span> puts the effect on someone: who it hits, then tier · skill type or lacrima name · chance · duration. <span class="c-us"><span class="c-ic">↗</span><b>Uses</b></span> does more when the effect is already on the target: what it adds · skill type or lacrima name. <span class="lac-k">Purple</span> = from a lacrima. Open an effect for skill names, trigger wording and conditions as written.</p>
       <p class="muted hint" id="sum-empty">Pick wizards to see their effects here.</p>
       <div id="sum"></div>
-      <p class="fine">Effects are shown as recorded for each wizard's skills and equipped lacrimas, at Lv.3. Conditions are listed as written and are not checked against the rest of the team. Basic damage and transformations are not listed. Your picks are kept in the page address: bookmark or share it to keep them.</p>
+      <p class="fine">Effects are shown as recorded for each wizard's skills and equipped lacrimas, at Lv.3. Conditions are listed as written and are not checked against the rest of the team. Basic damage and transformations are not listed.</p>
     </section>
 
   </div>
@@ -795,6 +803,9 @@ const teamData = JSON.stringify({
     document.getElementById('dock-count')!.textContent = text;
     document.getElementById('pins-empty')!.hidden = team.length > 0;
     document.getElementById('clear-team')!.hidden = team.length === 0;
+    document.getElementById('share-team')!.hidden = team.length === 0;
+    document.getElementById('share-help')!.hidden = team.length === 0;
+    if (team.length === 0) document.getElementById('share-msg')!.textContent = '';
     document.getElementById('dock')!.hidden = team.length === 0;
   }
 
@@ -1149,6 +1160,21 @@ const teamData = JSON.stringify({
   }
 
   for (const li of items) li.querySelector('.pick')!.addEventListener('click', () => choose(li.dataset.code!));
+  // Save or share: the address already holds the whole team. Phones get the share sheet; elsewhere the link is copied.
+  const shareMsg = document.getElementById('share-msg')!;
+  document.getElementById('share-team')!.addEventListener('click', async () => {
+    const link = location.href;
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ title: document.title, url: link }); } catch { /* closed the share sheet */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(link);
+      shareMsg.textContent = 'Link copied. Paste it to share, or bookmark this page to save the team.';
+    } catch {
+      shareMsg.textContent = 'Copy the address from your browser’s address bar to share or save this team.';
+    }
+  });
   document.getElementById('clear-team')!.addEventListener('click', () => { team.length = 0; leader = null; slots.fill(null); held = null; note = ''; noteMode = 'none'; for (const k of Object.keys(loadout)) delete loadout[k]; pickChanged(); });
   // Clear filters resets everything except Sort, as on the Effect Finder
   document.querySelectorAll('.clear').forEach((b) => b.addEventListener('click', () => {
@@ -1188,6 +1214,15 @@ const teamData = JSON.stringify({
 
   .addbtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; margin: 12px 0 0; padding: 0 20px; border-radius: 999px; border: 2px solid #EBD9B4; background: var(--crimson); color: var(--cream); font: 600 14px var(--body); cursor: pointer; }
   .addbtn:hover { background: var(--crimson-dark); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .sharebtn { display: inline-flex; align-items: center; min-height: 42px; margin: 12px 0 0; padding: 0 20px; border-radius: 999px; border: 2px solid var(--brass); background: var(--cream); color: var(--ink); font: 600 14px var(--body); cursor: pointer; }
+  .sharebtn:hover { border-color: var(--brass-dark); background: #fff; }
+  .sharebtn[hidden] { display: none; }
+  .share-msg { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--timber); }
+  .share-msg:empty { display: none; }
+  .share-help { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+  .share-help p { margin: 2px 0 0; }
+  .share-help b { color: var(--ink); }
   .filters { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; }
   .shown-line { margin: 0; }
   .more-box { display: flex; flex-direction: column; gap: 12px; }
