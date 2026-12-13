@@ -1698,6 +1698,22 @@
   ]
  },
  {
+  "id": "unlimited-one-sided-chaotic-dance-grey-lacrima",
+  "name": "Unlimited One Sided Chaotic Dance Grey Lacrima",
+  "kind": "signature",
+  "signatureFor": [
+   "unlimited-one-sided-chaotic-dance-grey"
+  ],
+  "gameText": "While on the field, grants all allies [High] DEF Increase and [High] Critical Resistance Increase, [High] Continuous Healing.",
+  "levelTextSource": "In game",
+  "notes": null,
+  "applications": [
+   "high-def-increase-all-allies-while-on-the-field",
+   "high-critical-resistance-increase-all-allies-while-on-the-field",
+   "high-continuous-heal-all-allies-while-on-the-field"
+  ]
+ },
+ {
   "id": "wendy-bakeneko-lacrima",
   "name": "Wendy -Bakeneko- Lacrima",
   "kind": "signature",
