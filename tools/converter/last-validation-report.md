@@ -1,6 +1,6 @@
 # Validation report
 
-163 units, 122 lacrimas, 127 effects in 29 families, 905 effect applications, 59 banners, 64 banner arts, 51 companions, 67 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 1 events, 51 live game issues. 71 issues in 9 categories.
+164 units, 123 lacrimas, 127 effects in 29 families, 917 effect applications, 59 banners, 65 banner arts, 51 companions, 67 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 1 events, 51 live game issues. 70 issues in 10 categories.
 
 ## Live game issues (51)
 
@@ -56,15 +56,6 @@
 - Issue 'White Gift Leo Skill: English description is cut off before the second effect and the duration' → White Gift Leo — Skill
 - Issue 'Zirconis Ultimate: English omits the 8-second interval' → Zirconis — Ultimate Skill
 
-## Not published yet (entry incomplete; published once filled in) (6)
-
-- Characters held back by Unreleased: 1
-- CompanionSkills held back by Unreleased: 1
-- Companions held back by Unreleased: 1
-- Enemies held back by Unreleased: 1
-- Events held back by Unreleased: 1
-- Signature lacrimas held back by Unreleased: 1
-
 ## Owned step unknown (the page shows the start value only) (5)
 
 - Companion 'Aries'
@@ -72,6 +63,13 @@
 - Companion 'Dorma Anim Black Sky'
 - Companion 'Pajama Party! Aries'
 - Companion 'Skiadrum'
+
+## Not published yet (entry incomplete; published once filled in) (4)
+
+- CompanionSkills held back by Unreleased: 1
+- Companions held back by Unreleased: 1
+- Enemies held back by Unreleased: 1
+- Events held back by Unreleased: 1
 
 ## Near-duplicate values (typo or inconsistent spelling?) (3)
 
@@ -99,4 +97,8 @@
 ## Event date sources need review (1)
 
 - Event 'Guild Raid – Deliora': Dates from the in-game Guild Raid notice: November 5, 2026 at 06:00 – November 13, 2026 at 05:59 UTC, equivalent to November 5 at 15:00 – November 13 at 14:59 JST. Deliora is the featured boss. The official @madochro_en launch post, dated November 5, instead states an end of November 12 at 14:59 JST; the preview post visible in the supplied X screenshot gives the same earlier end. The date properties follow the in-game notice; the conflicting end dates remain unresolved.
+
+## Portraits added (new wizards; check they look right) (1)
+
+- unlimited-one-sided-chaotic-dance-grey
 

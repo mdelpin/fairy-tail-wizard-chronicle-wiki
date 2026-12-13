@@ -23785,6 +23785,232 @@
   ]
  },
  {
+  "id": "unlimited-one-sided-chaotic-dance-grey",
+  "name": "Unlimited One Sided Chaotic Dance Grey",
+  "identity": "Gray Fullbuster",
+  "collection": "What Friends Are For II",
+  "rarity": "UR",
+  "collectionBonusStat": "HP",
+  "newForm": false,
+  "debutBanner": "what-friends-are-for-ii",
+  "availableFrom": "2026-12-13",
+  "bannerArt": "unlimited-one-sided-chaotic-dance-grey.webp",
+  "attribute": "Technique",
+  "role": "Melee",
+  "portrait": "Unlimited One Sided Chaotic Dance Grey (1).png",
+  "card": "unlimited-one-sided-chaotic-dance-grey.webp",
+  "signatureLacrima": "unlimited-one-sided-chaotic-dance-grey-lacrima",
+  "skills": [
+   {
+    "kind": "Normal",
+    "name": "Normal Attack (Melee)",
+    "attackRange": "Melee",
+    "gameText": {
+     "Lv1": "Deals 150% ATK damage to the target.\n\nAfter the attack hits, has a 30% chance to restore own HP equal to 600% of ATK and grant self [Critical Shield] and [Top] ATK Increase for 3 sec.",
+     "Lv2": "Deals 170% ATK damage to the target.\n\nAfter the attack hits, has a 30% chance to restore own HP equal to 600% of ATK and grant self [Critical Shield] and [Top] ATK Increase for 3 sec.",
+     "Lv3": "Deals 200% ATK damage to the target.\n\nAfter the attack hits, has a 30% chance to restore own HP equal to 600% of ATK and grant self [Critical Shield] and [Top] ATK Increase for 3 sec."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Normal Attack",
+      "target": "Single Enemy",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "200% ATK",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Self",
+      "effect": "Heal",
+      "tier": null,
+      "chance": "30%",
+      "duration": null,
+      "value": "600% ATK",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Self",
+      "effect": "Critical Shield",
+      "tier": null,
+      "chance": "30%",
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Self",
+      "effect": "ATK Increase",
+      "tier": "Top",
+      "chance": "30%",
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     }
+    ],
+    "icon": 2,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "damage-single-enemy-normal-attack-200-of-own-atk",
+     "heal-self-30-600-of-own-atk",
+     "critical-shield-self-30-3-sec",
+     "top-atk-increase-self-30-3-sec"
+    ]
+   },
+   {
+    "kind": "Special",
+    "name": "Frozen Shackles",
+    "attackRange": null,
+    "gameText": {
+     "Lv1": "At the start of battle, inflicts on all enemies for 10 sec: [Super] ATK Decrease, [Super] Critical Damage Decrease, [Top] Critical Rate Decrease, and [Top] Evasion Rate Decrease.",
+     "Lv2": "At the start of battle, inflicts on all enemies for 10 sec: [Super] ATK Decrease, [Super] Critical Damage Decrease, [Super] Critical Rate Decrease, and [Top] Evasion Rate Decrease.",
+     "Lv3": "At the start of battle, inflicts on all enemies for 10 sec: [Super] ATK Decrease, [Super] Critical Damage Decrease, [Super] Critical Rate Decrease, and [Super] Evasion Rate Decrease."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Start of Battle",
+      "target": "All Enemies",
+      "effect": "ATK Decrease",
+      "tier": "Super",
+      "chance": null,
+      "duration": "10 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Start of Battle",
+      "target": "All Enemies",
+      "effect": "Critical Damage Decrease",
+      "tier": "Super",
+      "chance": null,
+      "duration": "10 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Start of Battle",
+      "target": "All Enemies",
+      "effect": "Critical Rate Decrease",
+      "tier": "Super",
+      "chance": null,
+      "duration": "10 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Top at Lv.1"
+     },
+     {
+      "level": "3",
+      "trigger": "Start of Battle",
+      "target": "All Enemies",
+      "effect": "Evasion Decrease",
+      "tier": "Super",
+      "chance": null,
+      "duration": "10 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Top at Lv.1 and Lv.2"
+     }
+    ],
+    "icon": 23,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "super-atk-decrease-all-enemies-start-of-battle-10-sec",
+     "super-critical-damage-decrease-all-enemies-start-of-battle-10-sec",
+     "super-critical-rate-decrease-all-enemies-start-of-battle-10-sec",
+     "super-evasion-decrease-all-enemies-start-of-battle-10-sec"
+    ]
+   },
+   {
+    "kind": "Ultimate",
+    "name": "Ice-Make Unlimited: One Sided Chaotic Dance",
+    "attackRange": null,
+    "gameText": {
+     "Lv1": "Every 8 sec, deals 900% ATK damage to all enemies. Increases damage by 50% for each Technique-type ally (up to 350%).\n\nAfter the attack hits, has a 50% chance to inflict [Super] Freeze and [Super] Bleed, [Super] DEF Decrease on each target for 3 sec. Extends the duration of these additional effects by 0.5 sec for each Technique-type ally (up to 3 sec).",
+     "Lv2": "Every 8 sec, deals 1000% ATK damage to all enemies. Increases damage by 50% for each Technique-type ally (up to 350%).\n\nAfter the attack hits, has a 50% chance to inflict [Super] Freeze and [Super] Bleed, [Super] DEF Decrease on each target for 4 sec. Extends the duration of these additional effects by 0.5 sec for each Technique-type ally (up to 3 sec).",
+     "Lv3": "Every 8 sec, deals 1100% ATK damage to all enemies. Increases damage by 50% for each Technique-type ally (up to 350%).\n\nAfter the attack hits, has a 50% chance to inflict [Super] Freeze and [Super] Bleed, [Super] DEF Decrease on each target for 5 sec. Extends the duration of these additional effects by 0.5 sec for each Technique-type ally (up to 3 sec)."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Every 8 sec",
+      "target": "All Enemies",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "1100% ATK",
+      "condition": null,
+      "notes": "Damage increases by 50% per Technique-type ally (up to 350%)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Freeze",
+      "tier": "Super",
+      "chance": "50%",
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration extended by 0.5 sec per Technique-type ally (up to 3 sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Bleed",
+      "tier": "Super",
+      "chance": "50%",
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration extended by 0.5 sec per Technique-type ally (up to 3 sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "DEF Decrease",
+      "tier": "Super",
+      "chance": "50%",
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration extended by 0.5 sec per Technique-type ally (up to 3 sec)."
+     }
+    ],
+    "icon": 24,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "damage-all-enemies-every-8-sec-1100-of-own-atk-scales-per-technique-ally",
+     "super-freeze-each-target-hit-every-8-sec-50-5-sec-extended-per-technique-ally",
+     "super-bleed-each-target-hit-every-8-sec-50-5-sec-extended-per-technique-ally",
+     "super-def-decrease-each-target-hit-every-8-sec-50-5-sec-extended-per-technique-ally"
+    ]
+   }
+  ]
+ },
+ {
   "id": "wahl-icht",
   "name": "Wahl Icht",
   "identity": "Wahl Icht",

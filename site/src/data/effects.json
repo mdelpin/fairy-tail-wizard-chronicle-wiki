@@ -1328,9 +1328,12 @@
   "tier": "Super",
   "polarity": "Harmful",
   "mechanic": "Stat Modifier",
-  "value": null,
+  "value": {
+   "amount": 55,
+   "unit": "Percent"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "ATK decreases by 55%"
  },
  {
   "id": "super-atk-increase",
@@ -1405,9 +1408,12 @@
   "tier": "Super",
   "polarity": "Harmful",
   "mechanic": "Stat Modifier",
-  "value": null,
+  "value": {
+   "amount": 55,
+   "unit": "Percent"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "Critical Damage decreases by 55%"
  },
  {
   "id": "super-critical-defense-decrease",
@@ -1507,9 +1513,12 @@
   "tier": "Super",
   "polarity": "Harmful",
   "mechanic": "Stat Modifier",
-  "value": null,
+  "value": {
+   "amount": 35,
+   "unit": "Percent"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "Evasion decreases by 35%"
  },
  {
   "id": "super-freeze",

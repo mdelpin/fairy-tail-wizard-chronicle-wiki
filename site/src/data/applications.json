@@ -1725,6 +1725,35 @@
   "gameText": null
  },
  {
+  "id": "damage-all-enemies-every-8-sec-1100-of-own-atk-scales-per-technique-ally",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [],
+   "everySeconds": 8,
+   "raw": "Every 8 sec"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 1100,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Effect Value",
+   "increasePerUnit": 50,
+   "increaseValueUnit": "Percent",
+   "scalingBasis": "Technique Ally",
+   "maximumNumberOfIncreases": 7,
+   "maximumResult": 350
+  },
+  "gameText": null
+ },
+ {
   "id": "damage-all-enemies-every-8-sec-800-of-own-atk",
   "source": "unit",
   "effect": "damage",
@@ -10069,6 +10098,27 @@
   "gameText": null
  },
  {
+  "id": "super-atk-decrease-all-enemies-start-of-battle-10-sec",
+  "source": "unit",
+  "effect": "super-atk-decrease",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [
+    "start of battle"
+   ],
+   "everySeconds": null,
+   "raw": "Start of Battle"
+  },
+  "chance": null,
+  "durationSeconds": 10,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "super-atk-decrease-all-enemies-while-on-the-field",
   "source": "unit",
   "effect": "super-atk-decrease",
@@ -10167,6 +10217,34 @@
   "gameText": null
  },
  {
+  "id": "super-bleed-each-target-hit-every-8-sec-50-5-sec-extended-per-technique-ally",
+  "source": "unit",
+  "effect": "super-bleed",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 8,
+   "raw": "Every 8 sec, After Attack Hits"
+  },
+  "chance": 0.5,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Duration",
+   "increasePerUnit": 0.5,
+   "increaseValueUnit": "Seconds",
+   "scalingBasis": "Technique Ally",
+   "maximumNumberOfIncreases": 6,
+   "maximumResult": 3
+  },
+  "gameText": null
+ },
+ {
   "id": "super-burn-each-target-hit-every-10-sec-5-sec",
   "source": "unit",
   "effect": "super-burn",
@@ -10241,6 +10319,27 @@
    "maximumNumberOfIncreases": 6,
    "maximumResult": 3
   },
+  "gameText": null
+ },
+ {
+  "id": "super-critical-damage-decrease-all-enemies-start-of-battle-10-sec",
+  "source": "unit",
+  "effect": "super-critical-damage-decrease",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [
+    "start of battle"
+   ],
+   "everySeconds": null,
+   "raw": "Start of Battle"
+  },
+  "chance": null,
+  "durationSeconds": 10,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
   "gameText": null
  },
  {
@@ -10330,6 +10429,27 @@
    "maximumNumberOfIncreases": 6,
    "maximumResult": 3
   },
+  "gameText": null
+ },
+ {
+  "id": "super-critical-rate-decrease-all-enemies-start-of-battle-10-sec",
+  "source": "unit",
+  "effect": "super-critical-rate-decrease",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [
+    "start of battle"
+   ],
+   "everySeconds": null,
+   "raw": "Start of Battle"
+  },
+  "chance": null,
+  "durationSeconds": 10,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
   "gameText": null
  },
  {
@@ -10443,6 +10563,34 @@
   "gameText": null
  },
  {
+  "id": "super-def-decrease-each-target-hit-every-8-sec-50-5-sec-extended-per-technique-ally",
+  "source": "unit",
+  "effect": "super-def-decrease",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 8,
+   "raw": "Every 8 sec, After Attack Hits"
+  },
+  "chance": 0.5,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Duration",
+   "increasePerUnit": 0.5,
+   "increaseValueUnit": "Seconds",
+   "scalingBasis": "Technique Ally",
+   "maximumNumberOfIncreases": 6,
+   "maximumResult": 3
+  },
+  "gameText": null
+ },
+ {
   "id": "super-def-decrease-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-5-sec",
   "source": "unit",
   "effect": "super-def-decrease",
@@ -10505,6 +10653,27 @@
   "gameText": null
  },
  {
+  "id": "super-evasion-decrease-all-enemies-start-of-battle-10-sec",
+  "source": "unit",
+  "effect": "super-evasion-decrease",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [
+    "start of battle"
+   ],
+   "everySeconds": null,
+   "raw": "Start of Battle"
+  },
+  "chance": null,
+  "durationSeconds": 10,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "super-evasion-decrease-all-enemies-while-on-the-field",
   "source": "unit",
   "effect": "super-evasion-decrease",
@@ -10548,6 +10717,34 @@
    "increasePerUnit": 0.5,
    "increaseValueUnit": "Seconds",
    "scalingBasis": "Mind Ally",
+   "maximumNumberOfIncreases": 6,
+   "maximumResult": 3
+  },
+  "gameText": null
+ },
+ {
+  "id": "super-freeze-each-target-hit-every-8-sec-50-5-sec-extended-per-technique-ally",
+  "source": "unit",
+  "effect": "super-freeze",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 8,
+   "raw": "Every 8 sec, After Attack Hits"
+  },
+  "chance": 0.5,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Duration",
+   "increasePerUnit": 0.5,
+   "increaseValueUnit": "Seconds",
+   "scalingBasis": "Technique Ally",
    "maximumNumberOfIncreases": 6,
    "maximumResult": 3
   },
@@ -11543,6 +11740,27 @@
   },
   "chance": null,
   "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "top-atk-increase-self-30-3-sec",
+  "source": "unit",
+  "effect": "top-atk-increase",
+  "type": "Provides",
+  "target": "Self",
+  "trigger": {
+   "events": [
+    "normal skill hit"
+   ],
+   "everySeconds": null,
+   "raw": "Normal Skill Hit"
+  },
+  "chance": 0.3,
+  "durationSeconds": 3,
   "valueOverride": null,
   "condition": null,
   "requires": null,
@@ -17847,6 +18065,27 @@
   "gameText": null
  },
  {
+  "id": "high-continuous-heal-all-allies-while-on-the-field",
+  "source": "lacrima",
+  "effect": "high-continuous-heal",
+  "type": "Provides",
+  "target": "All Allies",
+  "trigger": {
+   "events": [
+    "while on the field"
+   ],
+   "everySeconds": null,
+   "raw": "While on the Field"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "high-critical-damage-increase-all-allies-start-of-battle-3-sec",
   "source": "lacrima",
   "effect": "high-critical-damage-increase",
@@ -18013,6 +18252,27 @@
   "gameText": null
  },
  {
+  "id": "high-critical-resistance-increase-all-allies-while-on-the-field",
+  "source": "lacrima",
+  "effect": "high-critical-resistance-increase",
+  "type": "Provides",
+  "target": "All Allies",
+  "trigger": {
+   "events": [
+    "while on the field"
+   ],
+   "everySeconds": null,
+   "raw": "While on the Field"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "high-def-decrease-all-enemies-while-on-the-field-2",
   "source": "lacrima",
   "effect": "high-def-decrease",
@@ -18128,6 +18388,27 @@
   },
   "chance": 0.3,
   "durationSeconds": 2,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "high-def-increase-all-allies-while-on-the-field",
+  "source": "lacrima",
+  "effect": "high-def-increase",
+  "type": "Provides",
+  "target": "All Allies",
+  "trigger": {
+   "events": [
+    "while on the field"
+   ],
+   "everySeconds": null,
+   "raw": "While on the Field"
+  },
+  "chance": null,
+  "durationSeconds": null,
   "valueOverride": null,
   "condition": null,
   "requires": null,
