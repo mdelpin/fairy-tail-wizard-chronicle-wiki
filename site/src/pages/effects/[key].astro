@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import MagicCircle from '../../components/MagicCircle.astro';
 import Kanji from '../../components/Kanji.astro';
 import {
-  buildFinderIndex, buildCounterIndex, familyBlurb, families, raritiesIn, effects, skillTextSourceBadge, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TIER_ORDER, url, portraits, initials, tierRank,
+  buildFinderIndex, buildCounterIndex, familyBlurb, families, raritiesIn, effects, skillTextSourceBadge, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TIER_ORDER, url, rosterPortrait, initials, tierRank,
   TARGET_GROUPS, targetGroup, needNote, scalingDisplay,
   type FamilyMeta, type Match, type LacrimaMatch, type CompanionMatch, type Unit, type Skill, type Application, type CounterLink, type Effect,
 } from '../../lib/data';
@@ -190,11 +190,12 @@ const segs = (t: string) => t.split(rx).map((s, i) => ({ s, hit: i % 2 === 1 }))
     <div class="results">
       {cards.map(({ unit, rows }) => {
         const a = ATTR[unit.attribute];
+        const image = rosterPortrait(unit.id);
         return (
           <article class="card" data-rarity={unit.rarity} data-attr={unit.attribute} data-role={unit.role} data-tiers={rows.map((r) => r.effect.tier ?? '').join(' ')} style={`--c:${a.color};--t:${a.tint}`}>
             <div class="card-head">
               <span class="av">
-                {portraits.has(unit.id) ? <img src={url(`portraits/${unit.id}.webp`)} alt="" loading="lazy" width="60" height="60" /> : <span class="heading">{initials(unit.name)}</span>}
+                {image ? <img src={image} alt="" loading="lazy" width="60" height="60" /> : <span class="heading">{initials(unit.name)}</span>}
               </span>
               <div class="who">
                 <a class="heading" href={url(`characters/${unit.id}/`)}>{unit.name}</a>
