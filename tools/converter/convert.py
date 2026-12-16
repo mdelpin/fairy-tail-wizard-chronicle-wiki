@@ -34,8 +34,9 @@ MAX_COMPANION_STARS = 11
 # Same for every Dragon, Exceed and Celestial Spirit: Lv.2 at star 1, Lv.3 at red star 2 (star 7).
 COMPANION_LEVEL_STARS = [0, 1, 7]
 COMPANION_TYPES = ["Dragon", "Exceed", "Celestial Spirit"]
-# Level Text Source: the same property and options on Skill, Companion Skill, Enemy Skill and Lacrima
+# Level Text Source: common options on Skill, Companion Skill, Enemy Skill and Lacrima.
 TEXT_SOURCES = ["In game", "Corrected from Japanese text"]
+SKILL_TEXT_SOURCES = [*TEXT_SOURCES, "Based on reported battle data"]
 HELD_BACK = "Not published yet (entry incomplete; published once filled in)"
 
 issues = collections.defaultdict(list)  # category -> [message]
@@ -131,13 +132,13 @@ def write_roster_thumbnails(root, public_dir, character_titles, unit_slugs):
             path.unlink()
 
 
-def text_source(f, where):
+def text_source(f, where, allowed=TEXT_SOURCES):
     """Level Text Source, checked against the allowed options; reported when empty or unknown."""
     source = clean(f.get("levelTextSource"))
     if not source:
         issue("Missing required values", f"{where}: levelTextSource is empty")
-    elif source not in TEXT_SOURCES:
-        issue("Values out of range", f"{where}: levelTextSource '{source}' is not one of {', '.join(TEXT_SOURCES)}")
+    elif source not in allowed:
+        issue("Values out of range", f"{where}: levelTextSource '{source}' is not one of {', '.join(allowed)}")
     return source
 
 
@@ -603,7 +604,7 @@ def main(root, out, slugs_path=None, public_dir=None):
             # game icon number (public/icons/skill/NN.webp), recorded from the game; no icon is shown without one
             "icon": icon,
             # where the skill text came from: 'In game' or 'Corrected from Japanese text'
-            "levelTextSource": text_source(f, f"Skill '{title}'"),
+            "levelTextSource": text_source(f, f"Skill '{title}'", SKILL_TEXT_SOURCES),
             # editor's note (not game text), e.g. a suspected error in the game's numbers
             "notes": clean(f.get("notes")),
         }
