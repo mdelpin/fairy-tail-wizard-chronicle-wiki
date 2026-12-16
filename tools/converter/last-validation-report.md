@@ -1,6 +1,6 @@
 # Validation report
 
-164 units, 123 lacrimas, 127 effects in 29 families, 917 effect applications, 59 banners, 65 banner arts, 51 companions, 67 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 1 events, 51 live game issues. 70 issues in 10 categories.
+164 units, 123 lacrimas, 127 effects in 29 families, 916 effect applications, 60 banners, 65 banner arts, 51 companions, 67 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 1 events, 51 live game issues. 69 issues in 9 categories.
 
 ## Live game issues (51)
 
@@ -24,10 +24,10 @@
 - Issue 'First Dream Aquarius Skill: English description is cut off before the second effect' → First Dream Aquarius — Skill
 - Issue 'First Dream Aquarius Skill: English name is Aquametria, the regular Aquarius's skill name' → First Dream Aquarius — Skill
 - Issue 'First Dream Laxus Special: Lv.2 text describes a different effect' → First Dream Laxus — Special
-- Issue 'First Dream Laxus Ultimate: English says Accuracy Increase on enemies, Japanese says Down' → First Dream Laxus — Ultimate
+- Issue 'First Dream Laxus Ultimate: descriptions list Accuracy, reported battle data shows Evasion Decrease' → First Dream Laxus — Ultimate
 - Issue 'Grandeeney Skill: English description is cut off before the last effect and the duration' → Grandeeney — Skill
 - Issue 'Gray -Ice Devil Slayer Mage- Normal: Freeze chance is 15% in English, 10% in Japanese' → Gray -Ice Devil Slayer Mage- — Normal
-- Issue 'Holy Night Juvia Normal: English text lists Critical Rate Increase, Japanese text shows Bind' → Holy Night Juvia — Normal
+- Issue 'Holy Night Juvia Normal: English lists Critical Rate Increase; Japanese and battle data differ on Bind chance' → Holy Night Juvia — Normal
 - Issue 'Jellal Fernandes Normal: English lists Top Critical Damage Increase, Japanese lists High' → Jellal Fernandes — Normal
 - Issue 'Jellal Fernandes Ultimate: English says Evasion and Critical Defense Increase on the target, Japanese says Down' → Jellal Fernandes — Ultimate
 - Issue 'Master Hades Ultimate: English omits the 7-second interval' → Master Hades — Ultimate Skill
@@ -97,8 +97,4 @@
 ## Event date sources need review (1)
 
 - Event 'Guild Raid – Deliora': Dates from the in-game Guild Raid notice: November 5, 2026 at 06:00 – November 13, 2026 at 05:59 UTC, equivalent to November 5 at 15:00 – November 13 at 14:59 JST. Deliora is the featured boss. The official @madochro_en launch post, dated November 5, instead states an end of November 12 at 14:59 JST; the preview post visible in the supplied X screenshot gives the same earlier end. The date properties follow the in-game notice; the conflicting end dates remain unresolved.
-
-## Portraits added (new wizards; check they look right) (1)
-
-- unlimited-one-sided-chaotic-dance-grey
 
