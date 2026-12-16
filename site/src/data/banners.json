@@ -779,7 +779,7 @@
  },
  {
   "id": "fairy-collection-selectable-pickup-gacha",
-  "name": "Fairy Collection Selectable Pickup Gacha",
+  "name": "November Fairy Collection Selectable Pickup Gacha",
   "type": "Pickup",
   "start": "2026-11-16",
   "end": "2026-11-23",
@@ -831,5 +831,16 @@
   ],
   "companions": [],
   "cover": "what-friends-are-for-ii-banner.webp"
+ },
+ {
+  "id": "december-fairy-collection-selectable-pickup-gacha",
+  "name": "December Fairy Collection Selectable Pickup Gacha",
+  "type": "Pickup",
+  "start": "2026-12-16",
+  "end": "2026-12-23",
+  "dateSource": "Confirmed",
+  "units": [],
+  "companions": [],
+  "cover": "fairy-collection-selectable-pickup-gacha-banner.webp"
  }
 ]

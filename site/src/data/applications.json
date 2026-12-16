@@ -4535,6 +4535,35 @@
   "gameText": null
  },
  {
+  "id": "heal-all-allies-every-11-sec-750-of-own-atk-scales-per-mind-ally",
+  "source": "unit",
+  "effect": "heal",
+  "type": "Provides",
+  "target": "All Allies",
+  "trigger": {
+   "events": [],
+   "everySeconds": 11,
+   "raw": "Every 11 sec"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 750,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Healing",
+   "increasePerUnit": 50,
+   "increaseValueUnit": "Percent",
+   "scalingBasis": "Mind Ally",
+   "maximumNumberOfIncreases": 7,
+   "maximumResult": 350
+  },
+  "gameText": null
+ },
+ {
   "id": "heal-all-allies-every-11-sec-900-of-own-atk",
   "source": "unit",
   "effect": "heal",
@@ -4576,35 +4605,6 @@
   "condition": null,
   "requires": null,
   "scaling": null,
-  "gameText": null
- },
- {
-  "id": "heal-all-allies-every-11-sec-950-of-own-atk-scales-per-mind-ally",
-  "source": "unit",
-  "effect": "heal",
-  "type": "Provides",
-  "target": "All Allies",
-  "trigger": {
-   "events": [],
-   "everySeconds": 11,
-   "raw": "Every 11 sec"
-  },
-  "chance": null,
-  "durationSeconds": null,
-  "valueOverride": {
-   "amount": 950,
-   "unit": "Percent of Own ATK"
-  },
-  "condition": null,
-  "requires": null,
-  "scaling": {
-   "scalingAttribute": "Healing",
-   "increasePerUnit": 50,
-   "increaseValueUnit": "Percent",
-   "scalingBasis": "Mind Ally",
-   "maximumNumberOfIncreases": 7,
-   "maximumResult": 350
-  },
   "gameText": null
  },
  {
@@ -11926,27 +11926,6 @@
    "raw": "Every 5 sec"
   },
   "chance": null,
-  "durationSeconds": 5,
-  "valueOverride": null,
-  "condition": null,
-  "requires": null,
-  "scaling": null,
-  "gameText": null
- },
- {
-  "id": "top-accuracy-decrease-each-target-hit-every-9-sec-40-5-sec",
-  "source": "unit",
-  "effect": "top-accuracy-decrease",
-  "type": "Inflicts",
-  "target": "Each Target Hit",
-  "trigger": {
-   "events": [
-    "after attack hits"
-   ],
-   "everySeconds": 9,
-   "raw": "Every 9 sec, After Attack Hits"
-  },
-  "chance": 0.4,
   "durationSeconds": 5,
   "valueOverride": null,
   "condition": null,
