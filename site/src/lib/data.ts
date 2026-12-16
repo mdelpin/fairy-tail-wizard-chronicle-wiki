@@ -82,11 +82,16 @@ export interface Skill {
   issues?: KnownIssue[];
   /** Game icon number (public/icons/skill/NN.webp), when recorded. */
   icon?: number | null;
-  /** Where the skill text came from: 'In game' or 'Corrected from Japanese text' (CORRECTED). */
+  /** Where the skill text came from. */
   levelTextSource?: string | null;
 }
 /** Level Text Source value that gets the "Corrected from Japanese text" badge. */
 export const CORRECTED = 'Corrected from Japanese text';
+const REPORTED_BATTLE_DATA = 'Based on reported battle data';
+
+export function skillTextSourceBadge(source?: string | null): string | null {
+  return source === CORRECTED || source === REPORTED_BATTLE_DATA ? source : null;
+}
 export const WIKI_CREDIT = { name: 'madochro.wiki.gg', href: 'https://madochro.wiki.gg/', license: 'CC BY-SA 4.0', licenseHref: 'https://creativecommons.org/licenses/by-sa/4.0/' };
 export interface Unit {
   id: string; name: string; identity: string | null; collection: string | null; rarity: string | null;
