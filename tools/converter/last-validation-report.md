@@ -1,6 +1,6 @@
 # Validation report
 
-164 units, 123 lacrimas, 127 effects in 29 families, 916 effect applications, 60 banners, 65 banner arts, 51 companions, 67 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 1 events, 51 live game issues. 69 issues in 9 categories.
+164 units, 123 lacrimas, 127 effects in 29 families, 916 effect applications, 60 banners, 65 banner arts, 52 companions, 67 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 1 events, 51 live game issues. 67 issues in 9 categories.
 
 ## Live game issues (51)
 
@@ -64,18 +64,16 @@
 - Companion 'Pajama Party! Aries'
 - Companion 'Skiadrum'
 
-## Not published yet (entry incomplete; published once filled in) (4)
-
-- CompanionSkills held back by Unreleased: 1
-- Companions held back by Unreleased: 1
-- Enemies held back by Unreleased: 1
-- Events held back by Unreleased: 1
-
 ## Near-duplicate values (typo or inconsistent spelling?) (3)
 
 - Effect title: 'Super Critical Defense Decrease' vs 'Top Critical Defense Decrease'
 - Effect title: 'Super Critical Defense Increase' vs 'Top Critical Defense Increase'
 - Effect title: 'Super Critical Resistance Decrease' vs 'Top Critical Resistance Decrease'
+
+## Not published yet (entry incomplete; published once filled in) (2)
+
+- Enemies held back by Unreleased: 1
+- Events held back by Unreleased: 1
 
 ## Banner covers (2)
 
