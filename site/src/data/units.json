@@ -1367,9 +1367,9 @@
       "tier": null,
       "chance": null,
       "duration": null,
-      "value": "950% of own ATK",
+      "value": "750% of own ATK",
       "condition": null,
-      "notes": "Increases by 50% per INT/Mind ally, up to +350%. The English text displays 750% at Lv.3. The Japanese text reads 950%, which fits the 750 / 850 / 950 progression. Not tested in play."
+      "notes": "Increases by 50% per INT/Mind ally, up to +350%. At Lv.3, the English text and reported battle data give 750%; the Japanese text gives 950%. Not tested in play."
      },
      {
       "level": "3",
@@ -7314,7 +7314,7 @@
       "level": "3",
       "trigger": "After Attack Hits",
       "target": "Each Target Hit",
-      "effect": "Accuracy Decrease",
+      "effect": "Evasion Decrease",
       "tier": "Top",
       "chance": "40%",
       "duration": "5 sec",
@@ -8702,7 +8702,7 @@
       "target": "Single Enemy",
       "effect": "Bind",
       "tier": null,
-      "chance": "10%",
+      "chance": "20%",
       "duration": "2 sec",
       "value": null,
       "condition": null,

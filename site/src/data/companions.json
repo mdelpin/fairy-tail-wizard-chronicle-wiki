@@ -468,7 +468,9 @@
   "stepConfirmed": null,
   "levelTextSource": "In game",
   "gameText": {
-   "Lv1": "Every 12 sec, deals damage equal to 300% of all allies' average ATK to all enemies. Also grants all allies [Top] Critical Damage Increase and [Top] Continuous Heal for 3 sec."
+   "Lv1": "Every 12 sec, deals damage equal to 300% of all allies' average ATK to all enemies. Also grants all allies [Top] Critical Damage Increase and [Top] Continuous Heal for 3 sec.",
+   "Lv2": "Every 12 sec, deals damage equal to 400% of all allies' average ATK to all enemies. Also grants all allies [Top] Critical Damage Increase and [Top] Continuous Heal for 4 sec.",
+   "Lv3": "Every 12 sec, deals damage equal to 500% of all allies' average ATK to all enemies. Also grants all allies [Top] Critical Damage Increase and [Top] Continuous Heal for 5 sec."
   },
   "issues": [],
   "applications": [
@@ -1798,6 +1800,41 @@
   "card": null,
   "cardWidth": null,
   "cardHeight": null
+ },
+ {
+  "id": "what-friends-are-for-carla",
+  "name": "What Friends Are For Carla",
+  "type": "Dragon",
+  "rarity": "UR",
+  "image": "what-friends-are-for-carla.webp",
+  "identity": "Carla",
+  "introducedOn": "2026-12-18",
+  "introducedVia": "Event",
+  "introducedBanner": "what-friends-are-for-ii",
+  "skillName": "Cat Wind Dragon's Wingbeat",
+  "skillLevelFromStars": [
+   0,
+   1,
+   7
+  ],
+  "ownedStat": "ATK",
+  "ownedStart": 100,
+  "ownedStep": 100,
+  "stepConfirmed": null,
+  "levelTextSource": "In game",
+  "gameText": {
+   "Lv1": "Every 15 sec, deals damage equal to 450% of all allies' average ATK to all enemies.\nAdditionally, inflicts [Top] Burn andHeal Block,[Top] Critical Resistance Decrease on the targets for 5 sec."
+  },
+  "issues": [],
+  "applications": [
+   "damage-all-enemies-every-15-sec-450-of-party-s-average-atk",
+   "top-burn-all-enemies-every-15-sec-5-sec",
+   "heal-block-all-enemies-every-15-sec-5-sec",
+   "top-critical-resistance-decrease-all-enemies-every-15-sec-5-sec"
+  ],
+  "card": "what-friends-are-for-carla.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
  },
  {
   "id": "what-friends-are-for-happy",
