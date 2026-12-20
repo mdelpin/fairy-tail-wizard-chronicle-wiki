@@ -5,7 +5,8 @@ import Pennant from '../../components/Pennant.astro';
 import { searchKey } from '../../lib/search-key';
 import {
   units, unitById, lacrimas, lacrimaRows, applications, effects, familyKey, GROUPS, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TARGET_GROUPS, TIER_ORDER, raritiesIn,
-  url, initials, rosterPortrait, roleIcon, shortCode, targetGroup, needNote, scalingDisplay,
+  url, initials, rosterPortrait, roleIcon, shortCode, targetGroup, needNote, scalingDisplay, valueText,
+  type Effect, type FamilyMeta,
 } from '../../lib/data';
 
 const wizardRoster = units.map((unit) => ({ unit, image: rosterPortrait(unit.id) }));
@@ -19,40 +20,54 @@ const NOTE_MAX = 200;
 const GRID_MAX = 6;
 const TILE_NAMES = ['top, back', 'top, middle', 'top, front', 'middle, back', 'centre', 'middle, front', 'bottom, back', 'bottom, middle', 'bottom, front'];
 
-// One entry per effect page of the Effect Finder that any wizard provides; rows point into this list.
+// Effect families shown in Team Overview; rows point into this list.
 const fxIndex = new Map<string, number>();
 const fxList: { k: string; l: string; g: string }[] = [];
+function indexEffect({ key, label, group }: FamilyMeta) {
+  const existing = fxIndex.get(key);
+  if (existing !== undefined) return existing;
+  const index = fxList.length;
+  fxIndex.set(key, index);
+  fxList.push({ k: key, l: label, g: group });
+  return index;
+}
+type SecondaryStat = [effect: number, text: string, durationScaling: string];
+function secondaryStat(effect: Effect, durationScaling: string): SecondaryStat | null {
+  const stat = effect.secondary;
+  if (!stat || (stat.direction !== 'Up' && stat.direction !== 'Down')) return null;
+  const fm = familyKey({
+    family: stat.stat, direction: stat.direction, name: stat.stat, mechanic: 'Stat Modifier', polarity: effect.polarity,
+  });
+  return fm ? [indexEffect(fm), `${valueText({ valueOverride: stat }, undefined)} via ${effect.name}`, durationScaling] : null;
+}
 // Per wizard (keyed by short code): one compact row per effect it applies:
 // [effect index, target group index, exact target wording, skill kind index, condition note, scaling text,
-//  tier, repeat seconds, unscaled duration seconds, chance percent, skill name (lacrima rows: trigger wording), trigger wording]
-type Row = (string | number | null)[];
+//  tier, repeat seconds, unscaled duration seconds, chance percent, skill name, trigger wording, optional secondary stat]
+type Row = [number, number, string, number, string, string, string, number | null, number | null, number | null, string, string, SecondaryStat | null];
 const rowsByCode: Record<string, Row[]> = {};
-const fxByUnit = new Map<string, string[]>();
 for (const u of units) {
   const seen = new Set<string>();
   const rows: Row[] = [];
   for (const skill of u.skills) for (const id of skill.applications) {
     const app = applications.get(id); if (!app) continue;
     const effect = app.effect ? effects.get(app.effect) : undefined;
-    const fm = effect && familyKey(effect); if (!fm) continue;
-    let i = fxIndex.get(fm.key);
-    if (i === undefined) { i = fxList.length; fxIndex.set(fm.key, i); fxList.push({ k: fm.key, l: fm.label, g: fm.group }); }
+    const fm = effect && familyKey(effect); if (!effect || !fm) continue;
+    const i = indexEffect(fm);
     const scaling = scalingDisplay(app, effect);
     const row: Row = [
       i, TARGET_GROUPS.indexOf(targetGroup(app.target)), app.target ?? '', KIND_ORDER.indexOf(skill.kind), needNote(app) ?? '', scaling?.text ?? '',
       effect.tier ?? '', app.trigger?.everySeconds || null, scaling?.isDuration ? null : app.durationSeconds ?? null, app.chance != null ? Math.round(app.chance * 100) : null, skill.name ?? skill.kind,
-      app.trigger?.raw ?? '',
+      app.trigger?.raw ?? '', secondaryStat(effect, scaling?.isDuration ? scaling.text : ''),
     ];
     const sig = JSON.stringify(row);
     if (seen.has(sig)) continue;
     seen.add(sig); rows.push(row);
   }
   rowsByCode[shortCode('unit', u.id)] = rows;
-  fxByUnit.set(u.id, [...new Set(rows.map((r) => fxList[r[0] as number].k))]);
 }
 // "Uses": a skill or lacrima that does more when an ailment is already on the target (the application's requires).
 // [effect index of the ailment, what it adds, skill kind index (-1 lacrima), skill or lacrima name, target wording, trigger wording, chance percent]
-type Use = (string | number | null)[];
+type Use = [number, string, number, string, string, string, number | null];
 const ailmentIndex = (fam: string) => {
   const k = fam.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   let i = fxIndex.get(k);
@@ -118,12 +133,18 @@ const scalingByCode = Object.fromEntries(units.flatMap((u) => {
   return sources.length ? [[shortCode('unit', u.id), sources] as const] : [];
 }));
 
-// Effect chooser: only effects some wizard provides, in the Effect Finder's groups
-const effectOptions = GROUPS.map(([g]) => ({ group: g, items: fxList.filter((f) => f.g === g).sort((a, b) => a.l.localeCompare(b.l)) })).filter((g) => g.items.length);
+// The chooser filters on primary applications and the ailments skills use.
+const wizardEffects = new Set([
+  ...Object.values(rowsByCode).flatMap((rows) => rows.map((r) => r[0])),
+  ...Object.values(usesByCode).flatMap((uses) => uses.map((u) => u[0])),
+]);
+const effectOptions = GROUPS.map(([g]) => ({
+  group: g, items: fxList.filter((f, i) => f.g === g && wizardEffects.has(i)).sort((a, b) => a.l.localeCompare(b.l)),
+})).filter((g) => g.items.length);
 
 /** A wizard carries up to five lacrimas (the in-game cap at 10 stars). */
 const MAX_LACRIMAS = 5;
-// Lacrimas, keyed by short code. Rows use the wizard row shape, with kind -1 and the trigger wording in the last slot.
+// Lacrimas, keyed by short code. Rows use the wizard row shape, with kind -1.
 // Effects only lacrimas provide are appended to fxList after the effect chooser was built, so the wizard chooser never offers them.
 interface LacData { n: string; id: string; sg: number; k: number; sn: string; i: number; c: number; t: string; g: string; r: Row[]; u: Use[]; scaling?: ReturnType<typeof scalingRules> }
 const lacByCode: Record<string, LacData> = {};
@@ -132,12 +153,12 @@ for (const l of lacrimas) {
   const seen = new Set<string>();
   for (const { app, effect } of lacrimaRows(l)) {
     const fm = effect && familyKey(effect); if (!fm || !effect) continue;
-    let i = fxIndex.get(fm.key);
-    if (i === undefined) { i = fxList.length; fxIndex.set(fm.key, i); fxList.push({ k: fm.key, l: fm.label, g: fm.group }); }
+    const i = indexEffect(fm);
     const scaling = scalingDisplay(app, effect);
     const row: Row = [
       i, TARGET_GROUPS.indexOf(targetGroup(app.target)), app.target ?? '', -1, needNote(app) ?? '', scaling?.text ?? '',
-      effect.tier ?? '', app.trigger?.everySeconds || null, scaling?.isDuration ? null : app.durationSeconds ?? null, app.chance != null ? Math.round(app.chance * 100) : null, app.trigger?.raw ?? '',
+      effect.tier ?? '', app.trigger?.everySeconds || null, scaling?.isDuration ? null : app.durationSeconds ?? null, app.chance != null ? Math.round(app.chance * 100) : null, l.name,
+      app.trigger?.raw ?? '', secondaryStat(effect, scaling?.isDuration ? scaling.text : ''),
     ];
     const sig = JSON.stringify(row);
     if (!seen.has(sig)) { seen.add(sig); rows.push(row); }
@@ -217,7 +238,7 @@ const teamData = JSON.stringify({
 
     <section class="panel pad summary" id="summary" aria-labelledby="sum-h">
       <h2 id="sum-h">What the selection provides</h2>
-      <p class="sum-key"><span class="c-ap"><span class="c-ic">＋</span><b>Applies</b></span> puts the effect on someone: who it hits, then tier · skill type or lacrima name · chance · duration. <span class="c-us"><span class="c-ic">↗</span><b>Uses</b></span> does more when the effect is already on the target: what it adds · skill type or lacrima name. <span class="lac-k">Purple</span> = from a lacrima. Open an effect for skill names, trigger wording and conditions as written.</p>
+      <p class="sum-key"><span class="c-ap"><span class="c-ic">＋</span><b>Applies</b></span> puts the effect on someone: who it hits, then tier or stat change · skill type or lacrima name · chance · duration. A stat change marked <b>via</b> comes from the named effect. <span class="c-us"><span class="c-ic">↗</span><b>Uses</b></span> does more when the effect is already on the target: what it adds · skill type or lacrima name. <span class="lac-k">Purple</span> = from a lacrima. Open an effect for skill names, trigger wording and conditions as written.</p>
       <p class="muted hint" id="sum-empty">Pick wizards to see their effects here.</p>
       <div id="sum"></div>
       <p class="fine">Effects are shown as recorded for each wizard's skills and equipped lacrimas, at Lv.3. Conditions are listed as written and are not checked against the rest of the team. Basic damage and transformations are not listed.</p>
@@ -338,8 +359,9 @@ const teamData = JSON.stringify({
 
 <script>
   import { searchKey } from '../../lib/search-key';
-  // [effect, target group, target wording, skill kind, condition note, scaling text, tier, repeat sec, unscaled duration sec, chance %, skill name, trigger]
-  type Row = [number, number, string, number, string, string, string, number | null, number | null, number | null, string, string?];
+  type SecondaryStat = [effect: number, text: string, durationScaling: string];
+  // [effect, target group, target wording, skill kind, condition note, scaling text, tier, repeat sec, unscaled duration sec, chance %, source name, trigger, optional secondary stat]
+  type Row = [number, number, string, number, string, string, string, number | null, number | null, number | null, string, string, SecondaryStat | null];
   // [ailment effect index, what it adds, skill kind index (-1 lacrima), skill or lacrima name, target wording, trigger wording, chance percent]
   type Use = [number, string, number, string, string, string, number | null];
   interface ScalingSource { kind: string; name: string | null; rules: string[]; href?: string }
@@ -813,7 +835,7 @@ const teamData = JSON.stringify({
   /** One thing a wizard does with an effect. Applies = puts it on someone; Uses = does more when it is already on the target. */
   interface Hit {
     use: boolean; tg: string; tier: string; src: string; lac: string; name: string;
-    ch: number | null; du: number | null; ev: number | null; trig: string; on: string; note: string; gain: string; scaling?: string;
+    ch: number | null; du: number | null; ev: number | null; trig: string; on: string; note: string; gain: string; scaling?: string; secondary?: string;
   }
   const SHORT_TG: Record<string, string> = { 'Single enemy': '1 enemy', 'Multiple enemies': 'All enemies', Self: 'Self', Allies: 'Allies', Other: 'Other' };
   const shortName = (code: string) => byCode.get(code)!.dataset.name!.split(' -')[0].replace(/^(Pajama Party! |Starry Night Reunion |Master Enchant |Otherworld Adventure |Academy |Bunny |Block |Cyberpunk |Egg Hunt |Holy Night |Midsummer Sorcerer |Moonlit Reverie |Parallel World |Pure White Oath |Rock'n Magic |Sweet Gift |Swayed by the Evening Breeze |Swaying in the Summer Night |Twin Moon Halloween |White Gift |Blazing Beach Vacation |Fairy Harvest Festival |First Dream |Contractor of the Twelve Gates |Dark Mage |Emperor Spriggan |Fairy Tactician |Noir )/, '');
@@ -825,20 +847,26 @@ const teamData = JSON.stringify({
       const list = m.get(code) ?? m.set(code, []).get(code)!;
       if (!list.some((x) => JSON.stringify(x) === JSON.stringify(h))) list.push(h);
     };
+    const addApplication = (code: string, r: Row, lac = '') => {
+      const hit: Hit = {
+        use: false, tg: data.targets[r[1]], tier: r[6], src: lac ? 'Lacrima' : data.kinds[r[3]] ?? '', lac, name: r[10],
+        ch: r[9], du: r[8], ev: r[7], trig: r[11], on: r[2], note: r[4], gain: '', scaling: r[5],
+      };
+      add(r[0], code, hit);
+      const stat = r[12];
+      if (stat) {
+        const [fi, secondary, scaling] = stat;
+        add(fi, code, { ...hit, tier: '', secondary, scaling });
+      }
+    };
     for (const code of team) {
-      for (const r of data.rows[code] ?? []) add(r[0], code, {
-        use: false, tg: data.targets[r[1]], tier: r[6], src: data.kinds[r[3]] ?? '', lac: '', name: r[10],
-        ch: r[9], du: r[8], ev: r[7], trig: r[11] ?? '', on: r[2], note: r[4], gain: '', scaling: r[5],
-      });
+      for (const r of data.rows[code] ?? []) addApplication(code, r);
       for (const u of data.uses[code] ?? []) add(u[0], code, {
         use: true, tg: '', tier: '', src: data.kinds[u[2]] ?? '', lac: '', name: u[3], ch: u[6], du: null, ev: null, trig: u[5], on: u[4], note: '', gain: u[1],
       });
       for (const lc of new Set(loadout[code] ?? [])) {
         const l = data.lac[lc];
-        for (const r of l.r) add(r[0], code, {
-          use: false, tg: data.targets[r[1]], tier: r[6], src: 'Lacrima', lac: l.n, name: l.n,
-          ch: r[9], du: r[8], ev: r[7], trig: r[10], on: r[2], note: r[4], gain: '', scaling: r[5],
-        });
+        for (const r of l.r) addApplication(code, r, l.n);
         for (const u of l.u) add(u[0], code, {
           use: true, tg: '', tier: '', src: 'Lacrima', lac: l.n, name: l.n, ch: u[6], du: null, ev: null, trig: u[5], on: u[4], note: '', gain: u[1],
         });
@@ -846,7 +874,7 @@ const teamData = JSON.stringify({
     }
     return byFx;
   }
-  const facts = (h: Hit) => [h.tier, h.lac || h.src, h.ch != null ? `${h.ch}%` : '', h.du != null ? `${h.du}s` : '', h.ev ? `every ${h.ev}s` : ''].filter(Boolean).join(' · ');
+  const facts = (h: Hit) => [h.secondary ?? h.tier, h.lac || h.src, h.ch != null ? `${h.ch}%` : '', h.du != null ? `${h.du}s` : '', h.ev ? `every ${h.ev}s` : ''].filter(Boolean).join(' · ');
   const condShort = (note: string) => (note.startsWith('Needs ') ? 'needs ' + note.slice(6).replace(/ on (the target|each enemy hit)$/, '') : note ? 'condition: see details' : '');
   /** Show who the effect hits or what it adds, with its sources and key numbers. */
   function cellParts(hits: Hit[]) {
@@ -947,7 +975,7 @@ const teamData = JSON.stringify({
     for (const code of team) for (const h of m.get(code) ?? []) {
       const li = el('li');
       li.append(el('b', undefined, shortName(code)), el('span', 'd-k', h.use ? 'Uses' : 'Applies'));
-      const what = h.use ? `${gainText(h.gain)} on ${h.on.toLowerCase()} that has ${data.fx[fi].l}` : `${[h.tier, data.fx[fi].l].filter(Boolean).join(' ')} → ${h.on}`;
+      const what = h.use ? `${gainText(h.gain)} on ${h.on.toLowerCase()} that has ${data.fx[fi].l}` : `${h.secondary ?? [h.tier, data.fx[fi].l].filter(Boolean).join(' ')} → ${h.on}`;
       li.append(el('span', 'd-what', what));
       li.append(el('span', 'd-src', h.lac ? `Lacrima: ${h.lac}` : `${h.src}: ${h.name}`));
       const num = [h.ch != null ? `${h.ch}% chance` : '', h.du != null ? `${h.du} sec` : ''].filter(Boolean).join(' · ');
@@ -1037,7 +1065,7 @@ const teamData = JSON.stringify({
       li.append(top);
       if (l.sg) li.append(el('div', 'lr-sub', `Signature: ${l.sn}${l.k > 1 ? ` · ${l.k} copies` : ''}`));
       for (const r of l.r) {
-        const facts = [r[2], r[10] || null, r[7] ? `every ${r[7]} sec` : null, r[8] != null ? `${r[8]} sec` : null, r[9] != null ? `${r[9]}%` : null].filter(Boolean).join(' · ');
+        const facts = [r[2], r[11], r[7] ? `every ${r[7]} sec` : null, r[8] != null ? `${r[8]} sec` : null, r[9] != null ? `${r[9]}%` : null].filter(Boolean).join(' · ');
         const line = el('div', 'lr-fx');
         if (r[6]) line.append(el('span', `tier tier-${r[6]}`, r[6]));
         line.append(el('strong', undefined, data.fx[r[0]].l), el('span', 'pfacts', facts));
