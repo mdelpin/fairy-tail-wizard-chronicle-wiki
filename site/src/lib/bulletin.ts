@@ -46,6 +46,7 @@ export function newBosses(): BulletinItem[] {
 /** New site features, newest first. Add one in the same pull request that ships the feature.
  *  day: the JST day it went live (YYYY-MM-DD). Keep `text` to one short sentence; no rankings or advice. */
 export const FEATURES: { name: string; path: string; text: string; day: string }[] = [
+  { name: 'Secondary stat changes', path: 'team/', text: 'Team Overview now shows stat changes from effects such as Burn and Paralysis.', day: '2026-12-21' },
   { name: 'Skill source labels', path: 'characters/', text: 'Wizard skills can now show when a correction is based on reported battle data.', day: '2026-12-16' },
   { name: 'Save or share a team', path: 'team/', text: 'Bookmark a team to keep it, or send the link so others see the same team.', day: '2026-12-13' },
   { name: 'Team Overview', path: 'team/', text: 'Pick up to 7 wizards and see which effects they provide together.', day: '2026-11-11' },

@@ -246,7 +246,7 @@ export const TIER_ORDER = ['Super', 'Top', 'High', 'Mid', 'Low'];
 export function baseName(e: Effect): string {
   return e.tier && TIER_ORDER.includes(e.tier) ? e.name.replace(new RegExp('^' + e.tier + '\\s+'), '') : e.name;
 }
-export function direction(e: Effect): 'Up' | 'Down' | null {
+export function direction(e: Pick<Effect, 'direction' | 'name'>): 'Up' | 'Down' | null {
   if (e.direction === 'Up' || e.direction === 'Down') return e.direction;
   if (/Increase|Up\b/.test(e.name)) return 'Up';
   if (/Decrease|Down\b/.test(e.name)) return 'Down';
@@ -336,7 +336,7 @@ const SUPPORT: Record<string, string> = {
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** The finder key an effect belongs to, or null when it isn't listed (base Damage, Transformation). */
-export function familyKey(e: Effect): FamilyMeta | null {
+export function familyKey(e: Pick<Effect, 'family' | 'direction' | 'name' | 'mechanic' | 'polarity'>): FamilyMeta | null {
   const f = e.family;
   if (!f || f === 'Damage' || f === 'Transformation') return null;
   const base = { family: f, mechanic: e.mechanic, polarity: e.polarity };
