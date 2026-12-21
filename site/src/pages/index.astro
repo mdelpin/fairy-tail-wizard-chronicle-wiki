@@ -66,9 +66,9 @@ const quick = ['burn', 'paralysis', 'bleed', 'heal-block', 'shield', 'cleanse'].
         <h2 id="weekly-h">Sorcerer Weekly</h2>
         <div class="grid notes">
           <div class="note" style="transform:rotate(-1deg)">
-            <span class="muted small label">New wizards &amp; companions</span>
+            <span class="muted small label">New wizards &amp; supports</span>
             <ul>{arrivals.map((i) => <li><a href={i.href}>{i.name}</a><span class="muted small">{i.label}</span></li>)}</ul>
-            <span class="muted small foot"><a href={url('characters/')}>{units.length} wizards</a> ({raritiesIn(units).join(', ')}) · <a href={url('companions/')}>{companions.length} companions</a></span>
+            <span class="muted small foot"><a href={url('characters/')}>{units.length} wizards</a> ({raritiesIn(units).join(', ')}) · <a href={url('companions/')}>{companions.length} supports</a></span>
           </div>
           {bosses.length > 0 && (
             <div class="note" style="transform:rotate(.6deg)">
