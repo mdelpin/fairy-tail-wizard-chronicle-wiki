@@ -843,6 +843,34 @@
   "cardHeight": null
  },
  {
+  "id": "hydro-screw",
+  "name": "Hydro Screw",
+  "type": "Unison Raid",
+  "rarity": "UR",
+  "image": "hydro-screw.webp",
+  "identity": null,
+  "introducedOn": "2026-12-21",
+  "introducedVia": "Unison Raid Gacha",
+  "introducedBanner": "anniversary-limited-unison-raid",
+  "skillName": "The bond between overlapping light and water",
+  "skillLevelFromStars": null,
+  "ownedStat": "ATK",
+  "ownedStart": 150,
+  "ownedStep": null,
+  "stepConfirmed": null,
+  "levelTextSource": "In game",
+  "gameText": {
+   "Lv1": "Every 20 sec, deals damage equal to 1,200% of all allies' average ATK to all enemies."
+  },
+  "issues": [],
+  "applications": [
+   "damage-all-enemies-every-20-sec-1200-of-party-s-average-atk"
+  ],
+  "card": null,
+  "cardWidth": null,
+  "cardHeight": null
+ },
+ {
   "id": "igneel-sr",
   "name": "Igneel (SR)",
   "type": "Dragon",
