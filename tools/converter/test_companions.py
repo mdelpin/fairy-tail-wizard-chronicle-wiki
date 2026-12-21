@@ -182,6 +182,45 @@ class CompanionConverterTest(unittest.TestCase):
             self.assertIn("Exceed identity: 'Panther Lily' vs 'Pantherlily'",
                           (output / "validation-report.md").read_text())
 
+    def test_unison_raid_without_verified_rank_progression(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "export"
+            output = Path(directory) / "json"
+            public = Path(directory) / "public"
+            sample(root)
+            record(root, "EffectFamilies", "Damage", mechanic="Instant Damage")
+            record(root, "Effects", "Damage", effectFamily=["[[Damage]]"], polarity="Harmful")
+            app = "Damage → All Enemies – Every 20 sec"
+            record(root, "CompanionEffectApplications", app, effect="[[Damage]]", applicationType="Inflicts",
+                   target="All Enemies", activationInterval="Every 20 sec", effectValue=1200,
+                   valueUnit="Percent of Party's Average ATK", companion=["[[Hydro Screw]]"])
+            banner = "Anniversary Limited Unison Raid"
+            record(root, "Banners", banner, bannerType="Anniversary", startDate="2026-12-21",
+                   companions=["[[Hydro Screw]]"])
+            record(root, "Companions", "Hydro Screw", companionType="Unison Raid", rarity="UR",
+                   bonusStat=["[[Attack]]"], ownedStart=150, companionSkill=["[[Hydro Screw — Skill]]"],
+                   introducedOn="2026-12-21", introducedVia="Unison Raid Gacha", introducedBanner=[f"[[{banner}]]"])
+            text = "Every 20 sec, deals damage equal to 1,200% of all allies' average ATK to all enemies."
+            record(root, "CompanionSkills", "Hydro Screw — Skill", body=f"**Lv.1** {text}\n",
+                   skillName="The bond between overlapping light and water", companion=["[[Hydro Screw]]"],
+                   levelTextSource="In game", effectApplications=[f"[[{app}]]"])
+
+            read = self.run_converter(root, output, public)
+            raid = next(card for card in read("companions") if card["name"] == "Hydro Screw")
+            self.assertEqual(raid["type"], "Unison Raid")
+            self.assertEqual(raid["gameText"], {"Lv1": text})
+            self.assertEqual((raid["ownedStat"], raid["ownedStart"]), ("ATK", 150))
+            self.assertIsNone(raid["ownedStep"])
+            self.assertIsNone(raid["skillLevelFromStars"])
+            damage, = [app for app in read("applications") if app["id"] in raid["applications"]]
+            self.assertEqual(damage["target"], "All Enemies")
+            self.assertEqual(damage["trigger"]["everySeconds"], 20)
+            self.assertEqual(damage["valueOverride"]["amount"], 1200)
+            raid_banner = next(b for b in read("banners") if b["id"] == raid["introducedBanner"])
+            self.assertEqual(raid_banner["companions"], [raid["id"]])
+            report = (output / "validation-report.md").read_text()
+            self.assertNotIn("Companion 'Hydro Screw':", report)
+
     def test_problems_are_reported(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "export"

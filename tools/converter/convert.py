@@ -33,7 +33,8 @@ KINDS = ["Normal", "Special", "Ultimate"]
 MAX_COMPANION_STARS = 11
 # Same for every Dragon, Exceed and Celestial Spirit: Lv.2 at star 1, Lv.3 at red star 2 (star 7).
 COMPANION_LEVEL_STARS = [0, 1, 7]
-COMPANION_TYPES = ["Dragon", "Exceed", "Celestial Spirit"]
+UNISON_RAID = "Unison Raid"
+COMPANION_TYPES = ["Dragon", "Exceed", "Celestial Spirit", UNISON_RAID]
 # Level Text Source: common options on Skill, Companion Skill, Enemy Skill and Lacrima.
 TEXT_SOURCES = ["In game", "Corrected from Japanese text"]
 SKILL_TEXT_SOURCES = [*TEXT_SOURCES, "Based on reported battle data"]
@@ -696,21 +697,26 @@ def main(root, out, slugs_path=None, public_dir=None):
                 else issue("Missing required values", f"{where}: no companion effect application with a resolved effect")
 
         kind, rarity, identity = (clean(f.get(k)) for k in ("companionType", "rarity", "identity"))
+        is_unison_raid = kind == UNISON_RAID
         skill = clean(sf.get("skillName"))
         stat_stem = ref(f.get("bonusStat"), "Parameters", where, "bonusStat")
         stat = par_name[stat_stem] if stat_stem else None  # the short form the wiki shows: ATK, HP, DEF
         for prop, value in (("companionType", kind), ("rarity", rarity), ("identity", identity),
                             ("bonusStat", stat), ("skillName (on its Companion Skill)", skill)):
+            if prop == "identity" and is_unison_raid:
+                continue
             if not value:
                 issue("Missing required values", f"{where}: {prop} is empty")
         if kind and kind not in COMPANION_TYPES:
             issue("Values out of range", f"{where}: companionType '{kind}' is not one of {', '.join(COMPANION_TYPES)}")
         start = companion_number(f, "ownedStart", where)
         step = companion_number(f, "ownedStep", where, required=False)
-        if step is None:
+        if step is None and not is_unison_raid:
             issue("Owned step unknown (the page shows the start value only)", where)
-        # Flag outliers for review while the known range is based on a few companions.
-        if start is not None and step is not None and (start < 0 or step < 0 or start + step * MAX_COMPANION_STARS > 10_000):
+        # Unison Raid star limits and skill unlocks are not verified.
+        if start is not None and step is not None and (
+            start < 0 or step < 0 or (not is_unison_raid and start + step * MAX_COMPANION_STARS > 10_000)
+        ):
             issue("Values out of range", f"{where}: implausible Owned Effect progression ({start}% + {step}% per star)")
         # Optional checkbox: false marks a step that is inferred rather than seen. Never derived from ownership.
         confirmed = f.get("stepConfirmed")
@@ -740,7 +746,7 @@ def main(root, out, slugs_path=None, public_dir=None):
         companions.append({
             "id": slug, "name": name, "type": kind, "rarity": rarity, "image": None, "identity": identity,
             "introducedOn": day, "introducedVia": via, "introducedBanner": ban_slug.get(banner),
-            "skillName": skill, "skillLevelFromStars": COMPANION_LEVEL_STARS,
+            "skillName": skill, "skillLevelFromStars": None if is_unison_raid else COMPANION_LEVEL_STARS,
             "ownedStat": stat, "ownedStart": start, "ownedStep": step, "stepConfirmed": confirmed,
             "levelTextSource": source, "gameText": text,
             "issues": companion_skill_issues.get(skill_stem, []) if skill_stem else [],

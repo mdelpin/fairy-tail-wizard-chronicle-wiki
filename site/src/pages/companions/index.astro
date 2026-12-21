@@ -25,16 +25,16 @@ const effectsOf = new Map(list.map((c) => [c.id, [...new Set(c.applications.flat
 }))]]));
 const effectLabels = [...new Set([...effectsOf.values()].flat())].sort((a, b) => a.localeCompare(b));
 ---
-<Base title="Companions" section="companions" description="Every Celestial Spirit, Exceed and Dragon in FAIRY TAIL Wizard Chronicle, filterable by type, rarity, bonus stat and how it was introduced.">
+<Base title="Supports" section="companions" description="Browse Celestial Spirits, Exceeds, Dragons and Unison Raids in FAIRY TAIL Wizard Chronicle by type, rarity, bonus stat and how they were introduced.">
   <div class="wrap">
     <div class="head">
       <Pennant width={34} star />
       <div>
-        <h1>Companions</h1>
-        <p class="muted"><span id="shown">{list.length}</span> of {list.length} companions<span id="active" hidden> · <button type="button" class="clear">Clear filters</button></span></p>
+        <h1>Supports</h1>
+        <p class="muted"><span id="shown">{list.length}</span> of {list.length} supports<span id="active" hidden> · <button type="button" class="clear">Clear filters</button></span></p>
       </div>
     </div>
-    <p class="muted availability">Each team has one Celestial Spirit, one Exceed and one Dragon. Introduction details are how each card first arrived; as of Nov 2026 companions can appear in companion event gachas, roulette and the medal shop.</p>
+    <p class="muted availability">Teams can equip a Celestial Spirit, an Exceed, a Dragon and a Unison Raid. Introduction details show how each card first arrived.</p>
 
     <div class="filters panel">
       <label class="sr-only" for="f-q">Filter by name</label>
@@ -70,8 +70,8 @@ const effectLabels = [...new Set([...effectsOf.values()].flat())].sort((a, b) =>
         </li>
       ))}
     </ul>
-    <p id="none" class="muted" hidden>No companions match. <button type="button" class="clear">Clear filters</button></p>
-    {list.length === 0 && <p class="muted">Companion entries are in preparation.</p>}
+    <p id="none" class="muted" hidden>No supports match. <button type="button" class="clear">Clear filters</button></p>
+    {list.length === 0 && <p class="muted">Support entries are in preparation.</p>}
   </div>
 </Base>
 
