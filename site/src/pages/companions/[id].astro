@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Pennant from '../../components/Pennant.astro';
 import {
-  bannerById, companions, companionApplications, effects, familyKey, baseName, valueText, dayText, url, CORRECTED,
+  bannerById, companions, companionApplications, effects, familyKey, baseName, valueText, dayText, url, CORRECTED, UNISON_RAID,
   type Companion,
 } from '../../lib/data';
 
@@ -11,6 +11,8 @@ export function getStaticPaths() {
 }
 
 const { companion: c } = Astro.props as { companion: Companion };
+const isUnisonRaid = c.type === UNISON_RAID;
+const skillLevelFromStars = isUnisonRaid ? null : c.skillLevelFromStars;
 const banner = c.introducedBanner ? bannerById.get(c.introducedBanner) : undefined;
 const rows = c.applications.flatMap((id) => companionApplications.get(id) ?? []).map((app) => {
   const e = app.effect ? effects.get(app.effect) : undefined;
@@ -24,18 +26,18 @@ const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 6, signDi
 const stepKnown = c.ownedStart != null && c.ownedStep != null;
 // Work-in-progress marker: derived from what is absent, so it clears itself when the data arrives.
 const missing = [
-  levels.length === 0 ? 'skill text' : levels.length < 3 ? (levels.length === 1 ? 'skill levels 2\u20133' : 'skill level 3') : null,
-  c.ownedStart == null || c.ownedStep == null ? 'the star bonus' : null,
+  levels.length === 0 ? 'skill text' : !isUnisonRaid && levels.length < 3 ? (levels.length === 1 ? 'skill levels 2\u20133' : 'skill level 3') : null,
+  !isUnisonRaid && (c.ownedStart == null || c.ownedStep == null) ? 'the star bonus' : null,
   !c.introducedOn && !c.introducedVia && !banner ? 'introduction details' : null,
 ].filter((m): m is string => !!m);
 const introduced = [c.introducedVia, c.introducedOn && `${dayText(c.introducedOn)} JST`].filter(Boolean).join(' · ');
 ---
-<Base title={c.name} section="companions" description={`${c.name}: ${[c.rarity, c.type].filter(Boolean).join(' ')} in FAIRY TAIL Wizard Chronicle. Skill, star progression and introduction.`}>
+<Base title={c.name} section="companions" description={`${c.name}: ${[c.rarity, c.type].filter(Boolean).join(' ')} in FAIRY TAIL Wizard Chronicle. Skill, bonuses and introduction.`}>
   <article class="wrap" data-pagefind-body data-pagefind-meta={`title:${c.name}`}>
-    <span hidden data-pagefind-filter="Type">Companion</span>
+    <span hidden data-pagefind-filter="Type">{isUnisonRaid ? UNISON_RAID : 'Companion'}</span>
     {c.rarity && <span hidden data-pagefind-filter="Rarity">{c.rarity}</span>}
     <nav class="crumbs" data-pagefind-ignore aria-label="Breadcrumb">
-      <a href={url('companions/')}>Companions</a>
+      <a href={url('companions/')}>Supports</a>
       {c.type && <><span aria-hidden="true">/</span><a href={url(`companions/?type=${encodeURIComponent(c.type)}`)}>{c.type}</a></>}
     </nav>
 
@@ -105,13 +107,15 @@ const introduced = [c.introducedVia, c.introducedOn && `${dayText(c.introducedOn
           )}
         </section>
 
-        <section data-pagefind-ignore>
-          <div class="section-title"><Pennant /><h2>Star progression</h2></div>
-          <p class="muted summary">
-            {c.ownedStart != null && <>Owned bonus: {number.format(c.ownedStart)}% {c.ownedStat ?? ''} at 0 stars{stepKnown && <>, +{c.ownedStep}% for each star</>}. </>}
-            Skill Lv.2 unlocks at ★{c.skillLevelFromStars[1]}, Lv.3 at red ★2 (★{c.skillLevelFromStars[2]}).
-          </p>
-        </section>
+        {(skillLevelFromStars || c.ownedStart != null) && (
+          <section data-pagefind-ignore>
+            <div class="section-title"><Pennant /><h2>{skillLevelFromStars ? 'Star progression' : 'Owned Effect'}</h2></div>
+            <p class="muted summary">
+              {c.ownedStart != null && <>{skillLevelFromStars && 'Owned bonus: '}{number.format(c.ownedStart)}% {c.ownedStat ?? ''} at 0 stars{stepKnown && <>, +{c.ownedStep}% for each star</>}. </>}
+              {skillLevelFromStars && <>Skill Lv.2 unlocks at ★{skillLevelFromStars[1]}, Lv.3 at red ★2 (★{skillLevelFromStars[2]}).</>}
+            </p>
+          </section>
+        )}
       </div>
 
       {sameIdentity.length > 0 && (

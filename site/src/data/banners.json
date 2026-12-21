@@ -844,5 +844,18 @@
   "units": [],
   "companions": [],
   "cover": "fairy-collection-selectable-pickup-gacha-banner.webp"
+ },
+ {
+  "id": "anniversary-limited-unison-raid",
+  "name": "Anniversary Limited Unison Raid",
+  "type": "Anniversary",
+  "start": "2026-12-21",
+  "end": "2026-12-28",
+  "dateSource": "Game Notice",
+  "units": [],
+  "companions": [
+   "hydro-screw"
+  ],
+  "cover": "unison-raid-gacha-banner.webp"
  }
 ]

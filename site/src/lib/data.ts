@@ -55,7 +55,7 @@ export interface Companion {
   /** Same word on the cards of one character; compared only within one companion type, never with wizards. */
   identity: string | null;
   introducedOn: string | null; introducedVia: string | null; introducedBanner: string | null;
-  skillName: string | null; skillLevelFromStars: number[];
+  skillName: string | null; skillLevelFromStars: number[] | null;
   ownedStat: string | null; ownedStart: number | null; ownedStep: number | null;
   /** false = the step per star is inferred, not seen in game; null = nothing recorded. */
   stepConfirmed: boolean | null;
@@ -69,7 +69,8 @@ export interface Companion {
   /** Saved size of the card in pixels; null when the converter ran without a public folder. */
   cardWidth?: number | null; cardHeight?: number | null;
 }
-export const COMPANION_TYPES = ['Celestial Spirit', 'Exceed', 'Dragon'] as const;
+export const UNISON_RAID = 'Unison Raid';
+export const COMPANION_TYPES = ['Celestial Spirit', 'Exceed', 'Dragon', UNISON_RAID] as const;
 export const MAX_COMPANION_STARS = 11;
 /** A live, reported fault in the game's own data; `note` is the editor's public wording. */
 export interface KnownIssue { problemType: string | null; note: string }

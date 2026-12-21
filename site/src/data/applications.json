@@ -20764,6 +20764,28 @@
   "gameText": null
  },
  {
+  "id": "damage-all-enemies-every-20-sec-1200-of-party-s-average-atk",
+  "source": "companion",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [],
+   "everySeconds": 20,
+   "raw": "Every 20 sec"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 1200,
+   "unit": "Percent of Party's Average ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "heal-lowest-hp-ally-every-6-sec-200-of-target-s-atk",
   "source": "companion",
   "effect": "heal",

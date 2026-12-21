@@ -81,7 +81,7 @@ const fam = m.family.replace(/^Critical /, 'Crit(?:ical)? ');
 const rx = new RegExp(`(\\[(?:Super|Top|High|Mid|Low)\\]\\s*(?:${fam}|${esc(m.family)})[^,.\\]]*)`, 'gi');
 const segs = (t: string) => t.split(rx).map((s, i) => ({ s, hit: i % 2 === 1 }));
 ---
-<Base title={m.label} section="effects" description={`Wizards, lacrimas and companions in FAIRY TAIL Wizard Chronicle that apply ${m.label}.`}>
+<Base title={m.label} section="effects" description={`Wizards, lacrimas and supports in FAIRY TAIL Wizard Chronicle that apply ${m.label}.`}>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href={url('effects/')}>Effect Finder</a></nav>
 
@@ -97,7 +97,7 @@ const segs = (t: string) => t.split(rx).map((s, i) => ({ s, hit: i % 2 === 1 }))
           <div class="counts">
             <WizardCount href={cards.length > 0 ? '#wizards' : undefined}><strong id="count-w">{cards.length}</strong> wizards apply it</WizardCount>
             {lac.length > 0 && <a href="#lacrimas"><strong>{new Set(lac.map((l) => l.lacrima.id)).size}</strong> lacrimas</a>}
-            {byCompanion.size > 0 && <a href="#companions"><strong>{byCompanion.size}</strong> {byCompanion.size === 1 ? 'companion' : 'companions'}</a>}
+            {byCompanion.size > 0 && <a href="#companions"><strong>{byCompanion.size}</strong> {byCompanion.size === 1 ? 'support' : 'supports'}</a>}
             {needUnits.length > 0 && <a href="#needs"><strong>{new Set(needUnits.map((n) => n.unit.id)).size}</strong> need it on the target</a>}
           </div>
         </div>
@@ -225,7 +225,7 @@ const segs = (t: string) => t.split(rx).map((s, i) => ({ s, hit: i % 2 === 1 }))
 
     {byCompanion.size > 0 && (
       <section id="companions">
-        <div class="section-title"><h2>Companions</h2></div>
+        <div class="section-title"><h2>Supports</h2></div>
         <p class="lac-more"><a href={url(`companions/?effect=${encodeURIComponent(m.label)}`)}>Filter these by type and rarity →</a></p>
         <div class="lac-list">
           {[...byCompanion.values()].map((rows) => (
