@@ -22130,27 +22130,6 @@
   "gameText": null
  },
  {
-  "id": "critical-shield-self-constant",
-  "source": "enemy",
-  "effect": "critical-shield",
-  "type": "Provides",
-  "target": "Self",
-  "trigger": {
-   "events": [
-    "constant"
-   ],
-   "everySeconds": null,
-   "raw": "Constant"
-  },
-  "chance": null,
-  "durationSeconds": null,
-  "valueOverride": null,
-  "condition": null,
-  "requires": null,
-  "scaling": null,
-  "gameText": null
- },
- {
   "id": "damage-all-enemies-500-of-own-atk",
   "source": "enemy",
   "effect": "damage",
@@ -22614,6 +22593,27 @@
   },
   "chance": 0.15,
   "durationSeconds": 3,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "super-critical-defense-increase-self-constant",
+  "source": "enemy",
+  "effect": "super-critical-defense-increase",
+  "type": "Provides",
+  "target": "Self",
+  "trigger": {
+   "events": [
+    "constant"
+   ],
+   "everySeconds": null,
+   "raw": "Constant"
+  },
+  "chance": null,
+  "durationSeconds": null,
   "valueOverride": null,
   "condition": null,
   "requires": null,
