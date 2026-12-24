@@ -138,6 +138,7 @@ export interface EnemySkill {
   kind: 'Normal' | 'Special' | 'Ultimate' | 'Additional'; name: string | null;
   icon: number | null; gameText: string | null; applications: string[];
   levelTextSource?: string | null;
+  notes?: string;
   issues?: KnownIssue[];
 }
 export interface Enemy {

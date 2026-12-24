@@ -72,6 +72,7 @@ const immunities = enemy.immuneTo.flatMap((id) => effects.get(id) ?? []);
               {skill.levelTextSource === CORRECTED && <span class="corrected" data-pagefind-ignore>Corrected from Japanese text</span>}
             </div>
             {skill.gameText && <p class="game-text">{skill.gameText}</p>}
+            {skill.notes && <p class="snote"><span class="nl">Note</span>{skill.notes}</p>}
             {skill.issues?.map((i) => <p class="snote sissue"><span class="nl">Known issue{i.problemType ? ` · ${i.problemType}` : ''}</span>{i.note}</p>)}
             {rows.length > 0 && <div class="table-wrap" role="region" aria-label={`${skill.name ?? skill.kind} effects`} tabindex="0" data-pagefind-ignore>
               <table class="fx">
