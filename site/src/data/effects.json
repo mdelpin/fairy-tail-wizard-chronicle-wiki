@@ -1351,6 +1351,18 @@
   "gameText": "ATK increases by 55%"
  },
  {
+  "id": "super-accuracy-increase",
+  "name": "Super Accuracy Increase",
+  "family": "Accuracy",
+  "direction": "Up",
+  "tier": "Super",
+  "polarity": "Beneficial",
+  "mechanic": "Stat Modifier",
+  "value": null,
+  "secondary": null,
+  "gameText": null
+ },
+ {
   "id": "super-bleed",
   "name": "Super Bleed",
   "family": "Bleed",
@@ -1414,6 +1426,18 @@
   },
   "secondary": null,
   "gameText": "Critical Damage decreases by 55%"
+ },
+ {
+  "id": "super-critical-damage-increase",
+  "name": "Super Critical Damage Increase",
+  "family": "Critical Damage",
+  "direction": "Up",
+  "tier": "Super",
+  "polarity": "Beneficial",
+  "mechanic": "Stat Modifier",
+  "value": null,
+  "secondary": null,
+  "gameText": null
  },
  {
   "id": "super-critical-defense-decrease",
@@ -1506,6 +1530,18 @@
   "gameText": "DEF decreases by 55%"
  },
  {
+  "id": "super-def-increase",
+  "name": "Super DEF Increase",
+  "family": "DEF",
+  "direction": "Up",
+  "tier": "Super",
+  "polarity": "Beneficial",
+  "mechanic": "Stat Modifier",
+  "value": null,
+  "secondary": null,
+  "gameText": null
+ },
+ {
   "id": "super-evasion-decrease",
   "name": "Super Evasion Decrease",
   "family": "Evasion",
@@ -1556,6 +1592,18 @@
    "unit": "Percent"
   },
   "gameText": "HP -75% ATK per sec + DEF -35%"
+ },
+ {
+  "id": "super-shield",
+  "name": "Super Shield",
+  "family": "Shield",
+  "direction": "Up",
+  "tier": "Super",
+  "polarity": "Beneficial",
+  "mechanic": "Mitigation",
+  "value": null,
+  "secondary": null,
+  "gameText": null
  },
  {
   "id": "taunt",

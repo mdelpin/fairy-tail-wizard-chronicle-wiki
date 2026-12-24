@@ -1,6 +1,6 @@
 # Validation report
 
-164 units, 123 lacrimas, 127 effects in 29 families, 916 effect applications, 61 banners, 65 banner arts, 53 companions, 68 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 1 events, 51 live game issues. 67 issues in 9 categories.
+164 units, 123 lacrimas, 131 effects in 29 families, 916 effect applications, 61 banners, 65 banner arts, 53 companions, 68 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 84 issues in 12 categories.
 
 ## Live game issues (51)
 
@@ -56,6 +56,19 @@
 - Issue 'White Gift Leo Skill: English description is cut off before the second effect and the duration' → White Gift Leo — Skill
 - Issue 'Zirconis Ultimate: English omits the 8-second interval' → Zirconis — Ultimate Skill
 
+## Missing required values (9)
+
+- Level Text Source is empty on 9 skills belonging to unreleased characters.
+
+## Not published yet (entry incomplete; published once filled in) (6)
+
+- Banners tagged Unreleased: 2
+- Characters held back by Unreleased: 3
+- CompanionSkills held back by Unreleased: 1
+- Companions held back by Unreleased: 1
+- Enemies held back by Unreleased: 1
+- Signature lacrimas held back by Unreleased: 3
+
 ## Owned step unknown (the page shows the start value only) (5)
 
 - Companion 'Aries'
@@ -64,21 +77,26 @@
 - Companion 'Pajama Party! Aries'
 - Companion 'Skiadrum'
 
+## Roster thumbnails (3)
+
+- Image 'thumb_real_ch_019_0045': expected one Character with the same title
+- Image 'thumb_real_ch_064_0045': expected one Character with the same title
+- Image 'thumb_real_ch_081_0046': expected one Character with the same title
+
 ## Near-duplicate values (typo or inconsistent spelling?) (3)
 
 - Effect title: 'Super Critical Defense Decrease' vs 'Top Critical Defense Decrease'
 - Effect title: 'Super Critical Defense Increase' vs 'Top Critical Defense Increase'
 - Effect title: 'Super Critical Resistance Decrease' vs 'Top Critical Resistance Decrease'
 
-## Not published yet (entry incomplete; published once filled in) (2)
-
-- Enemies held back by Unreleased: 1
-- Events held back by Unreleased: 1
-
 ## Banner covers (2)
 
 - 'pickup-dark-mage-zeref': 794x1060 is not close to 16:9 (the card crops it to fit)
 - 'pickup-mavis-vermillion': 900x1200 is not close to 16:9 (the card crops it to fit)
+
+## Titles containing a non-breaking space (handled by the converter; worth cleaning eventually) (1)
+
+- EffectApplications: 1 titles
 
 ## Effect families without a Mechanic (shown without one on the site) (1)
 
@@ -94,5 +112,5 @@
 
 ## Event date sources need review (1)
 
-- Event 'Guild Raid – Deliora': Dates from the in-game Guild Raid notice: November 5, 2026 at 06:00 – November 13, 2026 at 05:59 UTC, equivalent to November 5 at 15:00 – November 13 at 14:59 JST. Deliora is the featured boss. The official @madochro_en launch post, dated November 5, instead states an end of November 12 at 14:59 JST; the preview post visible in the supplied X screenshot gives the same earlier end. The date properties follow the in-game notice; the conflicting end dates remain unresolved.
+- Event 'November Guild Raid – Deliora': Dates from the in-game Guild Raid notice: November 5, 2026 at 06:00 – November 13, 2026 at 05:59 UTC, equivalent to November 5 at 15:00 – November 13 at 14:59 JST. Deliora is the featured boss. The official @madochro_en launch post, dated November 5, instead states an end of November 12 at 14:59 JST; the preview post visible in the supplied X screenshot gives the same earlier end. The date properties follow the in-game notice; the conflicting end dates remain unresolved.
 

@@ -1,7 +1,24 @@
 [
  {
+  "id": "december-guild-raid-deliora",
+  "name": "December Guild Raid - Deliora",
+  "type": "Guild Raid",
+  "start": "2026-12-24",
+  "end": "2026-12-31",
+  "startAt": "2026-12-24T06:00Z",
+  "endAt": "2026-12-31T05:59Z",
+  "rankingStartAt": null,
+  "rankingEndAt": null,
+  "image": "december-guild-raid-deliora.webp",
+  "dateSource": null,
+  "dateNote": null,
+  "enemies": [
+   "deliora"
+  ]
+ },
+ {
   "id": "guild-raid-deliora",
-  "name": "Guild Raid – Deliora",
+  "name": "November Guild Raid – Deliora",
   "type": "Guild Raid",
   "start": "2026-11-05",
   "end": "2026-11-13",
@@ -13,12 +30,12 @@
   "dateSource": "Conflicting",
   "dateNote": "The official X posts give an end of 12 Nov, 14:59 JST. The in-game Notice, the raid screen and the lobby countdown all give 13 Nov (05:59 UTC), so the times shown follow the game.",
   "enemies": [
-   "deliora",
    "etherious-lv-5",
    "etherious-lv-1",
    "etherious-lv-2",
    "etherious-lv-3",
-   "etherious-lv-4"
+   "etherious-lv-4",
+   "deliora"
   ]
  }
 ]
