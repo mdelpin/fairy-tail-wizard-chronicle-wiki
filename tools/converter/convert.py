@@ -1001,11 +1001,15 @@ def main(root, out, slugs_path=None, public_dir=None):
         for app in apps:
             if not set(skill_owners[stem]) <= set(application_owners[app]):
                 issue("Enemy links", f"{where}: application '{app}' does not name the same enemies")
+        # Capacities may serialize this tag with or without spaces.
+        publish_note = tag_names(f.get("tags")) & {"publish skill note", "publishskillnote"}
+        note = clean(f.get("skillNote")) if publish_note else None
         enemy_skills[stem] = {
             "kind": clean(f.get("kind")), "name": clean(f.get("skillName")),
             "icon": skill_icon(f, "skillIcon", where), "gameText": clean(f.get("gameText")),
             "levelTextSource": text_source(f, where),
             "applications": [enemy_apps[a]["id"] for a in apps],
+            **({"notes": re.sub(r"\*\*(.+?)\*\*", r"\1", note)} if isinstance(note, str) else {}),
             **({"issues": enemy_skill_issues[stem]} if enemy_skill_issues.get(stem) else {}),
         }
     enemies, events, enemy_images, event_images = [], [], {}, {}

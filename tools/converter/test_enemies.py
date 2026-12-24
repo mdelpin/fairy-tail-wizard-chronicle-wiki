@@ -10,6 +10,26 @@ from test_companions import record, sample
 
 
 class EnemyConverterTest(unittest.TestCase):
+    def test_enemy_skill_notes_require_publication_tag(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            out = root / "json"
+            record(root, "Enemies", "Deliora", type_="Raid", role="Boss",
+                   skills=["[[Normal]]", "[[Special]]", "[[Ultimate]]"])
+            record(root, "EnemySkills", "Normal", kind="Normal", enemies=["[[Deliora]]"],
+                   skillNote="Private battle evidence.")
+            record(root, "EnemySkills", "Special", kind="Special", enemies=["[[Deliora]]"],
+                   tags=["#PublishSkillNote"], skillNote="**December raid:** Updated effect.")
+            record(root, "EnemySkills", "Ultimate", kind="Ultimate", enemies=["[[Deliora]]"],
+                   tags=["Publish Skill Note"], skillNote="  ")
+            command = [sys.executable, str(Path(__file__).with_name("convert.py")), str(root), str(out)]
+            subprocess.run(command, check=True, capture_output=True)
+            enemy, = json.loads((out / "enemies.json").read_text())
+            normal, special, ultimate = enemy["skills"]
+            self.assertNotIn("notes", normal)
+            self.assertEqual(special["notes"], "December raid: Updated effect.")
+            self.assertNotIn("notes", ultimate)
+
     def test_enemy_export(self):
         with tempfile.TemporaryDirectory() as directory:
             root, output, public = (Path(directory) / name for name in ("export", "json", "public"))
