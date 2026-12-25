@@ -1,6 +1,6 @@
 # Validation report
 
-165 units, 124 lacrimas, 131 effects in 29 families, 925 effect applications, 62 banners, 66 banner arts, 53 companions, 68 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 83 issues in 14 categories.
+165 units, 124 lacrimas, 131 effects in 29 families, 925 effect applications, 62 banners, 66 banner arts, 53 companions, 68 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 82 issues in 13 categories.
 
 ## Live game issues (51)
 
@@ -109,10 +109,6 @@
 ## Skipped records (1)
 
 - Character 'Unit Curation' (file 'Untitled'): no rarity or attribute, treated as a template
-
-## Collection bonus (1)
-
-- Character 'Merry Holy Night Brandish': collection bonus stat is empty
 
 ## Event date sources need review (1)
 

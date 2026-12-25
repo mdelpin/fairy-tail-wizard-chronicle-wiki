@@ -14266,7 +14266,7 @@
   "identity": "Brandish",
   "collection": "Merry Holy Night",
   "rarity": "UR",
-  "collectionBonusStat": null,
+  "collectionBonusStat": "ATK",
   "newForm": false,
   "debutBanner": "merry-holy-night",
   "availableFrom": "2026-12-25",
