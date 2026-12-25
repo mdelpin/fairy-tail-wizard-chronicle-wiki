@@ -1026,6 +1026,22 @@
   ]
  },
  {
+  "id": "merry-holy-night-brandish-lacrima",
+  "name": "Merry Holy Night Brandish Lacrima",
+  "kind": "signature",
+  "signatureFor": [
+   "merry-holy-night-brandish"
+  ],
+  "gameText": "At the start of battle, grants [High] Critical Rate Increase, [High] Critical Resistance Increase, [High] ATK Increase to all allies for 5 sec.",
+  "levelTextSource": "In game",
+  "notes": null,
+  "applications": [
+   "high-critical-rate-increase-all-allies-start-of-battle-5-sec",
+   "high-critical-resistance-increase-all-allies-start-of-battle-5-sec",
+   "high-atk-increase-all-allies-start-of-battle-5-sec"
+  ]
+ },
+ {
   "id": "midsummer-sorcerer-lucy-lacrima",
   "name": "Midsummer Sorcerer Lucy Lacrima",
   "kind": "signature",

@@ -857,5 +857,18 @@
    "hydro-screw"
   ],
   "cover": "unison-raid-gacha-banner.webp"
+ },
+ {
+  "id": "merry-holy-night",
+  "name": "Merry Holy Night",
+  "type": "Regular",
+  "start": "2026-12-25",
+  "end": "2027-01-08",
+  "dateSource": null,
+  "units": [
+   "merry-holy-night-brandish"
+  ],
+  "companions": [],
+  "cover": "merry-holy-night-banner.webp"
  }
 ]

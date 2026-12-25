@@ -1190,6 +1190,34 @@
   "gameText": null
  },
  {
+  "id": "blind-each-target-hit-every-10-sec-5-sec-extended-per-heart-ally",
+  "source": "unit",
+  "effect": "blind",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 10,
+   "raw": "Every 10 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Duration",
+   "increasePerUnit": 0.5,
+   "increaseValueUnit": "Seconds",
+   "scalingBasis": "Heart Ally",
+   "maximumNumberOfIncreases": 6,
+   "maximumResult": 3
+  },
+  "gameText": null
+ },
+ {
   "id": "blind-each-target-hit-every-10-sec-7-sec",
   "source": "unit",
   "effect": "blind",
@@ -1972,6 +2000,28 @@
    "maximumNumberOfIncreases": 7,
    "maximumResult": 350
   },
+  "gameText": null
+ },
+ {
+  "id": "damage-enemies-in-range-every-10-sec-1100-of-own-atk",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "Enemies in Range",
+  "trigger": {
+   "events": [],
+   "everySeconds": 10,
+   "raw": "Every 10 sec"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 1100,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": null,
   "gameText": null
  },
  {
@@ -4012,6 +4062,34 @@
   "condition": null,
   "requires": null,
   "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "heal-block-each-target-hit-every-10-sec-5-sec-extended-per-heart-ally",
+  "source": "unit",
+  "effect": "heal-block",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 10,
+   "raw": "Every 10 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Duration",
+   "increasePerUnit": 0.5,
+   "increaseValueUnit": "Seconds",
+   "scalingBasis": "Heart Ally",
+   "maximumNumberOfIncreases": 6,
+   "maximumResult": 3
+  },
   "gameText": null
  },
  {
@@ -10168,6 +10246,27 @@
   "gameText": null
  },
  {
+  "id": "super-bleed-all-enemies-critical-hit-5-sec",
+  "source": "unit",
+  "effect": "super-bleed",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [
+    "critical hit"
+   ],
+   "everySeconds": null,
+   "raw": "Critical Hit"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "super-bleed-each-target-hit-every-10-sec-5-sec",
   "source": "unit",
   "effect": "super-bleed",
@@ -10692,6 +10791,34 @@
   "condition": null,
   "requires": null,
   "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "super-evasion-decrease-each-target-hit-every-10-sec-5-sec-extended-per-heart-ally",
+  "source": "unit",
+  "effect": "super-evasion-decrease",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 10,
+   "raw": "Every 10 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Duration",
+   "increasePerUnit": 0.5,
+   "increaseValueUnit": "Seconds",
+   "scalingBasis": "Heart Ally",
+   "maximumNumberOfIncreases": 6,
+   "maximumResult": 3
+  },
   "gameText": null
  },
  {
@@ -16770,6 +16897,27 @@
   "gameText": null
  },
  {
+  "id": "top-freeze-single-enemy-30-3-sec",
+  "source": "unit",
+  "effect": "top-freeze",
+  "type": "Inflicts",
+  "target": "Single Enemy",
+  "trigger": {
+   "events": [
+    "normal skill hit"
+   ],
+   "everySeconds": null,
+   "raw": "Normal Skill Hit"
+  },
+  "chance": 0.3,
+  "durationSeconds": 3,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "top-freeze-single-enemy-every-11-sec-40-5-sec",
   "source": "unit",
   "effect": "top-freeze",
@@ -17836,6 +17984,27 @@
   "gameText": null
  },
  {
+  "id": "high-atk-increase-all-allies-start-of-battle-5-sec",
+  "source": "lacrima",
+  "effect": "high-atk-increase",
+  "type": "Provides",
+  "target": "All Allies",
+  "trigger": {
+   "events": [
+    "start of battle"
+   ],
+   "everySeconds": null,
+   "raw": "Start of Battle"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "high-bleed-all-enemies-start-of-battle-5-sec",
   "source": "lacrima",
   "effect": "high-bleed",
@@ -18189,6 +18358,27 @@
   "gameText": null
  },
  {
+  "id": "high-critical-rate-increase-all-allies-start-of-battle-5-sec",
+  "source": "lacrima",
+  "effect": "high-critical-rate-increase",
+  "type": "Provides",
+  "target": "All Allies",
+  "trigger": {
+   "events": [
+    "start of battle"
+   ],
+   "everySeconds": null,
+   "raw": "Start of Battle"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "high-critical-rate-increase-all-allies-while-on-the-field",
   "source": "lacrima",
   "effect": "high-critical-rate-increase",
@@ -18215,6 +18405,27 @@
   "effect": "high-critical-resistance-decrease",
   "type": "Inflicts",
   "target": "All Enemies",
+  "trigger": {
+   "events": [
+    "start of battle"
+   ],
+   "everySeconds": null,
+   "raw": "Start of Battle"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "high-critical-resistance-increase-all-allies-start-of-battle-5-sec",
+  "source": "lacrima",
+  "effect": "high-critical-resistance-increase",
+  "type": "Provides",
+  "target": "All Allies",
   "trigger": {
    "events": [
     "start of battle"

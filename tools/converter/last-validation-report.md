@@ -1,6 +1,6 @@
 # Validation report
 
-164 units, 123 lacrimas, 131 effects in 29 families, 916 effect applications, 61 banners, 65 banner arts, 53 companions, 68 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 84 issues in 12 categories.
+165 units, 124 lacrimas, 131 effects in 29 families, 925 effect applications, 62 banners, 66 banner arts, 53 companions, 68 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 83 issues in 14 categories.
 
 ## Live game issues (51)
 
@@ -56,18 +56,18 @@
 - Issue 'White Gift Leo Skill: English description is cut off before the second effect and the duration' → White Gift Leo — Skill
 - Issue 'Zirconis Ultimate: English omits the 8-second interval' → Zirconis — Ultimate Skill
 
-## Missing required values (9)
-
-- Level Text Source is empty on 9 skills belonging to unreleased characters.
-
 ## Not published yet (entry incomplete; published once filled in) (6)
 
-- Banners tagged Unreleased: 2
-- Characters held back by Unreleased: 3
+- Banners tagged Unreleased: 1
+- Characters held back by Unreleased: 2
 - CompanionSkills held back by Unreleased: 1
 - Companions held back by Unreleased: 1
 - Enemies held back by Unreleased: 1
-- Signature lacrimas held back by Unreleased: 3
+- Signature lacrimas held back by Unreleased: 2
+
+## Missing required values (6)
+
+- Level Text Source is empty on 6 skills belonging to unreleased characters.
 
 ## Owned step unknown (the page shows the start value only) (5)
 
@@ -110,7 +110,15 @@
 
 - Character 'Unit Curation' (file 'Untitled'): no rarity or attribute, treated as a template
 
+## Collection bonus (1)
+
+- Character 'Merry Holy Night Brandish': collection bonus stat is empty
+
 ## Event date sources need review (1)
 
 - Event 'November Guild Raid – Deliora': Dates from the in-game Guild Raid notice: November 5, 2026 at 06:00 – November 13, 2026 at 05:59 UTC, equivalent to November 5 at 15:00 – November 13 at 14:59 JST. Deliora is the featured boss. The official @madochro_en launch post, dated November 5, instead states an end of November 12 at 14:59 JST; the preview post visible in the supplied X screenshot gives the same earlier end. The date properties follow the in-game notice; the conflicting end dates remain unresolved.
+
+## Portraits added (new wizards; check they look right) (1)
+
+- merry-holy-night-brandish
 
