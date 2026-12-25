@@ -14261,6 +14261,232 @@
   ]
  },
  {
+  "id": "merry-holy-night-brandish",
+  "name": "Merry Holy Night Brandish",
+  "identity": "Brandish",
+  "collection": "Merry Holy Night",
+  "rarity": "UR",
+  "collectionBonusStat": "ATK",
+  "newForm": false,
+  "debutBanner": "merry-holy-night",
+  "availableFrom": "2026-12-25",
+  "bannerArt": "merry-holy-night-brandish.webp",
+  "attribute": "Heart",
+  "role": "Ranged",
+  "portrait": "portrait_ch_019_0045.png",
+  "card": "merry-holy-night-brandish.webp",
+  "signatureLacrima": "merry-holy-night-brandish-lacrima",
+  "skills": [
+   {
+    "kind": "Normal",
+    "name": "Normal Attack (Ranged)",
+    "attackRange": "Ranged",
+    "gameText": {
+     "Lv1": "Deals 130% ATK damage to the target. On hit, has a 30% chance to inflict [Top] DEF Decrease, [Top] Freeze on the target for 3 sec.",
+     "Lv2": "Deals 150% ATK damage to the target. On hit, has a 30% chance to inflict [Top] DEF Decrease, [Top] Freeze on the target for 3 sec.",
+     "Lv3": "Deals 180% ATK damage to the target. On hit, has a 30% chance to inflict [Top] DEF Decrease, [Top] Freeze on the target for 3 sec."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Attack",
+      "target": "Single Enemy",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "180% ATK",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Single Enemy",
+      "effect": "DEF Decrease",
+      "tier": "Top",
+      "chance": "30%",
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Single Enemy",
+      "effect": "Freeze",
+      "tier": "Top",
+      "chance": "30%",
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     }
+    ],
+    "icon": 8,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "damage-single-enemy-normal-attack-180-of-own-atk",
+     "top-def-decrease-single-enemy-30-3-sec",
+     "top-freeze-single-enemy-30-3-sec"
+    ]
+   },
+   {
+    "kind": "Special",
+    "name": "Whimsical Santa",
+    "attackRange": null,
+    "gameText": {
+     "Lv1": "On a critical hit, inflicts [Top] ATK Decrease, [Top] Critical Rate Decrease, [Top] Critical Resistance Decrease, [Super] Bleed on all enemies for 3 sec.",
+     "Lv2": "On a critical hit, inflicts [Top] ATK Decrease, [Top] Critical Rate Decrease, [Top] Critical Resistance Decrease, [Super] Bleed on all enemies for 4 sec.",
+     "Lv3": "On a critical hit, inflicts [Top] ATK Decrease, [Top] Critical Rate Decrease, [Top] Critical Resistance Decrease, [Super] Bleed on all enemies for 5 sec."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Critical Hit",
+      "target": "All Enemies",
+      "effect": "ATK Decrease",
+      "tier": "Top",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Critical Hit",
+      "target": "All Enemies",
+      "effect": "Critical Rate Decrease",
+      "tier": "Top",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Critical Hit",
+      "target": "All Enemies",
+      "effect": "Critical Resistance Decrease",
+      "tier": "Top",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Critical Hit",
+      "target": "All Enemies",
+      "effect": "Bleed",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     }
+    ],
+    "icon": 10,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "top-atk-decrease-all-enemies-critical-hit-5-sec",
+     "top-critical-rate-decrease-all-enemies-critical-hit-5-sec",
+     "top-critical-resistance-decrease-all-enemies-critical-hit-5-sec",
+     "super-bleed-all-enemies-critical-hit-5-sec"
+    ]
+   },
+   {
+    "kind": "Ultimate",
+    "name": "Command T: Holy Night Gift",
+    "attackRange": null,
+    "gameText": {
+     "Lv1": "Every 10 sec, deals 900% ATK damage to enemies in range of the target. On hit, inflicts Blind, Heal Block, [Super] Evasion Decrease on each target hit for 3 sec and removes all buffs from them. Extends the duration by 0.5 sec per Spirit ally (up to 3 sec).",
+     "Lv2": "Every 10 sec, deals 1000% ATK damage to enemies in range of the target. On hit, inflicts Blind, Heal Block, [Super] Evasion Decrease on each target hit for 4 sec and removes all buffs from them. Extends the duration by 0.5 sec per Spirit ally (up to 3 sec).",
+     "Lv3": "Every 10 sec, deals 1100% ATK damage to enemies in range of the target. On hit, inflicts Blind, Heal Block, [Super] Evasion Decrease on each target hit for 5 sec and removes all buffs from them. Extends the duration by 0.5 sec per Spirit ally (up to 3 sec)."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Every 10 sec",
+      "target": "Enemies in Range",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "1100% ATK",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Blind",
+      "tier": null,
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration increases by 0.5 sec per Heart-type ally (up to 3 extra sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Heal Block",
+      "tier": null,
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration increases by 0.5 sec per Heart-type ally (up to 3 extra sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Evasion Decrease",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration increases by 0.5 sec per Heart-type ally (up to 3 extra sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Removes All Buffs",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": null,
+      "condition": null,
+      "notes": null
+     }
+    ],
+    "icon": 44,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "damage-enemies-in-range-every-10-sec-1100-of-own-atk",
+     "blind-each-target-hit-every-10-sec-5-sec-extended-per-heart-ally",
+     "heal-block-each-target-hit-every-10-sec-5-sec-extended-per-heart-ally",
+     "super-evasion-decrease-each-target-hit-every-10-sec-5-sec-extended-per-heart-ally",
+     "remove-all-buffs-each-target-hit-every-10-sec"
+    ]
+   }
+  ]
+ },
+ {
   "id": "mest",
   "name": "Mest",
   "identity": "Mest Gryder",
