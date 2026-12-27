@@ -1042,6 +1042,22 @@
   ]
  },
  {
+  "id": "merry-holy-night-dimaria-lacrima",
+  "name": "Merry Holy Night Dimaria Lacrima",
+  "kind": "signature",
+  "signatureFor": [
+   "merry-holy-night-dimaria"
+  ],
+  "gameText": "When defeated, inflicts [Super] Burn, [Super] Paralysis, Heal Block on all enemies for 3 sec.",
+  "levelTextSource": "In game",
+  "notes": null,
+  "applications": [
+   "super-burn-all-enemies-when-defeated-3-sec",
+   "super-paralysis-all-enemies-when-defeated-3-sec",
+   "heal-block-all-enemies-when-defeated-3-sec"
+  ]
+ },
+ {
   "id": "midsummer-sorcerer-lucy-lacrima",
   "name": "Midsummer Sorcerer Lucy Lacrima",
   "kind": "signature",
