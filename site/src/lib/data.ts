@@ -495,14 +495,17 @@ export function buildFinderIndex(includeCompanions = false) {
 }
 
 /** Plain groupings of the game's trigger wording, so lacrimas can be filtered without knowing every phrase. */
-export const TRIGGER_GROUPS = ['Constant', 'Repeating', 'On an event', 'One-off'] as const;
+export const TRIGGER_GROUPS = ['While on the Field', 'Start of Battle', 'Repeating', 'On an event', 'When Defeated'] as const;
 export type TriggerGroup = (typeof TRIGGER_GROUPS)[number];
 export function triggerGroup(t: Application['trigger']): TriggerGroup | null {
   if (!t) return null;
   const raw = t.raw.toLowerCase();
-  if (raw === 'while on the field') return 'Constant';
+  // Stat lacrimas say "Constant": a plain stat boost, kept out of the trigger filters on purpose.
+  if (raw === 'constant') return null;
+  if (raw === 'while on the field') return 'While on the Field';
+  if (raw === 'start of battle') return 'Start of Battle';
+  if (raw === 'when defeated') return 'When Defeated';
   if (t.everySeconds != null || raw.startsWith('every')) return 'Repeating';
-  if (['start of battle', 'when defeated', 'when incapacitated'].includes(raw)) return 'One-off';
   return 'On an event';
 }
 /** What a lacrima does, one row per effect it applies, for the lacrima list and its filters. */
