@@ -14487,6 +14487,271 @@
   ]
  },
  {
+  "id": "merry-holy-night-dimaria",
+  "name": "Merry Holy Night Dimaria",
+  "identity": "Dimaria Yestia",
+  "collection": "Merry Holy Night",
+  "rarity": "UR",
+  "collectionBonusStat": "HP",
+  "newForm": false,
+  "debutBanner": "merry-holy-night",
+  "availableFrom": "2026-12-27",
+  "bannerArt": "merry-holy-night-dimaria.webp",
+  "attribute": "Mind",
+  "role": "Melee",
+  "portrait": "portrait_ch_064_0045.png",
+  "card": "merry-holy-night-dimaria.webp",
+  "signatureLacrima": "merry-holy-night-dimaria-lacrima",
+  "skills": [
+   {
+    "kind": "Normal",
+    "name": "Normal Attack (Melee)",
+    "attackRange": "Melee",
+    "gameText": {
+     "Lv1": "Deals 150% ATK damage to the target. On hit, has a 30% chance to restore own HP by 600% of ATK and grant self [Top] Shield, [Top] Critical Rate Increase, [High] Continuous Heal for 3 sec.",
+     "Lv2": "Deals 170% ATK damage to the target. On hit, has a 30% chance to restore own HP by 600% of ATK and grant self [Top] Shield, [Top] Critical Rate Increase, [High] Continuous Heal for 3 sec.",
+     "Lv3": "Deals 200% ATK damage to the target.. On hit, has a 30% chance to restore own HP by 600% of ATK and grant self [Top] Shield, [Top] Critical Rate Increase, [High] Continuous Heal for 3 sec."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Attack",
+      "target": "Single Enemy",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "200% ATK",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Self",
+      "effect": "Heal",
+      "tier": null,
+      "chance": "30%",
+      "duration": null,
+      "value": "600% ATK",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Self",
+      "effect": "Shield",
+      "tier": "Top",
+      "chance": "30%",
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Self",
+      "effect": "Critical Rate Increase",
+      "tier": "Top",
+      "chance": "30%",
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Self",
+      "effect": "Continuous Heal",
+      "tier": "High",
+      "chance": "30%",
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     }
+    ],
+    "icon": 3,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "damage-single-enemy-normal-attack-200-of-own-atk",
+     "heal-self-30-600-of-own-atk",
+     "top-shield-self-30-3-sec",
+     "top-critical-rate-increase-self-30-3-sec",
+     "high-continuous-heal-self-30-3s"
+    ]
+   },
+   {
+    "kind": "Special",
+    "name": "Hour of the Holy Night",
+    "attackRange": null,
+    "gameText": {
+     "Lv1": "At the start of battle, grants [Super] ATK Increase, [Super] Critical Damage Increase, [Top] DEF Increase, [Top] Accuracy Increase to all allies for 10 sec. Extends the duration by 0.5 sec per Intelligence ally (up to 3 sec).",
+     "Lv2": "At the start of battle, grants [Super] ATK Increase, [Super] Critical Damage Increase, [Super] DEF Increase, [Top] Accuracy Increase to all allies for 10 sec. Extends the duration by 0.5 sec per Intelligence ally (up to 3 sec).",
+     "Lv3": "At the start of battle, grants [Super] ATK Increase, [Super] Critical Damage Increase, [Super] DEF Increase, [Super] Accuracy Increase to all allies for 10 sec. Extends the duration by 0.5 sec per Intelligence ally (up to 3 sec)."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Start of Battle",
+      "target": "All Allies",
+      "effect": "ATK Increase",
+      "tier": "Super",
+      "chance": null,
+      "duration": "10 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration extended by 0.5 sec per Intelligence-type ally (up to 3 sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "Start of Battle",
+      "target": "All Allies",
+      "effect": "Critical Damage Increase",
+      "tier": "Super",
+      "chance": null,
+      "duration": "10 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration extended by 0.5 sec per Intelligence-type ally (up to 3 sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "Start of Battle",
+      "target": "All Allies",
+      "effect": "DEF Increase",
+      "tier": "Super",
+      "chance": null,
+      "duration": "10 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration extended by 0.5 sec per Intelligence-type ally (up to 3 sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "Start of Battle",
+      "target": "All Allies",
+      "effect": "Accuracy Increase",
+      "tier": "Super",
+      "chance": null,
+      "duration": "10 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration extended by 0.5 sec per Intelligence-type ally (up to 3 sec)."
+     }
+    ],
+    "icon": 9,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "super-atk-increase-all-allies-start-of-battle-10-sec-extended-per-mind-ally",
+     "super-critical-damage-increase-all-allies-start-of-battle-10-sec-extended-per-mind-ally",
+     "super-def-increase-all-allies-start-of-battle-10-sec-extended-per-mind-ally",
+     "super-accuracy-increase-all-allies-start-of-battle-10-sec-extended-per-mind-ally"
+    ]
+   },
+   {
+    "kind": "Ultimate",
+    "name": "Jingle Time",
+    "attackRange": null,
+    "gameText": {
+     "Lv1": "Every 8 sec, deals 900% ATK damage to all enemies. On hit, deals additional damage equal to 30% of own lost HP and inflicts [Super] Burn, [Super] DEF Decrease, [Super] Evasion Decrease, [Super] Critical Resistance Decrease on the targets hit for 3 sec.",
+     "Lv2": "Every 8 sec, deals 1000% ATK damage to all enemies. On hit, deals additional damage equal to 30% of own lost HP and inflicts [Super] Burn, [Super] DEF Decrease, [Super] Evasion Decrease, [Super] Critical Resistance Decrease on the targets hit for 4 sec.",
+     "Lv3": "Every 8 sec, deals 1100% ATK damage to all enemies. On hit, deals additional damage equal to 30% of own lost HP and inflicts [Super] Burn, [Super] DEF Decrease, [Super] Evasion Decrease, [Super] Critical Resistance Decrease on the targets hit for 5 sec."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Every 8 sec",
+      "target": "All Enemies",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "1100% ATK",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Additional Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "30% of HP Lost",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Burn",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "DEF Decrease",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Evasion Decrease",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "Each Target Hit",
+      "effect": "Critical Resistance Decrease",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     }
+    ],
+    "icon": 42,
+    "levelTextSource": "In game",
+    "notes": null,
+    "applications": [
+     "damage-all-enemies-every-8-sec-1100-of-own-atk",
+     "additional-damage-each-target-hit-every-8-sec-30-of-hp-lost",
+     "super-burn-each-target-hit-every-8-sec-5-sec",
+     "super-def-decrease-each-target-hit-every-8-sec-5-sec",
+     "super-evasion-decrease-each-target-hit-every-8-sec-5-sec",
+     "super-critical-resistance-decrease-each-target-hit-every-8-sec-5-sec"
+    ]
+   }
+  ]
+ },
+ {
   "id": "mest",
   "name": "Mest",
   "identity": "Mest Gryder",

@@ -1358,9 +1358,12 @@
   "tier": "Super",
   "polarity": "Beneficial",
   "mechanic": "Stat Modifier",
-  "value": null,
+  "value": {
+   "amount": 35,
+   "unit": "Percent"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "Accuracy increases by 35%"
  },
  {
   "id": "super-bleed",
@@ -1435,9 +1438,12 @@
   "tier": "Super",
   "polarity": "Beneficial",
   "mechanic": "Stat Modifier",
-  "value": null,
+  "value": {
+   "amount": 55,
+   "unit": "Percent"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "Critical Damage increases by 55%"
  },
  {
   "id": "super-critical-defense-decrease",
@@ -1537,9 +1543,12 @@
   "tier": "Super",
   "polarity": "Beneficial",
   "mechanic": "Stat Modifier",
-  "value": null,
+  "value": {
+   "amount": 55,
+   "unit": "Percent"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "DEF increases by 55%"
  },
  {
   "id": "super-evasion-decrease",

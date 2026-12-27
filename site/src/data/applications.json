@@ -269,6 +269,30 @@
   "gameText": null
  },
  {
+  "id": "additional-damage-each-target-hit-every-8-sec-30-of-hp-lost",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 8,
+   "raw": "Every 8 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 30,
+   "unit": "Percent of HP Lost"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "additional-damage-each-target-hit-every-9-sec-50-hp-lost",
   "source": "unit",
   "effect": "damage",
@@ -1716,6 +1740,28 @@
   "durationSeconds": null,
   "valueOverride": {
    "amount": 1050,
+   "unit": "Percent of Own ATK"
+  },
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "damage-all-enemies-every-8-sec-1100-of-own-atk",
+  "source": "unit",
+  "effect": "damage",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [],
+   "everySeconds": 8,
+   "raw": "Every 8 sec"
+  },
+  "chance": null,
+  "durationSeconds": null,
+  "valueOverride": {
+   "amount": 1100,
    "unit": "Percent of Own ATK"
   },
   "condition": null,
@@ -10246,6 +10292,62 @@
   "gameText": null
  },
  {
+  "id": "super-atk-increase-all-allies-start-of-battle-10-sec-extended-per-mind-ally",
+  "source": "unit",
+  "effect": "super-atk-increase",
+  "type": "Provides",
+  "target": "All Allies",
+  "trigger": {
+   "events": [
+    "start of battle"
+   ],
+   "everySeconds": null,
+   "raw": "Start of Battle"
+  },
+  "chance": null,
+  "durationSeconds": 10,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Duration",
+   "increasePerUnit": 0.5,
+   "increaseValueUnit": "Seconds",
+   "scalingBasis": "Mind Ally",
+   "maximumNumberOfIncreases": 6,
+   "maximumResult": 3
+  },
+  "gameText": null
+ },
+ {
+  "id": "super-accuracy-increase-all-allies-start-of-battle-10-sec-extended-per-mind-ally",
+  "source": "unit",
+  "effect": "super-accuracy-increase",
+  "type": "Provides",
+  "target": "All Allies",
+  "trigger": {
+   "events": [
+    "start of battle"
+   ],
+   "everySeconds": null,
+   "raw": "Start of Battle"
+  },
+  "chance": null,
+  "durationSeconds": 10,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Duration",
+   "increasePerUnit": 0.5,
+   "increaseValueUnit": "Seconds",
+   "scalingBasis": "Mind Ally",
+   "maximumNumberOfIncreases": 6,
+   "maximumResult": 3
+  },
+  "gameText": null
+ },
+ {
   "id": "super-bleed-all-enemies-critical-hit-5-sec",
   "source": "unit",
   "effect": "super-bleed",
@@ -10393,6 +10495,27 @@
   "gameText": null
  },
  {
+  "id": "super-burn-each-target-hit-every-8-sec-5-sec",
+  "source": "unit",
+  "effect": "super-burn",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 8,
+   "raw": "Every 8 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "super-continuous-heal-all-allies-every-10-sec-5-sec-extended-per-brave-ally",
   "source": "unit",
   "effect": "super-continuous-heal",
@@ -10439,6 +10562,34 @@
   "condition": null,
   "requires": null,
   "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "super-critical-damage-increase-all-allies-start-of-battle-10-sec-extended-per-mind-ally",
+  "source": "unit",
+  "effect": "super-critical-damage-increase",
+  "type": "Provides",
+  "target": "All Allies",
+  "trigger": {
+   "events": [
+    "start of battle"
+   ],
+   "everySeconds": null,
+   "raw": "Start of Battle"
+  },
+  "chance": null,
+  "durationSeconds": 10,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Duration",
+   "increasePerUnit": 0.5,
+   "increaseValueUnit": "Seconds",
+   "scalingBasis": "Mind Ally",
+   "maximumNumberOfIncreases": 6,
+   "maximumResult": 3
+  },
   "gameText": null
  },
  {
@@ -10611,6 +10762,27 @@
   "gameText": null
  },
  {
+  "id": "super-critical-resistance-decrease-each-target-hit-every-8-sec-5-sec",
+  "source": "unit",
+  "effect": "super-critical-resistance-decrease",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 8,
+   "raw": "Every 8 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "super-critical-resistance-decrease-enemies-around-target-burn-or-bleed-5-sec",
   "source": "unit",
   "effect": "super-critical-resistance-decrease",
@@ -10655,6 +10827,27 @@
   },
   "chance": null,
   "durationSeconds": null,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "super-def-decrease-each-target-hit-every-8-sec-5-sec",
+  "source": "unit",
+  "effect": "super-def-decrease",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 8,
+   "raw": "Every 8 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": 5,
   "valueOverride": null,
   "condition": null,
   "requires": null,
@@ -10752,6 +10945,34 @@
   "gameText": null
  },
  {
+  "id": "super-def-increase-all-allies-start-of-battle-10-sec-extended-per-mind-ally",
+  "source": "unit",
+  "effect": "super-def-increase",
+  "type": "Provides",
+  "target": "All Allies",
+  "trigger": {
+   "events": [
+    "start of battle"
+   ],
+   "everySeconds": null,
+   "raw": "Start of Battle"
+  },
+  "chance": null,
+  "durationSeconds": 10,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": {
+   "scalingAttribute": "Duration",
+   "increasePerUnit": 0.5,
+   "increaseValueUnit": "Seconds",
+   "scalingBasis": "Mind Ally",
+   "maximumNumberOfIncreases": 6,
+   "maximumResult": 3
+  },
+  "gameText": null
+ },
+ {
   "id": "super-evasion-decrease-all-enemies-start-of-battle-10-sec",
   "source": "unit",
   "effect": "super-evasion-decrease",
@@ -10819,6 +11040,27 @@
    "maximumNumberOfIncreases": 6,
    "maximumResult": 3
   },
+  "gameText": null
+ },
+ {
+  "id": "super-evasion-decrease-each-target-hit-every-8-sec-5-sec",
+  "source": "unit",
+  "effect": "super-evasion-decrease",
+  "type": "Inflicts",
+  "target": "Each Target Hit",
+  "trigger": {
+   "events": [
+    "after attack hits"
+   ],
+   "everySeconds": 8,
+   "raw": "Every 8 sec, After Attack Hits"
+  },
+  "chance": null,
+  "durationSeconds": 5,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
   "gameText": null
  },
  {
@@ -14795,6 +15037,27 @@
   "gameText": null
  },
  {
+  "id": "top-critical-rate-increase-self-30-3-sec",
+  "source": "unit",
+  "effect": "top-critical-rate-increase",
+  "type": "Provides",
+  "target": "Self",
+  "trigger": {
+   "events": [
+    "normal skill hit"
+   ],
+   "everySeconds": null,
+   "raw": "Normal Skill Hit"
+  },
+  "chance": 0.3,
+  "durationSeconds": 3,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "top-critical-rate-increase-self-5-sec",
   "source": "unit",
   "effect": "top-critical-rate-increase",
@@ -17836,6 +18099,27 @@
   "gameText": null
  },
  {
+  "id": "heal-block-all-enemies-when-defeated-3-sec",
+  "source": "lacrima",
+  "effect": "heal-block",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [
+    "when defeated"
+   ],
+   "everySeconds": null,
+   "raw": "When Defeated"
+  },
+  "chance": null,
+  "durationSeconds": 3,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
   "id": "heal-block-attacker-20-2-sec",
   "source": "lacrima",
   "effect": "heal-block",
@@ -19990,6 +20274,48 @@
    "raw": "Normal Skill Hit"
   },
   "chance": 0.2,
+  "durationSeconds": 3,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "super-burn-all-enemies-when-defeated-3-sec",
+  "source": "lacrima",
+  "effect": "super-burn",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [
+    "when defeated"
+   ],
+   "everySeconds": null,
+   "raw": "When Defeated"
+  },
+  "chance": null,
+  "durationSeconds": 3,
+  "valueOverride": null,
+  "condition": null,
+  "requires": null,
+  "scaling": null,
+  "gameText": null
+ },
+ {
+  "id": "super-paralysis-all-enemies-when-defeated-3-sec",
+  "source": "lacrima",
+  "effect": "super-paralysis",
+  "type": "Inflicts",
+  "target": "All Enemies",
+  "trigger": {
+   "events": [
+    "when defeated"
+   ],
+   "everySeconds": null,
+   "raw": "When Defeated"
+  },
+  "chance": null,
   "durationSeconds": 3,
   "valueOverride": null,
   "condition": null,
