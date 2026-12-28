@@ -871,5 +871,16 @@
   ],
   "companions": [],
   "cover": "merry-holy-night-banner.webp"
+ },
+ {
+  "id": "out-with-the-old-year-in-with-the-new-memorial-selection-gacha",
+  "name": "Out With the Old Year, In With the New! Memorial Selection Gacha",
+  "type": "Pickup",
+  "start": "2026-12-28",
+  "end": "2027-01-03",
+  "dateSource": "Game Notice",
+  "units": [],
+  "companions": [],
+  "cover": "year-end-and-new-year-memorial-gacha.webp"
  }
 ]
