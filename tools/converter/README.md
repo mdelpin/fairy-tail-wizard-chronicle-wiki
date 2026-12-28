@@ -19,8 +19,14 @@ The unfinished Banner named `Untitled` is ignored, including in validation.
 
 - **Allowlist of object types** (`common.GAME_FOLDERS`): Characters, Skills, Effects, EffectApplications,
   Lacrimas, LacrimaEffectApplications, Banners, BannerArts, SkillIcons, Companions, CompanionSkills,
-  CompanionEffectApplications, Issues, Enemies, EnemySkills, EnemyEffectApplications, Events. Any other type in the space (Team Builder
-  data, queries, new private types) is never read.
+  CompanionEffectApplications, Issues, Enemies, EnemySkills, EnemyEffectApplications, Events, NeutralEffectApplications,
+  ScalingRules, Requirements. Any other type in the space (Team Builder data, queries, new private types) is never read.
+- **Skill layout (wizard skills, being introduced)**: each skill also gets a `layout` with three groups (Skill,
+  Follow-Up, Chance) of Neutral Effect Applications, their Scaling Rules and Requirements, and a duration resolved
+  per effect (`skill_layout.py` has the rules). The site does not use it yet. Until the switch, every export
+  compares each skill's layout with its old Effect Applications: unexpected differences are listed under
+  "Skill layout differs from the old Effect Applications", corrections checked against the Japanese under
+  "approved corrections". A Neutral Effect Application's Character list is checked against the skills that link it.
 - **Allowlist of fields**: only the properties `convert.py` copies by name reach the output. A property
   added in Capacities stays private until it is added here on purpose.
 - **Page text**: only Skill pages (the Lv.1–3 text) are published. An Event's leading paragraph
