@@ -35,12 +35,11 @@ def sample(root):
            polarity="Beneficial")
     apps = []
     for target in ("All Allies", "Lowest HP Ally"):
-        title = f"High ATK Increase → {target} – Every 6 sec / 2 sec"
-        stem = title.replace("/", " ")
-        record(root, "CompanionEffectApplications", title, stem=stem, effect="[[High ATK Increase]]", applicationType="Provides",
-               target=target, activationInterval="Every 6 sec", durationSeconds=2,
-               companion=["[[Block Happy]]"] if target == "All Allies" else ["[[Block Happy]]", "[[Sample Spirit]]"])
-        apps.append(f"[{title}](../CompanionEffectApplications/{stem.replace(' ', '%20')}.md)")
+        title = f"High ATK Increase → {target}"
+        record(root, "NeutralEffectApplications", title, effect="[[High ATK Increase]]", applicationType="Provides",
+               target=target,
+               companions=["[[Block Happy]]"] if target == "All Allies" else ["[[Block Happy]]", "[[Sample Spirit]]"])
+        apps.append(f"[{title}](../NeutralEffectApplications/{title.replace(' ', '%20')}.md)")
     banner = "Sample Event Banner"
     record(root, "Banners", banner, bannerType="Special", startDate="2026-11-01T00:00:00.000Z",
            companions=["[[Block Happy]]"], coverImage="[Fixture event](../Images/Media/fixture-event.png)")
@@ -56,19 +55,20 @@ def sample(root):
                 "**Lv.2** Every 6 sec, grants all allies [High] ATK Increase for 3 sec.\n\n"
                 "**Lv.3**\n\nEvery 6 sec, grants all allies [High] ATK Increase for 4 sec.\n",
            skillName="Happy Ale", companion=["[[Block Happy]]"], levelTextSource="in-game",
-           effectApplications=apps, notes="private editor note: the step is inferred")
+           skillTrigger="Every 6 sec", skillDuration=2, skillEffects=apps,
+           notes="private editor note: the step is inferred")
     # an unowned card: Lv.1 only, step unknown
     record(root, "Companions", "Sample Spirit", identity="Sample", companionType="Celestial Spirit", rarity="SR",
            bonusStat=["[[HP]]"], ownedStart=0, owned=False, companionSkill=["[[Sample Spirit — Skill]]"],
            debutCard="[Sample Spirit - Release Card](../Images/Media/fixture-card-portrait.jpg)")
     record(root, "CompanionSkills", "Sample Spirit — Skill", body="**Lv.1** Every 6 sec, grants a buff.\n",
            skillName="Sample skill", companion=["[[Sample Spirit]]"], levelTextSource="in-game",
-           effectApplications=[apps[1]])
+           skillTrigger="Every 6 sec", skillDuration=2, skillEffects=[apps[1]])
     # a placeholder skill: no text source, no effects
     record(root, "Companions", "Placeholder Spirit", identity="Sample", companionType="Celestial Spirit", rarity="UR",
            bonusStat=["[[HP]]"], ownedStart=100, companionSkill=["[[Placeholder Spirit — Skill]]"])
     record(root, "CompanionSkills", "Placeholder Spirit — Skill", body="**Lv.1** Not available.\n",
-           skillName="Not available", companion=["[[Placeholder Spirit]]"], effectApplications=[])
+           skillName="Not available", companion=["[[Placeholder Spirit]]"])
     # a live Issue on a companion skill: its Public Note is published, everything else stays private
     record(root, "Issues", "Happy Ale cut off", body="ticket #19863 secret-support-token", problemType="Truncated Text",
            status="Reported", evidence=["[[Screenshot of the bug]]"],
@@ -116,26 +116,25 @@ class CompanionConverterTest(unittest.TestCase):
             self.assertEqual(sorted(happy["gameText"]), ["Lv1", "Lv2", "Lv3"])  # inline and next-line text
             self.assertIn("for 4 sec", happy["gameText"]["Lv3"])
             self.assertEqual(happy["issues"], [{"problemType": "Truncated Text", "note": "The English text is cut off."}])
-            self.assertEqual(len(happy["applications"]), 2)
+            self.assertEqual(len(happy["layout"]["skill"]["effects"]), 2)
 
             # an unowned card publishes only what was recorded: Lv.1, no step
             self.assertEqual(spirit["type"], "Celestial Spirit")
             self.assertEqual(list(spirit["gameText"]), ["Lv1"])
             self.assertIsNone(spirit["ownedStep"])
             self.assertIsNone(spirit["stepConfirmed"])
-            self.assertEqual(len(spirit["applications"]), 1)
+            self.assertEqual(len(spirit["layout"]["skill"]["effects"]), 1)
             self.assertEqual(spirit["issues"], [])
 
             # a placeholder skill has no effects and still publishes
-            self.assertEqual(placeholder["applications"], [])
+            self.assertEqual(placeholder["layout"]["skill"]["effects"], [])
             self.assertEqual(placeholder["skillName"], "Not available")
 
-            apps = [a for a in read("applications") if a["source"] == "companion"]
-            self.assertEqual(len(apps), 2)
-            self.assertEqual({a["effect"] for a in apps}, {"high-atk-increase"})
-            for app in apps:
-                self.assertEqual(app["durationSeconds"], 2)
-                self.assertEqual(app["trigger"]["everySeconds"], 6)
+            skill = happy["layout"]["skill"]
+            self.assertEqual(skill["trigger"]["everySeconds"], 6)
+            self.assertEqual({e["effect"] for e in skill["effects"]}, {"high-atk-increase"})
+            for effect in skill["effects"]:
+                self.assertEqual(effect["durationSeconds"], 2)
 
             banner, = read("banners")
             self.assertEqual(banner["id"], happy["introducedBanner"])
@@ -161,7 +160,7 @@ class CompanionConverterTest(unittest.TestCase):
             self.assertIn("placeholder skills are expected", report)  # Placeholder Spirit
             self.assertNotIn("Missing required values", report)
 
-    def test_companion_layout_companions_check_and_comparison(self):
+    def test_companion_layout_and_companions_check(self):
         with tempfile.TemporaryDirectory() as directory:
             root, output = Path(directory) / "export", Path(directory) / "json"
             record(root, "Parameters", "Attack", displayName="ATK")
@@ -175,14 +174,7 @@ class CompanionConverterTest(unittest.TestCase):
             # Spirit B's skill links this one too, but it lists only Spirit A, and Spirit C, whose skill does not
             record(root, "NeutralEffectApplications", "Top ATK Increase → All Allies", effect="[[Top ATK Increase]]",
                    applicationType="Provides", target="All Allies", companions=["[[Spirit A]]", "[[Spirit C]]"])
-            for name, old_dur, new_dur in (("Spirit A", 3, 3), ("Spirit B", 2, 3), ("Spirit C", 2, None)):
-                old = [f"{name} damage", f"{name} buff"]
-                record(root, "CompanionEffectApplications", old[0], effect="[[Damage]]", applicationType="Inflicts",
-                       target="All Enemies", activationInterval="Every 12 sec", effectValue=300,
-                       valueUnit="Percent of Party's Average ATK", companion=[f"[[{name}]]"])
-                record(root, "CompanionEffectApplications", old[1], effect="[[Top ATK Increase]]",
-                       applicationType="Provides", target="All Allies", activationInterval="Every 12 sec",
-                       durationSeconds=old_dur, companion=[f"[[{name}]]"])
+            for name, new_dur in (("Spirit A", 3), ("Spirit B", 3), ("Spirit C", None)):
                 record(root, "Companions", name, identity=name, companionType="Celestial Spirit", rarity="UR",
                        bonusStat=["[[Attack]]"], ownedStart=100, ownedStep=100,
                        companionSkill=[f"[[{name} — Skill]]"])
@@ -191,8 +183,7 @@ class CompanionConverterTest(unittest.TestCase):
                     "skillEffects": ["[[Damage → All Enemies – 300% of Party's Average ATK]]",
                                      "[[Top ATK Increase → All Allies]]"]}
                 record(root, "CompanionSkills", f"{name} — Skill", body="**Lv.1** Every 12 sec, ...\n",
-                       skillName=f"{name} skill", companion=[f"[[{name}]]"], levelTextSource="In game",
-                       effectApplications=[f"[[{o}]]" for o in old], **new)
+                       skillName=f"{name} skill", companion=[f"[[{name}]]"], levelTextSource="In game", **new)
             subprocess.run([sys.executable, "-O", str(Path(__file__).with_name("convert.py")), str(root),
                             str(output), str(output / "slugs.json")], check=True, capture_output=True)
             comps = {c["name"]: c for c in json.loads((output / "companions.json").read_text())}
@@ -207,9 +198,7 @@ class CompanionConverterTest(unittest.TestCase):
             self.assertIn("Spirit B's skill links it, but Spirit B is not in its Companions list", report)
             self.assertIn("'Top ATK Increase → All Allies': lists Spirit C, whose skill does not link it", report)
             self.assertIn("Damage → All Enemies – 300% of Party's Average ATK': Spirit B's skill links it", report)
-            self.assertIn("Spirit B: differs in duration", report)
-            self.assertNotIn("Spirit A: differs", report)
-            self.assertIn("## Companion layout: not filled in yet (1)\n\n- Spirit C", report)
+            self.assertIn("Companion 'Spirit C': its Companion Skill has no Skill Effects", report)
 
     def test_identity_matching_is_scoped_by_type(self):
         """The same identity word in two companion types, or on a wizard, is never a near-duplicate."""
@@ -240,10 +229,10 @@ class CompanionConverterTest(unittest.TestCase):
             sample(root)
             record(root, "EffectFamilies", "Damage", mechanic="Instant Damage")
             record(root, "Effects", "Damage", effectFamily=["[[Damage]]"], polarity="Harmful")
-            app = "Damage → All Enemies – Every 20 sec"
-            record(root, "CompanionEffectApplications", app, effect="[[Damage]]", applicationType="Inflicts",
-                   target="All Enemies", activationInterval="Every 20 sec", effectValue=1200,
-                   valueUnit="Percent of Party's Average ATK", companion=["[[Hydro Screw]]"])
+            app = "Damage → All Enemies – 1200% of Party's Average ATK"
+            record(root, "NeutralEffectApplications", app, effect="[[Damage]]", applicationType="Inflicts",
+                   target="All Enemies", effectValue=1200,
+                   valueUnit="Percent of Party's Average ATK", companions=["[[Hydro Screw]]"])
             banner = "Anniversary Limited Unison Raid"
             record(root, "Banners", banner, bannerType="Anniversary", startDate="2026-12-21",
                    companions=["[[Hydro Screw]]"])
@@ -253,7 +242,7 @@ class CompanionConverterTest(unittest.TestCase):
             text = "Every 20 sec, deals damage equal to 1,200% of all allies' average ATK to all enemies."
             record(root, "CompanionSkills", "Hydro Screw — Skill", body=f"**Lv.1** {text}\n",
                    skillName="The bond between overlapping light and water", companion=["[[Hydro Screw]]"],
-                   levelTextSource="In game", effectApplications=[f"[[{app}]]"])
+                   levelTextSource="In game", skillTrigger="Every 20 sec", skillEffects=[f"[[{app}]]"])
 
             read = self.run_converter(root, output, public)
             raid = next(card for card in read("companions") if card["name"] == "Hydro Screw")
@@ -262,10 +251,11 @@ class CompanionConverterTest(unittest.TestCase):
             self.assertEqual((raid["ownedStat"], raid["ownedStart"]), ("ATK", 150))
             self.assertIsNone(raid["ownedStep"])
             self.assertIsNone(raid["skillLevelFromStars"])
-            damage, = [app for app in read("applications") if app["id"] in raid["applications"]]
+            skill = raid["layout"]["skill"]
+            damage, = skill["effects"]
             self.assertEqual(damage["target"], "All Enemies")
-            self.assertEqual(damage["trigger"]["everySeconds"], 20)
-            self.assertEqual(damage["valueOverride"]["amount"], 1200)
+            self.assertEqual(skill["trigger"]["everySeconds"], 20)
+            self.assertEqual(damage["value"]["amount"], 1200)
             raid_banner = next(b for b in read("banners") if b["id"] == raid["introducedBanner"])
             self.assertEqual(raid_banner["companions"], [raid["id"]])
             report = (output / "validation-report.md").read_text()

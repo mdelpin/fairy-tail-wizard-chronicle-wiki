@@ -1,4 +1,4 @@
-"""The new skill layout: groups, the duration rule, and the comparison with the old Effect Applications."""
+"""The skill layout: groups, the duration rule and the Character list on Neutral Effect Applications."""
 import json
 import subprocess
 import sys
@@ -19,13 +19,6 @@ def sample(root):
     record(root, "Characters", "Test Mage", rarity="UR", attribute="Technique", identity="Test", collection="Test",
            skills=[f"[[Test Mage — {k}]]" for k in ("Normal", "Special", "Ultimate")])
 
-    def old(title, effect, trigger, target, chance=None, duration=None, value=None, **extra):
-        record(root, "EffectApplications", title, effect=f"[[{effect}]]", activationInterval=trigger,
-               applicationType="Inflicts", target=target, chance=chance, durationSeconds=duration,
-               effectValue=value, valueUnit="Percent of Own ATK" if value else None, character=["[[Test Mage]]"],
-               **extra)
-        return f"[[{title}]]"
-
     def neutral(title, effect, target, value=None, characters=("Test Mage",)):
         record(root, "NeutralEffectApplications", title, effect=f"[[{effect}]]", applicationType="Inflicts",
                target=target, effectValue=value, valueUnit="Percent of Own ATK" if value else None,
@@ -35,19 +28,8 @@ def sample(root):
     record(root, "Requirements", "Target Hit has Bleed (after hit)", requiredEffectFamilies=["[[Bleed]]"],
            effectFamilyMatchRule="Any", effectConditionSubject="Target Hit",
            effectEvaluationTiming="After Attack Hits", requiredEffectState="Present")
-    # Ultimate: damage, then a 50% roll that needs Bleed; matches its old applications exactly
+    # Ultimate: damage, then a 50% roll that needs Bleed
     record(root, "Skills", "Test Mage — Ultimate", unit="[[Test Mage]]", kind="Ultimate", skillName="Ult",
-           effectApplications=[
-               old("Old Ult Damage", "Damage", "Every 10 sec", "All Enemies", value=900),
-               old("Old Ult Bleed", "Top Bleed", "Every 10 sec, After Attack Hits", "Each Target Hit", chance=0.5,
-                   duration=5, requiredEffectFamilies=["[[Bleed]]"], effectFamilyMatchRule="Any",
-                   effectConditionSubject="Target Hit", effectEvaluationTiming="After Attack Hits",
-                   requiredEffectState="Present"),
-               # the old record has no Additional Damage Effect: the same hit is plain Damage there
-               old("Old Ult Extra", "Damage", "Every 10 sec, After Attack Hits", "Each Target Hit", value=300,
-                   requiredEffectFamilies=["[[Bleed]]"], effectFamilyMatchRule="Any",
-                   effectConditionSubject="Target Hit", effectEvaluationTiming="After Attack Hits",
-                   requiredEffectState="Present")],
            skillTrigger="Every 10 sec", skillEffects=[neutral("Damage → All Enemies – 900%", "Damage", "All Enemies", 900)],
            followUpTrigger="After Skill Hit", followUpChance=0.5, chanceDuration=5,
            followUpEffects=[neutral("Additional Damage → Each Target Hit – 300%", "Additional Damage",
@@ -56,17 +38,11 @@ def sample(root):
            followUpRequirement=["[[Target Hit has Bleed (after hit)]]"])
     # Special: an instant heal followed by a lasting one; the group duration must not reach the heal
     record(root, "Skills", "Test Mage — Special", unit="[[Test Mage]]", kind="Special", skillName="Sp",
-           effectApplications=[old("Old Sp Heal", "Heal", "Normal Skill Hit", "Self", value=300),
-                               old("Old Sp CH", "Top Continuous Heal", "Normal Skill Hit, After Heal", "Self",
-                                   duration=5)],
            skillTrigger="Normal Skill Hit", skillEffects=[neutral("Heal → Self – 300%", "Heal", "Self", 300)],
            followUpTrigger="After Heal", followUpDuration=5,
            followUpEffects=[neutral("Top Continuous Heal → Self", "Top Continuous Heal", "Self")])
-    # Normal: the new chance (30%) disagrees with the old record (20%); its neutral application lists a stranger
+    # Normal: a 30% roll after the hit; its neutral application lists a stranger
     record(root, "Skills", "Test Mage — Normal", unit="[[Test Mage]]", kind="Normal", skillName="N",
-           effectApplications=[old("Old N Damage", "Damage", "Normal Attack", "Single Enemy", value=130),
-                               old("Old N DEF", "High DEF Increase", "Normal Skill Hit", "Self", chance=0.2,
-                                   duration=3)],
            skillTrigger="Normal Attack", skillEffects=[neutral("Damage → Single Enemy – 130%", "Damage",
                                                                "Single Enemy", 130)],
            followUpTrigger="After Skill Hit", followUpChance=0.3, chanceDuration=3,
@@ -77,7 +53,7 @@ def sample(root):
 
 
 class SkillLayoutTest(unittest.TestCase):
-    def test_layout_and_comparison(self):
+    def test_layout_and_character_list(self):
         with tempfile.TemporaryDirectory() as directory:
             root, output = Path(directory) / "export", Path(directory) / "json"
             sample(root)
@@ -104,10 +80,7 @@ class SkillLayoutTest(unittest.TestCase):
             self.assertNotIn("_characters", published)
 
             report = (output / "validation-report.md").read_text()
-            differs = report.split("## Skill layout differs from the old Effect Applications")[1].split("\n## ")[0]
-            self.assertIn("Test Mage — Normal: differs in chance", differs)
-            self.assertNotIn("Ultimate", differs)
-            self.assertNotIn("Special", differs)
+            self.assertEqual(skills["Normal"]["chance"]["chance"], 0.3)
             self.assertIn("'High DEF Increase → Self': lists Other Mage, but no skill of Other Mage links it", report)
             self.assertIn("Neutral Effect Applications nothing links to", report)
             self.assertIn("Unused → Self", report)

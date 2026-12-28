@@ -7,7 +7,7 @@ Scripts that turn a Capacities export into the data the wiki is built from.
 ```sh
 # unzip the newest export from wizardchronicles/capacities-exports somewhere outside this repo, then:
 python3 tools/converter/convert.py "<unzipped>/FT Wizard Chronicle Wiki" /tmp/wiki-out site/src/data/slugs.json site/public
-cp /tmp/wiki-out/{units,effects,lacrimas,applications,banners,companions,enemies,events,slugs}.json site/src/data/
+cp /tmp/wiki-out/{units,effects,lacrimas,banners,companions,enemies,events,families,slugs}.json site/src/data/
 cp /tmp/wiki-out/validation-report.md tools/converter/last-validation-report.md
 ```
 
@@ -17,16 +17,16 @@ The unfinished Banner named `Untitled` is ignored, including in validation.
 
 ## What it publishes
 
-- **Allowlist of object types** (`common.GAME_FOLDERS`): Characters, Skills, Effects, EffectApplications,
-  Lacrimas, LacrimaEffectApplications, Banners, BannerArts, SkillIcons, Companions, CompanionSkills,
-  CompanionEffectApplications, Issues, Enemies, EnemySkills, EnemyEffectApplications, Events, NeutralEffectApplications,
-  ScalingRules, Requirements. Any other type in the space (Team Builder data, queries, new private types) is never read.
-- **Skill layout (wizard skills, being introduced)**: each skill also gets a `layout` with three groups (Skill,
-  Follow-Up, Chance) of Neutral Effect Applications, their Scaling Rules and Requirements, and a duration resolved
-  per effect (`skill_layout.py` has the rules). The site does not use it yet. Until the switch, every export
-  compares each skill's layout with its old Effect Applications: unexpected differences are listed under
-  "Skill layout differs from the old Effect Applications", corrections checked against the Japanese under
-  "approved corrections". A Neutral Effect Application's Character list is checked against the skills that link it.
+- **Allowlist of object types** (`common.GAME_FOLDERS`): Characters, Skills, Effects, EffectFamilies, Parameters,
+  Lacrimas, Banners, BannerArts, SkillIcons, Companions, CompanionSkills, Enemies, EnemySkills, Events, Trials,
+  Issues, NeutralEffectApplications, ScalingRules, Requirements. Any other type in the space (Team Builder data,
+  queries, new private types) is never read.
+- **Skill layout**: every wizard skill, lacrima, companion skill and enemy skill has a `layout` with up to three
+  groups (Skill, Follow-Up, Chance) of Neutral Effect Applications, their Scaling Rules and Requirements, and a
+  duration resolved per effect (`skill_layout.py` has the rules). Lacrimas and companion skills are one group.
+  Enemy skills may have Chance effects on the skill's own trigger without a Follow-Up. A Neutral Effect
+  Application's one-way owner lists (Character, Lacrimas, Companions, Enemies) are checked against the records
+  that link it. (The old per-owner Effect Applications and `applications.json` were removed on 2026-12-28.)
 - **Allowlist of fields**: only the properties `convert.py` copies by name reach the output. A property
   added in Capacities stays private until it is added here on purpose.
 - **Page text**: only Skill pages (the Lv.1–3 text) are published. An Event's leading paragraph
@@ -36,21 +36,17 @@ The unfinished Banner named `Untitled` is ignored, including in validation.
 - **Wizards entered ahead of release**: a Character tagged `Unreleased` in Capacities (any case; the export writes
   `tags: [Unreleased]`) is held back even with its Attribute and skills filled in; remove the tag at release. Tags
   are never published. As a safety net, a Character with no Attribute (or no skills) is held back too, and one with
-  neither Rarity nor Attribute is skipped as a template. Either way its signature lacrima is held back too, and
-  so is every effect application only it uses; none of them get an address in `slugs.json` yet. Applications
-  it shares with a released wizard stay. Held records are listed under "Not published yet" in the report.
+  neither Rarity nor Attribute is skipped as a template. Either way its signature lacrima is held back too; neither
+  gets an address in `slugs.json` yet. Held records are listed under "Not published yet" in the report.
 - **Signature lacrimas** list every linked signature wizard in `signatureFor`. Each one brings a copy, so the
   team builder lets a team equip the lacrima that many times (Meredy's: Meredy and Larcade).
 - **Enemies**: named skills have no levels and support Normal, Special, Ultimate and Additional.
-  Their applications share Effect definitions but use `source: enemy` and a separate site lookup;
-  they do not enter wizard Effect Finder counts. `Constant` with no duration displays as permanent;
-  an empty duration on its own does not. Enemy/Event dates are JST calendar dates, like Banners;
+  Their effects do not enter wizard Effect Finder counts. `Constant` lasting effects display as permanent.
+  A blank Skill Trigger (an interval nobody has timed) is listed in the report. Enemy/Event dates are JST calendar dates, like Banners;
   hours and source evidence stay in the Event's leading date/source paragraph in Capacities.
-- **Companions** (Dragons, Exceeds, Celestial Spirits): a Companion links to one Companion Skill (which links back
-  and lists its Companion Effect Applications); the skill's `**Lv.1**`... paragraphs are the published level text
-  (text on the same line or the next). Applications share the wiki's Effect definitions and have their own
-  `source: companion` records in `applications.json`; their `companion` field lists the companions that use them
-  and is cross-checked against the skills. The bonus stat comes from the `bonusStat` Parameter link (shown as ATK,
+- **Companions** (Dragons, Exceeds, Celestial Spirits, Unison Raids): a Companion links to one Companion Skill
+  (which links back); the skill's `**Lv.1**`... paragraphs are the published level text (text on the same line or
+  the next), and its Skill Trigger, Skill Duration and Skill Effects are the layout. The bonus stat comes from the `bonusStat` Parameter link (shown as ATK,
   HP, DEF). Owned Effect is `ownedStart + ownedStep × stars`; an unowned card may have no step (published as null).
   Unlock stars are one constant for every companion: Lv.2 at star 1, Lv.3 at red star 2 (star 7).
   `identity` is published as written; companion identities are only compared within one companion type, and never
@@ -83,14 +79,13 @@ The unfinished Banner named `Untitled` is ignored, including in validation.
 
 ## Checks worth reading in the report
 
-- **Effect applications no skill links to**: the EA names its character, but none of that character's
-  Skills lists it, so the effect is missing from that wizard's skill tables and the Effect Finder.
+- **Neutral Effect Applications: … list and … disagree**: an owner list (Character, Lacrimas, Companions, Enemies)
+  doesn't match the records that link the application. **Nothing links to**: an application no record uses.
 - **Debut banners**: a wizard with more than one Debut Banner, or a Banner and wizard that disagree.
-- **Companions**: missing skill, stat, identity or introduction data, a skill and its applications that disagree
-  about who uses them, unknown owned steps, outlier progression values, and disagreements between a Companion and Banner.
+- **Companions**: missing skill, stat, identity or introduction data, unknown owned steps, outlier progression values, and disagreements between a Companion and Banner.
 - **Addresses retired**: a record was renamed or deleted, so links to its old page stop working.
-- **Enemy links**: mismatched Enemy/Skill/Application ownership or Enemy/Event links, unused
-  applications and unused skills. Missing effects, triggers, kinds, text and dates are also reported.
+- **Enemy links**: mismatched Enemy/Skill or Enemy/Event links and unused skills. Missing effects, kinds, text and
+  dates are also reported.
 - **Event date sources need review**: a date/source note explicitly records an unresolved discrepancy.
 
 ## If a count looks wrong
@@ -103,10 +98,10 @@ pushes it to the app. Reload the app and export again.
 ## Other files
 
 - `common.py`: shared export reading and link resolution.
-- `extract_skills.py`, `fix_export.py`: one-off migration scripts from the move to the new space.
+- `skill_layout.py`: duration rules and the Character-list check shared by the layouts.
 - `test_companions.py`: a synthetic export in the real Companion model tests the converter, the identity rules and
   the privacy guard.
   Run it with `python3 tools/converter/test_companions.py` (PyYAML and Pillow).
 - `test_enemies.py`: checks all four skill kinds, timed/permanent effects, exported links,
-  source-note privacy, images, validation, and unchanged legacy outputs.
+  source-note privacy, images, validation and the enemy skill layout.
   Run it with `python3 tools/converter/test_enemies.py` (PyYAML and Pillow).

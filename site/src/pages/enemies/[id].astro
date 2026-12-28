@@ -4,7 +4,7 @@ import Pennant from '../../components/Pennant.astro';
 import EventWhen from '../../components/EventWhen.astro';
 import EffectNote from '../../components/EffectNote.astro';
 import SkillCard from '../../components/SkillCard.astro';
-import { enemies, enemyApplications, effects, events, dayText, familyKey, valueText, url, CORRECTED, type Enemy } from '../../lib/data';
+import { enemies, effects, events, familyKey, url, CORRECTED, type Enemy } from '../../lib/data';
 import { skillCard } from '../../lib/skillCard';
 
 export function getStaticPaths() {
@@ -12,12 +12,6 @@ export function getStaticPaths() {
 }
 const { enemy } = Astro.props as { enemy: Enemy };
 const appearances = enemy.events.flatMap((id) => events.get(id) ?? []);
-const effectRows = (ids: string[]) => ids.flatMap((id) => {
-  const app = enemyApplications.get(id);
-  if (!app) return [];
-  const effect = app.effect ? effects.get(app.effect) : undefined;
-  return [{ app, effect, family: effect && familyKey(effect) }];
-});
 // Tag label -> what each effect behind it does (several tiers or variants can share one tag)
 type Note = { name: string; text: string | null };
 const addNote = (map: Map<string, Note[]>, label: string, note: Note) => {
@@ -25,10 +19,10 @@ const addNote = (map: Map<string, Note[]>, label: string, note: Note) => {
   if (!list.some((n) => n.name === note.name)) list.push(note);
 };
 const inflicts = new Map<string, Note[]>(), selfBuffs = new Map<string, Note[]>();
-// Each skill's effects as { type, target, effect }: from the layout (2026-12-28), else the old applications.
+// Each skill's effects as { type, target, effect }, from its layout.
 const skillEffects = (skill: Enemy['skills'][number]) => {
   const L = skill.layout;
-  if (!L) return effectRows(skill.applications).map(({ app, effect, family }) => ({ type: app.type, target: app.target, effect, family }));
+  if (!L) return [];
   return [L.skill, L.followUp, L.chance].flatMap((g) => g?.effects ?? []).map((e) => {
     const effect = effects.get(e.effect);
     return { type: e.type, target: e.target, effect, family: effect && familyKey(effect) };
@@ -75,9 +69,8 @@ const immunities = enemy.immuneTo.flatMap((id) => effects.get(id) ?? []);
       <div class="section-title"><Pennant /><h2>Skills</h2></div>
       <div class="skills">
         {enemy.skills.map((skill) => {
-          // The skill card, like wizard skills (2026-12-28); an older export without the layout keeps the table.
+          // The skill card, like wizard skills
           const card = skill.layout ? skillCard(skill.layout) : null;
-          const rows = card ? [] : effectRows(skill.applications);
           return <article class="entry skill" id={`skill-${skill.kind?.toLowerCase()}`}>
             <div class="skill-head">
               {skill.icon && <img src={url(`icons/skill/${String(skill.icon).padStart(2, '0')}.webp`)} alt="" width="40" height="40" />}
@@ -88,22 +81,6 @@ const immunities = enemy.immuneTo.flatMap((id) => effects.get(id) ?? []);
             {skill.notes && <p class="snote"><span class="nl">Note</span>{skill.notes}</p>}
             {skill.issues?.map((i) => <p class="snote sissue"><span class="nl">Known issue{i.problemType ? ` · ${i.problemType}` : ''}</span>{i.note}</p>)}
             {card && <div class="skill-card"><SkillCard card={card} /></div>}
-            {rows.length > 0 && <div class="table-wrap" role="region" aria-label={`${skill.name ?? skill.kind} effects`} tabindex="0" data-pagefind-ignore>
-              <table class="fx">
-                <thead><tr><th scope="col">Effect</th><th scope="col">Target</th><th scope="col">Trigger</th><th scope="col">Chance</th><th scope="col">Duration</th><th scope="col">Value</th></tr></thead>
-                <tbody>{rows.map(({ app, effect }) => <tr>
-                  <td>
-                    {effect ? <strong><EffectNote inline label={effect.name} notes={[{ name: effect.name, text: effect.gameText }]} /></strong> : <strong>Unresolved effect</strong>}
-                    {app.requires && <div class="condition">Requires {app.requires.families.join(app.requires.match === 'All' ? ' and ' : ' or ')}</div>}
-                    {app.condition && <div class="condition">{app.condition}</div>}
-                  </td>
-                  <td>{app.target ?? '—'}</td><td>{app.trigger?.raw ?? '—'}</td>
-                  <td class="num">{app.chance == null ? '—' : `${Math.round(app.chance * 100)}%`}</td>
-                  <td class="num">{app.durationSeconds != null ? `${app.durationSeconds}s` : app.trigger?.events.includes('constant') ? 'Permanent' : '—'}</td>
-                  <td class="num">{valueText(app, effect)}</td>
-                </tr>)}</tbody>
-              </table>
-            </div>}
           </article>;
         })}
       </div>
@@ -164,8 +141,7 @@ const immunities = enemy.immuneTo.flatMap((id) => effects.get(id) ?? []);
   .snote { margin: -6px 22px 16px; padding: 8px 12px; border-radius: 8px; background: #FBF4E7; border-left: 3px solid var(--brass); font-size: 13px; line-height: 1.55; color: #3A2A1F; }
   .sissue { border-left-color: var(--crimson); }
   .snote .nl { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--timber); }
-  .condition { margin-top: 4px; font-size: 12px; color: var(--muted); }
   .skill-card :global(.sc) { border-top: 0; }
-  /* the effect popups open below the name and must not be cut off by the skill box (the old table needed hidden) */
-  .entry.skill:has(.skill-card) { overflow: visible; }
+  /* the effect popups open below the name and must not be cut off by the skill box */
+  .entry.skill { overflow: visible; }
 </style>

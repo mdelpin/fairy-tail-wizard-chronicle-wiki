@@ -1,6 +1,5 @@
 // Typed access to the JSON the converter writes (tools/converter/convert.py).
 import unitsJson from '../data/units.json';
-import appsJson from '../data/applications.json';
 import effectsJson from '../data/effects.json';
 import familiesJson from '../data/families.json';
 import lacrimasJson from '../data/lacrimas.json';
@@ -63,9 +62,8 @@ export interface Companion {
   /** Lv1..Lv3 text as recorded; a card may have only Lv1. */
   gameText: Record<string, string>;
   issues: KnownIssue[];
-  applications: string[];
-  /** The skill in the layout's shape (one group, 2026-12-28); null in an older export. */
-  layout?: SkillLayout | null;
+  /** The skill in the layout's shape (one group: trigger, duration, effects). */
+  layout: SkillLayout;
   /** File name in public/companion-cards/: the release card linked as Debut Card (usually square), if recorded. */
   card?: string | null;
   /** Saved size of the card in pixels; null when the converter ran without a public folder. */
@@ -78,7 +76,7 @@ export const MAX_COMPANION_STARS = 11;
 export interface KnownIssue { problemType: string | null; note: string }
 export interface Skill {
   kind: 'Normal' | 'Special' | 'Ultimate'; name: string | null; attackRange: string | null;
-  gameText: Record<string, string>; applications: string[];
+  gameText: Record<string, string>;
   /** Editor's note (not game text). */
   notes?: string | null;
   /** Live reported faults in the game's text or numbers for this skill. */
@@ -153,9 +151,9 @@ export interface Lacrima {
   /** signatureFor: the wizards this lacrima is a signature for. Each brings its own copy, so a team can
    *  equip it once per entry (Meredy's lacrima: Meredy and Larcade). Empty for stat lacrimas. */
   id: string; name: string; kind: 'signature' | 'generic'; signatureFor: string[];
-  gameText: string | null; applications: string[];
-  /** The new layout (2026-12-28): one group, in the skill layout's shape. Null in exports from before it. */
-  layout?: SkillLayout | null;
+  gameText: string | null;
+  /** The lacrima's effects: one group, in the skill layout's shape. */
+  layout: SkillLayout;
   /** Where gameText came from: 'In game' or 'Corrected from Japanese text'. */
   levelTextSource?: string | null;
   /** Editor's note (not game text), e.g. behaviour tested in play. */
@@ -165,9 +163,9 @@ export interface Lacrima {
 }
 export interface EnemySkill {
   kind: 'Normal' | 'Special' | 'Ultimate' | 'Additional'; name: string | null;
-  icon: number | null; gameText: string | null; applications: string[];
-  /** The skill in the layout's shape (Skill, Follow-Up and Chance groups; 2026-12-28); null in an older export. */
-  layout?: SkillLayout | null;
+  icon: number | null; gameText: string | null;
+  /** The skill in the layout's shape (Skill, Follow-Up and Chance groups); null when it has no effects. */
+  layout: SkillLayout | null;
   levelTextSource?: string | null;
   notes?: string;
   issues?: KnownIssue[];
@@ -192,10 +190,6 @@ export interface GameEvent {
 export type Attribute = 'Brave' | 'Mind' | 'Technique' | 'Heart';
 
 export const units = (unitsJson as Unit[]).slice().sort((a, b) => a.name.localeCompare(b.name));
-const allApplications = appsJson as (Application | CompanionApplication)[];
-export const applications = new Map(allApplications.filter((a) => a.source === 'unit' || a.source === 'lacrima').map((a) => [a.id, a]));
-export const companionApplications = new Map(allApplications.filter((a) => a.source === 'companion').map((a) => [a.id, a]));
-export const enemyApplications = new Map(allApplications.filter((a) => a.source === 'enemy').map((a) => [a.id, a]));
 export const enemies = (enemiesJson as Enemy[]).slice().sort((a, b) => a.name.localeCompare(b.name));
 export const events = new Map((eventsJson as GameEvent[]).map((e) => [e.id, e]));
 export const companions = (companionsJson as Companion[]).slice().sort((a, b) => a.name.localeCompare(b.name));
@@ -571,18 +565,13 @@ const INSTANT = new Set(['Instant Damage', 'Instant Heal', 'Removal', 'Gauge Mod
 export function skillUses(skill: Skill, unitId: string): SkillUse[] {
   return skill.layout ? layoutUses(skill.layout, `${unitId}/${skill.kind}`, 'unit') : [];
 }
-/** A lacrima's effects as rows: from its layout, or from its old Effect Applications in an older export. */
+/** A lacrima's effects as rows. */
 export function lacrimaUses(l: Lacrima): SkillUse[] {
-  if (l.layout) return layoutUses(l.layout, `lacrima/${l.id}`, 'lacrima');
-  return l.applications.flatMap((id) => {
-    const app = applications.get(id);
-    return app ? [{ ...app, requirement: null, followUpNote: null }] : [];
-  });
+  return layoutUses(l.layout, `lacrima/${l.id}`, 'lacrima');
 }
-/** A companion's skill effects as rows: from its layout, or from its old Companion Effect Applications in an older export. */
+/** A companion's skill effects as rows. */
 export function companionUses(c: Companion): CompanionApplication[] {
-  if (c.layout) return layoutUses(c.layout, `companion/${c.id}`, 'companion' as 'unit').map((u) => ({ ...u, source: 'companion' as const }));
-  return c.applications.flatMap((id) => companionApplications.get(id) ?? []);
+  return layoutUses(c.layout, `companion/${c.id}`, 'companion' as 'unit').map((u) => ({ ...u, source: 'companion' as const }));
 }
 function layoutUses(L: SkillLayout, idPrefix: string, source: 'unit' | 'lacrima'): SkillUse[] {
   const out: SkillUse[] = [];

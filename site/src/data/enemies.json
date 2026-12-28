@@ -21,7 +21,6 @@
     "icon": 43,
     "gameText": "Deals 110% ATK damage to all enemies.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -61,7 +60,6 @@
     "icon": 9,
     "gameText": "Every 7s, grants yourself for 3 s: [Top] ATK Increase, [Top] Accuracy Increase, [Top] Critical Rate Increase.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -112,7 +110,6 @@
     "icon": 36,
     "gameText": "Every 8s, deals 400% ATK damage to all enemies. Additionally inflicts [Top] Burn for 5s on non-Heart characters, and has a 30% chance to inflict it for 5s on Heart characters.",
     "levelTextSource": "Corrected from Japanese text",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -193,7 +190,6 @@
     "icon": 16,
     "gameText": "Always grants yourself Action Inhibit Barrier.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -248,7 +244,6 @@
     "icon": 41,
     "gameText": "Deals 110% ATK damage to the target area.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -288,7 +283,6 @@
     "icon": 9,
     "gameText": "Every 7s grants yourself for 3s: [Top] ATK Increase, [Top] Critical Rate Increase, [Top] Critical Damage Increase.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -339,7 +333,6 @@
     "icon": 32,
     "gameText": "Every 8s, deals 350% ATK damage to all enemies. Additionally, has a 20% chance to inflict [Top] Bleed.",
     "levelTextSource": "Corrected from Japanese text",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -400,7 +393,6 @@
     "icon": 16,
     "gameText": "Always grants yourself Action Inhibit Barrier.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -456,7 +448,6 @@
     "icon": 41,
     "gameText": "Deals 140% ATK damage to targets within range. On hit, has a 20% chance to grant itself [Top] Shield for 3 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -521,7 +512,6 @@
     "icon": 9,
     "gameText": "Permanently grants self [Top] ATK Increase and [Top] DEF Increase, Action Impairment Barrier, [Super] Critical Defense Increase.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -583,7 +573,6 @@
     "icon": 30,
     "gameText": "Every 8 sec, deals 650% ATK damage to all enemies. On hit, inflicts [Top] Burn and [Top] Paralysis, [Top] DEF Decrease, [Top] Critical Damage Decrease, Heal Block on the target for 4 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -674,7 +663,6 @@
     "icon": 10,
     "gameText": "Every 6 sec, has a 30% chance to inflict Bind and [Top] Bleed, Silence on all enemies for 3 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -743,7 +731,6 @@
     "icon": 41,
     "gameText": "Deals 110% ATK damage to the target area.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -783,7 +770,6 @@
     "icon": 9,
     "gameText": "After normal skill hit, 20% chance for 3s of [Top] ATK Increase and [Top] DEF Increase.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -828,7 +814,6 @@
     "icon": 22,
     "gameText": "Every 7s, deals 350% ATK damage to all enemies.",
     "levelTextSource": "Corrected from Japanese text",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -872,7 +857,6 @@
     "icon": 16,
     "gameText": "Always grants yourself Action Inhibit Barrier.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -927,7 +911,6 @@
     "icon": 41,
     "gameText": "Deals 150% ATK damage to the target.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -967,7 +950,6 @@
     "icon": 16,
     "gameText": "Every 4 sec, grants self the following effects for 2 sec: [Top] ATK Increase, [Top] Critical Resistance Increase, [Top] DEF Increase, and Action Impairment Barrier.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1026,7 +1008,6 @@
     "icon": 42,
     "gameText": "Deals 550% ATK Damage to all enemies. After the attack hits, inflicts on the target for 3 sec: [Top] Burn and [Top] ATK Decrease and [Top] Critical Damage Decrease as additional effects.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1119,7 +1100,6 @@
     "icon": 41,
     "gameText": "Deals 110% ATK damage to the target area.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1159,7 +1139,6 @@
     "icon": 9,
     "gameText": "Every 4 sec, grants self for 2 sec [Top] ATK increase.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1194,7 +1173,6 @@
     "icon": 44,
     "gameText": "Deals 500% ATK damage to all enemies. After the attack hits, inflicts [Top] Paralysis and [Top] ATK Decrease on the target for 3 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1257,7 +1235,6 @@
     "icon": 11,
     "gameText": "Every 5 sec, grants self for 3 sec, [Top] Accuracy Increase.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1310,7 +1287,6 @@
     "icon": 41,
     "gameText": "Deals 110% ATK damage to the target area.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1350,7 +1326,6 @@
     "icon": 9,
     "gameText": "Every 4 sec, grants self [Top] ATK Increase and [Top] DEF Increase for 2 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1393,7 +1368,6 @@
     "icon": 44,
     "gameText": "Deals 500% ATK damage to all enemies. After the attack hits, inflicts [Top] Bleed and [Top] DEF Decrease on the target for 3 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1456,7 +1430,6 @@
     "icon": 18,
     "gameText": "Every 5 sec, grants self [Top] Continuous Healing for 3 sec",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1509,7 +1482,6 @@
     "icon": 41,
     "gameText": "Deals 110% ATK damage to the target area.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1549,7 +1521,6 @@
     "icon": 9,
     "gameText": "Every 4 sec, grants self [Top] ATK Increase and [Top] DEF Increase, Action Impairment Barrier for 2 sec",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1600,7 +1571,6 @@
     "icon": 44,
     "gameText": "Deals 500% ATK damage to all enemies. After the attack hits, inflicts [Top] Burn and [Top] ATK Decrease, [Top] DEF Decrease on the target for 3 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1671,7 +1641,6 @@
     "icon": 11,
     "gameText": "Every 6 sec, has a 20% chance to inflict Bind on all enemies for 3 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1724,7 +1693,6 @@
     "icon": 41,
     "gameText": "Deals 120% ATK damage to the target area.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1764,7 +1732,6 @@
     "icon": 9,
     "gameText": "Every 4 sec, grants self [Top] ATK Increase and [Top] Critical Damage Increase, Action Impairment Barrier for 2 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1815,7 +1782,6 @@
     "icon": 44,
     "gameText": "Deals 550% ATK damage to all enemies. After the attack hits, inflicts [Top] Paralysis, and [Top] Critical Damage Decrease, [Top] Critical DEF Decrease on the target for 3 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1886,7 +1852,6 @@
     "icon": 11,
     "gameText": "Every 6 sec, has a 20% chance to inflict Bind and [Top] DEF Decrease on all enemies for 3 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1947,7 +1912,6 @@
     "icon": 41,
     "gameText": "Deals 130% ATK damage to the target area.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -1987,7 +1951,6 @@
     "icon": 9,
     "gameText": "Every 4 sec, grants self [Top] ATK Increase and [Top] Shield, Action Impairment Barrier for 2 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2038,7 +2001,6 @@
     "icon": 44,
     "gameText": "Deals 600% ATK damage to all enemies. After the attack hits, inflicts [Top] Bleed and [Top] Paralysis, Heal Block on the target for 3 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2109,7 +2071,6 @@
     "icon": 11,
     "gameText": "Every 6 sec, has a 25% chance to inflict Bind and [Top] Burn on all enemies for 3 sec",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2170,7 +2131,6 @@
     "icon": 41,
     "gameText": "Deals 110% ATK damage to the target area.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2210,7 +2170,6 @@
     "icon": 11,
     "gameText": "Every 7s, 20% chance to inflict Bind for 3s on all enemies.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2245,7 +2204,6 @@
     "icon": 30,
     "gameText": "Every 7s, deals 350% ATK damage to all enemies.",
     "levelTextSource": "Corrected from Japanese text",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2289,7 +2247,6 @@
     "icon": 16,
     "gameText": "Always grants yourself Action Inhibit Barrier.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2344,7 +2301,6 @@
     "icon": 43,
     "gameText": "Deals 110% ATK damage to all enemies.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2384,7 +2340,6 @@
     "icon": 9,
     "gameText": "Every 7s, grants yourself for 3s: [Top] ATK Increase and [Top] Shield.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2427,7 +2382,6 @@
     "icon": 36,
     "gameText": "Every 8s, deals 400% ATK damage to all enemies. Additionally inflicts Silence for 3s on non-Skill characters, and has a 15% chance to inflict it for 3s on Skill characters.",
     "levelTextSource": "Corrected from Japanese text",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2508,7 +2462,6 @@
     "icon": 16,
     "gameText": "Always grants yourself Action Inhibit Barrier.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2563,7 +2516,6 @@
     "icon": 31,
     "gameText": "Deals 110% ATK damage to the target.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2603,7 +2555,6 @@
     "icon": 16,
     "gameText": "Every 4 sec, grants self [Top] Critical Rate Increase and [Top] Critical Damage Increase, [Top] DEF Increase, Action Impairment Barrier for 2 sec",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2662,7 +2613,6 @@
     "icon": 44,
     "gameText": "Deals 550% ATK damage to all enemies. After the attack hits, grants self [Top] ATK Increase and [Top] Accuracy Increase, [Top] Shield for 3 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2755,7 +2705,6 @@
     "icon": 41,
     "gameText": "Deals 110% ATK damage to the target area.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2795,7 +2744,6 @@
     "icon": 9,
     "gameText": "Every 7s, grants yourself for 3s: [Top] ATK Increase, [Top] DEF Increase, [Top] Critical Defense Increase.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2846,7 +2794,6 @@
     "icon": 36,
     "gameText": "Every 8s, deals 400% ATK damage to all enemies. Additionally inflicts [Top] Bleed for 5s on non-Brave characters, and has a 30% chance to inflict it for 5s on Brave characters.",
     "levelTextSource": "Corrected from Japanese text",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2927,7 +2874,6 @@
     "icon": 16,
     "gameText": "Always grants yourself Action Inhibit Barrier.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -2982,7 +2928,6 @@
     "icon": 41,
     "gameText": "Deals 150% ATK damage to the target.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -3022,7 +2967,6 @@
     "icon": 35,
     "gameText": "Every 4 sec, grants self the following effects for 2 sec: [Top] ATK Increase, [Top] Critical Resistance Increase, [Top] DEF Increase, and Action Impairment Barrier.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -3081,7 +3025,6 @@
     "icon": 36,
     "gameText": "Deals 550% ATK damage to all enemies. After the attack hits, inflicts [Top] Burn and Heal Block, [Top] Critical Resistance Decrease on the target for 3 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -3174,7 +3117,6 @@
     "icon": 41,
     "gameText": "Deals 150% ATK damage to the target",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -3214,7 +3156,6 @@
     "icon": 35,
     "gameText": "Every 4 sec, grants self the following effects for 2 sec: [Top] ATK Increase, [Top] Critical Resistance Increase, [Top] DEF Increase, and Action Impairment Barrier.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -3273,7 +3214,6 @@
     "icon": 36,
     "gameText": "Deals 550% ATK damage to all enemies. After the attack hits, inflicts [Top] Bleed and [Top] Paralysis, [Top] DEF Decrease on the target for 3 sec.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -3366,7 +3306,6 @@
     "icon": 43,
     "gameText": "Deals 110% ATK damage to all enemies",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -3406,7 +3345,6 @@
     "icon": 18,
     "gameText": "Every 7s, grants yourself for 3s: [Top] ATK Increase and [Top] Regen.",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -3449,7 +3387,6 @@
     "icon": 36,
     "gameText": "Every 8s, deals 400% ATK damage to all enemies. Additionally inflicts Bind for 3s on non-Mind characters, and has a 15% chance to inflict Bind for 3s on Mind characters.",
     "levelTextSource": "Corrected from Japanese text",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [
@@ -3530,7 +3467,6 @@
     "icon": 16,
     "gameText": "Always grants yourself Action Inhibit Barrier",
     "levelTextSource": "In game",
-    "applications": [],
     "layout": {
      "skill": {
       "effects": [

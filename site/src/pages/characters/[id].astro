@@ -6,9 +6,9 @@ import Kanji from '../../components/Kanji.astro';
 import SkillCard from '../../components/SkillCard.astro';
 import { skillCard } from '../../lib/skillCard';
 import {
-  units, applications, effects, lacrimaById, ATTR, KIND_ORDER, url, portraits, initials, LAUNCH_DAY, dayText,
-  baseName, valueText, scalingDisplay, familyKey, skillUses, skillTextSourceBadge, bannerById, bannerDates, unitDates, DATE_NOTE, roleIcon, skillIcon,
-  COLLECTION_BONUS_PCT, COLLECTION_LEVEL_STEPS, COLLECTION_AWAKEN_STEPS, type Unit, type Effect,
+  units, effects, lacrimaById, ATTR, KIND_ORDER, url, portraits, initials, LAUNCH_DAY, dayText,
+  familyKey, skillUses, skillTextSourceBadge, bannerById, bannerDates, unitDates, DATE_NOTE, roleIcon, skillIcon,
+  COLLECTION_BONUS_PCT, COLLECTION_LEVEL_STEPS, COLLECTION_AWAKEN_STEPS, type Unit,
 } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -19,16 +19,10 @@ const a = ATTR[unit.attribute];
 const skills = unit.skills.slice().sort((x, y) => KIND_ORDER.indexOf(x.kind) - KIND_ORDER.indexOf(y.kind));
 const UNLOCK: Record<string, string> = { Normal: 'Lv.3 at 7★', Special: 'Lv.3 at 9★', Ultimate: 'Lv.3 at 11★' };
 
-const rows = (ids: string[]) => ids.map((id) => {
-  const app = applications.get(id)!;
-  const e = app.effect ? effects.get(app.effect) : undefined;
-  return { app, e, fk: e ? familyKey(e) : null, scaling: scalingDisplay(app, e) };
-}).filter((r) => r.app);
-
 // "At a glance": what this unit inflicts, grants, and needs on its target
 const inflicts = new Map<string, string>(), grants = new Map<string, string>(), needs = new Set<string>();
-// From the skill layout, like the skill cards (the old applications remain only for the fallback table)
-for (const s of skills) for (const app of s.layout ? skillUses(s, unit.id) : rows(s.applications).map((r) => r.app)) {
+// From the skill layout, like the skill cards
+for (const s of skills) for (const app of skillUses(s, unit.id)) {
   const e = app.effect ? effects.get(app.effect) : undefined;
   const fk = e ? familyKey(e) : null;
   if (e && fk) {
@@ -40,7 +34,6 @@ for (const s of skills) for (const app of s.layout ? skillUses(s, unit.id) : row
 const ownSupplies = [...needs].filter((f) => inflicts.has(f));
 const sig = unit.signatureLacrima ? lacrimaById.get(unit.signatureLacrima) : undefined;
 const sameIdentity = units.filter((u) => u.identity && u.identity === unit.identity && u.id !== unit.id);
-const effectLabel = (e: Effect | undefined) => (e ? baseName(e) : '—');
 const debut = unit.debutBanner ? bannerById.get(unit.debutBanner) : undefined;
 const debutDates = unitDates(unit, debut);
 const rIcon = roleIcon(unit.role);
@@ -106,7 +99,6 @@ const nIcon = normal ? skillIcon(unit, normal) : null;
       <div class="skills">
         <div class="section-title"><Pennant /><h2>Skills</h2></div>
         {skills.map((s) => {
-          const r = rows(s.applications);
           const card = s.layout ? skillCard(s.layout) : null;
           return (
             <article class="skill">
@@ -121,30 +113,6 @@ const nIcon = normal ? skillIcon(unit, normal) : null;
               {s.notes && <p class="snote"><span class="nl">Note</span>{s.notes}</p>}
               {s.issues?.map((i) => <p class="snote sissue"><span class="nl">Known issue{i.problemType ? ` · ${i.problemType}` : ''}</span>{i.note}</p>)}
               {card && <SkillCard card={card} />}
-              {!card && r.length > 0 && (
-                <div class="table-wrap" data-pagefind-ignore>
-                  <table class="fx">
-                    <thead><tr><th scope="col">Effect</th><th scope="col">Target</th><th scope="col">Trigger</th><th scope="col">Chance</th><th scope="col">Duration</th><th scope="col">Value</th></tr></thead>
-                    <tbody>
-                      {r.map(({ app, e, fk, scaling }) => (
-                        <tr>
-                          <td>
-                            <span class={`tier tier-${e?.tier ?? 'none'}`}>{e?.tier ?? '—'}</span>{' '}
-                            {fk ? <a href={url(`effects/${fk.key}/`)}><strong>{effectLabel(e)}</strong></a> : <strong>{effectLabel(e)}</strong>}
-                            {app.requires && <div class="cond">if target has {app.requires.families.join(' or ')}</div>}
-                            {app.condition && <div class="cond">{app.condition}</div>}
-                          </td>
-                          <td>{app.target ?? '—'}</td>
-                          <td>{app.trigger?.raw ?? '—'}</td>
-                          <td class="num">{app.chance != null ? Math.round(app.chance * 100) + '%' : '—'}</td>
-                          <td class:list={['num', { scaling: scaling?.isDuration }]}>{scaling?.isDuration ? scaling.text : app.durationSeconds != null ? app.durationSeconds + 's' : '—'}</td>
-                          <td class:list={['num', { scaling: scaling && !scaling.isDuration }]}>{scaling && !scaling.isDuration ? scaling.text : valueText(app, e)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
               {s.gameText?.Lv1
                 ? <details class="levels" data-pagefind-ignore>
                     <summary>Lv.1–2</summary>
@@ -253,8 +221,6 @@ const nIcon = normal ? skillIcon(unit, normal) : null;
   .snote { margin: -6px 22px 16px; padding: 8px 12px; border-radius: 8px; background: #FBF4E7; border-left: 3px solid var(--brass); font-size: 13px; line-height: 1.55; color: #3A2A1F; }
   .sissue { border-left-color: var(--crimson); }
   .snote .nl { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--timber); }
-  .cond { margin-top: 4px; font-size: 12px; color: var(--muted); }
-  .fx td.scaling { min-width: 11rem; white-space: normal; }
   .levels { margin: 0; padding: 10px 22px; border-top: 1px solid #EFE3CC; background: #FBF4E7; font-size: 13px; }
   details.levels summary { cursor: pointer; font-weight: 600; color: var(--timber); }
   details.levels .lv { display: flex; gap: 12px; margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: #3A2A1F; }
