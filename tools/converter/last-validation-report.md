@@ -1,6 +1,6 @@
 # Validation report
 
-166 units, 125 lacrimas, 132 effects in 29 families, 774 effect applications, 62 banners, 67 banner arts, 53 companions, 68 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 94 issues in 12 categories.
+166 units, 125 lacrimas, 132 effects in 29 families, 0 effect applications, 63 banners, 67 banner arts, 53 companions, 68 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 74 issues in 10 categories.
 
 ## Live game issues (51)
 
@@ -56,28 +56,6 @@
 - Issue 'White Gift Leo Skill: English description is cut off before the second effect and the duration' → White Gift Leo — Skill
 - Issue 'Zirconis Ultimate: English omits the 8-second interval' → Zirconis — Ultimate Skill
 
-## Skill layout: approved corrections (expected differences) (19)
-
-- August — Special: All Allies → Each Ally (味方ごと)
-- Bickslow — Ultimate: All Allies → Each Ally (味方ごと)
-- Block Natsu — Ultimate: after the hit (攻撃が命中後)
-- Erza Knightwalker — Ultimate: All Allies → Each Ally (味方ごと)
-- Gray -Ice Devil Slayer Mage- — Special: conditional extra damage is a follow-up
-- Hoteye — Ultimate: All Allies → Each Ally (味方ごと)
-- Juvia -Element 4- — Ultimate: after the hit (攻撃が命中後)
-- Juvia Lockser — Special: after the hit (攻撃が命中後)
-- Kagura Mikazuchi — Ultimate: moved into the chance roll
-- Lucy -Aquarius Form- — Ultimate: moved into the chance roll
-- Macao — Ultimate: All Allies → Each Ally (味方ごと)
-- Master Zero — Ultimate: All Allies → Each Ally (味方ごと)
-- Minerva Orland — Special: after the hit (攻撃が命中後)
-- Rock'n Magic Juvia — Ultimate: All Allies → Each Ally (味方ごと)
-- Selene — Special: conditional extra damage is a follow-up
-- Tempester — Ultimate: All Allies → Each Ally (味方ごと)
-- Tenrou Beast — Ultimate: All Allies → Each Ally (味方ごと)
-- Ultear -Grimoire Heart- — Ultimate: after the hit (攻撃が命中後)
-- Wakaba Mine — Ultimate: All Allies → Each Ally (味方ごと)
-
 ## Not published yet (entry incomplete; published once filled in) (6)
 
 - Banners tagged Unreleased: 1
@@ -109,10 +87,6 @@
 
 - 'pickup-dark-mage-zeref': 794x1060 is not close to 16:9 (the card crops it to fit)
 - 'pickup-mavis-vermillion': 900x1200 is not close to 16:9 (the card crops it to fit)
-
-## Titles containing a non-breaking space (handled by the converter; worth cleaning eventually) (1)
-
-- EffectApplications: 1 titles
 
 ## Effect families without a Mechanic (shown without one on the site) (1)
 

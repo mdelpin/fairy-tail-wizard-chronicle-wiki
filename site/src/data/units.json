@@ -111,10 +111,7 @@
     "icon": 1,
     "levelTextSource": "Corrected from Japanese text",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-critical-rate-increase-self-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -189,10 +186,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-critical-damage-increase-self-every-5-sec-5-sec",
-     "top-accuracy-increase-self-every-5-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -307,11 +301,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-8-sec-800-of-own-atk",
-     "top-paralysis-each-target-hit-every-8-sec-50-5-sec",
-     "top-critical-defense-decrease-each-target-hit-every-8-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -427,10 +417,7 @@
     "icon": 7,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "bind-single-enemy-20-2-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -555,12 +542,7 @@
     "icon": 11,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-decrease-enemies-in-target-area-bind-5-sec",
-     "top-critical-defense-decrease-enemies-in-target-area-bind-5-sec",
-     "top-evasion-decrease-enemies-in-target-area-bind-5-sec",
-     "heal-block-enemies-in-target-area-bind-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -676,11 +658,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-850-of-own-atk",
-     "top-critical-resistance-decrease-each-target-hit-every-10-sec-5-sec",
-     "bind-each-target-hit-every-10-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -759,9 +737,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -818,9 +794,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-evasion-increase-self-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -915,10 +889,7 @@
     "icon": 27,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-10-sec-350-of-own-atk",
-     "high-accuracy-decrease-each-target-hit-every-10-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -997,9 +968,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -1056,9 +1025,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-accuracy-decrease-single-enemy-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -1153,10 +1120,7 @@
     "icon": 33,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-9-sec-400-of-own-atk",
-     "mid-critical-resistance-decrease-every-9-sec-30-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -1235,9 +1199,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -1294,9 +1256,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-critical-damage-increase-all-allies-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -1391,10 +1351,7 @@
     "icon": 30,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-11-sec-700-of-own-atk",
-     "bind-each-target-hit-every-11-sec-20-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -1473,9 +1430,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -1530,9 +1485,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-critical-damage-increase-heart-allies-every-6-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -1627,10 +1580,7 @@
     "icon": 13,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-12-sec-400-of-own-atk",
-     "silence-single-enemy-every-12-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -1709,9 +1659,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -1788,10 +1736,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-critical-damage-increase-self-20-4sec",
-     "mid-critical-rate-increase-self-20-4sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -1886,10 +1831,7 @@
     "icon": 43,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-500-of-own-atk",
-     "mid-def-decrease-single-enemy-every-10-sec-30-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -1968,9 +1910,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -2027,9 +1967,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-critical-resistance-increase-self-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -2124,10 +2062,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-550-of-own-atk",
-     "high-def-increase-all-allies-every-11-sec-30-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -2206,9 +2141,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -2263,9 +2196,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-critical-rate-increase-self-every-6-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -2360,10 +2291,7 @@
     "icon": 43,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-400-of-own-atk",
-     "mid-accuracy-increase-self-every-11-sec-30-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -2478,10 +2406,7 @@
     "icon": 7,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "heal-lowest-hp-ally-130-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -2607,12 +2532,7 @@
       "note": "The English description of Peaceful Sunset says it advances the Special Skill Gauge by 0.5, 0.6, or 0.7 seconds at Lv.1, Lv.2, or Lv.3. The Japanese description names the Ultimate Skill Gauge (必殺スキルゲージ) with the same advance at each level. The wiki records the Ultimate Skill Gauge."
      }
     ],
-    "applications": [
-     "top-shield-all-allies-30-5-sec",
-     "top-atk-increase-all-allies-30-5-sec",
-     "top-accuracy-increase-all-allies-30-5-sec",
-     "advance-ultimate-skill-gauge-current-ultimate-skill-gauge-30-0-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -2785,14 +2705,7 @@
       "note": "At Lv.3, the English description lists healing at 750% of the caster’s ATK, while the Japanese description lists 950%. The reported battle data agrees with the English value of 750%. The wiki records 750%, which is lower than the 850% listed at Lv.2."
      }
     ],
-    "applications": [
-     "heal-all-allies-every-11-sec-750-of-own-atk-scales-per-mind-ally",
-     "top-continuous-heal-all-allies-every-11-sec-5-sec",
-     "top-def-increase-all-allies-every-11-sec-5-sec",
-     "remove-all-debuffs-all-allies-every-11-sec",
-     "high-critical-rate-increase-mind-allies-every-11-sec-5-sec",
-     "high-atk-increase-mind-allies-every-11-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -2948,12 +2861,7 @@
     "icon": 1,
     "levelTextSource": "Corrected from Japanese text",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-def-increase-self-30-3-sec",
-     "high-critical-resistance-increase-self-30-3-sec",
-     "high-critical-defense-increase-self-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -3050,11 +2958,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-increase-brave-allies-critical-hit-5-sec",
-     "top-critical-defense-increase-brave-allies-critical-hit-5-sec",
-     "top-critical-resistance-increase-brave-allies-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -3209,13 +3113,7 @@
     "icon": 26,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-9-sec-850-of-own-atk",
-     "silence-each-target-hit-every-9-sec-40-5-sec",
-     "top-atk-decrease-each-target-hit-every-9-sec-40-5-sec",
-     "top-critical-damage-decrease-each-target-hit-every-9-sec-40-5-sec",
-     "top-critical-rate-decrease-each-target-hit-every-9-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -3353,11 +3251,7 @@
       "note": "The English description of Block Lucy's Normal attack lists [Top] Critical Rate Increase at all three levels, granted for 3 seconds to INT-attribute allies on a critical hit. The Japanese description lists [High] Critical Rate Increase. The wiki records the [High] tier."
      }
     ],
-    "applications": [
-     "damage-single-enemy-normal-attack-170-of-own-atk",
-     "high-critical-rate-increase-mind-allies-3-sec",
-     "high-accuracy-increase-mind-allies-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -3452,11 +3346,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-mind-allies-every-5-sec-5-sec",
-     "top-def-increase-mind-allies-every-5-sec-5-sec",
-     "top-critical-rate-increase-mind-allies-every-5-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -3571,11 +3461,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-9-sec-900-of-own-atk",
-     "top-paralysis-each-target-hit-every-9-sec-50-5-sec",
-     "top-critical-resistance-decrease-each-target-hit-every-9-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -3691,10 +3577,7 @@
     "icon": 2,
     "levelTextSource": "Corrected from Japanese text",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-170-of-own-atk",
-     "high-burn-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -3791,11 +3674,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-self-30-5-sec",
-     "top-critical-damage-increase-self-30-5-sec",
-     "top-shield-self-30-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -3914,11 +3793,7 @@
     "icon": 22,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-900-of-own-atk",
-     "top-atk-decrease-each-target-hit-every-10-sec-burning-target-5-sec",
-     "top-critical-damage-decrease-each-target-hit-every-10-sec-burning-target-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -3997,9 +3872,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -4054,9 +3927,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-critical-resistance-increase-self-every-7-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -4151,10 +4022,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-550-of-own-atk",
-     "high-atk-decrease-single-enemy-every-11-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -4233,9 +4101,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -4292,9 +4158,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-evasion-decrease-single-enemy-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -4389,10 +4253,7 @@
     "icon": 29,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-500-of-own-atk",
-     "mid-critical-damage-decrease-single-enemy-every-10-sec-30-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -4507,10 +4368,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-120-of-own-atk",
-     "heal-lowest-hp-ally-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -4587,10 +4445,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-critical-rate-increase-technique-allies-critical-hit-5-sec",
-     "high-accuracy-increase-technique-allies-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -4681,10 +4536,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "remove-all-debuffs-all-allies-every-10-sec",
-     "heal-lowest-hp-ally-every-10-sec-1250-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -4800,10 +4652,7 @@
     "icon": 5,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-critical-rate-decrease-single-enemy-20-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -4878,10 +4727,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-critical-defense-decrease-all-enemies-every-7-sec-5-sec",
-     "high-critical-resistance-decrease-all-enemies-every-7-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -4996,11 +4842,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-750-of-own-atk",
-     "top-critical-damage-decrease-each-target-hit-every-10-sec",
-     "top-atk-decrease-each-target-hit-every-10-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -5116,10 +4958,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "high-atk-increase-self-20-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -5219,11 +5058,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-heart-allies-20-5-sec",
-     "top-def-increase-heart-allies-20-5-sec",
-     "advance-ultimate-skill-gauge-current-ultimate-skill-gauge-20-0-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -5318,10 +5153,7 @@
     "icon": 32,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-10-sec-850-of-own-atk",
-     "silence-each-target-hit-every-10-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -5400,9 +5232,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -5459,9 +5289,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-critical-damage-increase-self-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -5519,9 +5347,7 @@
     "icon": 32,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-9-sec-750-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -5600,9 +5426,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -5659,9 +5483,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-def-decrease-single-enemy-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -5756,10 +5578,7 @@
     "icon": 39,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-450-of-own-atk",
-     "mid-paralysis-single-enemy-every-10-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -5891,11 +5710,7 @@
     "icon": 6,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-180-of-own-atk",
-     "high-atk-increase-technique-allies-critical-hit-3-sec",
-     "high-critical-damage-increase-technique-allies-critical-hit-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -5992,11 +5807,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-block-single-enemy-30-5-sec",
-     "top-critical-resistance-decrease-single-enemy-30-5-sec",
-     "top-def-decrease-single-enemy-30-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -6140,12 +5951,7 @@
     "icon": 32,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-1000-of-own-atk-scales-per-technique-ally",
-     "top-bleed-each-target-hit-every-10-sec-40-5-sec",
-     "top-burn-each-target-hit-every-10-sec-40-5-sec",
-     "top-atk-decrease-each-target-hit-every-10-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -6261,10 +6067,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-evasion-decrease-single-enemy-20-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -6332,9 +6135,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "push-back-ultimate-skill-gauge-single-enemy-blind-0-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -6429,10 +6230,7 @@
     "icon": 30,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-700-of-own-atk",
-     "blind-each-target-hit-every-10-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -6548,10 +6346,7 @@
     "icon": 2,
     "levelTextSource": "Corrected from Japanese text",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "high-critical-rate-increase-self-20-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -6628,10 +6423,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-critical-damage-increase-technique-allies-while-unit-is-on-the-field",
-     "top-accuracy-increase-technique-allies-while-unit-is-on-the-field"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -6742,11 +6534,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-11-sec-850-of-own-atk",
-     "top-shield-self-every-11-sec-5-sec",
-     "top-atk-increase-self-every-11-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -6825,9 +6613,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-70-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -6884,9 +6670,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "low-critical-resistance-decrease-single-enemy-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -6981,10 +6765,7 @@
     "icon": 29,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-12-sec-300-of-own-atk",
-     "low-evasion-decrease-single-enemy-every-12-sec-20-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -7110,10 +6891,7 @@
       "note": "The English text lists damage of 90% / 100% / 120% of ATK. The Japanese text (黒魔道士 ゼレフ) says 100% / 120% / 150% of ATK. The wiki records the Japanese values."
      }
     ],
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "bind-single-enemy-10-2-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -7210,10 +6988,7 @@
     "icon": 7,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-normal-skill-hit-20-200-of-own-atk",
-     "top-bleed-each-target-hit-special-skill-hit-50-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -7372,13 +7147,7 @@
     "icon": 30,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-11-sec-850-of-own-atk",
-     "top-critical-defense-decrease-each-target-hit-every-11-sec-bleed-5-sec",
-     "top-def-decrease-each-target-hit-every-11-sec-bleed-5-sec",
-     "top-evasion-decrease-each-target-hit-every-11-sec-bleed-5-sec",
-     "bind-each-target-hit-every-11-sec-bleed-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -7457,9 +7226,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -7516,9 +7283,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-accuracy-increase-self-30-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -7613,10 +7378,7 @@
     "icon": 41,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-600-of-own-atk",
-     "high-evasion-decrease-single-enemy-every-10-sec-20-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -7768,12 +7530,7 @@
     "icon": 5,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-critical-damage-increase-brave-allies-3-sec",
-     "high-def-increase-brave-allies-critical-hit-3-sec",
-     "high-critical-defense-increase-brave-allies-critical-hit-3-sec",
-     "damage-single-enemy-normal-attack-190-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -7939,13 +7696,7 @@
     "icon": 30,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-normal-skill-hit-30-500-of-own-atk",
-     "additional-damage-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-500-atk",
-     "super-critical-defense-decrease-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-5-sec",
-     "super-def-decrease-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-5-sec",
-     "blind-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -8128,14 +7879,7 @@
     "icon": 36,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-1050-of-own-atk-scales-per-brave-ally",
-     "super-burn-each-target-hit-every-10-sec-5-sec",
-     "super-bleed-each-target-hit-every-10-sec-5-sec",
-     "super-paralysis-each-target-hit-every-10-sec-5-sec",
-     "push-back-ultimate-skill-gauge-each-target-hit-every-10-sec-1-4-sec",
-     "remove-all-buffs-each-target-hit-every-10-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -8251,10 +7995,7 @@
     "icon": 4,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "silence-single-enemy-20-2-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -8359,11 +8100,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-critical-resistance-decrease-enemies-in-target-area-silence-5-sec",
-     "top-critical-defense-decrease-enemies-in-target-area-silence-5-sec",
-     "heal-block-enemies-in-target-area-silence-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -8478,11 +8215,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-9-sec-800-of-own-atk",
-     "silence-each-target-hit-every-9-sec-40-5-sec",
-     "top-atk-decrease-each-target-hit-every-9-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -8597,10 +8330,7 @@
     "icon": 7,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-120-of-own-atk",
-     "heal-lowest-hp-ally-160-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -8706,11 +8436,7 @@
       "note": "The English description of Spring Enchant says it advances the current Special Skill Gauge. The Japanese description names the current Ultimate Skill Gauge (必殺スキルゲージ). Both describe a 30% chance on a Normal Skill hit, 3/4/5 seconds of teamwide Top DEF Increase and Action Block Barrier, and a 0.5/0.6/0.7-second gauge advance at Lv.1/2/3."
      }
     ],
-    "applications": [
-     "top-def-increase-all-allies-30-5-sec",
-     "action-block-barrier-all-allies-30-5-sec",
-     "advance-ultimate-skill-gauge-current-ultimate-skill-gauge-30-0-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -8834,12 +8560,7 @@
       "note": "At all three levels, the English description of Resurrection Egg lists [Top] Critical Defense Increase. The Japanese description lists [Top] Critical Resistance Up (【最上級】クリティカル耐性アップ), and its tooltip says Critical Resistance increases by 30%. The wiki records [Top] Critical Resistance Increase for 3, 4, or 5 seconds at Lv.1, Lv.2, or Lv.3."
      }
     ],
-    "applications": [
-     "remove-all-debuffs-all-allies-every-11-sec",
-     "heal-all-allies-every-11-sec-950-of-own-atk",
-     "top-critical-resistance-increase-all-allies-every-11-sec-5-sec",
-     "top-continuous-heal-all-allies-every-11-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -8918,9 +8639,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-130-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -8997,10 +8716,7 @@
     "icon": 14,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "taunt-enemies-around-target-4-sec",
-     "high-def-increase-self-4-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -9091,10 +8807,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-9-sec-1000-of-own-atk",
-     "high-def-increase-self-every-9-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -9173,9 +8886,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-70-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -9232,9 +8943,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "low-atk-decrease-single-enemy-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -9292,9 +9001,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-lowest-hp-ally-every-10-sec-300-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -9433,11 +9140,7 @@
     "icon": 4,
     "levelTextSource": "Corrected from Japanese text",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-190-of-own-atk",
-     "heal-self-30-600-of-own-atk",
-     "top-def-increase-self-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -9584,12 +9287,7 @@
     "icon": 29,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-normal-skill-hit-30-400-of-own-atk",
-     "additional-damage-each-target-hit-special-skill-hit-burn-paralysis-silence-or-blind-400-atk",
-     "top-atk-decrease-each-target-hit-special-skill-hit-burn-paralysis-silence-or-blind-5-sec",
-     "top-critical-rate-decrease-each-target-hit-special-skill-hit-burn-paralysis-silence-or-blind-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -9720,12 +9418,7 @@
     "icon": 30,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-8-sec-1050-of-own-atk",
-     "blind-each-target-hit-every-8-sec-5-sec",
-     "heal-block-each-target-hit-every-8-sec-5-sec",
-     "remove-all-buffs-each-target-hit-every-8-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -9804,9 +9497,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -9863,9 +9554,7 @@
     "icon": 17,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-shield-mind-allies-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -9960,10 +9649,7 @@
     "icon": 41,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-450-of-own-atk",
-     "mid-critical-defense-decrease-single-enemy-every-10-sec-30-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -10079,10 +9765,7 @@
     "icon": 4,
     "levelTextSource": "Corrected from Japanese text",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-170-of-own-atk",
-     "high-atk-increase-self-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -10199,12 +9882,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-heart-allies-while-on-the-field",
-     "top-critical-damage-increase-heart-allies-while-on-the-field",
-     "top-accuracy-increase-heart-allies-while-on-the-field",
-     "high-def-decrease-heart-allies-while-on-the-field"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -10319,11 +9997,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-900-of-own-atk",
-     "top-bleed-each-target-hit-every-10-sec-50-5-sec",
-     "silence-each-target-hit-every-10-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -10402,9 +10076,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-130-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -10517,11 +10189,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-critical-hit-300-of-own-atk",
-     "taunt-enemies-in-target-area-5-sec",
-     "top-def-increase-self-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -10635,11 +10303,7 @@
     "icon": 16,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-600-of-own-atk",
-     "additional-damage-single-enemy-every-10-sec-70-hp-lost",
-     "top-critical-rate-increase-self-every-10-sec-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -10798,12 +10462,7 @@
     "icon": 4,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-200-of-own-atk",
-     "top-shield-self-30-3-sec",
-     "action-impairment-barrier-self-30-3-sec",
-     "heal-self-30-600-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -10943,13 +10602,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "invincible-self-hp-50-once-only-5-sec",
-     "top-critical-rate-increase-self-hp-50-once-only-5-sec",
-     "top-accuracy-increase-self-hp-50-once-only-5-sec",
-     "top-atk-increase-self-hp-50-once-only-5-sec",
-     "heal-self-hp-50-once-only-1500-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -11098,12 +10751,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-8-sec-1100-of-own-atk-scales-per-heart-ally",
-     "super-bleed-each-target-hit-every-8-sec-5-sec-extended-per-heart-ally",
-     "top-paralysis-each-target-hit-every-8-sec-5-sec-extended-per-heart-ally",
-     "heal-block-each-target-hit-every-8-sec-5-sec-extended-per-heart-ally"
-    ]
+    "applications": []
    }
   ]
  },
@@ -11239,11 +10887,7 @@
     "icon": 4,
     "levelTextSource": "Corrected from Japanese text",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-130-of-own-atk",
-     "high-def-increase-self-30-3-sec",
-     "high-critical-defense-increase-self-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -11320,10 +10964,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-increase-heart-allies-while-on-the-field",
-     "top-critical-resistance-increase-heart-allies-while-on-battlefield"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -11499,14 +11140,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-9-sec-850-of-own-atk",
-     "top-shield-self-every-9-sec-7-sec",
-     "top-atk-increase-self-every-9-sec-7-sec",
-     "top-def-increase-self-every-9-sec-7-sec",
-     "top-shield-all-allies-every-9-sec-50-per-ally-5-sec",
-     "top-atk-increase-all-allies-every-9-sec-50-per-ally-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -11585,9 +11219,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -11664,10 +11296,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-def-decrease-single-enemy-20-5-sec",
-     "high-critical-defense-decrease-single-enemy-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -11762,10 +11391,7 @@
     "icon": 41,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-650-of-own-atk",
-     "high-bleed-single-enemy-every-10-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -11844,9 +11470,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -11901,9 +11525,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-critical-rate-decrease-single-enemy-every-6-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -11998,10 +11620,7 @@
     "icon": 23,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-400-of-own-atk",
-     "mid-freeze-single-enemy-every-11-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -12080,9 +11699,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -12139,9 +11756,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-critical-damage-decrease-single-enemy-30-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -12236,10 +11851,7 @@
     "icon": 11,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-12-sec-550-of-own-atk",
-     "bind-single-enemy-every-12-sec-50-4-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -12318,9 +11930,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -12377,9 +11987,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-critical-defense-decrease-single-enemy-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -12474,10 +12082,7 @@
     "icon": 41,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-600-of-own-atk",
-     "high-critical-rate-increase-self-every-10-sec-20-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -12592,10 +12197,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "heal-lowest-hp-ally-150-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -12693,11 +12295,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-all-allies-every-7-sec-5-sec",
-     "top-critical-damage-increase-all-allies-every-7-sec-5-sec",
-     "advance-ultimate-skill-gauge-current-ultimate-skill-gauge-every-7-sec-0-9-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -12844,13 +12442,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-all-allies-every-11-sec-1000-of-own-atk-scales-per-heart-ally",
-     "top-shield-all-allies-every-11-sec-5-sec",
-     "top-continuous-heal-all-allies-every-11-sec-5-sec",
-     "top-critical-rate-increase-all-allies-every-11-sec-5-sec",
-     "remove-all-debuffs-all-allies-every-11-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -12986,11 +12578,7 @@
     "icon": 7,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-170-of-own-atk",
-     "high-paralysis-single-enemy-30-3-sec",
-     "high-bleed-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -13096,11 +12684,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-decrease-enemies-in-target-area-burn-or-paralysis-5-sec",
-     "high-burn-enemies-in-target-area-burn-or-paralysis-5-sec",
-     "top-critical-defense-decrease-enemies-in-target-area-burn-or-paralysis-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -13215,11 +12799,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-950-of-own-atk",
-     "top-critical-resistance-decrease-each-target-hit-every-10-sec-40-5-sec",
-     "bind-each-target-hit-every-10-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -13351,11 +12931,7 @@
     "icon": 7,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-180-of-own-atk",
-     "high-atk-increase-mind-allies-critical-hit-3-sec",
-     "high-critical-damage-increase-mind-allies-critical-hit-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -13481,11 +13057,7 @@
     "icon": 37,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-normal-skill-hit-20-450-of-own-atk",
-     "additional-damage-each-target-hit-special-skill-hit-burn-paralysis-or-bleed-450-atk",
-     "remove-all-buffs-each-target-hit-special-skill-hit-burn-paralysis-or-bleed"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -13648,13 +13220,7 @@
     "icon": 32,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-1000-of-own-atk-scales-per-mind-ally",
-     "silence-each-target-hit-every-10-sec-5-sec",
-     "top-bleed-each-target-hit-every-10-sec-5-sec",
-     "top-def-decrease-each-target-hit-every-10-sec-5-sec",
-     "push-back-ultimate-skill-gauge-each-target-hit-every-10-sec-1-2-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -13770,10 +13336,7 @@
     "icon": 1,
     "levelTextSource": "Corrected from Japanese text",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-bleed-single-enemy-20-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -13833,9 +13396,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "advance-ultimate-skill-gauge-heart-allies-30-0-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -13926,10 +13487,7 @@
     "icon": 28,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-10-sec-850-of-own-atk",
-     "top-bleed-each-target-hit-every-10-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -14045,10 +13603,7 @@
     "icon": 3,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-130-of-own-atk",
-     "high-paralysis-single-enemy-20-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -14111,9 +13666,7 @@
       "note": "The English Lv.2 text describes a different effect (advancing the Ultimate Skill gauge against a Burning target). It is word for word the Lv.2 text of Holy Night Mirajane's Special (also 0.6 sec), so it looks like text pasted from that skill; her own skill is correct. The Japanese Lv.2 text reads the same as Lv.1 and Lv.3: a 20% chance, after a normal skill hits, to grant [Top] Shield to INT allies, for 4 sec, following the 3 / 4 / 5 sec progression. The wiki records the Japanese text. Lv.1 and Lv.3 match the Japanese."
      }
     ],
-    "applications": [
-     "top-shield-mind-allies-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -14234,11 +13787,7 @@
       "note": "The English description lists [Top] Accuracy Increase on enemies, and the Japanese description lists [Top] Accuracy Decrease. The reported battle data lists [Top] Evasion Decrease, which is what the wiki records."
      }
     ],
-    "applications": [
-     "damage-all-enemies-every-9-sec-700-of-own-atk",
-     "top-paralysis-each-target-hit-every-9-sec-40-5-sec",
-     "top-evasion-decrease-each-target-hit-every-9-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -14317,9 +13866,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -14396,10 +13943,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-critical-resistance-decrease-single-enemy-critical-hit-4-sec",
-     "mid-critical-defense-decrease-single-enemy-critical-hit-4-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -14494,10 +14038,7 @@
     "icon": 41,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-450-of-own-atk",
-     "mid-bleed-single-enemy-every-10-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -14576,9 +14117,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-120-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -14635,9 +14174,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-atk-decrease-single-enemy-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -14732,10 +14269,7 @@
     "icon": 30,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-9-sec-600-of-own-atk",
-     "silence-each-target-hit-every-9-sec-50-5-sec-2"
-    ]
+    "applications": []
    }
   ]
  },
@@ -14858,10 +14392,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-130-of-own-atk",
-     "additional-damage-single-enemy-bleed-70-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -14936,10 +14467,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-increase-self-every-5-sec-5-sec",
-     "top-critical-defense-increase-self-every-5-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -15034,10 +14562,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-9-sec-1000-of-own-atk",
-     "top-bleed-single-enemy-every-9-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -15116,9 +14641,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -15231,11 +14754,7 @@
     "icon": 2,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-critical-hit-250-of-own-atk",
-     "high-def-decrease-single-enemy-5-sec",
-     "high-critical-resistance-decrease-single-enemy-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -15326,10 +14845,7 @@
     "icon": 22,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-9-sec-1050-of-own-atk",
-     "top-atk-increase-self-every-9-sec-6-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -15408,9 +14924,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -15467,9 +14981,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-evasion-decrease-single-enemy-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -15527,9 +15039,7 @@
     "icon": 21,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-9-sec-450-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -15651,10 +15161,7 @@
       "note": "The English text says a 15% chance to inflict [High] Freeze for 2 sec at every level. The Japanese text (グレイ -氷の滅悪魔導士-) says a 10% chance, with the same 2 sec duration. The wiki records the Japanese value. The damage (100% / 120% / 150% of ATK) and the Freeze tier match in both."
      }
     ],
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-freeze-single-enemy-10-2-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -15758,10 +15265,7 @@
     "icon": 41,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-skill-hit-20-300-of-own-atk",
-     "additional-damage-single-enemy-freeze-300-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -15856,10 +15360,7 @@
     "icon": 24,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-1100-of-own-atk",
-     "top-freeze-single-enemy-every-11-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -15938,9 +15439,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -16009,9 +15508,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-decrease-single-enemy-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -16106,10 +15603,7 @@
     "icon": 24,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-1050-of-own-atk",
-     "top-freeze-single-enemy-every-11-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -16188,9 +15682,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -16267,10 +15759,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-evasion-decrease-single-enemy-20-5-sec",
-     "high-critical-rate-decrease-single-enemy-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -16365,10 +15854,7 @@
     "icon": 23,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-600-of-own-atk",
-     "high-freeze-single-enemy-every-10-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -16447,9 +15933,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -16524,10 +16008,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-self-every-5-sec-5-sec",
-     "top-def-increase-self-every-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -16585,9 +16066,7 @@
     "icon": 30,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-9-sec-800-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -16666,9 +16145,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -16723,9 +16200,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-def-increase-mind-allies-every-7-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -16803,10 +16278,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-lowest-hp-ally-every-10-sec-500-of-own-atk",
-     "high-atk-increase-lowest-hp-ally-every-10-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -16928,10 +16400,7 @@
       "note": "The English description lists a 20% chance after a hit to grant the caster [High] Critical Rate Increase for 3 seconds. The Japanese description lists a 10% chance to Bind the target for 2 seconds. The reported battle data lists a 20% chance to Bind the target for 2 seconds, which is what the wiki records."
      }
     ],
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "bind-single-enemy-20-2-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -17008,10 +16477,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-decrease-single-enemy-20-4-sec",
-     "top-def-decrease-single-enemy-20-4-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -17106,10 +16572,7 @@
     "icon": 26,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-11-sec-800-of-own-atk",
-     "bind-each-target-hit-every-11-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -17225,10 +16688,7 @@
     "icon": 5,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-burn-single-enemy-20-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -17296,9 +16756,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "advance-ultimate-skill-gauge-self-target-burning-0-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -17393,10 +16851,7 @@
     "icon": 21,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-9-sec-1100-of-own-atk",
-     "top-burn-single-enemy-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -17475,9 +16930,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -17534,9 +16987,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-evasion-increase-all-allies-critical-hit-4-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -17631,10 +17082,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-400-of-own-atk",
-     "mid-def-increase-all-allies-every-11-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -17746,10 +17194,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-atk-increase-all-allies-3-sec",
-     "damage-single-enemy-normal-attack-170-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -17826,10 +17271,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-accuracy-increase-brave-allies-30-6-sec",
-     "top-critical-damage-increase-brave-allies-30-6-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -17960,12 +17402,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-950-of-own-atk",
-     "top-atk-increase-self-every-10-sec-7-sec",
-     "top-critical-rate-increase-self-every-10-sec-7-sec",
-     "top-shield-self-every-10-sec-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -18044,9 +17481,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-120-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -18123,10 +17558,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-atk-increase-brave-allies-4-sec",
-     "high-accuracy-increase-brave-allies-4-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -18241,11 +17673,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-10-sec-650-of-own-atk",
-     "heal-block-each-target-hit-50-every-10-sec",
-     "high-paralysis-each-target-hit-every-10-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -18361,10 +17789,7 @@
     "icon": 1,
     "levelTextSource": "Corrected from Japanese text",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-190-of-own-atk",
-     "top-burn-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -18469,11 +17894,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-decrease-enemies-in-target-area-burn-5-sec",
-     "top-critical-rate-decrease-enemies-in-target-area-burn-5-sec",
-     "top-critical-damage-decrease-enemies-in-target-area-burn-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -18584,11 +18005,7 @@
     "icon": 22,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-9-sec-1000-of-own-atk",
-     "top-burn-each-target-hit-every-9-sec-6-sec",
-     "top-critical-resistance-decrease-each-target-hit-every-9-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -18667,9 +18084,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -18726,9 +18141,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-critical-resistance-decrease-single-enemy-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -18823,10 +18236,7 @@
     "icon": 23,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-500-of-own-atk",
-     "high-freeze-single-enemy-every-11-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -18905,9 +18315,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -18984,10 +18392,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-brave-allies-7-sec",
-     "top-critical-rate-increase-brave-allies-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -19103,11 +18508,7 @@
     "icon": 34,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-9-sec-700-of-own-atk",
-     "top-critical-defense-decrease-each-target-hit-every-9-sec-5-sec",
-     "high-burn-each-target-hit-every-9-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -19186,9 +18587,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -19243,9 +18642,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-critical-damage-increase-self-every-7-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -19340,10 +18737,7 @@
     "icon": 21,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-650-of-own-atk",
-     "high-burn-single-enemy-every-10-sec-20-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -19481,11 +18875,7 @@
       "note": "The English description lists [Top] Critical Damage Increase on a critical hit at all three levels. The Japanese description lists [High] Critical Damage Increase. Both grant the buff to INT-type allies for 3 seconds alongside [High] ATK Increase. The wiki records the [High] tier."
      }
     ],
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-atk-increase-mind-allies-critical-hit-3-sec",
-     "high-critical-damage-increase-mind-allies-critical-hit-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -19578,10 +18968,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-skill-hit-20-400-of-own-atk",
-     "top-paralysis-single-enemy-special-skill-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -19726,12 +19113,7 @@
       "note": "The English text says the skill \"grants the target [Top] Evasion Increase and [Top] Critical Defense Increase\", which contradicts itself because the target is an enemy. The Japanese text says Evasion Decrease and Critical Defense Decrease, plus Heal Block, all inflicted on the Paralyzed target. The wiki records them as debuffs on the target. The damage (550% / 650% / 750%) and the durations (3 / 4 / 5 sec) match the Japanese."
      }
     ],
-    "applications": [
-     "damage-all-enemies-every-10-sec-750-of-own-atk",
-     "top-evasion-decrease-each-target-hit-every-10-sec-paralysis-5-sec",
-     "top-critical-defense-decrease-each-target-hit-every-10-sec-paralysis-5-sec",
-     "heal-block-each-target-hit-every-10-sec-paralysis-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -19810,9 +19192,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -19889,10 +19269,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-evasion-decrease-single-enemy-20-4-sec",
-     "mid-critical-rate-decrease-single-enemy-20-4-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -19987,10 +19364,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-12-sec-400-of-own-atk",
-     "mid-def-decrease-single-enemy-every-12-sec-30-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -20069,9 +19443,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -20126,9 +19498,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-atk-increase-self-every-6-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -20186,9 +19556,7 @@
     "icon": 29,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-500-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -20267,9 +19635,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-130-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -20344,10 +19710,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-increase-self-every-5-sec-5-sec",
-     "high-critical-defense-increase-self-every-5-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -20405,9 +19768,7 @@
     "icon": 28,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-9-sec-700-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -20543,11 +19904,7 @@
     "icon": 5,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "top-atk-decrease-single-enemy-30-3-sec",
-     "top-critical-rate-decrease-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -20660,11 +20017,7 @@
     "icon": 25,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-skill-hit-30-450-of-own-atk",
-     "top-burn-single-enemy-special-skill-hit-5-sec",
-     "silence-single-enemy-special-skill-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -20833,13 +20186,7 @@
     "icon": 26,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-10-sec-900-of-own-atk-scales-per-brave-ally",
-     "top-def-decrease-each-target-hit-every-10-sec-silence-or-burn-7-sec",
-     "top-critical-resistance-decrease-each-target-hit-every-10-sec-silence-or-burn-7-sec",
-     "top-critical-defense-decrease-each-target-hit-every-10-sec-silence-or-burn-7-sec",
-     "heal-block-each-target-hit-every-10-sec-silence-or-burn-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -20955,10 +20302,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk",
-     "mid-critical-rate-increase-self-20-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -21051,10 +20395,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-critical-hit-250-of-own-atk",
-     "top-evasion-increase-self-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -21148,10 +20489,7 @@
     "icon": 26,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-9-sec-1100-of-own-atk",
-     "push-back-ultimate-skill-gauge-single-enemy-every-9-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -21230,9 +20568,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -21328,10 +20664,7 @@
     "icon": 41,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-critical-hit-300-of-own-atk",
-     "advance-ultimate-skill-gauge-current-ultimate-skill-gauge-critical-hit-0-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -21466,12 +20799,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-8-sec-1100-of-own-atk",
-     "top-bleed-single-enemy-every-8-sec-50-5-sec",
-     "top-atk-increase-self-every-8-sec-7-sec",
-     "high-critical-rate-increase-self-every-8-sec-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -21550,9 +20878,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -21609,9 +20935,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-critical-defense-increase-self-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -21706,10 +21030,7 @@
     "icon": 41,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-600-of-own-atk",
-     "high-critical-resistance-decrease-single-enemy-every-10-sec-20-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -21788,9 +21109,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-120-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -21847,9 +21166,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-atk-decrease-single-enemy-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -21944,10 +21261,7 @@
     "icon": 32,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-11-sec-650-of-own-atk",
-     "bind-each-target-hit-every-11-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -22059,10 +21373,7 @@
     "icon": 2,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "top-critical-damage-increase-technique-allies-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -22166,10 +21477,7 @@
     "icon": 2,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-skill-hit-20-350-of-own-atk",
-     "additional-damage-single-enemy-special-skill-hit-bleed-350-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -22304,12 +21612,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-900-of-own-atk",
-     "top-bleed-each-target-hit-every-10-sec-50-5-sec",
-     "top-critical-resistance-decrease-each-target-hit-every-10-sec-50-5-sec",
-     "top-evasion-decrease-each-target-hit-every-10-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -22388,9 +21691,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -22494,10 +21795,7 @@
     "icon": 4,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-critical-hit-250-of-own-atk",
-     "additional-damage-single-enemy-paralysis-250-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -22592,10 +21890,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-700-of-own-atk",
-     "top-paralysis-each-target-hit-every-10-sec-30-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -22674,9 +21969,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-120-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -22753,10 +22046,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-def-increase-mind-allies-5-sec",
-     "high-critical-resistance-increase-mind-allies-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -22851,10 +22141,7 @@
     "icon": 28,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-850-of-own-atk",
-     "bind-single-enemy-every-11-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -22933,9 +22220,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -22992,9 +22277,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-def-increase-heart-allies-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -23052,9 +22335,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-lowest-hp-ally-every-10-sec-500-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -23210,12 +22491,7 @@
     "icon": 7,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-170-of-own-atk",
-     "top-atk-decrease-single-enemy-30-3-sec",
-     "top-def-decrease-single-enemy-30-3-sec",
-     "bind-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -23332,12 +22608,7 @@
     "icon": 25,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "super-atk-decrease-all-enemies-while-on-the-field",
-     "super-def-decrease-all-enemies-while-on-the-field",
-     "super-evasion-decrease-all-enemies-while-on-the-field",
-     "high-burn-all-enemies-while-on-the-field"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -23490,12 +22761,7 @@
     "icon": 26,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-950-of-own-atk-scales-per-mind-ally",
-     "super-freeze-each-target-hit-every-10-sec-50-5-sec-extended-per-mind-ally",
-     "super-paralysis-each-target-hit-every-10-sec-50-5-sec-extended-per-mind-ally",
-     "remove-all-buffs-each-target-hit-every-10-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -23574,9 +22840,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -23653,10 +22917,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-all-allies-while-on-the-field",
-     "top-critical-rate-increase-all-allies-while-on-the-field"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -23751,10 +23012,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-11-sec-850-of-own-atk",
-     "blind-each-target-hit-every-11-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -23890,11 +23148,7 @@
     "icon": 6,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-180-of-own-atk",
-     "high-atk-increase-self-30-3-sec",
-     "high-critical-rate-increase-self-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -23989,11 +23243,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-critical-damage-increase-technique-allies-every-5-sec-5-sec",
-     "top-critical-rate-increase-technique-allies-every-5-sec-5-sec",
-     "top-atk-increase-technique-allies-every-5-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -24128,12 +23378,7 @@
     "icon": 32,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-950-of-own-atk",
-     "bind-each-target-hit-every-10-sec-30-5-sec",
-     "top-def-decrease-each-target-hit-every-10-sec-30-5-sec",
-     "top-evasion-decrease-each-target-hit-every-10-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -24212,9 +23457,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-120-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -24271,9 +23514,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-evasion-increase-self-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -24368,10 +23609,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-10-sec-600-of-own-atk",
-     "top-atk-decrease-each-target-hit-every-10-sec-50-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -24450,9 +23688,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -24527,10 +23763,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-evasion-increase-brave-allies-every-7-sec-5-sec",
-     "high-accuracy-increase-brave-allies-every-7-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -24588,9 +23821,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-all-allies-every-10-sec-400-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -24669,9 +23900,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -24739,9 +23968,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "push-back-ultimate-skill-gauge-single-enemy-freeze-0-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -24836,10 +24063,7 @@
     "icon": 24,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-11-sec-700-of-own-atk",
-     "high-freeze-each-target-hit-20-4-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -24918,9 +24142,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -24975,9 +24197,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-def-increase-self-every-6-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -25072,10 +24292,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-400-of-own-atk",
-     "mid-critical-defense-increase-all-allies-every-11-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -25154,9 +24371,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-70-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -25213,9 +24428,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "low-critical-damage-increase-self-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -25310,10 +24523,7 @@
     "icon": 31,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-300-of-own-atk",
-     "low-def-decrease-single-enemy-every-11-sec-20-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -25392,9 +24602,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-70-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -25451,9 +24659,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "low-critical-damage-decrease-single-enemy-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -25548,10 +24754,7 @@
     "icon": 29,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-300-of-own-atk",
-     "low-accuracy-decrease-single-enemy-every-11-sec-20-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -25630,9 +24833,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-130-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -25707,10 +24908,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-increase-technique-allies-every-7-sec-5-sec",
-     "top-critical-resistance-increase-technique-allies-every-7-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -25818,11 +25016,7 @@
     "icon": 19,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "invincible-self-while-giant-7-sec",
-     "taunt-all-enemies-giant-activation-7-sec",
-     "giant-self"
-    ]
+    "applications": []
    }
   ]
  },
@@ -25901,9 +25095,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -25971,9 +25163,7 @@
     "icon": 29,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "push-back-ultimate-skill-gauge-single-enemy-bleed-0-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -26068,10 +25258,7 @@
     "icon": 30,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-1100-of-own-atk",
-     "top-bleed-single-enemy-every-10-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -26203,11 +25390,7 @@
     "icon": 6,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-180-of-own-atk",
-     "high-critical-rate-increase-technique-allies-critical-hit-3-sec",
-     "high-critical-damage-increase-technique-allies-critical-hit-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -26373,13 +25556,7 @@
     "icon": 33,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-normal-skill-hit-30-450-of-own-atk",
-     "additional-damage-each-target-hit-special-skill-hit-burn-silence-or-bleed-450-atk",
-     "top-critical-defense-decrease-each-target-hit-special-skill-hit-burn-silence-or-bleed-5-sec",
-     "top-evasion-decrease-each-target-hit-special-skill-hit-burn-silence-or-bleed-5-sec",
-     "heal-block-each-target-hit-special-skill-hit-burn-silence-or-bleed-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -26548,13 +25725,7 @@
     "icon": 30,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-9-sec-1000-of-own-atk-scales-per-technique-ally",
-     "top-atk-increase-all-allies-every-9-sec-5-sec-extended-per-technique-ally",
-     "action-impairment-barrier-all-allies-every-9-sec-5-sec-extended-per-technique-ally",
-     "high-shield-all-allies-every-9-sec-5-sec-extended-per-technique-ally",
-     "high-continuous-heal-all-allies-every-9-sec-5-sec-extended-per-technique-ally"
-    ]
+    "applications": []
    }
   ]
  },
@@ -26633,9 +25804,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -26712,10 +25881,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-evasion-decrease-single-enemy-20-4-sec",
-     "mid-critical-damage-decrease-single-enemy-20-4-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -26810,10 +25976,7 @@
     "icon": 29,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-450-of-own-atk",
-     "mid-critical-resistance-increase-all-allies-every-11-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -26928,10 +26091,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-lowest-hp-ally-150-of-own-atk",
-     "damage-single-enemy-normal-attack-120-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -27028,11 +26188,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "action-block-barrier-all-allies-20-5-sec",
-     "top-atk-increase-all-allies-20-5-sec",
-     "top-accuracy-increase-all-allies-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -27163,12 +26319,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-continuous-heal-all-allies-every-10-sec-7-sec",
-     "top-def-increase-all-allies-every-10-sec-7-sec",
-     "heal-all-allies-every-10-sec-900-of-own-atk",
-     "remove-all-debuffs-all-allies-every-10-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -27283,10 +26434,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-120-of-own-atk",
-     "heal-lowest-hp-ally-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -27343,9 +26491,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-atk-increase-heart-allies-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -27403,9 +26549,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-all-allies-every-10-sec-800-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -27541,11 +26685,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "mid-atk-decrease-single-enemy-30-3-sec",
-     "mid-critical-damage-decrease-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -27620,10 +26760,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-def-decrease-all-enemies-every-7-sec-for-7-sec",
-     "high-critical-defense-decrease-all-enemies-every-7-sec-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -27743,11 +26880,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-850-of-own-atk-scales-per-enemy-debuff-or-status-ailment",
-     "top-bleed-each-target-hit-every-10-sec-7-sec",
-     "top-paralysis-each-target-hit-every-10-sec-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -27883,11 +27016,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-180-of-own-atk",
-     "top-def-decrease-single-enemy-30-3-sec",
-     "top-freeze-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -28004,12 +27133,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-decrease-all-enemies-critical-hit-5-sec",
-     "top-critical-rate-decrease-all-enemies-critical-hit-5-sec",
-     "top-critical-resistance-decrease-all-enemies-critical-hit-5-sec",
-     "super-bleed-all-enemies-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -28169,13 +27293,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-1100-of-own-atk",
-     "blind-each-target-hit-every-10-sec-5-sec-extended-per-heart-ally",
-     "heal-block-each-target-hit-every-10-sec-5-sec-extended-per-heart-ally",
-     "super-evasion-decrease-each-target-hit-every-10-sec-5-sec-extended-per-heart-ally",
-     "remove-all-buffs-each-target-hit-every-10-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -28354,13 +27472,7 @@
     "icon": 3,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-200-of-own-atk",
-     "heal-self-30-600-of-own-atk",
-     "top-shield-self-30-3-sec",
-     "top-critical-rate-increase-self-30-3-sec",
-     "high-continuous-heal-self-30-3s"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -28486,12 +27598,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "super-atk-increase-all-allies-start-of-battle-10-sec-extended-per-mind-ally",
-     "super-critical-damage-increase-all-allies-start-of-battle-10-sec-extended-per-mind-ally",
-     "super-def-increase-all-allies-start-of-battle-10-sec-extended-per-mind-ally",
-     "super-accuracy-increase-all-allies-start-of-battle-10-sec-extended-per-mind-ally"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -28665,14 +27772,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-8-sec-1100-of-own-atk",
-     "additional-damage-each-target-hit-every-8-sec-30-of-hp-lost",
-     "super-burn-each-target-hit-every-8-sec-5-sec",
-     "super-def-decrease-each-target-hit-every-8-sec-5-sec",
-     "super-evasion-decrease-each-target-hit-every-8-sec-5-sec",
-     "super-critical-resistance-decrease-each-target-hit-every-8-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -28751,9 +27851,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -28810,9 +27908,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-accuracy-decrease-single-enemy-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -28907,10 +28003,7 @@
     "icon": 13,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-12-sec-550-of-own-atk",
-     "silence-single-enemy-every-12-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -28989,9 +28082,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -29048,9 +28139,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-atk-decrease-single-enemy-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -29145,10 +28234,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-12-sec-450-of-own-atk",
-     "mid-critical-damage-decrease-single-enemy-every-12-sec-30-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -29284,11 +28370,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "high-paralysis-single-enemy-30-3-sec",
-     "heal-block-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -29375,10 +28457,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-decrease-enemies-in-target-area-paralysis-silence-or-bleed-5-sec",
-     "top-critical-resistance-decrease-enemies-in-target-area-paralysis-silence-or-bleed-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -29513,12 +28592,7 @@
     "icon": 26,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-850-of-own-atk",
-     "bind-each-target-hit-every-10-sec-30-7-sec",
-     "high-critical-defense-decrease-each-target-hit-every-10-sec",
-     "high-evasion-decrease-each-target-hit-every-10-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -29670,12 +28744,7 @@
     "icon": 2,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-190-of-own-atk",
-     "top-atk-increase-self-3-sec",
-     "top-def-increase-self-3-sec",
-     "top-critical-rate-increase-self-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -29781,11 +28850,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-critical-damage-increase-all-allies-30-5-sec-extended-per-technique-ally",
-     "top-accuracy-increase-all-allies-30-5-sec-extended-per-technique-ally",
-     "mid-shield-all-allies-30-5-sec-extended-per-technique-ally"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -29896,11 +28961,7 @@
     "icon": 26,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-9-sec-1000-of-own-atk",
-     "high-burn-each-target-hit-every-9-sec-5-sec",
-     "high-bleed-each-target-hit-every-9-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -29979,9 +29040,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -30038,9 +29097,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-accuracy-decrease-single-enemy-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -30135,10 +29192,7 @@
     "icon": 11,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-12-sec-550-of-own-atk",
-     "bind-single-enemy-every-12-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -30217,9 +29271,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -30312,10 +29364,7 @@
     "icon": 7,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-critical-hit-250-of-own-atk",
-     "high-burn-single-enemy-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -30417,10 +29466,7 @@
     "icon": 30,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-9-sec-700-of-own-atk",
-     "additional-damage-each-target-hit-every-9-sec-burn-400-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -30558,11 +29604,7 @@
       "note": "The English text says the critical-hit buff for Heart allies is [High] Evasion Increase. The Japanese text (ミラジェーン -サタンソウル-) says [High] Accuracy Up (命中率アップ), which is Accuracy, not Evasion. The wiki records Accuracy Increase. The damage (100% / 120% / 150% of ATK), the 3 sec duration, the Critical Damage Increase and the Heart-attribute target match in both."
      }
     ],
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-critical-damage-increase-heart-allies-3-sec",
-     "high-accuracy-increase-heart-allies-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -30659,10 +29701,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-normal-skill-hit-20-250-of-own-atk",
-     "silence-each-target-hit-50-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -30801,12 +29840,7 @@
     "icon": 30,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-900-of-own-atk",
-     "top-atk-decrease-each-target-hit-every-10-sec-silence-5-sec",
-     "top-critical-damage-decrease-each-target-hit-every-10-sec-silence",
-     "top-bleed-each-target-hit-every-10-sec-silence-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -30921,10 +29955,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-120-of-own-atk",
-     "heal-lowest-hp-ally-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -30981,9 +30012,7 @@
     "icon": 13,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "silence-single-enemy-20-4-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -31094,11 +30123,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-lowest-hp-ally-every-10-sec-850-of-own-atk",
-     "top-continuous-heal-lowest-hp-ally-5-sec",
-     "remove-all-debuffs-all-allies-every-10-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -31213,10 +30238,7 @@
     "icon": 5,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-120-of-own-atk",
-     "heal-lowest-hp-ally-160-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -31313,11 +30335,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-critical-resistance-increase-all-allies-30-5-sec",
-     "top-continuous-heal-all-allies-30-5-sec",
-     "action-block-barrier-all-allies-30-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -31475,14 +30493,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-all-allies-every-11-sec-950-of-own-atk",
-     "top-shield-all-allies-every-11-sec-5-sec",
-     "top-critical-rate-increase-all-allies-every-11-sec-5-sec",
-     "remove-all-debuffs-all-allies-every-11-sec",
-     "high-atk-increase-brave-allies-every-11-sec-5-sec",
-     "high-accuracy-increase-brave-allies-every-11-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -31598,10 +30609,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-burn-single-enemy-30-4-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -31678,10 +30686,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-heart-allies-critical-hit-5-sec",
-     "top-critical-rate-increase-heart-allies-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -31796,11 +30801,7 @@
     "icon": 32,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-9-sec-850-of-own-atk",
-     "top-paralysis-each-target-hit-every-9-sec-40-5-sec",
-     "top-evasion-decrease-each-target-hit-every-9-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -31879,9 +30880,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -31938,9 +30937,7 @@
     "icon": 11,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "bind-single-enemy-10-4-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -31998,9 +30995,7 @@
     "icon": 30,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-9-sec-850-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -32116,10 +31111,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-burn-single-enemy-20-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -32223,10 +31215,7 @@
     "icon": 5,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-normal-skill-hit-20-300-of-own-atk",
-     "additional-damage-enemies-in-target-area-special-skill-hit-burn-300-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -32317,10 +31306,7 @@
     "icon": 36,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-8-sec-850-of-own-atk",
-     "top-burn-each-target-hit-every-8-sec-10-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -32476,12 +31462,7 @@
     "icon": 6,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-180-of-own-atk",
-     "high-critical-damage-increase-all-allies-30-3-sec",
-     "high-atk-increase-all-allies-30-3-sec",
-     "high-accuracy-increase-all-allies-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -32587,11 +31568,7 @@
     "icon": 21,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "super-critical-defense-decrease-enemies-around-target-burn-or-bleed-5-sec",
-     "super-critical-resistance-decrease-enemies-around-target-burn-or-bleed-5-sec",
-     "high-paralysis-enemies-around-target-burn-or-bleed-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -32744,12 +31721,7 @@
     "icon": 22,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-1050-of-own-atk-scales-per-technique-ally",
-     "super-burn-each-target-hit-every-10-sec-50-5-sec-extended-per-technique-ally",
-     "top-bleed-each-target-hit-every-10-sec-50-5-sec-extended-per-technique-ally",
-     "silence-each-target-hit-every-10-sec-50-5-sec-extended-per-technique-ally"
-    ]
+    "applications": []
    }
   ]
  },
@@ -32881,11 +31853,7 @@
     "icon": 4,
     "levelTextSource": "Corrected from Japanese text",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-170-of-own-atk",
-     "high-atk-increase-heart-allies-3-sec",
-     "high-critical-rate-increase-heart-allies"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -32998,11 +31966,7 @@
     "icon": 4,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-skill-hit-30-400-of-own-atk",
-     "top-paralysis-single-enemy-special-skill-hit-5-sec",
-     "top-burn-single-enemy-special-skill-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -33142,12 +32106,7 @@
     "icon": 36,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-850-of-own-atk",
-     "top-critical-defense-decrease-each-target-hit-every-10-sec-burn-or-paralysis-5-sec",
-     "heal-block-each-target-hit-every-10-sec-burn-or-paralysis-5-sec",
-     "silence-each-target-hit-every-10-sec-burn-paralysis-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -33263,10 +32222,7 @@
     "icon": 5,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-atk-increase-self-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -33383,12 +32339,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-self-on-enemy-defeated-7-sec",
-     "top-critical-damage-increase-self-on-enemy-defeated-7-sec",
-     "top-critical-rate-increase-self-on-enemy-defeated-7-sec",
-     "top-accuracy-increase-self-on-enemy-defeated-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -33513,11 +32464,7 @@
       "note": "The English text shows 600% at Lv.3, the same as Lv.1 (Lv.2 shows 700%). The Japanese text reads 800% at Lv.3, which fits the 600% / 700% / 800% progression (with durations of 3 / 4 / 5 sec), so the English figure is almost certainly an error. The wiki records 800%. Everything else in the skill text matches the Japanese."
      }
     ],
-    "applications": [
-     "damage-all-enemies-every-10-sec-800-of-own-atk",
-     "top-evasion-decrease-all-enemies-every-10-sec-burning-5-sec",
-     "top-critical-defense-decrease-all-enemies-every-10-sec-burning-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -33596,9 +32543,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -33653,9 +32598,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-critical-rate-increase-self-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -33750,10 +32693,7 @@
     "icon": 22,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-10-sec-700-of-own-atk",
-     "top-burn-each-target-hit-every-10-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -33832,9 +32772,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -33909,10 +32847,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-atk-increase-self-every-7-sec-5-sec",
-     "high-critical-damage-increase-self-every-7-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -33970,9 +32905,7 @@
     "icon": 21,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-8-sec-700-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -34111,11 +33044,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "heal-self-30-700-of-own-atk",
-     "critical-shield-self-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -34235,12 +33164,7 @@
     "icon": 17,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-increase-self-hp-50-once-only-5-sec",
-     "top-atk-increase-self-hp-50-once-only-5-sec",
-     "damage-reflection-shield-self-hp-50-once-only-30-5-sec",
-     "heal-self-hp-50-once-only-1500-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -34375,12 +33299,7 @@
     "icon": 30,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-8-sec-850-of-own-atk",
-     "top-atk-decrease-each-target-hit-every-8-sec-50-5-sec",
-     "high-burn-each-target-hit-every-8-sec-50-5-sec",
-     "silence-each-target-hit-every-8-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -34496,10 +33415,7 @@
     "icon": 3,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "high-critical-rate-increase-self-20-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -34599,11 +33515,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-critical-damage-increase-self-20-5-sec",
-     "top-shield-self-20-5-sec",
-     "advance-ultimate-skill-gauge-current-ultimate-skill-gauge-20-0-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -34718,11 +33630,7 @@
     "icon": 32,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-850-of-own-atk",
-     "bind-each-target-hit-every-10-sec-20-5-sec",
-     "top-critical-defense-decrease-each-target-hit-every-10-sec-20-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -34838,10 +33746,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-130-of-own-atk",
-     "high-def-increase-self-20-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -34916,10 +33821,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-increase-self-every-7-sec-5-sec",
-     "top-critical-defense-increase-self-every-7-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -35054,12 +33956,7 @@
     "icon": 22,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-750-of-own-atk",
-     "taunt-each-target-hit-every-10-sec-50-5-sec",
-     "top-burn-each-target-hit-every-10-sec-50-5-sec",
-     "top-critical-rate-decrease-each-target-hit-every-10-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -35195,11 +34092,7 @@
     "icon": 5,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "top-critical-resistance-decrease-single-enemy-30-3-sec",
-     "top-critical-rate-decrease-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -35306,11 +34199,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-decrease-enemies-in-target-area-paralysis-burn-or-bleed-5-sec",
-     "top-atk-decrease-enemies-in-target-area-paralysis-burn-or-bleed-5-sec",
-     "top-evasion-decrease-enemies-in-target-area-paralysis-burn-or-bleed-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -35430,11 +34319,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-10-sec-900-of-own-atk",
-     "heal-block-each-target-hit-every-10-sec-7-sec-extended-per-brave-ally",
-     "top-bleed-each-target-hit-every-10-sec-7-sec-extended-per-brave-ally"
-    ]
+    "applications": []
    }
   ]
  },
@@ -35566,11 +34451,7 @@
     "icon": 6,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-170-of-own-atk",
-     "high-atk-increase-technique-allies-critical-hit-3-sec",
-     "high-critical-damage-increase-technique-allies-critical-hit-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -35670,11 +34551,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "silence-single-enemy-30-5-sec",
-     "push-back-ultimate-skill-gauge-single-enemy-30-0-9-sec",
-     "top-critical-defense-decrease-single-enemy-30-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -35789,11 +34666,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-10-sec-950-of-own-atk",
-     "top-bleed-each-target-hit-every-10-sec-40-5-sec",
-     "top-burn-each-target-hit-every-10-sec-40-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -35929,11 +34802,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-170-of-own-atk",
-     "high-critical-rate-increase-all-allies-30-3-sec",
-     "high-atk-increase-all-allies-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -36030,11 +34899,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-decrease-all-enemies-critical-hit-5-sec",
-     "top-critical-defense-decrease-all-enemies-critical-hit-5-sec",
-     "top-bleed-all-enemies-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -36183,12 +35048,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-950-of-own-atk-scales-per-heart-ally",
-     "top-critical-damage-increase-all-allies-every-10-sec-5-sec-extended-per-heart-ally",
-     "top-accuracy-increase-all-allies-every-10-sec-5-sec-extended-per-heart-ally",
-     "top-continuous-heal-all-allies-every-10-sec-5-sec-extended-per-heart-ally"
-    ]
+    "applications": []
    }
   ]
  },
@@ -36344,12 +35204,7 @@
     "icon": 7,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "top-critical-damage-decrease-single-enemy-30-3-sec",
-     "top-atk-decrease-single-enemy-30-3-sec",
-     "high-bleed-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -36466,12 +35321,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-decrease-all-enemies-while-on-the-field",
-     "top-evasion-decrease-all-enemies-while-on-the-field",
-     "high-paralysis-all-enemies-while-on-the-field",
-     "top-def-decrease-all-enemies-while-on-the-field"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -36582,11 +35432,7 @@
     "icon": 43,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "blind-each-target-hit-every-10-sec-7-sec",
-     "top-burn-each-target-hit-every-10-sec-7-sec",
-     "damage-all-enemies-every-10-sec-900-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -36725,11 +35571,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-190-of-own-atk",
-     "top-shield-self-20-3-sec",
-     "heal-self-20-700-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -36826,11 +35668,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-decrease-all-enemies-critical-hit-5-sec",
-     "top-critical-damage-decrease-all-enemies-critical-hit-5-sec",
-     "high-burn-all-enemies-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -36961,12 +35799,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-8-sec-1050-of-own-atk",
-     "heal-block-each-target-hit-every-8-sec-5-sec",
-     "top-burn-each-target-hit-every-8-sec-5-sec",
-     "top-def-decrease-each-target-hit-every-8-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -37102,11 +35935,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "top-critical-defense-decrease-single-enemy-30-3-sec",
-     "top-evasion-decrease-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -37233,12 +36062,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-decrease-enemies-in-target-area-freeze-burn-or-bleed-7-sec",
-     "top-critical-resistance-decrease-enemies-in-target-area-freeze-burn-or-bleed-7-sec",
-     "top-critical-rate-decrease-enemies-in-target-area-freeze-burn-or-bleed-7-sec",
-     "high-paralysis-enemies-in-target-area-freeze-burn-or-bleed-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -37378,12 +36202,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-900-of-own-atk",
-     "top-bleed-each-target-hit-every-10-sec-7-sec-extended-per-heart-ally",
-     "heal-block-each-target-hit-every-10-sec-7-sec-extended-per-heart-ally",
-     "remove-all-buffs-each-target-hit-every-10-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -37535,12 +36354,7 @@
     "icon": 3,
     "levelTextSource": "Corrected from Japanese text",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-170-of-own-atk",
-     "mid-atk-increase-mind-allies-3-sec",
-     "mid-critical-rate-increase-mind-allies-3-sec",
-     "mid-def-increase-mind-allies-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -37617,10 +36431,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-decrease-attacker-when-attacked-5-sec",
-     "top-paralysis-attacker-when-attacked-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -37714,10 +36525,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-9-sec-1000-of-own-atk",
-     "additional-damage-each-target-hit-every-9-sec-50-hp-lost"
-    ]
+    "applications": []
    }
   ]
  },
@@ -37853,11 +36661,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "high-def-decrease-single-enemy-30-3-sec",
-     "high-evasion-decrease-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -37932,10 +36736,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-burn-all-enemies-every-5-sec-5-sec",
-     "heal-block-all-enemies-every-5-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -38066,12 +36867,7 @@
     "icon": 32,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-850-of-own-atk",
-     "top-def-decrease-all-enemies-every-10-sec-7-sec",
-     "top-critical-defense-decrease-all-enemies-every-10-sec-7-sec",
-     "high-paralysis-all-enemies-every-10-sec-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -38150,9 +36946,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -38209,9 +37003,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-evasion-increase-self-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -38306,10 +37098,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-12-sec-400-of-own-atk",
-     "mid-evasion-decrease-single-enemy-every-12-sec-30-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -38454,11 +37243,7 @@
       "note": "The English description lists Lv.3 Normal Attack damage as 170% of ATK. The Japanese description shows 160%. Lv.1 and Lv.2 match at 110% and 130%. Both descriptions show a 30% chance after the attack hits to restore HP by 700% of ATK and grant [High] Shield for 3 seconds. The wiki records 160% at Lv.3."
      }
     ],
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "heal-self-30-700-of-own-atk",
-     "high-shield-self-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -38535,10 +37320,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-increase-all-allies-while-on-the-field",
-     "top-critical-defense-increase-all-allies-while-on-the-field"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -38737,15 +37519,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-8-sec-850-of-own-atk",
-     "critical-shield-self-every-8-sec-7-sec",
-     "top-continuous-heal-self-every-8-sec-7-sec",
-     "top-atk-increase-self-every-8-sec-7-sec",
-     "heal-self-every-8-sec-1000-of-own-atk",
-     "top-atk-increase-all-allies-every-8-sec-50-5-sec",
-     "critical-shield-all-allies-every-8-sec-50-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -38877,11 +37651,7 @@
     "icon": 5,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-170-of-own-atk",
-     "high-atk-increase-brave-allies-critical-hit-3-sec",
-     "high-critical-rate-increase-brave-allies-critical-hit-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -38987,11 +37757,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-bleed-enemies-in-target-area-paralysis-or-burn-5-sec",
-     "top-critical-resistance-decrease-enemies-in-target-area-paralysis-or-burn-5-sec",
-     "heal-block-enemies-in-target-area-paralysis-or-burn-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -39135,12 +37901,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-950-of-own-atk",
-     "top-critical-defense-decrease-each-target-hit-every-10-sec-40-5-sec-extended-per-brave-ally",
-     "high-burn-each-target-hit-every-10-sec-40-5-sec-extended-per-brave-ally",
-     "high-freeze-each-target-hit-every-10-sec-40-5-sec-extended-per-brave-ally"
-    ]
+    "applications": []
    }
   ]
  },
@@ -39219,9 +37980,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -39278,9 +38037,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-evasion-increase-self-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -39338,9 +38095,7 @@
     "icon": 36,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-10-sec-750-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -39419,9 +38174,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -39478,9 +38231,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-accuracy-increase-self-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -39575,10 +38326,7 @@
     "icon": 31,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-450-of-own-atk",
-     "mid-atk-increase-self-every-11-sec-30-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -39657,9 +38405,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -39716,9 +38462,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-def-decrease-single-enemy-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -39813,10 +38557,7 @@
     "icon": 13,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-12-sec-550-of-own-atk",
-     "silence-single-enemy-every-12-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -39952,11 +38693,7 @@
     "icon": 7,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-180-of-own-atk",
-     "high-critical-defense-decrease-single-enemy-30-3-sec",
-     "silence-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -40063,10 +38800,7 @@
     "icon": 38,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-normal-skill-hit-20-350-of-own-atk",
-     "additional-damage-each-target-hit-status-affected-350-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -40197,12 +38931,7 @@
     "icon": 32,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-11-sec-950-of-own-atk",
-     "invincible-self-every-11-sec-5-sec",
-     "top-atk-increase-self-every-11-sec-5-sec",
-     "top-critical-damage-increase-self-every-11-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -40281,9 +39010,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -40341,9 +39068,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-self-every-6-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -40401,9 +39126,7 @@
     "icon": 38,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-9-sec-750-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -40482,9 +39205,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -40541,9 +39262,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-critical-rate-decrease-single-enemy-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -40638,10 +39357,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-400-of-own-atk",
-     "mid-critical-rate-decrease-single-enemy-every-11-sec-30-7sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -40720,9 +39436,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -40779,9 +39493,7 @@
     "icon": 12,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-freeze-single-enemy-10-4-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -40883,10 +39595,7 @@
     "icon": 24,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-10-sec-700-of-own-atk",
-     "additional-damage-each-target-hit-every-10-sec-freeze-450-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -40965,9 +39674,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-70-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -41022,9 +39729,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "low-atk-increase-self-every-6-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -41082,9 +39787,7 @@
     "icon": 41,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-350-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -41200,10 +39903,7 @@
     "icon": 6,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-bleed-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -41280,10 +39980,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-technique-allies-5-sec",
-     "top-critical-damage-increase-technique-allies-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -41394,11 +40091,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-9-sec-850-of-own-atk",
-     "top-critical-resistance-decrease-each-target-hit-every-9-sec-5-sec",
-     "top-bleed-each-target-hit-every-9-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -41530,11 +40223,7 @@
     "icon": 7,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-def-increase-mind-allies-3-sec",
-     "high-critical-resistance-increase-mind-allies-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -41620,10 +40309,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-decrease-enemies-in-target-area-paralysis-or-blind-5-sec",
-     "top-critical-rate-decrease-enemies-in-target-area-paralysis-or-blind-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -41747,11 +40433,7 @@
     "icon": 32,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-950-of-own-atk",
-     "blind-each-target-hit-every-10-sec-30-5-sec-extended-per-mind-ally",
-     "top-critical-defense-decrease-each-target-hit-every-10-sec-30-5-sec-extended-per-mind-ally"
-    ]
+    "applications": []
    }
   ]
  },
@@ -41883,11 +40565,7 @@
     "icon": 6,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-180-of-own-atk",
-     "high-atk-increase-technique-allies-critical-hit-3-sec",
-     "high-critical-rate-increase-technique-allies-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -42000,11 +40678,7 @@
     "icon": 6,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-skill-hit-30-400-of-own-atk",
-     "top-bleed-single-enemy-special-skill-hit-5-sec",
-     "silence-single-enemy-special-skill-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -42152,12 +40826,7 @@
     "icon": 32,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-10-sec-950-of-own-atk-scales-per-technique-ally",
-     "top-def-decrease-each-target-hit-every-10-sec-bleed-5-sec",
-     "top-critical-resistance-decrease-each-target-hit-every-10-sec-bleed-5-sec",
-     "heal-block-each-target-hit-every-10-sec-bleed-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -42236,9 +40905,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-140-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -42295,9 +40962,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-critical-rate-increase-self-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -42355,9 +41020,7 @@
     "icon": 36,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-9-sec-700-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -42473,10 +41136,7 @@
     "icon": 2,
     "levelTextSource": "Corrected from Japanese text",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-190-of-own-atk",
-     "top-bleed-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -42573,11 +41233,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-self-constant",
-     "top-accuracy-increase-self-constant",
-     "top-critical-damage-increase-self-constant"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -42693,11 +41349,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-9-sec-1050-of-own-atk",
-     "top-bleed-each-target-hit-every-9-sec-5-sec",
-     "top-burn-each-target-hit-every-9-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -42839,11 +41491,7 @@
       "note": "The English text shows 130% damage at Lv.3, the same as Lv.2 (Lv.1 shows 110%). The Japanese text (宵風にゆられてギルダーツ) reads 110% / 130% / 160%, so the English Lv.3 figure is almost certainly an error. The wiki records 160%. The 30% chance, the 3 sec duration, [High] Paralysis and Heal Block match in both."
      }
     ],
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "high-paralysis-single-enemy-30-3-sec",
-     "heal-block-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -42938,11 +41586,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-evasion-decrease-all-enemies-every-7-sec-7-sec",
-     "high-critical-defense-decrease-all-enemies-every-7-sec-7-sec",
-     "high-critical-resistance-decrease-all-enemies-every-7-sec-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -43066,11 +41710,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-900-of-own-atk-scales-per-enemy-debuff-or-status-ailment",
-     "bind-each-target-hit-every-10-sec-30-7-sec",
-     "top-paralysis-each-target-hit-every-10-sec-30-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -43206,11 +41846,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-170-of-own-atk",
-     "high-evasion-decrease-single-enemy-30-3-sec",
-     "high-burn-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -43307,11 +41943,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-increase-heart-allies-critical-hit-5-sec",
-     "top-critical-defense-increase-heart-allies-critical-hit-5-sec",
-     "high-continuous-heal-heart-allies-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -43454,12 +42086,7 @@
     "icon": 32,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-10-sec-950-of-own-atk",
-     "top-atk-increase-all-allies-every-10-sec-5-sec-extended-per-heart-ally",
-     "top-shield-all-allies-every-10-sec-5-sec-extended-per-heart-ally",
-     "advance-ultimate-skill-gauge-current-ultimate-skill-gauge-every-10-sec-0-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -43615,12 +42242,7 @@
     "icon": 4,
     "levelTextSource": "Corrected from Japanese text",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-190-of-own-atk",
-     "silence-single-enemy-30-3-sec",
-     "high-atk-decrease-single-enemy-30-3-sec",
-     "low-accuracy-decrease-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -43726,11 +42348,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-decrease-enemies-in-target-area-bleed-or-silence-5-sec",
-     "top-evasion-decrease-enemies-in-target-area-bleed-or-silence-5-sec",
-     "top-critical-defense-decrease-enemies-in-target-area-bleed-or-silence-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -43844,11 +42462,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-1000-of-own-atk",
-     "additional-damage-each-target-hit-every-10-sec-50-hp-lost",
-     "top-atk-decrease-each-target-hit-every-10-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -43963,10 +42577,7 @@
     "icon": 6,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "heal-lowest-hp-ally-130-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -44061,11 +42672,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-all-allies-every-5-sec-5-sec",
-     "top-critical-rate-increase-all-allies-every-5-sec-5-sec",
-     "top-accuracy-increase-all-allies-every-5-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -44212,13 +42819,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "remove-all-debuffs-all-allies-every-11-sec",
-     "heal-all-allies-every-11-sec-950-of-own-atk-scales-per-technique-ally",
-     "top-continuous-heal-all-allies-every-11-sec-5-sec",
-     "action-block-barrier-all-allies-every-11-sec-5-sec",
-     "top-critical-damage-increase-all-allies-every-11-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -44333,10 +42934,7 @@
     "icon": 6,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-120-of-own-atk",
-     "heal-lowest-hp-ally-150-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -44411,10 +43009,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-critical-damage-increase-technique-allies-every-7-sec-5-sec",
-     "high-shield-technique-allies-every-7-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -44532,12 +43127,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-all-allies-every-11-sec-900-of-own-atk",
-     "top-atk-increase-all-allies-every-11-sec-5-sec",
-     "top-def-increase-all-allies-every-11-sec-5-sec",
-     "top-critical-defense-increase-all-allies-every-11-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -44653,10 +43243,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "silence-single-enemy-10-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -44741,10 +43328,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-decrease-single-enemy-silence-5-sec",
-     "top-critical-defense-decrease-single-enemy-silence-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -44868,11 +43452,7 @@
       "note": "The English text shows 650% damage at every level and a 3 sec Silence at every level. The Japanese text reads 650% / 750% / 850% damage and a 3 / 4 / 5 sec Silence, so the English figures at Lv.2 and Lv.3 are almost certainly errors. The wiki records 850% and 5 sec. The gauge rewind (0.5 / 0.6 / 0.7 sec) and the 50% chance match the Japanese."
      }
     ],
-    "applications": [
-     "damage-enemies-in-target-area-every-9-sec-850-of-own-atk",
-     "silence-each-target-hit-every-9-sec-50-5-sec-2",
-     "push-back-ultimate-skill-gauge-each-target-hit-every-9-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -44951,9 +43531,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -45010,9 +43588,7 @@
     "icon": 17,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-shield-heart-allies-critical-hit-4-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -45107,10 +43683,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-550-of-own-atk",
-     "high-critical-resistance-increase-all-allies-every-11-sec-30-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -45189,9 +43762,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-70-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -45248,9 +43819,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "low-critical-resistance-increase-self-20-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -45345,10 +43914,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-300-of-own-atk",
-     "low-def-increase-all-allies-every-11-sec-20-4-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -45427,9 +43993,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-70-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -45486,9 +44050,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "low-critical-rate-increase-self-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -45583,10 +44145,7 @@
     "icon": 41,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-300-of-own-atk",
-     "low-critical-resistance-decrease-single-enemy-every-10-sec-20-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -45665,9 +44224,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -45722,9 +44279,7 @@
     "icon": 14,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "taunt-single-enemy-every-7-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -45819,10 +44374,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-def-increase-self-every-10-sec-40-5-sec",
-     "damage-single-enemy-every-10-sec-550-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -45961,11 +44513,7 @@
     "icon": 3,
     "levelTextSource": "Corrected from Japanese text",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-190-of-own-atk",
-     "heal-self-30-600-of-own-atk",
-     "critical-shield-self-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -46080,12 +44628,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-mind-allies-every-5-sec-5-sec",
-     "top-critical-rate-increase-mind-allies-every-5-sec-5-sec",
-     "top-accuracy-increase-mind-allies-every-5-sec-5-sec",
-     "high-continuous-heal-mind-allies-every-5-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -46220,12 +44763,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": "Combat testing shows Bind, DEF Decrease and buff removal landing together or not at all: one shared 50% chance per target.",
-    "applications": [
-     "damage-all-enemies-every-8-sec-1050-of-own-atk",
-     "bind-each-target-hit-every-8-sec-50-5-sec",
-     "top-def-decrease-each-target-hit-every-8-sec-50-5-sec",
-     "remove-all-buffs-each-target-hit-every-8-sec-50"
-    ]
+    "applications": []
    }
   ]
  },
@@ -46361,11 +44899,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-170-of-own-atk",
-     "high-critical-damage-increase-all-allies-30-3-sec",
-     "high-accuracy-increase-all-allies-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -46462,11 +44996,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-decrease-all-enemies-critical-hit-5-sec",
-     "top-critical-resistance-decrease-all-enemies-critical-hit-5-sec",
-     "top-critical-rate-decrease-all-enemies-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -46610,12 +45140,7 @@
     "icon": 44,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "silence-each-target-hit-every-10-sec-60-5-sec",
-     "top-bleed-each-target-hit-every-10-sec-60-5-sec",
-     "top-evasion-decrease-each-target-hit-every-10-sec-60-5-sec",
-     "damage-enemies-in-range-every-10-sec-950-of-own-atk-scales-per-heart-ally"
-    ]
+    "applications": []
    }
   ]
  },
@@ -46694,9 +45219,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -46751,9 +45274,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-atk-increase-technique-allies-every-5-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -46811,9 +45332,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-all-allies-every-11-sec-350-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -46945,11 +45464,7 @@
     "icon": 5,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-180-of-own-atk",
-     "high-atk-increase-brave-allies-critical-hit-3-sec",
-     "high-critical-damage-increase-brave-allies-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -47054,11 +45569,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-decrease-enemies-in-target-area-freeze-5-sec",
-     "top-critical-resistance-decrease-enemies-in-target-area-freeze-5-sec",
-     "silence-enemies-in-target-area-freeze-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -47162,10 +45673,7 @@
     "icon": 24,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-950-of-own-atk",
-     "top-freeze-each-target-hit-every-10-sec-30-5-sec-extended-per-brave-ally"
-    ]
+    "applications": []
    }
   ]
  },
@@ -47324,12 +45832,7 @@
     "icon": 2,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-200-of-own-atk",
-     "heal-self-30-600-of-own-atk",
-     "critical-shield-self-30-3-sec",
-     "top-atk-increase-self-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -47446,12 +45949,7 @@
     "icon": 23,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "super-atk-decrease-all-enemies-start-of-battle-10-sec",
-     "super-critical-damage-decrease-all-enemies-start-of-battle-10-sec",
-     "super-critical-rate-decrease-all-enemies-start-of-battle-10-sec",
-     "super-evasion-decrease-all-enemies-start-of-battle-10-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -47604,12 +46102,7 @@
     "icon": 24,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-8-sec-1100-of-own-atk-scales-per-technique-ally",
-     "super-freeze-each-target-hit-every-8-sec-50-5-sec-extended-per-technique-ally",
-     "super-bleed-each-target-hit-every-8-sec-50-5-sec-extended-per-technique-ally",
-     "super-def-decrease-each-target-hit-every-8-sec-50-5-sec-extended-per-technique-ally"
-    ]
+    "applications": []
    }
   ]
  },
@@ -47688,9 +46181,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -47745,9 +46236,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-critical-rate-increase-self-every-7-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -47805,9 +46294,7 @@
     "icon": 29,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-target-area-every-10-sec-550-of-own-atk"
-    ]
+    "applications": []
    }
   ]
  },
@@ -47886,9 +46373,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -47943,9 +46428,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-accuracy-decrease-single-enemy-every-6-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -48040,10 +46523,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-400-of-own-atk",
-     "mid-evasion-increase-all-allies-every-11-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -48122,9 +46602,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-70-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -48179,9 +46657,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "low-accuracy-decrease-single-enemy-every-6-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -48276,10 +46752,7 @@
     "icon": 29,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-12-sec-300-of-own-atk",
-     "low-critical-rate-decrease-single-enemy-every-12-sec-20-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -48415,11 +46888,7 @@
     "icon": 8,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "high-atk-decrease-single-enemy-30-3-sec",
-     "high-critical-rate-decrease-single-enemy-30-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -48524,11 +46993,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-decrease-enemies-in-target-area-paralysis-5-sec",
-     "top-critical-defense-decrease-enemies-in-target-area-paralysis-5-sec",
-     "top-evasion-decrease-enemies-in-target-area-paralysis-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -48644,11 +47109,7 @@
     "icon": 42,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-enemies-in-range-every-9-sec-900-of-own-atk",
-     "top-paralysis-each-target-hit-every-9-sec-5-sec",
-     "blind-each-target-hit-every-9-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -48764,10 +47225,7 @@
     "icon": 6,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-160-of-own-atk",
-     "high-continuous-heal-self-30-3s"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -48872,11 +47330,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-def-decrease-enemies-in-target-area-burn-5-sec",
-     "top-critical-defense-decrease-enemies-in-target-area-burn-5-sec",
-     "top-evasion-decrease-enemies-in-target-area-burn-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -48991,11 +47445,7 @@
     "icon": 36,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-11-sec-800-of-own-atk",
-     "top-burn-each-target-hit-every-11-sec-5-sec",
-     "heal-block-each-target-hit-every-11-sec-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -49127,11 +47577,7 @@
     "icon": 5,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-180-of-own-atk",
-     "top-critical-damage-increase-brave-allies-critical-hit-3-sec",
-     "top-accuracy-increase-brave-allies-critical-hit-3-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -49238,11 +47684,7 @@
     "icon": 29,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "super-paralysis-enemies-in-target-area-silence-bleed-or-burn-5-sec",
-     "super-def-decrease-enemies-in-target-area-silence-bleed-or-burn-5-sec",
-     "super-critical-rate-decrease-enemies-in-target-area-silence-bleed-or-burn-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -49411,13 +47853,7 @@
     "icon": 30,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-10-sec-1050-of-own-atk-scales-per-brave-ally",
-     "super-atk-increase-all-allies-every-10-sec-5-sec-extended-per-brave-ally",
-     "super-critical-rate-increase-all-allies-every-10-sec-5-sec-extended-per-brave-ally",
-     "super-critical-defense-increase-all-allies-every-10-sec-5-sec-extended-per-brave-ally",
-     "super-continuous-heal-all-allies-every-10-sec-5-sec-extended-per-brave-ally"
-    ]
+    "applications": []
    }
   ]
  },
@@ -49532,10 +47968,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-lowest-hp-ally-140-of-own-atk",
-     "damage-single-enemy-normal-attack-120-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -49635,11 +48068,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-all-allies-10-7-sec",
-     "top-critical-rate-increase-all-allies-10-7-sec",
-     "advance-ultimate-skill-gauge-current-ultimate-skill-gauge-10-0-7-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -49717,10 +48146,7 @@
     "icon": 18,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "heal-all-allies-every-10-sec-800-of-own-atk",
-     "blessing-of-the-sky-dragon-all-allies"
-    ]
+    "applications": []
    }
   ]
  },
@@ -49836,10 +48262,7 @@
     "icon": 7,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-bleed-single-enemy-20-2-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -49916,10 +48339,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-def-decrease-all-enemies-while-on-the-field",
-     "high-critical-resistance-decrease-all-enemies-while-on-the-field"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -50043,11 +48463,7 @@
       "note": "The English description of Black Rose of the Iron Dragon says it reduces the target's charged Special Skill Gauge. The Japanese description names the target's Ultimate Skill Gauge (必殺スキルゲージ). Both describe a 50% chance per target hit to apply Top Bleed for 3/4/5 seconds and rewind the gauge by 0.5/0.6/0.7 seconds at Lv.1/2/3."
      }
     ],
-    "applications": [
-     "damage-enemies-in-range-every-10-sec-850-of-own-atk",
-     "top-bleed-each-target-hit-every-10-sec-50-5-sec",
-     "push-back-ultimate-skill-gauge-each-target-hit-every-10-sec-50-0-7-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -50163,10 +48579,7 @@
     "icon": 5,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-150-of-own-atk",
-     "high-freeze-single-enemy-10-2-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -50241,10 +48654,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "top-atk-increase-self-every-5-sec-5-sec",
-     "top-accuracy-increase-self-every-5-sec-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -50359,11 +48769,7 @@
     "icon": 24,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-all-enemies-every-11-sec-750-of-own-atk",
-     "top-freeze-each-target-hit-every-11-sec-30-5-sec",
-     "top-def-decrease-each-target-hit-every-11-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -50442,9 +48848,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-90-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -50501,9 +48905,7 @@
     "icon": 10,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "high-atk-decrease-single-enemy-30-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -50598,10 +49000,7 @@
     "icon": 27,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-11-sec-550-of-own-atk",
-     "silence-single-enemy-every-11-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  },
@@ -50680,9 +49079,7 @@
     "icon": 1,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-normal-attack-80-of-own-atk"
-    ]
+    "applications": []
    },
    {
     "kind": "Special",
@@ -50739,9 +49136,7 @@
     "icon": 9,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "mid-critical-resistance-increase-self-critical-hit-5-sec"
-    ]
+    "applications": []
    },
    {
     "kind": "Ultimate",
@@ -50836,10 +49231,7 @@
     "icon": 21,
     "levelTextSource": "In game",
     "notes": null,
-    "applications": [
-     "damage-single-enemy-every-10-sec-450-of-own-atk",
-     "mid-burn-single-enemy-every-10-sec-30-5-sec"
-    ]
+    "applications": []
    }
   ]
  }
