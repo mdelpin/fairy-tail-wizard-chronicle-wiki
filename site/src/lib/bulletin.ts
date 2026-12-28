@@ -46,6 +46,7 @@ export function newBosses(): BulletinItem[] {
 /** New site features, newest first. Add one in the same pull request that ships the feature.
  *  day: the JST day it went live (YYYY-MM-DD). Keep `text` to one short sentence; no rankings or advice. */
 export const FEATURES: { name: string; path: string; text: string; day: string }[] = [
+  { name: 'Skill cards', path: 'characters/', text: 'Wizard skills now group their effects by when they happen, with one box for each chance roll.', day: '2026-12-28' },
   { name: 'Enemy skill notes', path: 'enemies/', text: 'Enemy skill pages can now show notes about changes between raid runs.', day: '2026-12-24' },
   { name: 'Supports', path: 'companions/', text: 'The Supports directory makes room for Unison Raids alongside Celestial Spirits, Exceeds and Dragons.', day: '2026-12-21' },
   { name: 'Secondary stat changes', path: 'team/', text: 'Team Overview now shows stat changes from effects such as Burn and Paralysis.', day: '2026-12-21' },

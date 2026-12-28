@@ -57,6 +57,18 @@
   "gameText": "Negates action block effects (Bind, Freeze, Silence, Blind)"
  },
  {
+  "id": "additional-damage",
+  "name": "Additional Damage",
+  "family": "Damage",
+  "direction": null,
+  "tier": null,
+  "polarity": "Harmful",
+  "mechanic": "Instant Damage",
+  "value": null,
+  "secondary": null,
+  "gameText": null
+ },
+ {
   "id": "advance-special-skill-gauge",
   "name": "Advance Special Skill Gauge",
   "family": "Skill Gauge",

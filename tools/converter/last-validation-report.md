@@ -1,6 +1,6 @@
 # Validation report
 
-166 units, 125 lacrimas, 131 effects in 29 families, 939 effect applications, 62 banners, 67 banner arts, 53 companions, 68 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 76 issues in 12 categories.
+166 units, 125 lacrimas, 132 effects in 29 families, 939 effect applications, 62 banners, 67 banner arts, 53 companions, 68 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 94 issues in 12 categories.
 
 ## Live game issues (51)
 
@@ -56,6 +56,28 @@
 - Issue 'White Gift Leo Skill: English description is cut off before the second effect and the duration' → White Gift Leo — Skill
 - Issue 'Zirconis Ultimate: English omits the 8-second interval' → Zirconis — Ultimate Skill
 
+## Skill layout: approved corrections (expected differences) (19)
+
+- August — Special: All Allies → Each Ally (味方ごと)
+- Bickslow — Ultimate: All Allies → Each Ally (味方ごと)
+- Block Natsu — Ultimate: after the hit (攻撃が命中後)
+- Erza Knightwalker — Ultimate: All Allies → Each Ally (味方ごと)
+- Gray -Ice Devil Slayer Mage- — Special: conditional extra damage is a follow-up
+- Hoteye — Ultimate: All Allies → Each Ally (味方ごと)
+- Juvia -Element 4- — Ultimate: after the hit (攻撃が命中後)
+- Juvia Lockser — Special: after the hit (攻撃が命中後)
+- Kagura Mikazuchi — Ultimate: moved into the chance roll
+- Lucy -Aquarius Form- — Ultimate: moved into the chance roll
+- Macao — Ultimate: All Allies → Each Ally (味方ごと)
+- Master Zero — Ultimate: All Allies → Each Ally (味方ごと)
+- Minerva Orland — Special: after the hit (攻撃が命中後)
+- Rock'n Magic Juvia — Ultimate: All Allies → Each Ally (味方ごと)
+- Selene — Special: conditional extra damage is a follow-up
+- Tempester — Ultimate: All Allies → Each Ally (味方ごと)
+- Tenrou Beast — Ultimate: All Allies → Each Ally (味方ごと)
+- Ultear -Grimoire Heart- — Ultimate: after the hit (攻撃が命中後)
+- Wakaba Mine — Ultimate: All Allies → Each Ally (味方ごと)
+
 ## Not published yet (entry incomplete; published once filled in) (6)
 
 - Banners tagged Unreleased: 1
@@ -107,8 +129,4 @@
 ## Event date sources need review (1)
 
 - Event 'November Guild Raid – Deliora': Dates from the in-game Guild Raid notice: November 5, 2026 at 06:00 – November 13, 2026 at 05:59 UTC, equivalent to November 5 at 15:00 – November 13 at 14:59 JST. Deliora is the featured boss. The official @madochro_en launch post, dated November 5, instead states an end of November 12 at 14:59 JST; the preview post visible in the supplied X screenshot gives the same earlier end. The date properties follow the in-game notice; the conflicting end dates remain unresolved.
-
-## Portraits added (new wizards; check they look right) (1)
-
-- merry-holy-night-dimaria
 

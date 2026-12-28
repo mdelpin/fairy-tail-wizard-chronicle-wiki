@@ -85,6 +85,31 @@ export interface Skill {
   icon?: number | null;
   /** Where the skill text came from. */
   levelTextSource?: string | null;
+  /** The skill split into its Skill, Follow-Up and Chance groups (tools/converter/skill_layout.py). */
+  layout?: SkillLayout | null;
+}
+export interface LayoutEffect {
+  effect: string; type: string | null; target: string | null;
+  value: { amount: number; unit: string } | null;
+  /** Seconds after the Effect Family Mechanic rule; null for instant effects or when nothing is stated. */
+  durationSeconds: number | null;
+  /** A lasting effect under While on the Field / Constant: no seconds are shown. */
+  persistent: boolean;
+}
+export interface LayoutRequirement {
+  families: string[]; match: string | null; subject: string | null; timing: string | null; state: string | null;
+}
+export interface LayoutGroup {
+  trigger: { events: string[]; everySeconds: number | null; raw: string } | null;
+  durationSeconds: number | null; scaling: ApplicationScaling[]; requirement: LayoutRequirement | null;
+  effects: LayoutEffect[];
+}
+export interface SkillLayout {
+  skill: LayoutGroup & { chance: number | null };
+  followUp: LayoutGroup | null;
+  chance: { chance: number; durationSeconds: number | null; effects: LayoutEffect[] } | null;
+  selfDurationOverride: number | null;
+  otherCondition: string | null;
 }
 /** Level Text Source value that gets the "Corrected from Japanese text" badge. */
 export const CORRECTED = 'Corrected from Japanese text';
