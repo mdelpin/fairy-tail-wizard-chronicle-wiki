@@ -23,7 +23,8 @@ AFTER_EVENTS = {"after attack hits", "special skill hit", "after heal", "on tran
 # Differences from the old records that were checked against the Japanese and approved (2026-12-27).
 EACH_ALLY = {("Erza Knightwalker", "Ultimate"), ("Rock'n Magic Juvia", "Ultimate"), ("Bickslow", "Ultimate"),
              ("Hoteye", "Ultimate"), ("Macao", "Ultimate"), ("Master Zero", "Ultimate"), ("Tempester", "Ultimate"),
-             ("Tenrou Beast", "Ultimate"), ("Wakaba Mine", "Ultimate"), ("August", "Special")}
+             ("Tenrou Beast", "Ultimate"), ("Wakaba Mine", "Ultimate"), ("August", "Special"),
+             ("✨ Erza Knightwalker Lacrima", "Lacrima")}
 INTO_ROLL = {("Kagura Mikazuchi", "Ultimate"), ("Lucy -Aquarius Form-", "Ultimate")}
 AFTER_HIT = {("Ultear -Grimoire Heart-", "Ultimate"), ("Block Natsu", "Ultimate"), ("Juvia -Element 4-", "Ultimate"),
              ("Juvia Lockser", "Special"), ("Minerva Orland", "Special")}

@@ -29,6 +29,8 @@ const TRIGGER: Record<string, string> = {
   'Normal Attack': 'Normal attack', 'Normal Skill Hit': 'On a Normal Skill hit', 'Critical Hit': 'On a critical hit',
   'While on the Field': 'While on the field', 'Start of Battle': 'At the start of battle', 'Constant': 'Always active',
   'HP Reaches Threshold': 'When HP reaches a threshold', 'When Attacked': 'When attacked', 'On Enemy Defeated': 'When an enemy is defeated',
+  // lacrima triggers (the wizard holding the lacrima is defeated or takes damage)
+  'When Defeated': 'When defeated', 'When Taking Damage': 'When taking damage',
 };
 const FOLLOW_UP: Record<string, string> = {
   'After Skill Hit': 'After hit', 'Critical Hit': 'On critical hit', 'After Heal': 'After healing', 'On Transformation': 'On transformation',

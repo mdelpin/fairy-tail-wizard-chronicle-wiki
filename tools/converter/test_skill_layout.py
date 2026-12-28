@@ -109,7 +109,7 @@ class SkillLayoutTest(unittest.TestCase):
             self.assertNotIn("Ultimate", differs)
             self.assertNotIn("Special", differs)
             self.assertIn("'High DEF Increase → Self': lists Other Mage, but no skill of Other Mage links it", report)
-            self.assertIn("Neutral Effect Applications no skill links to", report)
+            self.assertIn("Neutral Effect Applications nothing links to", report)
             self.assertIn("Unused → Self", report)
 
 

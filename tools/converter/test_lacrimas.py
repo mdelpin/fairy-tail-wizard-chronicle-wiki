@@ -101,6 +101,53 @@ class LacrimaConverterTest(unittest.TestCase):
             self.assertIn("Characters held back by Unreleased: 3", report)
             self.assertIn("Signature lacrimas held back by Unreleased: 1", report)
 
+    def test_lacrima_layout_two_way_check_and_comparison(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, output = Path(directory) / "export", Path(directory) / "json"
+            record(root, "EffectFamilies", "ATK", mechanic="Stat Modifier")
+            record(root, "EffectFamilies", "Gauge", mechanic="Gauge Modifier")
+            record(root, "EffectFamilies", "Burn", mechanic="Damage Over Time")
+            record(root, "Effects", "ATK Up", effectFamily=["[[ATK]]"], direction="Up")
+            record(root, "Effects", "Push Back", effectFamily=["[[Gauge]]"], direction="Down")
+            record(root, "Effects", "Burn", effectFamily=["[[Burn]]"])
+            record(root, "Requirements", "Target has Burn (after hit)", requiredEffectFamilies=["[[Burn]]"],
+                   effectFamilyMatchRule="Any", effectConditionSubject="Target",
+                   effectEvaluationTiming="After Attack Hits")
+            record(root, "NeutralEffectApplications", "ATK Up → All Allies", effect="[[ATK Up]]",
+                   applicationType="Provides", target="All Allies", lacrimas=["[[✨ Brave Lacrima]]"])
+            # the two-way list misses the second lacrima: the converter reports it
+            record(root, "NeutralEffectApplications", "Push Back → Single Enemy – 0.5 sec", effect="[[Push Back]]",
+                   applicationType="Inflicts", target="Single Enemy", effectValue=0.5, valueUnit="Seconds",
+                   lacrimas=["[[✨ Brave Lacrima]]"])
+            record(root, "NeutralEffectApplications", "Unused → Self", effect="[[ATK Up]]",
+                   applicationType="Provides", target="Self")
+            record(root, "LacrimaEffectApplications", "Old ATK Up", effect="[[ATK Up]]", applicationType="Provides",
+                   target="All Allies", activationInterval="When Attacked", chance=0.2, durationSeconds=3)
+            record(root, "Lacrimas", "✨ Brave Lacrima", gameText="When attacked, 20%: ATK Up for 3 sec.",
+                   lacrimaEffectApplications=["[[Old ATK Up]]"], lacrimaTrigger="When Attacked",
+                   lacrimaChance=0.2, lacrimaDuration=3, lacrimaEffects=["[[ATK Up → All Allies]]"])
+            record(root, "Lacrimas", "✨ Gauge Lacrima", gameText="On a Normal Skill hit on a burning target...",
+                   lacrimaTrigger="Normal Skill Hit", lacrimaRequirement="[[Target has Burn (after hit)]]",
+                   lacrimaDuration=3, lacrimaEffects=["[[Push Back → Single Enemy – 0.5 sec]]"])
+            subprocess.run([sys.executable, "-O", str(Path(__file__).with_name("convert.py")), str(root),
+                            str(output), str(output / "slugs.json")], check=True, capture_output=True)
+            lac = {l["name"]: l for l in json.loads((output / "lacrimas.json").read_text())}
+            brave = lac["Brave Lacrima"]["layout"]["skill"]
+            self.assertEqual((brave["trigger"]["raw"], brave["chance"], brave["durationSeconds"]), ("When Attacked", 0.2, 3))
+            self.assertEqual([(e["effect"], e["target"], e["durationSeconds"]) for e in brave["effects"]],
+                             [("atk-up", "All Allies", 3)])
+            gauge = lac["Gauge Lacrima"]["layout"]["skill"]
+            self.assertEqual(gauge["requirement"]["families"], ["Burn"])
+            # an instant effect never takes the group duration
+            self.assertEqual(gauge["effects"][0]["durationSeconds"], None)
+            self.assertEqual(gauge["effects"][0]["value"], {"amount": 0.5, "unit": "Seconds"})
+            self.assertEqual(lac["Gauge Lacrima"]["applications"], [])
+            report = (output / "validation-report.md").read_text()
+            self.assertIn("'Push Back → Single Enemy – 0.5 sec': lists ✨ Brave Lacrima, which does not link it", report)
+            self.assertIn("✨ Gauge Lacrima links it, but is not in its Lacrimas list", report)
+            self.assertIn("## Neutral Effect Applications nothing links to (1)\n\n- Unused → Self", report)
+            self.assertNotIn("Lacrima layout differs", report)
+
 
 if __name__ == "__main__":
     unittest.main()

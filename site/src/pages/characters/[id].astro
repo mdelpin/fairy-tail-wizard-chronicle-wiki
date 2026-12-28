@@ -193,6 +193,7 @@ const nIcon = normal ? skillIcon(unit, normal) : null;
             <span class="lbl gold">Signature lacrima</span>
             <a class="heading" href={url(`lacrimas/#${sig.id}`)}>{sig.name}</a>
             {sig.gameText && <p>{sig.gameText}</p>}
+            {sig.layout && sig.layout.skill.effects.length > 0 && <SkillCard card={skillCard(sig.layout)} variant="dark" />}
             {sig.notes && <p class="signote"><span class="gold">Note · </span>{sig.notes}</p>}
             {sig.issues?.map((i) => <p class="signote"><span class="gold">Known issue{i.problemType ? ` · ${i.problemType}` : ''} · </span>{i.note}</p>)}
           </div>

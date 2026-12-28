@@ -4,9 +4,9 @@ import Kanji from '../../components/Kanji.astro';
 import Pennant from '../../components/Pennant.astro';
 import { searchKey } from '../../lib/search-key';
 import {
-  units, unitById, lacrimas, lacrimaRows, applications, effects, familyKey, GROUPS, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TARGET_GROUPS, TIER_ORDER, raritiesIn,
+  units, unitById, lacrimas, lacrimaRows, lacrimaUses, applications, effects, familyKey, GROUPS, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TARGET_GROUPS, TIER_ORDER, raritiesIn,
   url, initials, rosterPortrait, roleIcon, shortCode, targetGroup, needNote, scalingDisplay, valueText,
-  type Effect, type FamilyMeta,
+  type Effect, type FamilyMeta, type Application,
 } from '../../lib/data';
 
 const wizardRoster = units.map((unit) => ({ unit, image: rosterPortrait(unit.id) }));
@@ -74,7 +74,7 @@ const ailmentIndex = (fam: string) => {
   if (i === undefined) { i = fxList.length; fxIndex.set(k, i); fxList.push({ k, l: fam, g: 'Status ailments' }); }
   return i;
 };
-const gainOf = (app: NonNullable<ReturnType<typeof applications.get>>) => {
+const gainOf = (app: Application) => {
   const e = app.effect ? effects.get(app.effect) : undefined;
   const v = app.valueOverride;
   if (e?.family === 'Damage' || app.effect === 'damage') return v?.amount != null ? `${v.amount}% ATK damage` : 'extra damage';
@@ -82,10 +82,12 @@ const gainOf = (app: NonNullable<ReturnType<typeof applications.get>>) => {
   const fm = e && familyKey(e);
   return fm ? `${e!.tier ?? ''}|${fm.label}` : e?.name ?? app.effect ?? '';
 };
-const usesOf = (ids: string[], kind: number, name: string) => {
+// Old applications by id (wizard skills, until Team Overview reads the skill layout).
+const appsOf = (ids: string[]) => ids.map((id) => applications.get(id)).filter((a) => a !== undefined);
+const usesOf = (apps: Application[], kind: number, name: string) => {
   const out: Use[] = []; const seen = new Set<string>();
-  for (const id of ids) {
-    const app = applications.get(id); if (!app?.requires?.families?.length) continue;
+  for (const app of apps) {
+    if (!app.requires?.families?.length) continue;
     for (const fam of app.requires.families) {
       const u: Use = [ailmentIndex(fam), gainOf(app), kind, name, app.target ?? '', app.trigger?.raw ?? '', app.chance != null ? Math.round(app.chance * 100) : null];
       const sig = JSON.stringify(u); if (!seen.has(sig)) { seen.add(sig); out.push(u); }
@@ -94,15 +96,14 @@ const usesOf = (ids: string[], kind: number, name: string) => {
   return out;
 };
 const usesByCode: Record<string, Use[]> = {};
-for (const u of units) usesByCode[shortCode('unit', u.id)] = u.skills.flatMap((sk) => usesOf(sk.applications, KIND_ORDER.indexOf(sk.kind), sk.name ?? sk.kind));
+for (const u of units) usesByCode[shortCode('unit', u.id)] = u.skills.flatMap((sk) => usesOf(appsOf(sk.applications), KIND_ORDER.indexOf(sk.kind), sk.name ?? sk.kind));
 
 // The scaling summary includes Damage, even though the Effect Finder has no Damage category.
-const scalingRules = (ids: string[]) => {
+const scalingRules = (apps: Application[]) => {
   const rules = new Set<string>();
-  for (const id of ids) {
-    const app = applications.get(id);
-    const effect = app?.effect ? effects.get(app.effect) : undefined;
-    const scaling = app?.scaling;
+  for (const app of apps) {
+    const effect = app.effect ? effects.get(app.effect) : undefined;
+    const scaling = app.scaling;
     if (!scaling) continue;
     const basis = scaling.scalingBasis?.trim();
     if (!basis) {
@@ -127,7 +128,7 @@ const scalingRules = (ids: string[]) => {
 };
 const scalingByCode = Object.fromEntries(units.flatMap((u) => {
   const sources = u.skills.flatMap((skill) => {
-    const rules = scalingRules(skill.applications);
+    const rules = scalingRules(appsOf(skill.applications));
     return rules.length ? [{ kind: skill.kind, name: skill.name, rules }] : [];
   });
   return sources.length ? [[shortCode('unit', u.id), sources] as const] : [];
@@ -165,11 +166,13 @@ for (const l of lacrimas) {
   }
   const owners = l.signatureFor.map((id) => unitById.get(id)).filter((u) => u !== undefined);
   const ownerNames = owners.map((o) => o.name);
-  const scaling = scalingRules(l.applications);
+  // From the lacrima layout (2026-12-28), like the rows above (lacrimaRows).
+  const uses = lacrimaUses(l);
+  const scaling = scalingRules(uses);
   lacByCode[shortCode('lacrima', l.id)] = {
     n: l.name, id: l.id, sg: l.kind === 'signature' ? 1 : 0, k: l.kind === 'signature' ? Math.max(1, owners.length) : 0, sn: ownerNames.join(' and '), i: l.issues?.length ? 1 : 0,
     c: l.levelTextSource === 'Corrected from Japanese text' ? 1 : 0,
-    t: [l.gameText ?? '', ...ownerNames].join(' ').toLowerCase(), g: l.gameText ?? '', r: rows, u: usesOf(l.applications, -1, l.name),
+    t: [l.gameText ?? '', ...ownerNames].join(' ').toLowerCase(), g: l.gameText ?? '', r: rows, u: usesOf(uses, -1, l.name),
     scaling: scaling.length ? scaling : undefined,
   };
 }

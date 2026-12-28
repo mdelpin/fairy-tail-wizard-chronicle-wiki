@@ -3,8 +3,11 @@
 // the effects run inline to its right. Sections are stacked; the skill's own damage row is labelled "Attack".
 import EffectNote from './EffectNote.astro';
 import type { Card, Part, Section } from '../lib/skillCard';
-interface Props { card: Card }
-const { card } = Astro.props;
+/** variant: 'skill' on character pages; 'lacrima' inside a lacrima card (no "Effect" label for its one group,
+ *  no side padding); 'dark' is the lacrima variant on the dark signature panel. */
+interface Props { card: Card; variant?: 'skill' | 'lacrima' | 'dark' }
+const { card, variant = 'skill' } = Astro.props;
+const lacrima = variant !== 'skill';
 ---
 {(() => {
   const renderPart = (p: Part, s: Section, first: boolean) => (
@@ -34,7 +37,7 @@ const { card } = Astro.props;
   const sections = card.sections.map((s, i) => {
     const first = i === 0;
     // The Attack section needs no header: its first row is labelled "Attack".
-    const showHead = !(first && s.label === 'Attack');
+    const showHead = !(first && s.label === 'Attack') && !(lacrima && card.sections.length === 1);
     return (
       <section class="sc-sec">
         {showHead && <div class="sc-label">{s.label}</div>}
@@ -52,7 +55,7 @@ const { card } = Astro.props;
     );
   });
   return (
-    <div class="sc" data-pagefind-ignore>
+    <div class:list={['sc', { 'sc-lac': lacrima, 'sc-dark': variant === 'dark' }]} data-pagefind-ignore>
       {card.trigger && <div class="sc-trigger">{card.trigger}</div>}
       {card.wholeBox
         ? <div class="sc-box whole"><div class="sc-box-head">{card.wholeBox}</div><div class="sc-box-body">{sections}</div></div>
@@ -84,6 +87,23 @@ const { card } = Astro.props;
   .sc-box.whole > .sc-box-body { padding: 0; gap: 0; }
   .sc-box.whole .sc-sec { padding: 10px 12px; }
   .sc-box.whole .sc-sec + .sc-sec { border-top: 1px dashed var(--brass); }
+  /* Inside a lacrima card, which has its own padding */
+  .sc-lac { border-top: 1px solid var(--line); padding: 4px 0 0; margin-top: 2px; }
+  .sc-lac .sc-trigger { padding: 6px 0 0; font-size: 14px; }
+  .sc-lac .sc-sec { padding: 6px 0; }
+  .sc-lac .sc-lines { font-size: 15px; }
+  .sc-lac .sc-box.whole { margin: 6px 0; }
+  .sc-lac .sc-row { grid-template-columns: 100px minmax(0, 1fr); }
+  .sc-lac .sc-box-body .sc-row { grid-template-columns: 92px minmax(0, 1fr); }
+  /* On the dark signature panel */
+  .sc-dark { border-top-color: rgba(230, 214, 184, .25); }
+  .sc-dark .sc-trigger, .sc-dark .sc-who-main, .sc-dark .sc-lines { color: var(--cream); }
+  .sc-dark .sc-who-sub, .sc-dark .sc-value { color: #E6D6B8; }
+  .sc-dark .sc-req { color: #F2B8A8; }
+  .sc-dark .sc-lines :global(.prefix) { color: #F2B8A8; }
+  .sc-dark .sc-box { border-color: var(--brass); }
+  .sc-dark .sc-box-head { background: var(--brass); color: var(--timber); }
+  .sc-dark .sc-box-body { background: rgba(255, 248, 236, .06); }
   @media (max-width: 600px) {
     /* A floating note would run off the screen: open it in place, under the name, as wide as the effects column. */
     .sc .sc-lines :global(.effect-note) { display: block; }
