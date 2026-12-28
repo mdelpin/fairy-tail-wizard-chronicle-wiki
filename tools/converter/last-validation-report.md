@@ -1,6 +1,6 @@
 # Validation report
 
-166 units, 125 lacrimas, 132 effects in 29 families, 0 effect applications, 63 banners, 67 banner arts, 53 companions, 0 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 74 issues in 10 categories.
+166 units, 125 lacrimas, 132 effects in 29 families, 0 effect applications, 63 banners, 67 banner arts, 53 companions, 0 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 84 issues in 12 categories.
 
 ## Live game issues (51)
 
@@ -72,6 +72,22 @@
 - Companion 'Dorma Anim Black Sky'
 - Companion 'Pajama Party! Aries'
 - Companion 'Skiadrum'
+
+## Enemy layout differs from the old Enemy Effect Applications (5)
+
+- Enemy Skill 'Atlas Flame — Ultimate Skill': approved correction: Allies → Enemies (the player's characters, counted from the enemy)
+- Enemy Skill 'Motherglare — Ultimate Skill': approved correction: Allies → Enemies (the player's characters, counted from the enemy)
+- Enemy Skill 'Rock Dragon — Ultimate Skill': approved correction: Allies → Enemies (the player's characters, counted from the enemy)
+- Enemy Skill 'What Friends Are For Carla — Ultimate Skill': approved correction: after the hit (攻撃が命中後)
+- Enemy Skill 'Zirconis — Ultimate Skill': approved correction: Allies → Enemies (the player's characters, counted from the enemy)
+
+## Enemy skills without a Skill Trigger (left blank until the interval is timed) (5)
+
+- Enemy Skill 'Etherious Lv.1 — Ultimate Skill'
+- Enemy Skill 'Etherious Lv.2 — Ultimate Skill'
+- Enemy Skill 'Etherious Lv.3 — Ultimate Skill'
+- Enemy Skill 'Etherious Lv.4 — Ultimate Skill'
+- Enemy Skill 'Etherious Lv.5 — Ultimate Skill'
 
 ## Missing required values (3)
 

@@ -3,7 +3,9 @@ import Base from '../../layouts/Base.astro';
 import Pennant from '../../components/Pennant.astro';
 import EventWhen from '../../components/EventWhen.astro';
 import EffectNote from '../../components/EffectNote.astro';
+import SkillCard from '../../components/SkillCard.astro';
 import { enemies, enemyApplications, effects, events, dayText, familyKey, valueText, url, CORRECTED, type Enemy } from '../../lib/data';
+import { skillCard } from '../../lib/skillCard';
 
 export function getStaticPaths() {
   return enemies.map((enemy) => ({ params: { id: enemy.id }, props: { enemy } }));
@@ -23,11 +25,20 @@ const addNote = (map: Map<string, Note[]>, label: string, note: Note) => {
   if (!list.some((n) => n.name === note.name)) list.push(note);
 };
 const inflicts = new Map<string, Note[]>(), selfBuffs = new Map<string, Note[]>();
-for (const skill of enemy.skills) for (const { app, effect, family } of effectRows(skill.applications)) {
+// Each skill's effects as { type, target, effect }: from the layout (2026-12-28), else the old applications.
+const skillEffects = (skill: Enemy['skills'][number]) => {
+  const L = skill.layout;
+  if (!L) return effectRows(skill.applications).map(({ app, effect, family }) => ({ type: app.type, target: app.target, effect, family }));
+  return [L.skill, L.followUp, L.chance].flatMap((g) => g?.effects ?? []).map((e) => {
+    const effect = effects.get(e.effect);
+    return { type: e.type, target: e.target, effect, family: effect && familyKey(effect) };
+  });
+};
+for (const skill of enemy.skills) for (const { type, target, effect, family } of skillEffects(skill)) {
   if (!family || !effect) continue;
   const note = { name: effect.name, text: effect.gameText };
-  if (app.type === 'Inflicts') addNote(inflicts, family.label, note);
-  if (app.type === 'Provides' && app.target === 'Self') addNote(selfBuffs, family.label, note);
+  if (type === 'Inflicts') addNote(inflicts, family.label, note);
+  if (type === 'Provides' && target === 'Self') addNote(selfBuffs, family.label, note);
 }
 const immunities = enemy.immuneTo.flatMap((id) => effects.get(id) ?? []);
 ---
@@ -64,7 +75,9 @@ const immunities = enemy.immuneTo.flatMap((id) => effects.get(id) ?? []);
       <div class="section-title"><Pennant /><h2>Skills</h2></div>
       <div class="skills">
         {enemy.skills.map((skill) => {
-          const rows = effectRows(skill.applications);
+          // The skill card, like wizard skills (2026-12-28); an older export without the layout keeps the table.
+          const card = skill.layout ? skillCard(skill.layout) : null;
+          const rows = card ? [] : effectRows(skill.applications);
           return <article class="entry skill" id={`skill-${skill.kind?.toLowerCase()}`}>
             <div class="skill-head">
               {skill.icon && <img src={url(`icons/skill/${String(skill.icon).padStart(2, '0')}.webp`)} alt="" width="40" height="40" />}
@@ -74,6 +87,7 @@ const immunities = enemy.immuneTo.flatMap((id) => effects.get(id) ?? []);
             {skill.gameText && <p class="game-text">{skill.gameText}</p>}
             {skill.notes && <p class="snote"><span class="nl">Note</span>{skill.notes}</p>}
             {skill.issues?.map((i) => <p class="snote sissue"><span class="nl">Known issue{i.problemType ? ` · ${i.problemType}` : ''}</span>{i.note}</p>)}
+            {card && <div class="skill-card"><SkillCard card={card} /></div>}
             {rows.length > 0 && <div class="table-wrap" role="region" aria-label={`${skill.name ?? skill.kind} effects`} tabindex="0" data-pagefind-ignore>
               <table class="fx">
                 <thead><tr><th scope="col">Effect</th><th scope="col">Target</th><th scope="col">Trigger</th><th scope="col">Chance</th><th scope="col">Duration</th><th scope="col">Value</th></tr></thead>
@@ -151,4 +165,5 @@ const immunities = enemy.immuneTo.flatMap((id) => effects.get(id) ?? []);
   .sissue { border-left-color: var(--crimson); }
   .snote .nl { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--timber); }
   .condition { margin-top: 4px; font-size: 12px; color: var(--muted); }
+  .skill-card :global(.sc) { border-top: 0; }
 </style>

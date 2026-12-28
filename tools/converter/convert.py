@@ -601,6 +601,8 @@ def main(root, out, slugs_path=None, public_dir=None):
             "_lacrimas": ref(f.get("lacrimas"), "Lacrimas", where, "lacrimas", many=True),
             # one-way list of the companions whose skill links it, like Character (added 2026-12-28)
             "_companions": ref(f.get("companions"), "Companions", where, "companions", many=True),
+            # one-way list of the enemies whose skills link it, like Companions (added 2026-12-28)
+            "_enemies": ref(f.get("enemies"), "Enemies", where, "enemies", many=True),
         }
         for prop in ("applicationType", "target"):
             if not f.get(prop):
@@ -619,14 +621,20 @@ def main(root, out, slugs_path=None, public_dir=None):
             "timing": clean(f.get("effectEvaluationTiming")), "state": clean(f.get("requiredEffectState"))}
     neutral_users = collections.defaultdict(set)  # neutral stem -> unit titles whose skills link it
 
-    def skill_layout(f, where, unit_title):
+    def skill_layout(f, where, unit_title, users=None, owners=(), enemy=False):
+        """users/owners: who to record as linking each Neutral app (default: the wizard in unit_title).
+        enemy: Enemy Skills (2026-12-28) may have Chance Effects on the skill's own trigger, without a Follow-Up
+        Trigger ("additionally has a 30% chance ..."), and a blank Skill Trigger (an interval nobody has timed)."""
         self_override = num(f.get("selfDurationOverride"))
 
         def effects_of(prop, seconds, permanent):
             out = []
             for s in ref(f.get(prop), "NeutralEffectApplications", where, prop, many=True):
                 n = neutral[s]
-                neutral_users[s].add(norm_title(unit_title or ""))
+                if users is None:
+                    neutral_users[s].add(norm_title(unit_title or ""))
+                else:
+                    users[s].update(owners)
                 secs, persistent = skill_layout_rules.resolve_duration(
                     eff_mechanic.get(n["effect"]), n["target"], seconds, self_override, permanent)
                 out.append({k: v for k, v in n.items() if not k.startswith("_")}
@@ -656,9 +664,10 @@ def main(root, out, slugs_path=None, public_dir=None):
         sk = group("skillTrigger", "skillChance", "skillDuration", "skillEffects", "skillScaling", "skillRequirement")
         fu = group("followUpTrigger", None, "followUpDuration", "followUpEffects", "followUpScaling",
                    "followUpRequirement")
+        bare_chance = enemy and not fu["trigger"] and not fu["effects"]
         ch = group(None, "followUpChance", "chanceDuration", "chanceEffects", None, None,
-                   permanent_from=fu.get("trigger"))
-        has_follow = bool(fu["effects"] or ch["effects"])
+                   permanent_from=sk.get("trigger") if bare_chance else fu.get("trigger"))
+        has_follow = bool(fu["effects"] or (ch["effects"] and not bare_chance))
         if has_follow and not fu["trigger"]:
             issue("Skill layout", f"{where}: Follow-Up or Chance effects but no Follow-Up Trigger")
         if not has_follow and (fu["trigger"] or fu["requirement"] or fu["scaling"]):
@@ -666,7 +675,10 @@ def main(root, out, slugs_path=None, public_dir=None):
         if ch["effects"] and ch["chance"] is None:
             issue("Skill layout", f"{where}: Chance Effects but no Follow-Up Chance")
         if sk["effects"] and not sk["trigger"]:
-            issue("Skill layout", f"{where}: Skill Effects but no Skill Trigger")
+            if enemy:
+                issue("Enemy skills without a Skill Trigger (left blank until the interval is timed)", where)
+            else:
+                issue("Skill layout", f"{where}: Skill Effects but no Skill Trigger")
         return {"skill": sk, "followUp": fu if (has_follow or fu["trigger"]) else None,
                 "chance": ch if ch["effects"] else None, "selfDurationOverride": self_override,
                 "otherCondition": clean(f.get("otherCondition"))}
@@ -1148,8 +1160,6 @@ def main(root, out, slugs_path=None, public_dir=None):
         for x in sorted(listed - linked):
             issue("Neutral Effect Applications: Companions list and companion skills disagree",
                   f"'{title}': lists {comp_title.get(x, x)}, whose skill does not link it")
-    for s in sorted(set(neutral) - set(neutral_users) - set(neutral_lacrimas) - set(neutral_companions)):
-        issue("Neutral Effect Applications nothing links to", clean(NEA[s]["fm"].get("title")) or s)
 
     # ---------- banners
     banners = []
@@ -1208,12 +1218,13 @@ def main(root, out, slugs_path=None, public_dir=None):
         application_owners[stem] = ref(f.get("enemy"), "Enemies", f"EnemyEffectApplication '{f.get('title')}'",
                                         "enemy", many=True, required=True)
     enemy_kinds = KINDS + ["Additional"]
+    neutral_enemies = collections.defaultdict(set)  # neutral stem -> enemy stems whose skills link it
     for stem, r in sorted(enemy_skills_src.items()):
         f = r["fm"]
         where = f"Enemy Skill '{f.get('title')}'"
         skill_owners[stem] = ref(f.get("enemies"), "Enemies", where, "enemies", many=True, required=True)
         apps = ref(f.get("effectApplications"), "EnemyEffectApplications", where,
-                   "effectApplications", many=True, required=True)
+                   "effectApplications", many=True)
         used_enemy_apps.update(apps)
         for prop in ("skillName", "gameText", "kind"):
             if not f.get(prop):
@@ -1226,11 +1237,24 @@ def main(root, out, slugs_path=None, public_dir=None):
         # Capacities may serialize this tag with or without spaces.
         publish_note = tag_names(f.get("tags")) & {"publish skill note", "publishskillnote"}
         note = clean(f.get("skillNote")) if publish_note else None
+        layout = skill_layout(f, where, None, users=neutral_enemies, owners=skill_owners[stem], enemy=True)
+        has_layout = any(g and g["effects"] for g in (layout["skill"], layout["followUp"], layout["chance"]))
+        if has_layout and apps:
+            owner = clean(enemies_src[skill_owners[stem][0]]["fm"].get("title")) if skill_owners[stem] else stem
+            old = skill_layout_rules.old_facts([enemy_apps[a] for a in apps], f.get("kind"), eff_mechanic)
+            reasons, lines = skill_layout_rules.compare(
+                owner, f.get("kind"), old, skill_layout_rules.new_facts(layout, eff_mechanic))
+            for line in lines + [f"approved correction: {x}" for x in reasons]:
+                issue("Enemy layout differs from the old Enemy Effect Applications", f"{where}: {line}")
+        elif apps:
+            issue("Enemy layout: not filled in yet", where)
         enemy_skills[stem] = {
             "kind": clean(f.get("kind")), "name": clean(f.get("skillName")),
             "icon": skill_icon(f, "skillIcon", where), "gameText": clean(f.get("gameText")),
             "levelTextSource": text_source(f, where),
             "applications": [enemy_apps[a]["id"] for a in apps],
+            # the new layout (Skill, Follow-Up and Chance groups of Neutral Effect Applications), or null
+            "layout": layout if has_layout else None,
             **({"notes": re.sub(r"\*\*(.+?)\*\*", r"\1", note)} if isinstance(note, str) else {}),
             **({"issues": enemy_skill_issues[stem]} if enemy_skill_issues.get(stem) else {}),
         }
@@ -1339,6 +1363,20 @@ def main(root, out, slugs_path=None, public_dir=None):
         issue("Enemy applications no skill links to", stem)
     for stem in enemy_skills_src.keys() - used_enemy_skills:
         issue("Enemy skills no enemy links to", stem)
+    # The one-way Enemies list on a Neutral Effect Application must match the enemy skills that link it.
+    en_title = {stem: clean(r["fm"].get("title")) or stem for stem, r in enemies_src.items()}
+    for s, n in sorted(neutral.items()):
+        listed, linked = set(n["_enemies"]), neutral_enemies.get(s, set())
+        title = clean(NEA[s]["fm"].get("title")) or s
+        for x in sorted(linked - listed):
+            issue("Neutral Effect Applications: Enemies list and enemy skills disagree",
+                  f"'{title}': {en_title.get(x, x)}'s skills link it, but {en_title.get(x, x)} is not in its Enemies list")
+        for x in sorted(listed - linked):
+            issue("Neutral Effect Applications: Enemies list and enemy skills disagree",
+                  f"'{title}': lists {en_title.get(x, x)}, whose skills do not link it")
+    for s in sorted(set(neutral) - set(neutral_users) - set(neutral_lacrimas) - set(neutral_companions)
+                    - set(neutral_enemies)):
+        issue("Neutral Effect Applications nothing links to", clean(NEA[s]["fm"].get("title")) or s)
 
     # banner art images -> public/banner-art/<unit id>.webp
     art_files = {u["id"]: u.pop("_artFile") for u in units}
