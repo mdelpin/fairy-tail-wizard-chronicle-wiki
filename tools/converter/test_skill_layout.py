@@ -13,7 +13,7 @@ def sample(root):
     for family, mechanic in (("Damage", "Instant Damage"), ("Heal", "Instant Heal"), ("Bleed", "Damage Over Time"),
                              ("Continuous Heal", "Heal Over Time"), ("DEF", "Stat Modifier")):
         record(root, "EffectFamilies", family, mechanic=mechanic)
-    for effect, family in (("Damage", "Damage"), ("Heal", "Heal"), ("Top Bleed", "Bleed"),
+    for effect, family in (("Damage", "Damage"), ("Additional Damage", "Damage"), ("Heal", "Heal"), ("Top Bleed", "Bleed"),
                            ("Top Continuous Heal", "Continuous Heal"), ("High DEF Increase", "DEF")):
         record(root, "Effects", effect, effectFamily=[f"[[{family}]]"], polarity="Harmful")
     record(root, "Characters", "Test Mage", rarity="UR", attribute="Technique", identity="Test", collection="Test",
@@ -42,9 +42,16 @@ def sample(root):
                old("Old Ult Bleed", "Top Bleed", "Every 10 sec, After Attack Hits", "Each Target Hit", chance=0.5,
                    duration=5, requiredEffectFamilies=["[[Bleed]]"], effectFamilyMatchRule="Any",
                    effectConditionSubject="Target Hit", effectEvaluationTiming="After Attack Hits",
+                   requiredEffectState="Present"),
+               # the old record has no Additional Damage Effect: the same hit is plain Damage there
+               old("Old Ult Extra", "Damage", "Every 10 sec, After Attack Hits", "Each Target Hit", value=300,
+                   requiredEffectFamilies=["[[Bleed]]"], effectFamilyMatchRule="Any",
+                   effectConditionSubject="Target Hit", effectEvaluationTiming="After Attack Hits",
                    requiredEffectState="Present")],
            skillTrigger="Every 10 sec", skillEffects=[neutral("Damage → All Enemies – 900%", "Damage", "All Enemies", 900)],
            followUpTrigger="After Skill Hit", followUpChance=0.5, chanceDuration=5,
+           followUpEffects=[neutral("Additional Damage → Each Target Hit – 300%", "Additional Damage",
+                                    "Each Target Hit", 300)],
            chanceEffects=[neutral("Top Bleed → Each Target Hit", "Top Bleed", "Each Target Hit")],
            followUpRequirement=["[[Target Hit has Bleed (after hit)]]"])
     # Special: an instant heal followed by a lasting one; the group duration must not reach the heal
@@ -86,6 +93,7 @@ class SkillLayoutTest(unittest.TestCase):
             self.assertEqual(ult["chance"]["effects"][0]["durationSeconds"], 5)
             self.assertEqual(ult["followUp"]["requirement"]["families"], ["Bleed"])
             self.assertEqual(ult["followUp"]["requirement"]["subject"], "Target Hit")
+            self.assertEqual([e["effect"] for e in ult["followUp"]["effects"]], ["additional-damage"])
 
             sp = skills["Special"]
             self.assertIsNone(sp["skill"]["effects"][0]["durationSeconds"])  # instant heal

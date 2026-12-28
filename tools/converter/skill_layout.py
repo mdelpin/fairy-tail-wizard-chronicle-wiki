@@ -15,6 +15,8 @@ long lives on them. Rules (agreed with Maria, notes/skill-effect-layout.md):
 While both models exist, compare() checks every skill against its old Effect Applications.
 """
 INSTANT_MECHANICS = {"Instant Damage", "Instant Heal", "Removal", "Gauge Modifier"}
+# New-layout Effects that the old EffectApplications record as another Effect.
+COMPARE_AS = {"additional-damage": "damage"}
 PERMANENT_EVENTS = {"while on the field", "while unit is on the field", "constant"}
 AFTER_EVENTS = {"after attack hits", "special skill hit", "after heal", "on transformation", "after skill hit"}
 
@@ -95,7 +97,8 @@ def new_facts(layout, mechanic):
                 if (k[0] == "Duration" and m not in INSTANT_MECHANICS) or (
                         k[0] != "Duration" and e["value"] and (k[0] == "Healing") == (m == "Instant Heal")):
                     sk = k
-            out.append({"effect": e["effect"], "target": e["target"],
+            # The old EffectApplications have no Additional Damage Effect (added 2026-12-27); compare it as Damage.
+            out.append({"effect": COMPARE_AS.get(e["effect"], e["effect"]), "target": e["target"],
                         "value": num(e["value"]["amount"]) if e["value"] else None,
                         "unit": e["value"]["unit"] if e["value"] else None,
                         "chance": num(g.get("chance")) if name != "followUp" else None,
