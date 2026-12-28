@@ -21,6 +21,8 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import links, load, norm_title, read, resolve, title_index  # noqa: E402
+import skill_layout as skill_layout_rules  # noqa: E402
+from skill_layout import num  # noqa: E402
 
 # Fields that must never appear in published output (checked at the end as a guard)
 PERSONAL = {"ownedUnit", "currentStars", "owned", "numberOfStars", "lacrimasEquipped", "equippedBy",
@@ -148,6 +150,7 @@ def attr_name(v):
 
 
 EVENTS = ["normal attack", "normal skill hit", "special skill hit", "critical hit", "after attack hits", "after heal",
+          "after skill hit",
           "when attacked", "when taking damage", "when defeated", "when incapacitated", "on enemy defeated",
           "on transformation", "hp reaches threshold", "while unit is on the field", "while on the field",
           "start of battle", "constant"]
@@ -496,8 +499,10 @@ def main(root, out, slugs_path=None, public_dir=None):
             "gameText": clean(f.get("gameText")),
         }
 
+    unit_app = {}  # old EffectApplication stem -> converted record (for the skill layout comparison)
     for stem, r in sorted(EA.items()):
         applications.append(application(stem, r["fm"], "unit", "EffectApplication"))
+        unit_app[stem] = applications[-1]
         if not r["fm"].get("character"):
             issue("Orphans", f"EffectApplication '{r['fm'].get('title')}' is linked to no character")
     for stem, r in sorted(LEA.items()):
@@ -574,6 +579,92 @@ def main(root, out, slugs_path=None, public_dir=None):
         for x in enemy_hit:
             enemy_skill_issues[x].append(entry)
 
+    # ---------- skill layout (Neutral Effect Applications, Scaling Rules, Requirements; see skill_layout.py)
+    NEA, SR, RQ = data["NeutralEffectApplications"], data["ScalingRules"], data["Requirements"]
+    eff_mechanic = {e["id"]: e["mechanic"] for e in effects}
+    char_title = {stem: clean(r["fm"].get("title")) or stem for stem, r in C.items()}
+    neutral = {}
+    for stem, r in sorted(NEA.items()):
+        f = r["fm"]
+        where = f"Neutral Effect Application '{clean(f.get('title')) or stem}'"
+        eff = ref(f.get("effect"), "Effects", where, "effect", required=True)
+        value = num(f.get("effectValue"))
+        neutral[stem] = {
+            "effect": eff_slug.get(eff) if eff else None, "type": clean(f.get("applicationType")),
+            "target": clean(f.get("target")),
+            "value": {"amount": value, "unit": clean(f.get("valueUnit"))} if value is not None else None,
+            "_characters": [norm_title(char_title[c]) for c in ref(f.get("character"), "Characters", where, "character",
+                                                       many=True)],
+        }
+        for prop in ("applicationType", "target"):
+            if not f.get(prop):
+                issue("Missing required values", f"{where}: {prop} is empty")
+    scaling_rules = {stem: {k: r["fm"].get(k) for k in ["scalingAttribute", "increasePerUnit", "increaseValueUnit",
+                                                       "scalingBasis", "maximumNumberOfIncreases", "maximumResult"]}
+                     for stem, r in SR.items()}
+    requirements = {}
+    for stem, r in RQ.items():
+        f = r["fm"]
+        where = f"Requirement '{clean(f.get('title')) or stem}'"
+        requirements[stem] = {
+            "families": [fam_name[s] for s in ref(f.get("requiredEffectFamilies"), "EffectFamilies", where,
+                                                  "requiredEffectFamilies", many=True, required=True)],
+            "match": clean(f.get("effectFamilyMatchRule")), "subject": clean(f.get("effectConditionSubject")),
+            "timing": clean(f.get("effectEvaluationTiming")), "state": clean(f.get("requiredEffectState"))}
+    neutral_users = collections.defaultdict(set)  # neutral stem -> unit titles whose skills link it
+
+    def skill_layout(f, where, unit_title):
+        self_override = num(f.get("selfDurationOverride"))
+
+        def effects_of(prop, seconds, permanent):
+            out = []
+            for s in ref(f.get(prop), "NeutralEffectApplications", where, prop, many=True):
+                n = neutral[s]
+                neutral_users[s].add(norm_title(unit_title or ""))
+                secs, persistent = skill_layout_rules.resolve_duration(
+                    eff_mechanic.get(n["effect"]), n["target"], seconds, self_override, permanent)
+                out.append({k: v for k, v in n.items() if not k.startswith("_")}
+                           | {"durationSeconds": secs, "persistent": persistent})
+            return out
+
+        def group(trigger_prop, chance_prop, dur_prop, effects_prop, scaling_prop, req_prop, permanent_from=None):
+            trigger = parse_trigger(f.get(trigger_prop), where) if trigger_prop else None
+            events = set((trigger or permanent_from or {"events": []})["events"])
+            seconds = num(f.get(dur_prop))
+            g = {"effects": effects_of(effects_prop, seconds, bool(events & skill_layout_rules.PERMANENT_EVENTS))}
+            if trigger_prop:
+                g["trigger"] = trigger
+            if chance_prop:
+                g["chance"] = num(f.get(chance_prop))
+                if g["chance"] is not None and not 0 < g["chance"] <= 1:
+                    issue("Values out of range", f"{where}: {chance_prop} {g['chance']} is not between 0 and 1")
+            g["durationSeconds"] = seconds
+            if scaling_prop:
+                g["scaling"] = [scaling_rules[s] for s in ref(f.get(scaling_prop), "ScalingRules", where,
+                                                              scaling_prop, many=True)]
+            if req_prop:
+                rq = ref(f.get(req_prop), "Requirements", where, req_prop)
+                g["requirement"] = requirements.get(rq)
+            return g
+
+        sk = group("skillTrigger", "skillChance", "skillDuration", "skillEffects", "skillScaling", "skillRequirement")
+        fu = group("followUpTrigger", None, "followUpDuration", "followUpEffects", "followUpScaling",
+                   "followUpRequirement")
+        ch = group(None, "followUpChance", "chanceDuration", "chanceEffects", None, None,
+                   permanent_from=fu.get("trigger"))
+        has_follow = bool(fu["effects"] or ch["effects"])
+        if has_follow and not fu["trigger"]:
+            issue("Skill layout", f"{where}: Follow-Up or Chance effects but no Follow-Up Trigger")
+        if not has_follow and (fu["trigger"] or fu["requirement"] or fu["scaling"]):
+            issue("Skill layout", f"{where}: Follow-Up Trigger, Requirement or Scaling without Follow-Up effects")
+        if ch["effects"] and ch["chance"] is None:
+            issue("Skill layout", f"{where}: Chance Effects but no Follow-Up Chance")
+        if sk["effects"] and not sk["trigger"]:
+            issue("Skill layout", f"{where}: Skill Effects but no Skill Trigger")
+        return {"skill": sk, "followUp": fu if (has_follow or fu["trigger"]) else None,
+                "chance": ch if ch["effects"] else None, "selfDurationOverride": self_override,
+                "otherCondition": clean(f.get("otherCondition"))}
+
     # ---------- skills
     skill_by_title = {}
     used_apps = set()
@@ -598,10 +689,25 @@ def main(root, out, slugs_path=None, public_dir=None):
         title = norm_title(f.get("title"))
         texts, table = parse_levels(body, title)
         icon = skill_icon(f, "skillIcons", f"Skill '{title}'")
+        layout = skill_layout(f, f"Skill '{title}'", unit_title)
+        if apps and not (layout["skill"]["effects"] or layout["followUp"] or layout["chance"]):
+            issue("Skill layout: not filled in yet", title)
+        elif apps:
+            reasons, lines = skill_layout_rules.compare(
+                unit_title, f.get("kind"),
+                skill_layout_rules.old_facts([unit_app[a] for a in apps if a in unit_app], f.get("kind"),
+                                             eff_mechanic),
+                skill_layout_rules.new_facts(layout, eff_mechanic))
+            for line in lines:
+                issue("Skill layout differs from the old Effect Applications", f"{title}: {line}")
+            if reasons:
+                issue("Skill layout: approved corrections (expected differences)", f"{title}: {'; '.join(reasons)}")
         skill_by_title[title] = {
             "kind": f.get("kind"), "name": clean(f.get("skillName")), "unit": unit_title,
             "attackRange": clean(f.get("attackRange")),
             "gameText": texts, "levelTable": table, "_apps": apps,
+            # the new layout (three groups of Neutral Effect Applications); not shown on the site yet
+            "layout": layout,
             # game icon number (public/icons/skill/NN.webp), recorded from the game; no icon is shown without one
             "icon": icon,
             # where the skill text came from: 'In game' or 'Corrected from Japanese text'
@@ -611,6 +717,12 @@ def main(root, out, slugs_path=None, public_dir=None):
         }
     for title, found in skill_issues.items():
         skill_by_title[title]["issues"] = found
+    for line in skill_layout_rules.character_mismatches(
+            {clean(NEA[s]["fm"].get("title")) or s: (n["_characters"], neutral_users.get(s, set()))
+             for s, n in neutral.items()}):
+        issue("Neutral Effect Applications: Character list and skills disagree", line)
+    for s in sorted(set(neutral) - set(neutral_users)):
+        issue("Neutral Effect Applications no skill links to", clean(NEA[s]["fm"].get("title")) or s)
     for stem, r in EA.items():
         if stem not in used_apps:
             issue("Effect applications no skill links to",
