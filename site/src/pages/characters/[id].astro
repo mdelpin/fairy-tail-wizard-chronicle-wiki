@@ -241,7 +241,8 @@ const nIcon = normal ? skillIcon(unit, normal) : null;
   .cols { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
   .skills { flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
   .skills .section-title { margin: 36px 0 0; }
-  .skill { background: #fff; border: 2px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 3px 0 var(--brass); }
+  .skill { background: #fff; border: 2px solid var(--line); border-radius: 18px; box-shadow: 0 3px 0 var(--brass); }
+  .skill > :last-child { border-radius: 0 0 16px 16px; }
   .skill-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 20px 22px 0; }
   .skill-head h3 { font-size: 22px; }
   .unlock { margin-left: auto; font-size: 13px; }

@@ -9,6 +9,8 @@ export interface EffectLine {
   kind: 'effect'; tier: string | null; name: string; href: string | null; value: string | null;
   /** Damage values are shown in bold, as in "Damage 850% ATK". */
   strong: boolean; mechanic: string | null;
+  /** The effect's definition (e.g. "HP -50% ATK per sec + DEF -20%"), opened by clicking the name. */
+  note: string | null; fullName: string;
 }
 export interface ScalingLine { kind: 'scaling'; text: string }
 export type Line = EffectLine | ScalingLine;
@@ -50,11 +52,12 @@ const isDamage = (e: LayoutEffect) => mechanic(e.effect) === 'Instant Damage';
 function effectLine(le: LayoutEffect): EffectLine {
   const e = effects.get(le.effect);
   const fk = e ? familyKey(e) : null;
-  const v = valueText({ valueOverride: le.value }, e);
+  // Only a value the skill itself states stays on the line; the tier's standard value is in the note.
+  const v = le.value ? valueText({ valueOverride: le.value }, e) : null;
   return {
     kind: 'effect', tier: e?.tier ?? null, name: e ? baseName(e) : le.effect,
-    href: fk ? url(`effects/${fk.key}/`) : null, value: v === '—' ? null : v, strong: isDamage(le),
-    mechanic: mechanic(le.effect),
+    href: fk ? url(`effects/${fk.key}/`) : null, value: v && v !== '—' ? v : null, strong: isDamage(le),
+    mechanic: mechanic(le.effect), note: e?.gameText ?? null, fullName: e?.name ?? le.effect,
   };
 }
 
