@@ -1,6 +1,6 @@
 # Validation report
 
-166 units, 125 lacrimas, 132 effects in 29 families, 939 effect applications, 62 banners, 67 banner arts, 53 companions, 68 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 96 issues in 14 categories.
+166 units, 125 lacrimas, 132 effects in 29 families, 774 effect applications, 62 banners, 67 banner arts, 53 companions, 68 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 94 issues in 12 categories.
 
 ## Live game issues (51)
 
@@ -125,14 +125,6 @@
 ## Skipped records (1)
 
 - Character 'Unit Curation' (file 'Untitled'): no rarity or attribute, treated as a template
-
-## Lacrima layout: approved corrections (expected differences) (1)
-
-- ✨ Erza Knightwalker Lacrima: All Allies → Each Ally (味方ごと)
-
-## Neutral Effect Applications: Lacrimas list and lacrimas disagree (1)
-
-- 'Silence → All Enemies': ✨ Bunny Yukino Lacrima links it, but is not in its Lacrimas list
 
 ## Event date sources need review (1)
 
