@@ -1,6 +1,6 @@
 # Validation report
 
-166 units, 125 lacrimas, 131 effects in 29 families, 939 effect applications, 62 banners, 67 banner arts, 53 companions, 68 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 94 issues in 12 categories.
+166 units, 125 lacrimas, 132 effects in 29 families, 939 effect applications, 62 banners, 67 banner arts, 53 companions, 68 companion effect applications, 17 enemies, 64 enemy skills, 85 enemy effect applications, 2 events, 51 live game issues. 94 issues in 12 categories.
 
 ## Live game issues (51)
 

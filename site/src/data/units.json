@@ -7876,7 +7876,7 @@
      "followUp": {
       "effects": [
        {
-        "effect": "damage",
+        "effect": "additional-damage",
         "type": "Inflicts",
         "target": "Each Target Hit",
         "value": {
@@ -9528,7 +9528,7 @@
      "followUp": {
       "effects": [
        {
-        "effect": "damage",
+        "effect": "additional-damage",
         "type": "Inflicts",
         "target": "Each Target Hit",
         "value": {
@@ -13434,7 +13434,7 @@
      "followUp": {
       "effects": [
        {
-        "effect": "damage",
+        "effect": "additional-damage",
         "type": "Inflicts",
         "target": "Each Target Hit",
         "value": {
@@ -14821,7 +14821,7 @@
      "followUp": {
       "effects": [
        {
-        "effect": "damage",
+        "effect": "additional-damage",
         "type": "Inflicts",
         "target": "Single Enemy",
         "value": {
@@ -15721,7 +15721,7 @@
      "followUp": {
       "effects": [
        {
-        "effect": "damage",
+        "effect": "additional-damage",
         "type": "Inflicts",
         "target": "Single Enemy",
         "value": {
@@ -22129,7 +22129,7 @@
      "followUp": {
       "effects": [
        {
-        "effect": "damage",
+        "effect": "additional-damage",
         "type": "Inflicts",
         "target": "Single Enemy",
         "value": {
@@ -22457,7 +22457,7 @@
      "followUp": {
       "effects": [
        {
-        "effect": "damage",
+        "effect": "additional-damage",
         "type": "Inflicts",
         "target": "Single Enemy",
         "value": {
@@ -26310,7 +26310,7 @@
      "followUp": {
       "effects": [
        {
-        "effect": "damage",
+        "effect": "additional-damage",
         "type": "Inflicts",
         "target": "Each Target Hit",
         "value": {
@@ -30380,7 +30380,7 @@
      "followUp": {
       "effects": [
        {
-        "effect": "damage",
+        "effect": "additional-damage",
         "type": "Inflicts",
         "target": "Each Target Hit",
         "value": {
@@ -32186,7 +32186,7 @@
      "followUp": {
       "effects": [
        {
-        "effect": "damage",
+        "effect": "additional-damage",
         "type": "Inflicts",
         "target": "Enemies in Target Area",
         "value": {
@@ -40023,7 +40023,7 @@
      "followUp": {
       "effects": [
        {
-        "effect": "damage",
+        "effect": "additional-damage",
         "type": "Inflicts",
         "target": "Each Target Hit",
         "value": {
@@ -40846,7 +40846,7 @@
      "followUp": {
       "effects": [
        {
-        "effect": "damage",
+        "effect": "additional-damage",
         "type": "Inflicts",
         "target": "Each Target Hit",
         "value": {
