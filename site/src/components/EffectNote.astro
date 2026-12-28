@@ -3,14 +3,18 @@
 // Without any text (the effect has none recorded yet) it renders as plain text, so the gap stays visible;
 // with href it then renders as a link instead. With text and href, the note ends with a link to the effect page.
 interface Note { name: string; text: string | null }
-interface Props { label: string; notes: Note[]; inline?: boolean; class?: string; href?: string | null }
-const { label, notes, inline = false, class: cls = '', href = null } = Astro.props;
+interface Props { label: string; notes: Note[]; inline?: boolean; class?: string; href?: string | null;
+  /** Shown in front of the label inside the same clickable unit, so the two wrap together (e.g. a tier: "Top"). */
+  prefix?: string | null }
+const { label, notes, inline = false, class: cls = '', href = null, prefix = null } = Astro.props;
 const withText = notes.filter((n) => n.text);
 ---
 {withText.length === 0
-  ? (href ? <a class:list={['effect-link', cls]} href={href}>{label}</a> : <span class={cls}>{label}</span>)
+  ? (href
+      ? <a class:list={['effect-link', cls]} href={href}>{prefix && <><span class="prefix">{prefix}</span>{" "}</>}{label}</a>
+      : <span class={cls}>{prefix && <><span class="prefix">{prefix}</span>{" "}</>}{label}</span>)
   : <details class:list={['effect-note', { inline }]} data-pagefind-ignore>
-      <summary class={cls}>{label}</summary>
+      <summary class={cls}>{prefix && <><span class="prefix">{prefix}</span>{" "}</>}{label}</summary>
       <div class="pop">
         {withText.map((n) => <p>{withText.length > 1 || n.name !== label ? <strong>{n.name}. </strong> : null}{n.text}</p>)}
         {href && <p class="more"><a href={href}>Effect page →</a></p>}
@@ -27,5 +31,6 @@ const withText = notes.filter((n) => n.text);
   .effect-note:not(.inline) .pop { position: absolute; left: 0; top: 100%; width: min(320px, calc(100vw - 32px)); box-shadow: 0 6px 18px rgba(74, 47, 30, .18); }
   .pop :global(p) { margin: 0; }
   .pop :global(p + p) { margin-top: 6px; }
+  .prefix { color: var(--crimson-dark); font-weight: 700; text-decoration: none; display: inline-block; }
   .pop .more a { font-weight: 600; color: var(--crimson); }
 </style>
