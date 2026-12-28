@@ -599,6 +599,8 @@ def main(root, out, slugs_path=None, public_dir=None):
                                                        many=True)],
             # two-way partner of Lacrima Effects (added 2026-12-28)
             "_lacrimas": ref(f.get("lacrimas"), "Lacrimas", where, "lacrimas", many=True),
+            # one-way list of the companions whose skill links it, like Character (added 2026-12-28)
+            "_companions": ref(f.get("companions"), "Companions", where, "companions", many=True),
         }
         for prop in ("applicationType", "target"):
             if not f.get(prop):
@@ -755,6 +757,28 @@ def main(root, out, slugs_path=None, public_dir=None):
     # A Companion Skill names its companion and its applications; applications also list the companions that
     # use them. The skill is the source for the page; disagreements are reported.
     skill_of, skill_apps = {}, {}  # companion stem -> skill stem; skill stem -> [application stems]
+    skill_layouts = {}  # skill stem -> layout
+    neutral_companions = collections.defaultdict(set)  # neutral stem -> companion stems whose skill links it
+
+    def companion_layout(f, where, owners):
+        """A companion skill is one group (checked 2026-12-28): Skill Trigger, Skill Duration, Skill Effects,
+        in the skill layout's shape so the site reads it like wizard skills and lacrimas."""
+        trigger = parse_trigger(f.get("skillTrigger"), where)
+        seconds = num(f.get("skillDuration"))
+        effects = []
+        for s in ref(f.get("skillEffects"), "NeutralEffectApplications", where, "skillEffects", many=True):
+            n = neutral[s]
+            neutral_companions[s].update(owners)
+            secs, persistent = skill_layout_rules.resolve_duration(
+                eff_mechanic.get(n["effect"]), n["target"], seconds, None, False)
+            effects.append({k: v for k, v in n.items() if not k.startswith("_")}
+                           | {"durationSeconds": secs, "persistent": persistent})
+        if effects and not trigger:
+            issue("Missing required values", f"{where}: Skill Effects but no Skill Trigger")
+        return {"skill": {"trigger": trigger, "chance": None, "durationSeconds": seconds, "scaling": [],
+                          "requirement": None, "effects": effects},
+                "followUp": None, "chance": None, "selfDurationOverride": None, "otherCondition": None}
+
     for stem, r in sorted(companion_skills_src.items()):
         f = r["fm"]
         where = f"CompanionSkill '{clean(f.get('title')) or stem}'"
@@ -767,6 +791,7 @@ def main(root, out, slugs_path=None, public_dir=None):
             skill_of[owner] = stem
         skill_apps[stem] = list(dict.fromkeys(
             ref(f.get("effectApplications"), "CompanionEffectApplications", where, "effectApplications", many=True)))
+        skill_layouts[stem] = companion_layout(f, where, owners)
     used_companion_apps = {a for apps in skill_apps.values() for a in apps}
     for stem, r in sorted(companion_apps_src.items()):
         if stem not in used_companion_apps:
@@ -805,7 +830,21 @@ def main(root, out, slugs_path=None, public_dir=None):
         source = clean(sf.get("levelTextSource"))
         if skill_stem and not text:
             issue("Missing required values", f"{where}: skill has no '**Lv.1**' text")
-        if skill_stem and not any(a["effect"] for a in apps):
+        layout = skill_layouts.get(skill_stem)
+        if layout and layout["skill"]["effects"] and apps:
+            # compared after the hold-back, so the report names nothing of an unreleased companion
+            reasons, lines = skill_layout_rules.compare(
+                name, "Companion", skill_layout_rules.old_facts(apps, None, eff_mechanic),
+                skill_layout_rules.new_facts(layout, eff_mechanic))
+            old_triggers = {(a["trigger"] or {}).get("raw") for a in apps}
+            if old_triggers != {(layout["skill"]["trigger"] or {}).get("raw")}:
+                lines.append(f"trigger differs. Old: {sorted(map(str, old_triggers))}. "
+                             f"New: {(layout['skill']['trigger'] or {}).get('raw')}")
+            for line in lines + [f"approved correction: {x}" for x in reasons]:
+                issue("Companion layout differs from the old Companion Effect Applications", f"{name}: {line}")
+        elif apps:
+            issue("Companion layout: not filled in yet", name)
+        if skill_stem and not any(a["effect"] for a in apps) and not (layout and layout["skill"]["effects"]):
             # a placeholder skill (no text source, no effects) is expected while the game shows the wrong skill
             issue("Companion skills without effects (placeholder skills are expected here)", where) if not source \
                 else issue("Missing required values", f"{where}: no companion effect application with a resolved effect")
@@ -865,6 +904,8 @@ def main(root, out, slugs_path=None, public_dir=None):
             "levelTextSource": source, "gameText": text,
             "issues": companion_skill_issues.get(skill_stem, []) if skill_stem else [],
             "applications": [a["id"] for a in apps],
+            # the new layout (one group of Neutral Effect Applications, in the skill layout's shape)
+            "layout": layout,
             # file in public/companion-cards/, with its saved size so the page can lay out square or 3:4 cards
             "card": f"{slug}.webp" if card_src else None, "cardWidth": None, "cardHeight": None,
             "_cardSrc": card_src,
@@ -1096,7 +1137,18 @@ def main(root, out, slugs_path=None, public_dir=None):
         for x in sorted(listed - linked):
             issue("Neutral Effect Applications: Lacrimas list and lacrimas disagree",
                   f"'{title}': lists {lac_title.get(x, x)}, which does not link it")
-    for s in sorted(set(neutral) - set(neutral_users) - set(neutral_lacrimas)):
+    # The one-way Companions list on a Neutral Effect Application must match the companion skills that link it.
+    comp_title = {stem: clean(r["fm"].get("title")) or stem for stem, r in companions_src.items()}
+    for s, n in sorted(neutral.items()):
+        listed, linked = set(n["_companions"]), neutral_companions.get(s, set())
+        title = clean(NEA[s]["fm"].get("title")) or s
+        for x in sorted(linked - listed):
+            issue("Neutral Effect Applications: Companions list and companion skills disagree",
+                  f"'{title}': {comp_title.get(x, x)}'s skill links it, but {comp_title.get(x, x)} is not in its Companions list")
+        for x in sorted(listed - linked):
+            issue("Neutral Effect Applications: Companions list and companion skills disagree",
+                  f"'{title}': lists {comp_title.get(x, x)}, whose skill does not link it")
+    for s in sorted(set(neutral) - set(neutral_users) - set(neutral_lacrimas) - set(neutral_companions)):
         issue("Neutral Effect Applications nothing links to", clean(NEA[s]["fm"].get("title")) or s)
 
     # ---------- banners

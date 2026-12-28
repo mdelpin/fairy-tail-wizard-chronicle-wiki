@@ -46,6 +46,7 @@ export function newBosses(): BulletinItem[] {
 /** New site features, newest first. Add one in the same pull request that ships the feature.
  *  day: the JST day it went live (YYYY-MM-DD). Keep `text` to one short sentence; no rankings or advice. */
 export const FEATURES: { name: string; path: string; text: string; day: string }[] = [
+  { name: 'Support skill cards', path: 'companions/', text: 'Supports now show their skill effects the way wizard skills and lacrimas do, with clickable effect names.', day: '2026-12-28' },
   { name: 'Lacrima cards', path: 'lacrimas/', text: 'Lacrimas now show their effects the way skill cards do, with clickable effect names, also on each wizard\'s signature lacrima.', day: '2026-12-28' },
   { name: 'Skill cards', path: 'characters/', text: 'Wizard skills now group their effects by when they happen, with one box for each chance roll.', day: '2026-12-28' },
   { name: 'Enemy skill notes', path: 'enemies/', text: 'Enemy skill pages can now show notes about changes between raid runs.', day: '2026-12-24' },

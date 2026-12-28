@@ -23,7 +23,8 @@ export interface Section {
   label: string; target: string | null; requirement: string | null;
   guaranteed: Part; showGuaranteed: boolean; box: Box | null; foot: string[];
 }
-export interface Card { trigger: string; sections: Section[]; wholeBox: string | null }
+/** note: a short caption for the whole card, e.g. "Values at Lv.1" on companion cards. */
+export interface Card { trigger: string; sections: Section[]; wholeBox: string | null; note?: string | null }
 
 const TRIGGER: Record<string, string> = {
   'Normal Attack': 'Normal attack', 'Normal Skill Hit': 'On a Normal Skill hit', 'Critical Hit': 'On a critical hit',
@@ -141,7 +142,7 @@ function section(label: string, g: LayoutGroup, chance: SkillLayout['chance']): 
   };
 }
 
-export function skillCard(L: SkillLayout): Card {
+export function skillCard(L: SkillLayout, opts: { note?: string } = {}): Card {
   const raw = L.skill.trigger?.raw ?? '';
   const trigger = [TRIGGER[raw] ?? raw, L.otherCondition].filter(Boolean).join(' · ');
   const fu = L.followUp && (L.followUp.effects.length || L.chance?.effects.length || L.followUp.requirement) ? L.followUp : null;
@@ -152,5 +153,5 @@ export function skillCard(L: SkillLayout): Card {
   }
   if (fu) sections.push(section(FOLLOW_UP[fu.trigger?.raw ?? ''] ?? fu.trigger?.raw ?? 'Then', fu, L.chance));
   const wholeBox = L.skill.chance != null ? `${pct(L.skill.chance)} · ${perRoll(L.skill.effects)}` : null;
-  return { trigger, sections, wholeBox };
+  return { trigger, sections, wholeBox, note: opts.note ?? null };
 }

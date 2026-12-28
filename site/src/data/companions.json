@@ -36,6 +36,52 @@
    "top-burn-all-enemies-every-12-sec-3-sec",
    "top-critical-resistance-decrease-all-enemies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-resistance-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "academy-capricorn.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -73,6 +119,60 @@
    "top-burn-all-enemies-every-15-sec-5-sec",
    "heal-block-all-enemies-every-15-sec-5-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 15,
+     "raw": "Every 15 sec"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 500,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "blind",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "top-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "heal-block",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": null,
   "cardWidth": null,
   "cardHeight": null
@@ -108,6 +208,44 @@
    "heal-lowest-hp-ally-every-6-sec-500-of-party-s-average-atk",
    "high-continuous-heal-all-allies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "heal",
+      "type": "Provides",
+      "target": "Lowest HP Ally",
+      "value": {
+       "amount": 500,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "high-continuous-heal",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "aera-carla.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -148,6 +286,41 @@
    "top-atk-decrease-all-enemies-every-6-sec-2-sec",
    "top-critical-rate-decrease-all-enemies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-rate-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "aera-frosch.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -183,6 +356,41 @@
    "top-atk-increase-all-allies-every-6-sec-2-sec",
    "top-critical-damage-increase-all-allies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-damage-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "aera-happy.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -218,6 +426,41 @@
    "top-evasion-decrease-all-enemies-every-6-sec-2-sec",
    "top-critical-rate-decrease-all-enemies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-evasion-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-rate-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": null,
   "cardWidth": null,
   "cardHeight": null
@@ -253,6 +496,41 @@
    "top-def-increase-all-allies-every-6-sec-2-sec",
    "top-critical-defense-increase-all-allies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-def-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-defense-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "aera-panther-lily.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -294,6 +572,52 @@
    "top-atk-increase-all-allies-every-12-sec-3-sec",
    "top-critical-rate-increase-all-allies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-rate-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": null,
   "cardWidth": null,
   "cardHeight": null
@@ -337,6 +661,52 @@
    "top-atk-decrease-all-enemies-every-12-sec-3-sec",
    "top-critical-rate-decrease-all-enemies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-rate-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "aries.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -373,6 +743,49 @@
    "top-def-increase-all-allies-every-6-sec-2-sec",
    "top-accuracy-increase-all-allies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "top-accuracy-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "blazing-beach-vacation-happy.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -408,6 +821,41 @@
    "high-atk-increase-all-allies-every-6-sec-2-sec",
    "high-def-increase-all-allies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "high-def-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "block-happy.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -442,6 +890,52 @@
    "top-paralysis-all-enemies-every-12-sec-3-sec",
    "top-evasion-decrease-all-enemies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-paralysis",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-evasion-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "bunny-virgo.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -478,6 +972,52 @@
    "top-critical-damage-increase-all-allies-every-12-sec-3-sec",
    "top-continuous-heal-all-allies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-damage-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-continuous-heal",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "capricorn.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -512,6 +1052,36 @@
   "applications": [
    "heal-lowest-hp-ally-every-6-sec-200-of-target-s-atk"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "heal",
+      "type": "Provides",
+      "target": "Lowest HP Ally",
+      "value": {
+       "amount": 200,
+       "unit": "Percent of Target's ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": null,
   "cardWidth": null,
   "cardHeight": null
@@ -545,6 +1115,41 @@
    "silence-all-enemies-every-6-sec-2-sec",
    "top-def-decrease-all-enemies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "cyberpunk-frosch.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -580,6 +1185,60 @@
    "top-atk-decrease-all-enemies-every-15-sec-5-sec",
    "top-critical-damage-decrease-all-enemies-every-15-sec-5-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 15,
+     "raw": "Every 15 sec"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 450,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "top-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-damage-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "dorma-anim-black-sky.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -616,6 +1275,52 @@
    "top-burn-all-enemies-every-15-sec-5-sec",
    "silence-all-enemies-every-15-sec-5-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 15,
+     "raw": "Every 15 sec"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 450,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "fire-dragon-king-igneel.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -659,6 +1364,52 @@
    "top-accuracy-increase-all-allies-every-12-sec-3-sec",
    "top-shield-all-allies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-accuracy-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-shield",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "first-dream-aquarius.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -692,6 +1443,41 @@
    "top-critical-resistance-decrease-all-enemies-every-6-sec-2-sec",
    "top-critical-damage-decrease-all-enemies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-critical-resistance-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-damage-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": null,
   "cardWidth": null,
   "cardHeight": null
@@ -726,6 +1512,33 @@
   "applications": [
    "silence-all-enemies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": null,
   "cardWidth": null,
   "cardHeight": null
@@ -762,6 +1575,52 @@
    "top-def-decrease-all-enemies-every-12-sec-3-sec",
    "heal-block-all-enemies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "heal-block",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "gemini.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -804,6 +1663,60 @@
    "top-critical-rate-decrease-all-enemies-every-15-sec-5-sec",
    "top-def-decrease-all-enemies-every-15-sec-5-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 15,
+     "raw": "Every 15 sec"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 450,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-bleed",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-rate-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "grandeeney.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -838,6 +1751,33 @@
   "applications": [
    "high-def-increase-all-allies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-def-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": null,
   "cardWidth": null,
   "cardHeight": null
@@ -866,6 +1806,36 @@
   "applications": [
    "damage-all-enemies-every-20-sec-1200-of-party-s-average-atk"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 20,
+     "raw": "Every 20 sec"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 1200,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": null,
   "cardWidth": null,
   "cardHeight": null
@@ -901,6 +1871,44 @@
    "damage-all-enemies-every-15-sec-300-of-party-s-average-atk",
    "high-bleed-all-enemies-every-15-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 15,
+     "raw": "Every 15 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "high-bleed",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": null,
   "cardWidth": null,
   "cardHeight": null
@@ -937,6 +1945,52 @@
    "silence-all-enemies-every-15-sec-5-sec",
    "heal-block-all-enemies-every-15-sec-5-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 15,
+     "raw": "Every 15 sec"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 450,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "heal-block",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "irene-dragon-form.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -971,6 +2025,33 @@
   "applications": [
    "high-accuracy-decrease-all-enemies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-accuracy-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": null,
   "cardWidth": null,
   "cardHeight": null
@@ -1007,6 +2088,52 @@
    "top-bleed-all-enemies-every-12-sec-3-sec",
    "top-def-decrease-all-enemies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-bleed",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "leo.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1049,6 +2176,60 @@
    "top-def-decrease-all-enemies-every-15-sec-5-sec",
    "silence-all-enemies-every-15-sec-5-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 15,
+     "raw": "Every 15 sec"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 450,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-defense-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "mercphobia-the-water-dragon-god.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1083,6 +2264,52 @@
    "heal-block-all-enemies-every-12-sec-3-sec",
    "top-def-decrease-all-enemies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "heal-block",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "midsummer-sorcerer-virgo.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1117,6 +2344,52 @@
    "top-paralysis-all-enemies-every-12-sec-3-sec",
    "top-def-decrease-all-enemies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-paralysis",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "moonlit-reverie-aries.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1153,6 +2426,52 @@
    "top-bleed-all-enemies-every-12-sec-3-sec",
    "top-atk-decrease-all-enemies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-bleed",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "nikora.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1195,6 +2514,60 @@
    "top-critical-rate-increase-all-allies-every-12-sec-3-sec",
    "top-atk-increase-all-allies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-continuous-heal",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-rate-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "otherworld-adventure-gemini.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1230,6 +2603,60 @@
    "top-accuracy-increase-all-allies-every-12-sec-3-sec",
    "top-shield-all-allies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-accuracy-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-shield",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "pajama-party-aries.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1264,6 +2691,33 @@
   "applications": [
    "high-atk-increase-all-allies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": null,
   "cardWidth": null,
   "cardHeight": null
@@ -1300,6 +2754,52 @@
    "top-def-increase-all-allies-every-12-sec-3-sec",
    "action-block-barrier-all-allies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "action-block-barrier",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "pisces.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1341,6 +2841,52 @@
    "top-continuous-heal-all-allies-every-12-sec-3-sec",
    "top-def-increase-all-allies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-continuous-heal",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "pure-white-oath-lyra.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1381,6 +2927,60 @@
    "top-critical-rate-decrease-all-enemies-every-12-sec-3-sec",
    "top-atk-decrease-all-enemies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-paralysis",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-rate-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "rock-n-magic-virgo.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1417,6 +3017,52 @@
    "top-critical-defense-decrease-all-enemies-every-12-sec-3-sec",
    "top-bleed-all-enemies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-defense-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-bleed",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "scorpio.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1457,6 +3103,60 @@
    "top-critical-resistance-decrease-all-enemies-every-15-sec-5-sec",
    "top-evasion-decrease-all-enemies-every-15-sec-5-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 15,
+     "raw": "Every 15 sec"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 450,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-paralysis",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-resistance-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "top-evasion-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "selene-the-moon-dragon-god.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1498,6 +3198,52 @@
    "top-atk-increase-all-allies-every-6-sec-2-sec",
    "top-critical-rate-increase-all-allies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "heal",
+      "type": "Provides",
+      "target": "Lowest HP Ally",
+      "value": {
+       "amount": 650,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-rate-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "shagotte.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1537,6 +3283,52 @@
    "top-bleed-all-enemies-every-15-sec-5-sec",
    "top-def-decrease-all-enemies-every-15-sec-5-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 15,
+     "raw": "Every 15 sec"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 450,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-bleed",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "skiadrum.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1571,6 +3363,49 @@
    "top-critical-rate-decrease-all-enemies-every-6-sec-3-sec",
    "top-def-decrease-all-enemies-every-6-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-rate-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "swayed-by-the-evening-breeze-panther-lily.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1605,6 +3440,49 @@
    "top-critical-resistance-decrease-all-enemies-every-6-sec-3-sec",
    "top-evasion-decrease-all-enemies-every-6-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-paralysis",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-resistance-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-evasion-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "swaying-in-the-summer-night-carla.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1646,6 +3524,52 @@
    "top-atk-increase-all-allies-every-6-sec-2-sec",
    "top-critical-rate-increase-all-allies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "heal",
+      "type": "Provides",
+      "target": "Lowest HP Ally",
+      "value": {
+       "amount": 550,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-rate-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "sweet-gift-carla.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1679,6 +3603,41 @@
    "top-evasion-decrease-all-enemies-every-6-sec-2-sec",
    "top-critical-rate-decrease-all-enemies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-evasion-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-rate-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": null,
   "cardWidth": null,
   "cardHeight": null
@@ -1714,6 +3673,44 @@
    "damage-all-enemies-every-12-sec-200-of-party-s-average-atk",
    "high-atk-increase-all-allies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 200,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "high-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": null,
   "cardWidth": null,
   "cardHeight": null
@@ -1749,6 +3746,41 @@
    "top-critical-resistance-increase-all-allies-every-6-sec-2-sec",
    "high-continuous-heal-all-allies-every-6-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 6,
+     "raw": "Every 6 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-critical-resistance-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "high-continuous-heal",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "tea-time-carla.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1784,6 +3816,20 @@
    }
   ],
   "applications": [],
+  "layout": {
+   "skill": {
+    "trigger": null,
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": []
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "twin-moon-halloween-aquarius.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1825,6 +3871,52 @@
    "top-critical-resistance-increase-all-allies-every-12-sec-3-sec",
    "top-continuous-heal-all-allies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-resistance-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-continuous-heal",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": null,
   "cardWidth": null,
   "cardHeight": null
@@ -1862,6 +3954,60 @@
    "heal-block-all-enemies-every-15-sec-5-sec",
    "top-critical-resistance-decrease-all-enemies-every-15-sec-5-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 15,
+     "raw": "Every 15 sec"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 450,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "heal-block",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-resistance-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "what-friends-are-for-carla.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1899,6 +4045,60 @@
    "top-paralysis-all-enemies-every-15-sec-5-sec",
    "top-def-decrease-all-enemies-every-15-sec-5-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 15,
+     "raw": "Every 15 sec"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 450,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-bleed",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "top-paralysis",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "what-friends-are-for-happy.webp",
   "cardWidth": 960,
   "cardHeight": 960
@@ -1940,6 +4140,52 @@
    "top-atk-increase-all-allies-every-12-sec-3-sec",
    "top-shield-all-allies-every-12-sec-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-shield",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "card": "white-gift-leo.webp",
   "cardWidth": 960,
   "cardHeight": 960

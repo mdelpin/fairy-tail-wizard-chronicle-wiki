@@ -1,10 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Pennant from '../../components/Pennant.astro';
+import SkillCard from '../../components/SkillCard.astro';
 import {
   bannerById, companions, companionApplications, effects, familyKey, baseName, valueText, dayText, url, CORRECTED, UNISON_RAID,
   type Companion,
 } from '../../lib/data';
+import { skillCard } from '../../lib/skillCard';
 
 export function getStaticPaths() {
   return companions.map((companion) => ({ params: { id: companion.id }, props: { companion } }));
@@ -14,7 +16,11 @@ const { companion: c } = Astro.props as { companion: Companion };
 const isUnisonRaid = c.type === UNISON_RAID;
 const skillLevelFromStars = isUnisonRaid ? null : c.skillLevelFromStars;
 const banner = c.introducedBanner ? bannerById.get(c.introducedBanner) : undefined;
-const rows = c.applications.flatMap((id) => companionApplications.get(id) ?? []).map((app) => {
+// The skill as a card like wizards and lacrimas (2026-12-28). Its values and durations are Lv.1's (they grow with
+// skill level; the levels are written out above), so the card says so once.
+const card = c.layout && c.layout.skill.effects.length ? skillCard(c.layout, { note: 'Values at Lv.1' }) : null;
+// An older export without the layout falls back to the old table.
+const rows = card ? [] : c.applications.flatMap((id) => companionApplications.get(id) ?? []).map((app) => {
   const e = app.effect ? effects.get(app.effect) : undefined;
   return { app, e, fk: e ? familyKey(e) : null };
 });
@@ -84,6 +90,7 @@ const introduced = [c.introducedVia, c.introducedOn && `${dayText(c.introducedOn
           ) : <p class="muted">Skill text pending.</p>}
           {c.issues.map((i) => <p class="snote sissue"><span class="nl">Known issue{i.problemType ? ` · ${i.problemType}` : ''}</span>{i.note}</p>)}
 
+          {card && <div class="entry skill-card"><SkillCard card={card} /></div>}
           {rows.length > 0 && (
             <div class="entry table-wrap" data-pagefind-ignore>
               <table class="fx">
@@ -148,6 +155,8 @@ const introduced = [c.introducedVia, c.introducedOn && `${dayText(c.introducedOn
   .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
   .entry { border: 1px solid var(--line); border-radius: 14px; background: #fff; }
   .levels .entry { padding: 14px 16px; }
+  .skill-card { margin-top: 12px; overflow: visible; }
+  .skill-card :global(.sc) { border-top: 0; }
   .levels p { margin: 6px 0 0; }
   .snote { margin: 12px 0 0; padding: 8px 12px; border-radius: 8px; background: #FBF4E7; border-left: 3px solid var(--brass); font-size: 13px; line-height: 1.55; color: #3A2A1F; }
   .sissue { border-left-color: var(--crimson); }
