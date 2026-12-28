@@ -6,7 +6,7 @@ import { searchKey } from '../../lib/search-key';
 import {
   units, unitById, lacrimas, lacrimaRows, lacrimaUses, applications, effects, familyKey, GROUPS, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TARGET_GROUPS, TIER_ORDER, raritiesIn,
   url, initials, rosterPortrait, roleIcon, shortCode, targetGroup, needNote, scalingDisplay, valueText,
-  type Effect, type FamilyMeta, type Application,
+  skillUses, type Effect, type FamilyMeta, type Application, type SkillUse, type Unit,
 } from '../../lib/data';
 
 const wizardRoster = units.map((unit) => ({ unit, image: rosterPortrait(unit.id) }));
@@ -42,14 +42,18 @@ function secondaryStat(effect: Effect, durationScaling: string): SecondaryStat |
 }
 // Per wizard (keyed by short code): one compact row per effect it applies:
 // [effect index, target group index, exact target wording, skill kind index, condition note, scaling text,
-//  tier, repeat seconds, unscaled duration seconds, chance percent, skill name, trigger wording, optional secondary stat]
-type Row = [number, number, string, number, string, string, string, number | null, number | null, number | null, string, string, SecondaryStat | null];
+//  tier, repeat seconds, unscaled duration seconds, chance percent, skill name, trigger wording, optional secondary stat,
+//  follow-up trigger ("on transformation"; '' for none or after the hit)]
+type Row = [number, number, string, number, string, string, string, number | null, number | null, number | null, string, string, SecondaryStat | null, string];
+// Wizard skills read the skill layout (2026-12-28), as the effect pages do; a skill without one falls back to its old applications.
+const usesOfSkill = (skill: Unit['skills'][number], unitId: string): Application[] =>
+  skill.layout ? skillUses(skill, unitId) : skill.applications.map((id) => applications.get(id)).filter((a) => a !== undefined);
+const followUpOf = (app: Application) => (app as Partial<SkillUse>).followUpNote ?? '';
 const rowsByCode: Record<string, Row[]> = {};
 for (const u of units) {
   const seen = new Set<string>();
   const rows: Row[] = [];
-  for (const skill of u.skills) for (const id of skill.applications) {
-    const app = applications.get(id); if (!app) continue;
+  for (const skill of u.skills) for (const app of usesOfSkill(skill, u.id)) {
     const effect = app.effect ? effects.get(app.effect) : undefined;
     const fm = effect && familyKey(effect); if (!effect || !fm) continue;
     const i = indexEffect(fm);
@@ -57,7 +61,7 @@ for (const u of units) {
     const row: Row = [
       i, TARGET_GROUPS.indexOf(targetGroup(app.target)), app.target ?? '', KIND_ORDER.indexOf(skill.kind), needNote(app) ?? '', scaling?.text ?? '',
       effect.tier ?? '', app.trigger?.everySeconds || null, scaling?.isDuration ? null : app.durationSeconds ?? null, app.chance != null ? Math.round(app.chance * 100) : null, skill.name ?? skill.kind,
-      app.trigger?.raw ?? '', secondaryStat(effect, scaling?.isDuration ? scaling.text : ''),
+      app.trigger?.raw ?? '', secondaryStat(effect, scaling?.isDuration ? scaling.text : ''), followUpOf(app),
     ];
     const sig = JSON.stringify(row);
     if (seen.has(sig)) continue;
@@ -82,8 +86,6 @@ const gainOf = (app: Application) => {
   const fm = e && familyKey(e);
   return fm ? `${e!.tier ?? ''}|${fm.label}` : e?.name ?? app.effect ?? '';
 };
-// Old applications by id (wizard skills, until Team Overview reads the skill layout).
-const appsOf = (ids: string[]) => ids.map((id) => applications.get(id)).filter((a) => a !== undefined);
 const usesOf = (apps: Application[], kind: number, name: string) => {
   const out: Use[] = []; const seen = new Set<string>();
   for (const app of apps) {
@@ -96,7 +98,7 @@ const usesOf = (apps: Application[], kind: number, name: string) => {
   return out;
 };
 const usesByCode: Record<string, Use[]> = {};
-for (const u of units) usesByCode[shortCode('unit', u.id)] = u.skills.flatMap((sk) => usesOf(appsOf(sk.applications), KIND_ORDER.indexOf(sk.kind), sk.name ?? sk.kind));
+for (const u of units) usesByCode[shortCode('unit', u.id)] = u.skills.flatMap((sk) => usesOf(usesOfSkill(sk, u.id), KIND_ORDER.indexOf(sk.kind), sk.name ?? sk.kind));
 
 // The scaling summary includes Damage, even though the Effect Finder has no Damage category.
 const scalingRules = (apps: Application[]) => {
@@ -128,7 +130,7 @@ const scalingRules = (apps: Application[]) => {
 };
 const scalingByCode = Object.fromEntries(units.flatMap((u) => {
   const sources = u.skills.flatMap((skill) => {
-    const rules = scalingRules(appsOf(skill.applications));
+    const rules = scalingRules(usesOfSkill(skill, u.id));
     return rules.length ? [{ kind: skill.kind, name: skill.name, rules }] : [];
   });
   return sources.length ? [[shortCode('unit', u.id), sources] as const] : [];
@@ -159,7 +161,7 @@ for (const l of lacrimas) {
     const row: Row = [
       i, TARGET_GROUPS.indexOf(targetGroup(app.target)), app.target ?? '', -1, needNote(app) ?? '', scaling?.text ?? '',
       effect.tier ?? '', app.trigger?.everySeconds || null, scaling?.isDuration ? null : app.durationSeconds ?? null, app.chance != null ? Math.round(app.chance * 100) : null, l.name,
-      app.trigger?.raw ?? '', secondaryStat(effect, scaling?.isDuration ? scaling.text : ''),
+      app.trigger?.raw ?? '', secondaryStat(effect, scaling?.isDuration ? scaling.text : ''), followUpOf(app),
     ];
     const sig = JSON.stringify(row);
     if (!seen.has(sig)) { seen.add(sig); rows.push(row); }
@@ -839,6 +841,8 @@ const teamData = JSON.stringify({
   interface Hit {
     use: boolean; tg: string; tier: string; src: string; lac: string; name: string;
     ch: number | null; du: number | null; ev: number | null; trig: string; on: string; note: string; gain: string; scaling?: string; secondary?: string;
+    /** follow-up trigger, e.g. "on transformation" */
+    fu?: string;
   }
   const SHORT_TG: Record<string, string> = { 'Single enemy': '1 enemy', 'Multiple enemies': 'All enemies', Self: 'Self', Allies: 'Allies', Other: 'Other' };
   const shortName = (code: string) => byCode.get(code)!.dataset.name!.split(' -')[0].replace(/^(Pajama Party! |Starry Night Reunion |Master Enchant |Otherworld Adventure |Academy |Bunny |Block |Cyberpunk |Egg Hunt |Holy Night |Midsummer Sorcerer |Moonlit Reverie |Parallel World |Pure White Oath |Rock'n Magic |Sweet Gift |Swayed by the Evening Breeze |Swaying in the Summer Night |Twin Moon Halloween |White Gift |Blazing Beach Vacation |Fairy Harvest Festival |First Dream |Contractor of the Twelve Gates |Dark Mage |Emperor Spriggan |Fairy Tactician |Noir )/, '');
@@ -853,7 +857,7 @@ const teamData = JSON.stringify({
     const addApplication = (code: string, r: Row, lac = '') => {
       const hit: Hit = {
         use: false, tg: data.targets[r[1]], tier: r[6], src: lac ? 'Lacrima' : data.kinds[r[3]] ?? '', lac, name: r[10],
-        ch: r[9], du: r[8], ev: r[7], trig: r[11], on: r[2], note: r[4], gain: '', scaling: r[5],
+        ch: r[9], du: r[8], ev: r[7], trig: r[11], on: r[2], note: r[4], gain: '', scaling: r[5], fu: r[13] || undefined,
       };
       add(r[0], code, hit);
       const stat = r[12];
@@ -877,8 +881,12 @@ const teamData = JSON.stringify({
     }
     return byFx;
   }
-  const facts = (h: Hit) => [h.secondary ?? h.tier, h.lac || h.src, h.ch != null ? `${h.ch}%` : '', h.du != null ? `${h.du}s` : '', h.ev ? `every ${h.ev}s` : ''].filter(Boolean).join(' · ');
-  const condShort = (note: string) => (note.startsWith('Needs ') ? 'needs ' + note.slice(6).replace(/ on (the target|each enemy hit)$/, '') : note ? 'condition: see details' : '');
+  const facts = (h: Hit) => [h.secondary ?? h.tier, h.lac || h.src, h.ch != null ? `${h.ch}%` : '', h.du != null ? `${h.du}s` : '', h.ev ? `every ${h.ev}s` : '', h.fu ?? ''].filter(Boolean).join(' · ');
+  // "Requires Paralysis after the hit" (skill layout, 2026-12-28) or "Needs Paralysis on the target" (old) → "needs Paralysis"
+  const condShort = (note: string) => {
+    const m = note.match(/^(?:Needs|Requires) (.+?)(?: after the hit| when hit| on the target| on each enemy hit)*$/);
+    return m ? `needs ${m[1]}` : note ? 'condition: see details' : '';
+  };
   /** Show who the effect hits or what it adds, with its sources and key numbers. */
   function cellParts(hits: Hit[]) {
     const parts: HTMLElement[] = [];
@@ -983,7 +991,7 @@ const teamData = JSON.stringify({
       li.append(el('span', 'd-src', h.lac ? `Lacrima: ${h.lac}` : `${h.src}: ${h.name}`));
       const num = [h.ch != null ? `${h.ch}% chance` : '', h.du != null ? `${h.du} sec` : ''].filter(Boolean).join(' · ');
       if (num) li.append(el('span', 'd-num', num));
-      if (h.trig || h.ev) li.append(el('span', 'd-trig', [h.trig, h.ev ? `every ${h.ev} sec` : ''].filter(Boolean).join(' · ')));
+      if (h.trig || h.ev) li.append(el('span', 'd-trig', [h.trig, h.ev ? `every ${h.ev} sec` : '', h.fu ?? ''].filter(Boolean).join(' · ')));
       if (h.note) li.append(el('span', 'd-note', h.note));
       if (h.scaling) li.append(el('span', 'd-note', h.scaling));
       ul.append(li);
