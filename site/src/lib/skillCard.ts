@@ -74,13 +74,22 @@ function scalingText(r: ApplicationScaling): string {
   return `${lead}${b(step)} per ${per}${cap != null ? ` (max ${b(cap)})` : ''}`;
 }
 
-export function requirementText(r: LayoutRequirement): string {
+// Targets whose row already names the enemies a requirement checks (as the Target column does on enemy pages).
+const CHECKED_BY_ROW: Record<string, Set<string>> = {
+  Target: new Set(['Single Enemy', 'Enemies in Target Area', 'Enemies Around Target', 'Enemies in Range']),
+  'Target Hit': new Set(['Each Target Hit']),
+};
+const ON_WHOM: Record<string, string> = { Target: ' on the target', 'Target Hit': ' on each enemy hit', Self: ' on yourself' };
+
+/** "Requires Bleed or Burn after the hit". Says whose status counts only when the gated effects go to someone else. */
+export function requirementText(r: LayoutRequirement, targets: (string | null)[]): string {
   const fam = r.families.join(r.match === 'All' ? ' and ' : ' or ');
-  const absent = r.state === 'Absent';
+  const what = r.state === 'Absent' ? `Requires no ${fam}` : `Requires ${fam}`;
+  const row = CHECKED_BY_ROW[r.subject ?? ''];
+  const named = !!row && targets.length > 0 && targets.every((t) => t && row.has(t));
+  const whom = named ? '' : ON_WHOM[r.subject ?? ''] ?? '';
   const when = r.timing === 'At Attack Hit' ? ' when hit' : r.timing === 'After Attack Hits' ? ' after the hit' : '';
-  if (r.subject === 'Target Hit') return `For each enemy hit that ${absent ? 'does not have' : 'has'} ${fam}${when}`;
-  if (r.subject === 'Self') return `If you ${absent ? 'do not have' : 'have'} ${fam}${when}`;
-  return `If the target ${absent ? 'does not have' : 'has'} ${fam}${when}`;
+  return `${what}${whom}${when}`;
 }
 
 /** Groups effects by target and duration, in order. With headerTarget set, damage on that target gets no target line. */
@@ -139,7 +148,9 @@ function section(label: string, g: LayoutGroup, chance: SkillLayout['chance']): 
   if (box && !g.effects.length) box.part.foot.push(...left); else foot.push(...left);
   return {
     label, target: target ? targetText(target) : null,
-    requirement: g.requirement ? requirementText(g.requirement) : null,
+    requirement: g.requirement
+      ? requirementText(g.requirement, [...g.effects, ...(box ? chance!.effects : [])].map((e) => e.target))
+      : null,
     guaranteed, showGuaranteed: !!box && g.effects.length > 0, box, foot,
   };
 }
