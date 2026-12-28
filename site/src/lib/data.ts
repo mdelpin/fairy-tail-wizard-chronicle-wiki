@@ -152,6 +152,8 @@ export interface Lacrima {
    *  equip it once per entry (Meredy's lacrima: Meredy and Larcade). Empty for stat lacrimas. */
   id: string; name: string; kind: 'signature' | 'generic'; signatureFor: string[];
   gameText: string | null; applications: string[];
+  /** The new layout (2026-12-28): one group, in the skill layout's shape. Null in exports from before it. */
+  layout?: SkillLayout | null;
   /** Where gameText came from: 'In game' or 'Corrected from Japanese text'. */
   levelTextSource?: string | null;
   /** Editor's note (not game text), e.g. behaviour tested in play. */
@@ -493,7 +495,7 @@ export function buildFinderIndex(includeCompanions = false) {
   const needs = new Map<string, { unit: Unit; skill: Skill; app: Application }[]>();
   const push = <T>(m: Map<string, T[]>, k: string, v: T) => (m.get(k) ?? m.set(k, []).get(k)!).push(v);
 
-  // Wizards come from the skill layout (2026-12-28); lacrimas and supports still read their Effect Applications.
+  // Wizards and lacrimas come from the layout (2026-12-28); supports still read their Effect Applications.
   for (const unit of units) for (const skill of unit.skills) for (const app of skillUses(skill, unit.id)) {
     const effect = app.effect ? effects.get(app.effect) : undefined;
     const fm = effect && familyKey(effect);
@@ -502,8 +504,7 @@ export function buildFinderIndex(includeCompanions = false) {
       if (AILMENTS[fam]) push(needs, slug(fam), { unit, skill, app });
     }
   }
-  for (const lacrima of lacrimas) for (const id of lacrima.applications) {
-    const app = applications.get(id); if (!app) continue;
+  for (const lacrima of lacrimas) for (const app of lacrimaUses(lacrima)) {
     const effect = app.effect ? effects.get(app.effect) : undefined;
     const fm = effect && familyKey(effect);
     if (effect && fm) { meta.set(fm.key, fm); push(fromLacrimas, fm.key, { lacrima, app, effect }); }
@@ -535,11 +536,10 @@ export function triggerGroup(t: Application['trigger']): TriggerGroup | null {
 }
 /** What a lacrima does, one row per effect it applies, for the lacrima list and its filters. */
 export function lacrimaRows(l: Lacrima) {
-  return l.applications.flatMap((id) => {
-    const app = applications.get(id); if (!app) return [];
+  return lacrimaUses(l).map((app) => {
     const effect = app.effect ? effects.get(app.effect) : undefined;
     const fm = effect && familyKey(effect);
-    return [{ app, effect, label: fm ? fm.label : effect ? baseName(effect) : null, group: triggerGroup(app.trigger) }];
+    return { app, effect, label: fm ? fm.label : effect ? baseName(effect) : null, group: triggerGroup(app.trigger) };
   });
 }
 
@@ -564,8 +564,17 @@ const INSTANT = new Set(['Instant Damage', 'Instant Heal', 'Removal', 'Gauge Mod
  *   Healing to Instant Heal values, Effect Value to other values.
  */
 export function skillUses(skill: Skill, unitId: string): SkillUse[] {
-  const L = skill.layout;
-  if (!L) return [];
+  return skill.layout ? layoutUses(skill.layout, `${unitId}/${skill.kind}`, 'unit') : [];
+}
+/** A lacrima's effects as rows: from its layout, or from its old Effect Applications in an older export. */
+export function lacrimaUses(l: Lacrima): SkillUse[] {
+  if (l.layout) return layoutUses(l.layout, `lacrima/${l.id}`, 'lacrima');
+  return l.applications.flatMap((id) => {
+    const app = applications.get(id);
+    return app ? [{ ...app, requirement: null, followUpNote: null }] : [];
+  });
+}
+function layoutUses(L: SkillLayout, idPrefix: string, source: 'unit' | 'lacrima'): SkillUse[] {
   const out: SkillUse[] = [];
   const fuRaw = L.followUp?.trigger?.raw ?? null;
   const fuNote = fuRaw && fuRaw !== 'After Skill Hit' ? FOLLOW_UP_NOTE[fuRaw] ?? fuRaw.toLowerCase() : null;
@@ -577,7 +586,7 @@ export function skillUses(skill: Skill, unitId: string): SkillUse[] {
         : !!e.value && (r.scalingAttribute === 'Healing') === (mech === 'Instant Heal')) ?? null;
       const req = owner?.requirement ?? null;
       out.push({
-        id: `${unitId}/${skill.kind}/${tag}/${i}`, source: 'unit', effect: e.effect, type: e.type, target: e.target,
+        id: `${idPrefix}/${tag}/${i}`, source, effect: e.effect, type: e.type, target: e.target,
         trigger: L.skill.trigger, chance, durationSeconds: e.persistent ? null : e.durationSeconds,
         valueOverride: e.value, condition: L.otherCondition,
         requires: req ? { families: req.families, match: req.match, subject: req.subject } : null,

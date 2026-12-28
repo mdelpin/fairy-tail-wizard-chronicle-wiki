@@ -505,8 +505,10 @@ def main(root, out, slugs_path=None, public_dir=None):
         unit_app[stem] = applications[-1]
         if not r["fm"].get("character"):
             issue("Orphans", f"EffectApplication '{r['fm'].get('title')}' is linked to no character")
+    lacrima_app = {}  # old LacrimaEffectApplication stem -> converted record (for the lacrima layout comparison)
     for stem, r in sorted(LEA.items()):
         applications.append(application(stem, r["fm"], "lacrima", "LacrimaEffectApplication"))
+        lacrima_app[stem] = applications[-1]
 
     def skill_icon(f, prop, where):
         icons = ref(f.get(prop), "SkillIcons", where, prop, many=True)
@@ -595,6 +597,8 @@ def main(root, out, slugs_path=None, public_dir=None):
             "value": {"amount": value, "unit": clean(f.get("valueUnit"))} if value is not None else None,
             "_characters": [norm_title(char_title[c]) for c in ref(f.get("character"), "Characters", where, "character",
                                                        many=True)],
+            # two-way partner of Lacrima Effects (added 2026-12-28)
+            "_lacrimas": ref(f.get("lacrimas"), "Lacrimas", where, "lacrimas", many=True),
         }
         for prop in ("applicationType", "target"):
             if not f.get(prop):
@@ -721,8 +725,6 @@ def main(root, out, slugs_path=None, public_dir=None):
             {clean(NEA[s]["fm"].get("title")) or s: (n["_characters"], neutral_users.get(s, set()))
              for s, n in neutral.items()}):
         issue("Neutral Effect Applications: Character list and skills disagree", line)
-    for s in sorted(set(neutral) - set(neutral_users)):
-        issue("Neutral Effect Applications no skill links to", clean(NEA[s]["fm"].get("title")) or s)
     for stem, r in EA.items():
         if stem not in used_apps:
             issue("Effect applications no skill links to",
@@ -981,6 +983,30 @@ def main(root, out, slugs_path=None, public_dir=None):
         })
 
     # ---------- lacrimas
+    neutral_lacrimas = collections.defaultdict(set)  # neutral stem -> lacrima stems that link it
+
+    def lacrima_layout(f, where, stem):
+        """A lacrima is one group (checked 2026-12-28), in the skill layout's shape so the site reads both alike."""
+        trigger = parse_trigger(f.get("lacrimaTrigger"), where)
+        permanent = bool(set((trigger or {"events": []})["events"]) & skill_layout_rules.PERMANENT_EVENTS)
+        seconds, chance = num(f.get("lacrimaDuration")), num(f.get("lacrimaChance"))
+        if chance is not None and not 0 < chance <= 1:
+            issue("Values out of range", f"{where}: lacrimaChance {chance} is not between 0 and 1")
+        effects = []
+        for s in ref(f.get("lacrimaEffects"), "NeutralEffectApplications", where, "lacrimaEffects", many=True):
+            n = neutral[s]
+            neutral_lacrimas[s].add(stem)
+            secs, persistent = skill_layout_rules.resolve_duration(
+                eff_mechanic.get(n["effect"]), n["target"], seconds, None, permanent)
+            effects.append({k: v for k, v in n.items() if not k.startswith("_")}
+                           | {"durationSeconds": secs, "persistent": persistent})
+        if effects and not trigger:
+            issue("Missing required values", f"{where}: Lacrima Effects but no Lacrima Trigger")
+        rq = ref(f.get("lacrimaRequirement"), "Requirements", where, "lacrimaRequirement")
+        return {"skill": {"trigger": trigger, "chance": chance, "durationSeconds": seconds, "scaling": [],
+                          "requirement": requirements.get(rq), "effects": effects},
+                "followUp": None, "chance": None, "selfDurationOverride": None, "otherCondition": None}
+
     lacrimas = []
     lac_slug = {}
     held_lacrima_apps, held_lacrimas = set(), []
@@ -999,7 +1025,8 @@ def main(root, out, slugs_path=None, public_dir=None):
                                         "signatureCharacter", many=True)))
         owners = [o for o in linked if o in unit_slug]
         apps = ref(f.get("lacrimaEffectApplications"), "LacrimaEffectApplications", where,
-                   "lacrimaEffectApplications", many=True, required=True)
+                   "lacrimaEffectApplications", many=True)
+        layout = lacrima_layout(f, where, stem)
         # The signature lacrima of a wizard entered ahead of release is held back with him.
         if linked and not owners:
             if any(owner in unreleased["Characters"] for owner in linked):
@@ -1009,7 +1036,23 @@ def main(root, out, slugs_path=None, public_dir=None):
             held_lacrima_apps.update(app_slug[("lacrima", a)] for a in apps)
             held_lacrimas.append(stem)
             continue
+        # compared after the hold-back, so the report names nothing of an unreleased wizard
         source = text_source(f, where)
+        if not layout["skill"]["effects"]:
+            issue("Missing required values", f"{where}: Lacrima Effects is empty")
+        elif apps:
+            reasons, lines = skill_layout_rules.compare(
+                t, "Lacrima",
+                skill_layout_rules.old_facts([lacrima_app[a] for a in apps if a in lacrima_app], None, eff_mechanic),
+                skill_layout_rules.new_facts(layout, eff_mechanic))
+            old_triggers = {(lacrima_app[a]["trigger"] or {}).get("raw") for a in apps if a in lacrima_app}
+            if old_triggers != {(layout["skill"]["trigger"] or {}).get("raw")}:
+                lines.append(f"trigger differs. Old: {sorted(map(str, old_triggers))}. "
+                             f"New: {(layout['skill']['trigger'] or {}).get('raw')}")
+            for line in lines:
+                issue("Lacrima layout differs from the old Lacrima Effect Applications", f"{t}: {line}")
+            if reasons:
+                issue("Lacrima layout: approved corrections (expected differences)", f"{t}: {'; '.join(reasons)}")
         lacrimas.append({
             "id": lac_slug[stem], "name": re.sub(r"^[^\w]+", "", t).strip(),
             "kind": "signature" if owners else "generic",
@@ -1019,6 +1062,8 @@ def main(root, out, slugs_path=None, public_dir=None):
             # editor's note, e.g. behaviour tested in play that the game text leaves out
             "notes": clean(f.get("notes")),
             "applications": [app_slug[("lacrima", a)] for a in apps],
+            # the new layout (one group of Neutral Effect Applications, in the skill layout's shape)
+            "layout": layout,
             **({"issues": lacrima_issues[stem]} if lacrima_issues.get(stem) else {}),
         })
     for u in units:
@@ -1040,6 +1085,19 @@ def main(root, out, slugs_path=None, public_dir=None):
         slugs.get("lacrima", {}).pop(stem, None)
     if unreleased_signature_lacrimas:
         issue(HELD_BACK, f"Signature lacrimas held back by Unreleased: {unreleased_signature_lacrimas}")
+    # Both sides of the two-way Lacrima Effects ↔ Lacrimas link must agree.
+    lac_title = {stem: clean(r["fm"].get("title")) or stem for stem, r in L.items()}
+    for s, n in sorted(neutral.items()):
+        listed, linked = set(n["_lacrimas"]), neutral_lacrimas.get(s, set())
+        title = clean(NEA[s]["fm"].get("title")) or s
+        for x in sorted(linked - listed):
+            issue("Neutral Effect Applications: Lacrimas list and lacrimas disagree",
+                  f"'{title}': {lac_title.get(x, x)} links it, but is not in its Lacrimas list")
+        for x in sorted(listed - linked):
+            issue("Neutral Effect Applications: Lacrimas list and lacrimas disagree",
+                  f"'{title}': lists {lac_title.get(x, x)}, which does not link it")
+    for s in sorted(set(neutral) - set(neutral_users) - set(neutral_lacrimas)):
+        issue("Neutral Effect Applications nothing links to", clean(NEA[s]["fm"].get("title")) or s)
 
     # ---------- banners
     banners = []

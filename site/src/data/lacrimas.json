@@ -9,7 +9,36 @@
   "notes": null,
   "applications": [
    "accuracy-up-3-self"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "constant"
+     ],
+     "everySeconds": null,
+     "raw": "Constant"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "accuracy-up-i",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "accuracy-up-ii",
@@ -21,7 +50,36 @@
   "notes": null,
   "applications": [
    "accuracy-5-self"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "constant"
+     ],
+     "everySeconds": null,
+     "raw": "Constant"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "accuracy-up-ii",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "critical-damage-up-i",
@@ -33,7 +91,36 @@
   "notes": null,
   "applications": [
    "critical-damage-30-self"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "constant"
+     ],
+     "everySeconds": null,
+     "raw": "Constant"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "critical-damage-up-i",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "critical-damage-up-ii",
@@ -45,7 +132,36 @@
   "notes": null,
   "applications": [
    "critical-damage-50-self"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "constant"
+     ],
+     "everySeconds": null,
+     "raw": "Constant"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "critical-damage-up-ii",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "critical-defense-up-i",
@@ -57,7 +173,36 @@
   "notes": null,
   "applications": [
    "critical-defense-30-self"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "constant"
+     ],
+     "everySeconds": null,
+     "raw": "Constant"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "critical-defense-up-i",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "critical-defense-up-ii",
@@ -69,7 +214,36 @@
   "notes": null,
   "applications": [
    "critical-defense-50-self"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "constant"
+     ],
+     "everySeconds": null,
+     "raw": "Constant"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "critical-defense-up-ii",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "critical-rate-up-i",
@@ -81,7 +255,36 @@
   "notes": null,
   "applications": [
    "critical-rate-3-self"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "constant"
+     ],
+     "everySeconds": null,
+     "raw": "Constant"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "critical-rate-up-i",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "critical-rate-up-ii",
@@ -93,7 +296,36 @@
   "notes": null,
   "applications": [
    "critical-rate-5-self"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "constant"
+     ],
+     "everySeconds": null,
+     "raw": "Constant"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "critical-rate-up-ii",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "critical-resistance-up-i",
@@ -105,7 +337,36 @@
   "notes": null,
   "applications": [
    "critical-resistance-3-self"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "constant"
+     ],
+     "everySeconds": null,
+     "raw": "Constant"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "critical-resistance-up-i",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "critical-resistance-up-ii",
@@ -117,7 +378,36 @@
   "notes": null,
   "applications": [
    "critical-resistance-5-self"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "constant"
+     ],
+     "everySeconds": null,
+     "raw": "Constant"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "critical-resistance-up-ii",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "evasion-rate-up-i",
@@ -129,7 +419,36 @@
   "notes": null,
   "applications": [
    "evasion-rate-3-self"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "constant"
+     ],
+     "everySeconds": null,
+     "raw": "Constant"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "evasion-rate-up-i",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "evasion-rate-up-ii",
@@ -141,7 +460,36 @@
   "notes": null,
   "applications": [
    "evasion-rate-5-self"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "constant"
+     ],
+     "everySeconds": null,
+     "raw": "Constant"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "evasion-rate-up-ii",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "academy-kagura-lacrima",
@@ -155,7 +503,36 @@
   "notes": null,
   "applications": [
    "top-shield-self-start-of-battle-4-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 4,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-shield",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 4,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "academy-lisanna-lacrima",
@@ -169,7 +546,36 @@
   "notes": null,
   "applications": [
    "bind-all-enemies-when-defeated-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "bind",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "august-lacrima",
@@ -184,7 +590,44 @@
   "applications": [
    "top-atk-increase-self-start-of-battle-5-sec",
    "top-critical-damage-increase-self-start-of-battle-5-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-damage-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "blazing-beach-vacation-laxus-lacrima",
@@ -199,7 +642,44 @@
   "applications": [
    "mid-critical-resistance-increase-all-allies-while-on-the-field",
    "mid-def-increase-all-allies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-critical-resistance-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-def-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "blazing-beach-vacation-natsu-lacrima",
@@ -214,7 +694,44 @@
   "applications": [
    "silence-all-enemies-when-defeated-3-sec",
    "top-atk-decrease-all-enemies-when-defeated-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "block-lucy-lacrima",
@@ -230,6 +747,51 @@
    "top-critical-defense-decrease-single-enemy-paralysis",
    "top-def-decrease-single-enemy-paralysis"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": {
+     "families": [
+      "Paralysis"
+     ],
+     "match": "Any",
+     "subject": "Target",
+     "timing": "After Attack Hits",
+     "state": "Present"
+    },
+    "effects": [
+     {
+      "effect": "top-critical-defense-decrease",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-decrease",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "issues": [
    {
     "problemType": "Missing Data",
@@ -250,7 +812,44 @@
   "applications": [
    "top-burn-all-enemies-when-defeated-3-sec",
    "top-critical-damage-decrease-all-enemies-when-defeated-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-damage-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "brandish-lacrima",
@@ -264,7 +863,34 @@
   "notes": null,
   "applications": [
    "mid-continuous-heal-all-allies-every-7-sec-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 7,
+     "raw": "Every 7 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-continuous-heal",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "bunny-lucy-lacrima",
@@ -278,7 +904,36 @@
   "notes": null,
   "applications": [
    "mid-def-decrease-all-enemies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "bunny-yukino-lacrima",
@@ -292,7 +947,36 @@
   "notes": "The English text here says \"incapacitated\". Other lacrimas with the same trigger, such as Block Natsu, say \"defeated\". The Japanese uses the same phrase (戦闘不能になると) in all of them, so the wiki lists this trigger as When Defeated.",
   "applications": [
    "silence-all-enemies-when-defeated-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "cana-lacrima",
@@ -306,7 +990,34 @@
   "notes": null,
   "applications": [
    "top-atk-increase-self-every-5-sec-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 5,
+     "raw": "Every 5 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "contractor-of-the-twelve-gates-yukino-lacrima",
@@ -321,7 +1032,44 @@
   "applications": [
    "mid-atk-increase-all-allies-while-on-the-field",
    "mid-critical-rate-increase-all-allies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-critical-rate-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "cyberpunk-rogue-lacrima",
@@ -335,7 +1083,36 @@
   "notes": null,
   "applications": [
    "blind-single-enemy-10-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.1,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "blind",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "cyberpunk-sting-lacrima",
@@ -350,7 +1127,44 @@
   "applications": [
    "high-shield-all-allies-when-defeated-3-sec",
    "top-atk-increase-all-allies-when-defeated-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-shield",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "dark-mage-zeref-lacrima",
@@ -364,7 +1178,36 @@
   "notes": null,
   "applications": [
    "top-bleed-attacker-when-attacked-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-bleed",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "dragon-king-acnologia-lacrima",
@@ -381,7 +1224,60 @@
    "high-critical-rate-decrease-all-enemies-while-on-the-field",
    "high-def-decrease-all-enemies-while-on-the-field-2",
    "high-evasion-decrease-all-enemies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "high-critical-rate-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "high-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "high-evasion-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "egg-hunt-brandish-lacrima",
@@ -396,7 +1292,44 @@
   "applications": [
    "heal-block-all-enemies-when-defeated-2-sec",
    "silence-all-enemies-when-defeated-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "heal-block",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "egg-hunt-irene-lacrima",
@@ -410,7 +1343,36 @@
   "notes": null,
   "applications": [
    "high-continuous-heal-all-allies-20-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-continuous-heal",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "elfman-lacrima",
@@ -424,7 +1386,36 @@
   "notes": null,
   "applications": [
    "high-shield-self-20-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-shield",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "emperor-spriggan-zeref-lacrima",
@@ -440,7 +1431,52 @@
    "low-burn-attacker-when-attacked-30-2-sec",
    "low-paralysis-attacker-when-attacked-30-2-sec",
    "mid-atk-decrease-attacker-when-attacked-30-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.3,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "low-burn",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "low-paralysis",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "mid-atk-decrease",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "erza-demon-blade-benizakura-lacrima",
@@ -455,7 +1491,44 @@
   "applications": [
    "top-atk-increase-all-allies-when-defeated-3-sec",
    "top-critical-damage-increase-all-allies-when-defeated-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-damage-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "erza-heaven-s-wheel-armor-lacrima",
@@ -470,7 +1543,44 @@
   "applications": [
    "mid-critical-resistance-decrease-single-enemy-20-3-sec",
    "silence-single-enemy-20-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-critical-resistance-decrease",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "erza-red-black-twin-blades-lacrima",
@@ -486,7 +1596,52 @@
    "high-atk-decrease-attacker-when-attacked-30-3-sec",
    "high-paralysis-attacker-when-attacked-30-3-sec",
    "heal-block-attacker-when-attacked-30-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.3,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-atk-decrease",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "high-paralysis",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "heal-block",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "erza-knightwalker-lacrima",
@@ -500,7 +1655,36 @@
   "notes": null,
   "applications": [
    "top-shield-all-allies-when-attacked-20-per-ally-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-shield",
+      "type": "Provides",
+      "target": "Each Ally",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "fairy-harvest-festival-makarov-lacrima",
@@ -516,7 +1700,52 @@
    "mid-atk-increase-all-allies-while-on-the-field",
    "mid-continuous-heal-all-allies-while-on-the-field",
    "mid-def-increase-all-allies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-continuous-heal",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-def-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "fairy-harvest-festival-wendy-lacrima",
@@ -531,7 +1760,44 @@
   "applications": [
    "heal-block-all-enemies-start-of-battle-5-sec",
    "mid-burn-all-enemies-start-of-battle-5-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "heal-block",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "mid-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "fairy-tactician-mavis-lacrima",
@@ -547,7 +1813,50 @@
    "high-atk-decrease-all-enemies-every-5-sec-3-sec",
    "high-bleed-all-enemies-every-5-sec-3-sec",
    "high-def-decrease-all-enemies-every-5-sec-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 5,
+     "raw": "Every 5 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "high-bleed",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "high-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "first-dream-erza-lacrima",
@@ -562,7 +1871,42 @@
   "applications": [
    "top-atk-increase-self-every-5-sec-3-sec",
    "top-critical-damage-increase-self-every-5-sec-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 5,
+     "raw": "Every 5 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-damage-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "first-dream-laxus-lacrima",
@@ -576,7 +1920,36 @@
   "notes": null,
   "applications": [
    "top-paralysis-attacker-when-attacked-30-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.3,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-paralysis",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "freed-lacrima",
@@ -590,7 +1963,36 @@
   "notes": null,
   "applications": [
    "top-def-decrease-single-enemy-20-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-def-decrease",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "gajeel-lacrima",
@@ -604,7 +2006,36 @@
   "notes": null,
   "applications": [
    "top-atk-increase-all-allies-when-defeated-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "gildarts-lacrima",
@@ -619,7 +2050,42 @@
   "applications": [
    "mid-critical-damage-increase-self-every-5-sec-3-sec",
    "mid-critical-rate-increase-self-every-5-sec-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 5,
+     "raw": "Every 5 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-critical-damage-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "mid-critical-rate-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "gray-ice-devil-slayer-mage-lacrima",
@@ -633,7 +2099,36 @@
   "notes": null,
   "applications": [
    "top-freeze-all-enemies-when-defeated-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-freeze",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "gray-lacrima",
@@ -648,7 +2143,44 @@
   "applications": [
    "mid-atk-decrease-single-enemy-10-2-sec",
    "mid-freeze-single-enemy-10-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.1,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-decrease",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "mid-freeze",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "hades-lacrima",
@@ -662,7 +2194,36 @@
   "notes": null,
   "applications": [
    "bind-attacker-10-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.1,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "bind",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "holy-night-juvia-lacrima",
@@ -676,7 +2237,36 @@
   "notes": null,
   "applications": [
    "mid-atk-decrease-all-enemies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "holy-night-mirajane-lacrima",
@@ -690,7 +2280,36 @@
   "notes": null,
   "applications": [
    "top-burn-all-enemies-start-of-battle-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "ichiya-power-perfume-lacrima",
@@ -705,7 +2324,44 @@
   "applications": [
    "top-critical-defense-increase-self-start-of-battle-3-sec",
    "top-def-increase-self-start-of-battle-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-critical-defense-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "ichiya-lacrima",
@@ -719,7 +2375,36 @@
   "notes": null,
   "applications": [
    "remove-all-debuffs-all-allies-20"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "remove-all-debuffs",
+      "type": "Removes",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "ignia-lacrima",
@@ -733,7 +2418,36 @@
   "notes": "The English text here says \"incapacitated\". Other lacrimas with the same trigger, such as Block Natsu, say \"defeated\". The Japanese uses the same phrase (戦闘不能になると) in all of them, so the wiki lists this trigger as When Defeated.",
   "applications": [
    "top-burn-all-enemies-when-defeated-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "irene-lacrima",
@@ -747,7 +2461,36 @@
   "notes": null,
   "applications": [
    "top-burn-single-enemy-20-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-burn",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "jellal-lacrima",
@@ -761,7 +2504,36 @@
   "notes": null,
   "applications": [
    "top-paralysis-all-enemies-start-of-battle-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-paralysis",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "jura-lacrima",
@@ -775,7 +2547,36 @@
   "notes": null,
   "applications": [
    "mid-shield-all-allies-10-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.1,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-shield",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "juvia-element-4-lacrima",
@@ -790,7 +2591,44 @@
   "applications": [
    "high-burn-all-enemies-start-of-battle-6-sec",
    "high-def-decrease-all-enemies-start-of-battle-6-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 6,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 6,
+      "persistent": false
+     },
+     {
+      "effect": "high-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 6,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "juvia-lacrima",
@@ -804,7 +2642,34 @@
   "notes": null,
   "applications": [
    "top-critical-rate-increase-self-every-5-sec-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 5,
+     "raw": "Every 5 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-critical-rate-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "kagura-lacrima",
@@ -818,7 +2683,39 @@
   "notes": null,
   "applications": [
    "advance-ultimate-skill-gauge-self-20-0-5-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "advance-ultimate-skill-gauge",
+      "type": "Provides",
+      "target": "Self",
+      "value": {
+       "amount": 0.5,
+       "unit": "Seconds"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "laxus-red-lightning-dragon-mode-lacrima",
@@ -832,7 +2729,36 @@
   "notes": null,
   "applications": [
    "top-bleed-all-enemies-when-defeated-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-bleed",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "laxus-lacrima",
@@ -846,7 +2772,36 @@
   "notes": null,
   "applications": [
    "top-paralysis-single-enemy-20-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-paralysis",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "levy-lacrima",
@@ -860,7 +2815,36 @@
   "notes": null,
   "applications": [
    "bind-single-enemy-10-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.1,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "bind",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "lucy-aquarius-form-lacrima",
@@ -876,7 +2860,50 @@
    "silence-all-enemies-every-5-sec-2-sec",
    "high-def-decrease-all-enemies-every-5-sec-2-sec",
    "high-critical-rate-decrease-all-enemies-every-5-sec-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 5,
+     "raw": "Every 5 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "high-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "high-critical-rate-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "lucy-leo-form-lacrima",
@@ -890,7 +2917,36 @@
   "notes": null,
   "applications": [
    "mid-def-increase-all-allies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-def-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "lucy-leo-x-virgo-form-lacrima",
@@ -905,7 +2961,44 @@
   "applications": [
    "high-critical-damage-increase-all-allies-start-of-battle-3-sec",
    "high-shield-all-allies-start-of-battle-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-critical-damage-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "high-shield",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "lucy-lacrima",
@@ -920,7 +3013,44 @@
   "applications": [
    "silence-single-enemy-20-3-sec",
    "top-def-decrease-single-enemy-20-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-decrease",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "lyon-lacrima",
@@ -934,7 +3064,36 @@
   "notes": null,
   "applications": [
    "high-freeze-single-enemy-10-2-sec-2"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.1,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-freeze",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "makarov-lacrima",
@@ -948,7 +3107,36 @@
   "notes": null,
   "applications": [
    "top-shield-self-start-of-battle-5-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-shield",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "mard-lacrima",
@@ -962,7 +3150,36 @@
   "notes": null,
   "applications": [
    "top-bleed-single-enemy-20-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-bleed",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "master-enchant-irene-lacrima",
@@ -978,7 +3195,52 @@
    "mid-atk-decrease-all-enemies-while-on-the-field",
    "mid-burn-all-enemies-while-on-the-field",
    "mid-def-decrease-all-enemies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "mavis-lacrima",
@@ -993,7 +3255,44 @@
   "applications": [
    "low-continuous-heal-all-allies-while-on-the-field",
    "mid-critical-defense-increase-all-allies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "low-continuous-heal",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-critical-defense-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "meredy-grimoire-heart-lacrima",
@@ -1008,7 +3307,44 @@
   "applications": [
    "mid-def-decrease-all-enemies-while-on-the-field",
    "mid-evasion-decrease-all-enemies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-evasion-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "meredy-lacrima",
@@ -1023,7 +3359,36 @@
   "notes": "Larcade Dragneel also has Meredy Lacrima as his signature lacrima, in both the English and Japanese clients. Each of them brings its own copy, so a team can equip it twice.",
   "applications": [
    "mid-atk-increase-all-allies-start-of-battle-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "merry-holy-night-brandish-lacrima",
@@ -1039,7 +3404,52 @@
    "high-critical-rate-increase-all-allies-start-of-battle-5-sec",
    "high-critical-resistance-increase-all-allies-start-of-battle-5-sec",
    "high-atk-increase-all-allies-start-of-battle-5-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-critical-rate-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "high-critical-resistance-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "high-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "merry-holy-night-dimaria-lacrima",
@@ -1055,7 +3465,52 @@
    "super-burn-all-enemies-when-defeated-3-sec",
    "super-paralysis-all-enemies-when-defeated-3-sec",
    "heal-block-all-enemies-when-defeated-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "super-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "super-paralysis",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "heal-block",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "midsummer-sorcerer-lucy-lacrima",
@@ -1070,7 +3525,44 @@
   "applications": [
    "high-bleed-all-enemies-start-of-battle-5-sec",
    "high-critical-rate-decrease-all-enemies-start-of-battle-5-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-bleed",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "high-critical-rate-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "midsummer-sorcerer-mirajane-lacrima",
@@ -1085,7 +3577,44 @@
   "applications": [
    "low-continuous-heal-all-allies-while-on-the-field",
    "mid-def-increase-all-allies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "low-continuous-heal",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-def-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "minerva-lacrima",
@@ -1100,6 +3629,35 @@
   "applications": [
    "top-critical-rate-increase-self-20-3-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-critical-rate-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "issues": [
    {
     "problemType": "Wrong Wording",
@@ -1119,7 +3677,36 @@
   "notes": null,
   "applications": [
    "silence-attacker-20-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.2,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "mirajane-lacrima",
@@ -1133,7 +3720,39 @@
   "notes": null,
   "applications": [
    "heal-self-20-300-of-own-atk"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "heal",
+      "type": "Provides",
+      "target": "Self",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Own ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "moonlit-reverie-levy-lacrima",
@@ -1148,7 +3767,44 @@
   "applications": [
    "mid-atk-increase-all-allies-while-on-the-field",
    "mid-critical-damage-increase-all-allies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-critical-damage-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "moonlit-reverie-mavis-lacrima",
@@ -1163,7 +3819,44 @@
   "applications": [
    "high-burn-all-enemies-when-defeated-2-sec",
    "high-paralysis-all-enemies-when-defeated-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "high-paralysis",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "mystogan-lacrima",
@@ -1178,7 +3871,44 @@
   "applications": [
    "mid-atk-increase-self-20-3-sec",
    "mid-accuracy-increase-self-20-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "mid-accuracy-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "natsu-dragon-force-lacrima",
@@ -1192,7 +3922,36 @@
   "notes": null,
   "applications": [
    "top-burn-attacker-when-attacked-30-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.3,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-burn",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "natsu-fire-dragon-king-mode-lacrima",
@@ -1208,7 +3967,52 @@
    "high-burn-all-enemies-start-of-battle-5-sec",
    "high-critical-resistance-decrease-all-enemies-start-of-battle-5-sec",
    "high-evasion-decrease-all-enemies-start-of-battle-5-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "high-critical-resistance-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "high-evasion-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "natsu-lightning-fire-dragon-mode-lacrima",
@@ -1223,7 +4027,44 @@
   "applications": [
    "high-burn-attacker-20-2-sec",
    "high-paralysis-attacker-20-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when taking damage"
+     ],
+     "everySeconds": null,
+     "raw": "When Taking Damage"
+    },
+    "chance": 0.2,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-burn",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "high-paralysis",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "natsu-dragion-lacrima",
@@ -1237,7 +4078,47 @@
   "notes": null,
   "applications": [
    "push-back-special-skill-gauge-single-enemy-burn-0-5-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": {
+     "families": [
+      "Burn"
+     ],
+     "match": "Any",
+     "subject": "Target",
+     "timing": "After Attack Hits",
+     "state": "Present"
+    },
+    "effects": [
+     {
+      "effect": "push-back-ultimate-skill-gauge",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": {
+       "amount": 0.5,
+       "unit": "Seconds"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "natsu-lacrima",
@@ -1252,7 +4133,44 @@
   "applications": [
    "mid-burn-single-enemy-20-3-sec",
    "mid-def-decrease-single-enemy-20-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-burn",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "mid-def-decrease",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "neo-minerva-lacrima",
@@ -1267,7 +4185,44 @@
   "applications": [
    "high-burn-attacker-when-attacked-30-3-sec",
    "top-atk-decrease-attacker-when-attacked-30-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.3,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-burn",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-atk-decrease",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "noir-cana-lacrima",
@@ -1281,7 +4236,34 @@
   "notes": null,
   "applications": [
    "mid-critical-damage-increase-all-allies-every-5-sec-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 5,
+     "raw": "Every 5 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-critical-damage-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "noir-gildarts-lacrima",
@@ -1296,7 +4278,44 @@
   "applications": [
    "top-critical-defense-increase-all-allies-when-defeated-3-sec",
    "top-def-increase-all-allies-when-defeated-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-critical-defense-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-def-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "otherworld-adventure-erza-lacrima",
@@ -1311,7 +4330,44 @@
   "applications": [
    "low-accuracy-decrease-all-enemies-while-on-the-field",
    "mid-burn-all-enemies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "low-accuracy-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-burn",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "otherworld-adventure-kagura-lacrima",
@@ -1326,7 +4382,44 @@
   "applications": [
    "high-critical-rate-increase-all-allies-start-of-battle-4-sec",
    "top-shield-all-allies-start-of-battle-4-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 4,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-critical-rate-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 4,
+      "persistent": false
+     },
+     {
+      "effect": "top-shield",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 4,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "pajama-party-lisanna-lacrima",
@@ -1342,7 +4435,52 @@
    "high-atk-decrease-all-enemies-while-on-the-field",
    "high-critical-rate-decrease-all-enemies-while-on-the-field",
    "low-accuracy-decrease-all-enemies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "high-critical-rate-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "low-accuracy-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "pajama-party-mirajane-lacrima",
@@ -1357,7 +4495,44 @@
   "applications": [
    "top-paralysis-all-enemies-start-of-battle-5-sec",
    "heal-block-all-enemies-start-of-battle-5-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-paralysis",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "heal-block",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "parallel-world-mystogan-lacrima",
@@ -1373,7 +4548,52 @@
    "mid-atk-decrease-attacker-when-attacked-30-2-sec",
    "mid-critical-rate-decrease-attacker-when-attacked-30-2-sec",
    "silence-attacker-30-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.3,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-decrease",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "mid-critical-rate-decrease",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "parallel-world-wendy-lacrima",
@@ -1389,7 +4609,52 @@
    "mid-atk-decrease-all-enemies-while-on-the-field",
    "mid-bleed-all-enemies-while-on-the-field",
    "mid-def-decrease-all-enemies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-bleed",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "pure-white-oath-erza-lacrima",
@@ -1404,7 +4669,44 @@
   "applications": [
    "high-def-decrease-all-enemies-when-defeated-3-sec",
    "high-paralysis-all-enemies-when-defeated-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "high-paralysis",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "pure-white-oath-jellal-lacrima",
@@ -1419,7 +4721,44 @@
   "applications": [
    "mid-critical-rate-decrease-all-enemies-while-on-the-field",
    "mid-critical-resistance-decrease-all-enemies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-critical-rate-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-critical-resistance-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "rock-n-magic-juvia-lacrima",
@@ -1434,7 +4773,44 @@
   "applications": [
    "top-atk-decrease-attacker-when-attacked-30-3-sec",
    "top-critical-damage-decrease-attacker-when-attacked-30-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.3,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-atk-decrease",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-critical-damage-decrease",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "rock-n-magic-lucy-lacrima",
@@ -1450,7 +4826,52 @@
    "high-atk-decrease-all-enemies-start-of-battle-5-sec",
    "high-critical-rate-decrease-all-enemies-start-of-battle-5-sec",
    "mid-paralysis-all-enemies-start-of-battle-5-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "high-critical-rate-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "mid-paralysis",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "rogue-lacrima",
@@ -1464,7 +4885,36 @@
   "notes": null,
   "applications": [
    "top-atk-increase-self-20-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "selene-lacrima",
@@ -1479,7 +4929,44 @@
   "applications": [
    "mid-critical-defense-increase-all-allies-while-on-the-field",
    "mid-def-increase-all-allies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-critical-defense-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-def-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "sherria-lacrima",
@@ -1494,7 +4981,42 @@
   "applications": [
    "mid-atk-increase-self-every-5-sec-3-sec",
    "mid-accuracy-increase-self-every-5-sec-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 5,
+     "raw": "Every 5 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "mid-accuracy-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "silver-lacrima",
@@ -1508,7 +5030,36 @@
   "notes": null,
   "applications": [
    "top-freeze-attacker-when-attacked-10-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.1,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-freeze",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "starry-night-reunion-mavis-lacrima",
@@ -1523,7 +5074,44 @@
   "applications": [
    "mid-atk-increase-all-allies-while-on-the-field",
    "mid-accuracy-increase-all-allies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-accuracy-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "starry-night-reunion-zeref-lacrima",
@@ -1537,7 +5125,36 @@
   "notes": null,
   "applications": [
    "blind-all-enemies-when-defeated-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when defeated"
+     ],
+     "everySeconds": null,
+     "raw": "When Defeated"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "blind",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "sting-dragon-force-lacrima",
@@ -1552,7 +5169,44 @@
   "applications": [
    "heal-block-all-enemies-start-of-battle-5-sec",
    "high-bleed-all-enemies-start-of-battle-5-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "heal-block",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "high-bleed",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "sting-lacrima",
@@ -1566,7 +5220,36 @@
   "notes": null,
   "applications": [
    "top-critical-damage-increase-self-20-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-critical-damage-increase",
+      "type": "Provides",
+      "target": "Self",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "suzaku-lacrima",
@@ -1581,7 +5264,44 @@
   "applications": [
    "high-bleed-attacker-20-2-sec",
    "silence-attacker-20-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.2,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-bleed",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "swayed-by-the-evening-breeze-gildarts-lacrima",
@@ -1596,7 +5316,44 @@
   "applications": [
    "high-def-decrease-all-enemies-while-on-the-field-2",
    "low-accuracy-decrease-all-enemies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-def-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "low-accuracy-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "swayed-by-the-evening-breeze-mystogan-lacrima",
@@ -1611,7 +5368,44 @@
   "applications": [
    "mid-atk-increase-all-allies-while-on-the-field",
    "mid-accuracy-increase-all-allies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-accuracy-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "swaying-in-the-summer-night-cana-lacrima",
@@ -1627,6 +5421,41 @@
    "mid-atk-decrease-all-enemies-every-5-sec-2-sec",
    "silence-all-enemies-every-5-sec-2-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 5,
+     "raw": "Every 5 sec"
+    },
+    "chance": null,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "issues": [
    {
     "problemType": "Missing Data",
@@ -1648,6 +5477,43 @@
    "mid-shield-all-allies-start-of-battle-5-sec",
    "mid-atk-increase-all-allies-start-of-battle-5-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-shield",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "mid-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "issues": [
    {
     "problemType": "Mistranslation",
@@ -1667,7 +5533,36 @@
   "notes": null,
   "applications": [
    "mid-shield-all-allies-20-3-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": 0.2,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-shield",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "sweet-gift-levy-lacrima",
@@ -1681,7 +5576,36 @@
   "notes": null,
   "applications": [
    "silence-attacker-30-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.3,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "silence",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "twin-moon-halloween-sherria-lacrima",
@@ -1696,7 +5620,44 @@
   "applications": [
    "high-shield-all-allies-start-of-battle-5-sec",
    "mid-critical-resistance-increase-all-allies-start-of-battle-5-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-shield",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "mid-critical-resistance-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "twin-moon-halloween-sherry-lacrima",
@@ -1712,7 +5673,52 @@
    "high-critical-rate-increase-all-allies-while-on-the-field",
    "mid-atk-increase-all-allies-while-on-the-field",
    "mid-accuracy-increase-all-allies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-critical-rate-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-accuracy-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "ultear-grimoire-heart-lacrima",
@@ -1727,7 +5733,44 @@
   "applications": [
    "high-def-decrease-attacker-when-attacked-30-2-sec",
    "high-freeze-attacker-when-attacked-30-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.3,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-def-decrease",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     },
+     {
+      "effect": "high-freeze",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "unlimited-one-sided-chaotic-dance-grey-lacrima",
@@ -1743,7 +5786,52 @@
    "high-def-increase-all-allies-while-on-the-field",
    "high-critical-resistance-increase-all-allies-while-on-the-field",
    "high-continuous-heal-all-allies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-def-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "high-critical-resistance-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "high-continuous-heal",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "wendy-bakeneko-lacrima",
@@ -1758,7 +5846,44 @@
   "applications": [
    "mid-atk-decrease-all-enemies-while-on-the-field",
    "mid-critical-damage-decrease-all-enemies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "mid-critical-damage-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "wendy-dragon-force-lacrima",
@@ -1772,7 +5897,36 @@
   "notes": null,
   "applications": [
    "heal-block-attacker-20-2-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "when attacked"
+     ],
+     "everySeconds": null,
+     "raw": "When Attacked"
+    },
+    "chance": 0.2,
+    "durationSeconds": 2,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "heal-block",
+      "type": "Inflicts",
+      "target": "Attacker",
+      "value": null,
+      "durationSeconds": 2,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "wendy-belserion-lacrima",
@@ -1788,7 +5942,52 @@
    "high-bleed-all-enemies-start-of-battle-5-sec",
    "high-critical-defense-decrease-all-enemies-start-of-battle-5-sec",
    "high-critical-resistance-decrease-all-enemies-start-of-battle-5-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "high-bleed",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "high-critical-defense-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     },
+     {
+      "effect": "high-critical-resistance-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "wendy-lacrima",
@@ -1802,7 +6001,36 @@
   "notes": null,
   "applications": [
    "mid-evasion-increase-all-allies-start-of-battle-5-sec"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "start of battle"
+     ],
+     "everySeconds": null,
+     "raw": "Start of Battle"
+    },
+    "chance": null,
+    "durationSeconds": 5,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-evasion-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 5,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "white-gift-gajeel-lacrima",
@@ -1816,7 +6044,36 @@
   "notes": null,
   "applications": [
    "mid-critical-damage-decrease-all-enemies-while-on-the-field"
-  ]
+  ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "mid-critical-damage-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
  },
  {
   "id": "white-gift-gray-lacrima",
@@ -1831,6 +6088,46 @@
   "applications": [
    "push-back-ultimate-skill-gauge-single-enemy-freeze-0-5-sec"
   ],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "normal skill hit"
+     ],
+     "everySeconds": null,
+     "raw": "Normal Skill Hit"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": {
+     "families": [
+      "Freeze"
+     ],
+     "match": "Any",
+     "subject": "Target",
+     "timing": "After Attack Hits",
+     "state": "Present"
+    },
+    "effects": [
+     {
+      "effect": "push-back-ultimate-skill-gauge",
+      "type": "Inflicts",
+      "target": "Single Enemy",
+      "value": {
+       "amount": 0.5,
+       "unit": "Seconds"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
   "issues": [
    {
     "problemType": "Mistranslation",
