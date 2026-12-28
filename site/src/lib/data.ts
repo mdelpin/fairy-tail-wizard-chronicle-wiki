@@ -166,6 +166,8 @@ export interface Lacrima {
 export interface EnemySkill {
   kind: 'Normal' | 'Special' | 'Ultimate' | 'Additional'; name: string | null;
   icon: number | null; gameText: string | null; applications: string[];
+  /** The skill in the layout's shape (Skill, Follow-Up and Chance groups; 2026-12-28); null in an older export. */
+  layout?: SkillLayout | null;
   levelTextSource?: string | null;
   notes?: string;
   issues?: KnownIssue[];

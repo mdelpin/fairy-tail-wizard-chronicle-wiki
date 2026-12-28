@@ -23,7 +23,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-all-enemies-normal-attack-110-of-own-atk"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 110,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -35,7 +67,50 @@
      "top-atk-increase-self-every-7-sec-3-sec",
      "top-accuracy-increase-self-every-7-sec-3-sec",
      "top-critical-rate-increase-self-every-7-sec-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-accuracy-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-rate-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 7,
+       "raw": "Every 7 sec"
+      },
+      "chance": null,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -50,6 +125,73 @@
      "top-burn-technique-allies-every-8-sec-5-sec",
      "top-burn-heart-allies-every-8-sec-30-5-sec"
     ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 400,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       },
+       {
+        "effect": "top-burn",
+        "type": "Inflicts",
+        "target": "Brave Enemies",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       },
+       {
+        "effect": "top-burn",
+        "type": "Inflicts",
+        "target": "Mind Enemies",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       },
+       {
+        "effect": "top-burn",
+        "type": "Inflicts",
+        "target": "Technique Enemies",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 8,
+       "raw": "Every 8 sec"
+      },
+      "chance": null,
+      "durationSeconds": 5,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": {
+      "effects": [
+       {
+        "effect": "top-burn",
+        "type": "Inflicts",
+        "target": "Heart Enemies",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       }
+      ],
+      "chance": 0.3,
+      "durationSeconds": 5
+     },
+     "selfDurationOverride": null,
+     "otherCondition": null
+    },
     "issues": [
      {
       "problemType": "Missing Data",
@@ -65,7 +207,36 @@
     "levelTextSource": "In game",
     "applications": [
      "action-block-barrier-self-constant"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": null,
+        "persistent": true
+       }
+      ],
+      "trigger": {
+       "events": [
+        "constant"
+       ],
+       "everySeconds": null,
+       "raw": "Constant"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -93,7 +264,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-enemies-in-target-area-normal-attack-110-of-own-atk"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Enemies in Target Area",
+        "value": {
+         "amount": 110,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -105,7 +308,50 @@
      "top-atk-increase-self-every-7-sec-3-sec",
      "top-critical-rate-increase-self-every-7-sec-3-sec",
      "top-critical-damage-increase-self-every-7-sec-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-rate-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-damage-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 7,
+       "raw": "Every 7 sec"
+      },
+      "chance": null,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -117,6 +363,49 @@
      "damage-all-enemies-every-8-sec-350-of-own-atk",
      "top-bleed-all-enemies-every-8-sec-20"
     ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 350,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 8,
+       "raw": "Every 8 sec"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": {
+      "effects": [
+       {
+        "effect": "top-bleed",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": null,
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "chance": 0.2,
+      "durationSeconds": null
+     },
+     "selfDurationOverride": null,
+     "otherCondition": null
+    },
     "issues": [
      {
       "problemType": "Mistranslation",
@@ -136,7 +425,36 @@
     "levelTextSource": "In game",
     "applications": [
      "action-block-barrier-self-constant"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": null,
+        "persistent": true
+       }
+      ],
+      "trigger": {
+       "events": [
+        "constant"
+       ],
+       "everySeconds": null,
+       "raw": "Constant"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -166,7 +484,64 @@
     "applications": [
      "damage-enemies-in-range-normal-attack-140-of-own-atk",
      "top-shield-self-20-3-sec-2"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Enemies in Range",
+        "value": {
+         "amount": 140,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [],
+      "trigger": {
+       "events": [
+        "after skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "After Skill Hit"
+      },
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "chance": {
+      "effects": [
+       {
+        "effect": "top-shield",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "chance": 0.2,
+      "durationSeconds": 3
+     },
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -180,6 +555,59 @@
      "action-block-barrier-self-constant",
      "super-critical-defense-increase-self-constant"
     ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": null,
+        "persistent": true
+       },
+       {
+        "effect": "top-def-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": null,
+        "persistent": true
+       },
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": null,
+        "persistent": true
+       },
+       {
+        "effect": "super-critical-defense-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": null,
+        "persistent": true
+       }
+      ],
+      "trigger": {
+       "events": [
+        "constant"
+       ],
+       "everySeconds": null,
+       "raw": "Constant"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    },
     "notes": "December 2026 Guild Raid: Undying Vitality replaces the November raid’s permanent Critical Shield with permanent [Super] Critical Defense Increase. Its other effects are unchanged."
    },
    {
@@ -195,7 +623,90 @@
      "top-def-decrease-each-target-hit-every-8-sec-4-sec",
      "top-critical-damage-decrease-each-target-hit-every-8-sec-4-sec",
      "heal-block-each-target-hit-every-8-sec-4-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 650,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 8,
+       "raw": "Every 8 sec"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [
+       {
+        "effect": "top-burn",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 4,
+        "persistent": false
+       },
+       {
+        "effect": "top-paralysis",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 4,
+        "persistent": false
+       },
+       {
+        "effect": "top-def-decrease",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 4,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-damage-decrease",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 4,
+        "persistent": false
+       },
+       {
+        "effect": "heal-block",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 4,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "after skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "After Skill Hit"
+      },
+      "durationSeconds": 4,
+      "scaling": [],
+      "requirement": null
+     },
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Additional",
@@ -207,7 +718,50 @@
      "bind-all-enemies-every-6-sec-30-3-sec",
      "top-bleed-all-enemies-every-6-sec-30-3-sec",
      "silence-all-enemies-every-6-sec-30-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "bind",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-bleed",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "silence",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 6,
+       "raw": "Every 6 sec"
+      },
+      "chance": 0.3,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -235,7 +789,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-enemies-in-target-area-normal-attack-110-of-own-atk"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Enemies in Target Area",
+        "value": {
+         "amount": 110,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -246,7 +832,44 @@
     "applications": [
      "top-atk-increase-self-20-3-sec-2",
      "top-def-increase-self-20-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-def-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Skill Hit"
+      },
+      "chance": 0.2,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -257,6 +880,36 @@
     "applications": [
      "damage-all-enemies-every-7-sec-350-of-own-atk"
     ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 350,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 7,
+       "raw": "Every 7 sec"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    },
     "issues": [
      {
       "problemType": "Missing Data",
@@ -272,7 +925,36 @@
     "levelTextSource": "In game",
     "applications": [
      "action-block-barrier-self-constant"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": null,
+        "persistent": true
+       }
+      ],
+      "trigger": {
+       "events": [
+        "constant"
+       ],
+       "everySeconds": null,
+       "raw": "Constant"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -300,7 +982,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-single-enemy-normal-attack-150-of-own-atk-2"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Single Enemy",
+        "value": {
+         "amount": 150,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -313,7 +1027,58 @@
      "top-critical-resistance-increase-self-every-4-sec-2-sec",
      "top-def-increase-self-every-4-sec-2-sec",
      "action-block-barrier-self-every-4-sec-2-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-resistance-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "top-def-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 4,
+       "raw": "Every 4 sec"
+      },
+      "chance": null,
+      "durationSeconds": 2,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -326,7 +1091,74 @@
      "top-burn-each-target-hit-after-attack-hits-3-sec",
      "top-atk-decrease-each-target-hit-after-attack-hits-3-sec",
      "top-critical-damage-decrease-each-target-hit-after-attack-hits-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 550,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 15,
+       "raw": "Every 15 sec"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [
+       {
+        "effect": "top-burn",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-atk-decrease",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-damage-decrease",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "after skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "After Skill Hit"
+      },
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -354,7 +1186,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-enemies-in-target-area-normal-attack-110-of-own-atk"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Enemies in Target Area",
+        "value": {
+         "amount": 110,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -364,7 +1228,34 @@
     "levelTextSource": "In game",
     "applications": [
      "top-atk-increase-self-every-4-sec-2-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 4,
+       "raw": "Every 4 sec"
+      },
+      "chance": null,
+      "durationSeconds": 2,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -376,7 +1267,62 @@
      "damage-all-enemies-500-of-own-atk",
      "top-atk-decrease-each-target-hit-after-attack-hits-3-sec",
      "top-paralysis-each-target-hit-after-attack-hits-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 500,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": null,
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [
+       {
+        "effect": "top-atk-decrease",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-paralysis",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "after skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "After Skill Hit"
+      },
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Additional",
@@ -386,7 +1332,34 @@
     "levelTextSource": "In game",
     "applications": [
      "top-accuracy-increase-self-every-5-sec-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-accuracy-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 5,
+       "raw": "Every 5 sec"
+      },
+      "chance": null,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -414,7 +1387,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-enemies-in-target-area-normal-attack-110-of-own-atk"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Enemies in Target Area",
+        "value": {
+         "amount": 110,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -425,7 +1430,42 @@
     "applications": [
      "top-atk-increase-self-every-4-sec-2-sec",
      "top-def-increase-self-every-4-sec-2-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "top-def-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 4,
+       "raw": "Every 4 sec"
+      },
+      "chance": null,
+      "durationSeconds": 2,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -437,7 +1477,62 @@
      "damage-all-enemies-500-of-own-atk",
      "top-bleed-each-target-hit-after-attack-hits-3-sec",
      "top-def-decrease-each-target-hit-after-attack-hits-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 500,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": null,
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [
+       {
+        "effect": "top-bleed",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-def-decrease",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "after skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "After Skill Hit"
+      },
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Additional",
@@ -447,7 +1542,34 @@
     "levelTextSource": "In game",
     "applications": [
      "top-continuous-heal-self-every-5-sec-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-continuous-heal",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 5,
+       "raw": "Every 5 sec"
+      },
+      "chance": null,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -475,7 +1597,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-enemies-in-target-area-normal-attack-110-of-own-atk"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Enemies in Target Area",
+        "value": {
+         "amount": 110,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -487,7 +1641,50 @@
      "top-atk-increase-self-every-4-sec-2-sec",
      "top-def-increase-self-every-4-sec-2-sec",
      "action-block-barrier-self-every-4-sec-2-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "top-def-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 4,
+       "raw": "Every 4 sec"
+      },
+      "chance": null,
+      "durationSeconds": 2,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -500,7 +1697,70 @@
      "top-burn-each-target-hit-after-attack-hits-3-sec",
      "top-atk-decrease-each-target-hit-after-attack-hits-3-sec",
      "top-def-decrease-each-target-hit-after-attack-hits-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 500,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": null,
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [
+       {
+        "effect": "top-burn",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-atk-decrease",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-def-decrease",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "after skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "After Skill Hit"
+      },
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Additional",
@@ -510,7 +1770,34 @@
     "levelTextSource": "In game",
     "applications": [
      "bind-all-enemies-every-6-sec-20-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "bind",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 6,
+       "raw": "Every 6 sec"
+      },
+      "chance": 0.2,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -538,7 +1825,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-enemies-in-target-area-normal-attack-120-of-own-atk"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Enemies in Target Area",
+        "value": {
+         "amount": 120,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -550,7 +1869,50 @@
      "top-atk-increase-self-every-4-sec-2-sec",
      "top-critical-damage-increase-self-every-4-sec-2-sec",
      "action-block-barrier-self-every-4-sec-2-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-damage-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 4,
+       "raw": "Every 4 sec"
+      },
+      "chance": null,
+      "durationSeconds": 2,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -563,7 +1925,70 @@
      "top-paralysis-each-target-hit-after-attack-hits-3-sec",
      "top-critical-damage-decrease-each-target-hit-after-attack-hits-3-sec",
      "top-critical-defense-decrease-each-target-hit-after-attack-hits-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 550,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": null,
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [
+       {
+        "effect": "top-paralysis",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-damage-decrease",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-defense-decrease",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "after skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "After Skill Hit"
+      },
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Additional",
@@ -574,7 +1999,42 @@
     "applications": [
      "bind-all-enemies-every-6-sec-20-3-sec",
      "top-def-decrease-all-enemies-every-6-sec-20-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "bind",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-def-decrease",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 6,
+       "raw": "Every 6 sec"
+      },
+      "chance": 0.2,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -602,7 +2062,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-enemies-in-target-area-normal-attack-130-of-own-atk"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Enemies in Target Area",
+        "value": {
+         "amount": 130,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -614,7 +2106,50 @@
      "top-atk-increase-self-every-4-sec-2-sec",
      "top-shield-self-every-4-sec-2-sec",
      "action-block-barrier-self-every-4-sec-2-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "top-shield",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 4,
+       "raw": "Every 4 sec"
+      },
+      "chance": null,
+      "durationSeconds": 2,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -627,7 +2162,70 @@
      "top-bleed-each-target-hit-after-attack-hits-3-sec",
      "top-paralysis-each-target-hit-after-attack-hits-3-sec",
      "heal-block-each-target-hit-after-attack-hits-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 600,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": null,
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [
+       {
+        "effect": "top-bleed",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-paralysis",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "heal-block",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "after skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "After Skill Hit"
+      },
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Additional",
@@ -638,7 +2236,42 @@
     "applications": [
      "top-burn-all-enemies-every-6-sec-25-3-sec",
      "bind-all-enemies-every-6-sec-25-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-burn",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "bind",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 6,
+       "raw": "Every 6 sec"
+      },
+      "chance": 0.25,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -666,7 +2299,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-enemies-in-target-area-normal-attack-110-of-own-atk"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Enemies in Target Area",
+        "value": {
+         "amount": 110,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -676,7 +2341,34 @@
     "levelTextSource": "In game",
     "applications": [
      "bind-all-enemies-every-7-sec-20-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "bind",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 7,
+       "raw": "Every 7 sec"
+      },
+      "chance": 0.2,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -687,6 +2379,36 @@
     "applications": [
      "damage-all-enemies-every-7-sec-350-of-own-atk"
     ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 350,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 7,
+       "raw": "Every 7 sec"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    },
     "issues": [
      {
       "problemType": "Missing Data",
@@ -702,7 +2424,36 @@
     "levelTextSource": "In game",
     "applications": [
      "action-block-barrier-self-constant"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": null,
+        "persistent": true
+       }
+      ],
+      "trigger": {
+       "events": [
+        "constant"
+       ],
+       "everySeconds": null,
+       "raw": "Constant"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -730,7 +2481,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-all-enemies-normal-attack-110-of-own-atk"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 110,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -741,7 +2524,42 @@
     "applications": [
      "top-atk-increase-self-every-7-sec-3-sec",
      "top-shield-self-every-7-sec-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-shield",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 7,
+       "raw": "Every 7 sec"
+      },
+      "chance": null,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -756,6 +2574,73 @@
      "silence-technique-allies-every-8-sec-15-3-sec",
      "silence-brave-allies-every-8-sec-3-sec"
     ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 400,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       },
+       {
+        "effect": "silence",
+        "type": "Inflicts",
+        "target": "Mind Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "silence",
+        "type": "Inflicts",
+        "target": "Heart Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "silence",
+        "type": "Inflicts",
+        "target": "Brave Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 8,
+       "raw": "Every 8 sec"
+      },
+      "chance": null,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": {
+      "effects": [
+       {
+        "effect": "silence",
+        "type": "Inflicts",
+        "target": "Technique Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "chance": 0.15,
+      "durationSeconds": 3
+     },
+     "selfDurationOverride": null,
+     "otherCondition": null
+    },
     "issues": [
      {
       "problemType": "Missing Data",
@@ -771,7 +2656,36 @@
     "levelTextSource": "In game",
     "applications": [
      "action-block-barrier-self-constant"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": null,
+        "persistent": true
+       }
+      ],
+      "trigger": {
+       "events": [
+        "constant"
+       ],
+       "everySeconds": null,
+       "raw": "Constant"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -799,7 +2713,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-single-enemy-normal-attack-110-of-own-atk"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Single Enemy",
+        "value": {
+         "amount": 110,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -812,7 +2758,58 @@
      "top-critical-damage-increase-self-every-4-sec-2-sec",
      "top-def-increase-self-every-4-sec-2-sec",
      "action-block-barrier-self-every-4-sec-2-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-critical-rate-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-damage-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "top-def-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 4,
+       "raw": "Every 4 sec"
+      },
+      "chance": null,
+      "durationSeconds": 2,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -825,7 +2822,74 @@
      "top-atk-increase-self-after-attack-hits-3-sec",
      "top-accuracy-increase-self-after-attack-hits-3-sec",
      "top-shield-self-after-attack-hits-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 550,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 12,
+       "raw": "Every 12 sec"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-accuracy-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-shield",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "after skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "After Skill Hit"
+      },
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -853,7 +2917,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-enemies-in-target-area-normal-attack-110-of-own-atk"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Enemies in Target Area",
+        "value": {
+         "amount": 110,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -865,7 +2961,50 @@
      "top-atk-increase-self-every-7-sec-3-sec",
      "top-def-increase-self-every-7-sec-3-sec",
      "top-critical-defense-increase-self-every-7-sec-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-def-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-defense-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 7,
+       "raw": "Every 7 sec"
+      },
+      "chance": null,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -880,6 +3019,73 @@
      "top-bleed-technique-allies-every-8-sec-5-sec",
      "top-bleed-heart-allies-every-8-sec-5-sec"
     ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 400,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       },
+       {
+        "effect": "top-bleed",
+        "type": "Inflicts",
+        "target": "Mind Enemies",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       },
+       {
+        "effect": "top-bleed",
+        "type": "Inflicts",
+        "target": "Technique Enemies",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       },
+       {
+        "effect": "top-bleed",
+        "type": "Inflicts",
+        "target": "Heart Enemies",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 8,
+       "raw": "Every 8 sec"
+      },
+      "chance": null,
+      "durationSeconds": 5,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": {
+      "effects": [
+       {
+        "effect": "top-bleed",
+        "type": "Inflicts",
+        "target": "Brave Enemies",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       }
+      ],
+      "chance": 0.3,
+      "durationSeconds": 5
+     },
+     "selfDurationOverride": null,
+     "otherCondition": null
+    },
     "issues": [
      {
       "problemType": "Missing Data",
@@ -895,7 +3101,36 @@
     "levelTextSource": "In game",
     "applications": [
      "action-block-barrier-self-constant"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": null,
+        "persistent": true
+       }
+      ],
+      "trigger": {
+       "events": [
+        "constant"
+       ],
+       "everySeconds": null,
+       "raw": "Constant"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -923,7 +3158,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-single-enemy-normal-attack-150-of-own-atk-2"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Single Enemy",
+        "value": {
+         "amount": 150,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -936,7 +3203,58 @@
      "top-critical-resistance-increase-self-every-4-sec-2-sec",
      "top-def-increase-self-every-4-sec-2-sec",
      "action-block-barrier-self-every-4-sec-2-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-resistance-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "top-def-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 4,
+       "raw": "Every 4 sec"
+      },
+      "chance": null,
+      "durationSeconds": 2,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -949,7 +3267,74 @@
      "top-burn-each-target-hit-every-15-sec-3-sec",
      "heal-block-each-target-hit-every-15-sec-3-sec",
      "top-critical-resistance-decrease-each-target-hit-every-15-sec-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 550,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 15,
+       "raw": "Every 15 sec"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [
+       {
+        "effect": "top-burn",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "heal-block",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-resistance-decrease",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "after skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "After Skill Hit"
+      },
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -977,7 +3362,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-single-enemy-normal-attack-150-of-own-atk-2"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Single Enemy",
+        "value": {
+         "amount": 150,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -990,7 +3407,58 @@
      "top-critical-resistance-increase-self-every-4-sec-2-sec",
      "top-def-increase-self-every-4-sec-2-sec",
      "action-block-barrier-self-every-4-sec-2-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-resistance-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "top-def-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 4,
+       "raw": "Every 4 sec"
+      },
+      "chance": null,
+      "durationSeconds": 2,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -1003,7 +3471,74 @@
      "top-bleed-each-target-hit-every-15-sec-3-sec",
      "top-paralysis-each-target-hit-every-15-sec-3-sec",
      "top-def-decrease-each-target-hit-every-15-sec-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 550,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 15,
+       "raw": "Every 15 sec"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [
+       {
+        "effect": "top-bleed",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-paralysis",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-def-decrease",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "after skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "After Skill Hit"
+      },
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  },
@@ -1031,7 +3566,39 @@
     "levelTextSource": "In game",
     "applications": [
      "damage-all-enemies-normal-attack-110-of-own-atk"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 110,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Special",
@@ -1042,7 +3609,42 @@
     "applications": [
      "top-atk-increase-self-every-7-sec-3-sec",
      "top-continuous-heal-self-every-7-sec-3-sec"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-continuous-heal",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 7,
+       "raw": "Every 7 sec"
+      },
+      "chance": null,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    },
    {
     "kind": "Ultimate",
@@ -1057,6 +3659,73 @@
      "bind-heart-allies-every-8-sec-3-sec",
      "damage-all-enemies-every-8-sec-400-of-own-atk"
     ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "bind",
+        "type": "Inflicts",
+        "target": "Brave Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "bind",
+        "type": "Inflicts",
+        "target": "Technique Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "bind",
+        "type": "Inflicts",
+        "target": "Heart Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 400,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 8,
+       "raw": "Every 8 sec"
+      },
+      "chance": null,
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": {
+      "effects": [
+       {
+        "effect": "bind",
+        "type": "Inflicts",
+        "target": "Mind Enemies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "chance": 0.15,
+      "durationSeconds": 3
+     },
+     "selfDurationOverride": null,
+     "otherCondition": null
+    },
     "issues": [
      {
       "problemType": "Missing Data",
@@ -1072,7 +3741,36 @@
     "levelTextSource": "In game",
     "applications": [
      "action-block-barrier-self-constant"
-    ]
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": null,
+        "persistent": true
+       }
+      ],
+      "trigger": {
+       "events": [
+        "constant"
+       ],
+       "everySeconds": null,
+       "raw": "Constant"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
    }
   ]
  }

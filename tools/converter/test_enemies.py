@@ -30,6 +30,51 @@ class EnemyConverterTest(unittest.TestCase):
             self.assertEqual(special["notes"], "December raid: Updated effect.")
             self.assertNotIn("notes", ultimate)
 
+    def test_enemy_layout_bare_chance_enemies_check_and_comparison(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, out = Path(directory), Path(directory) / "json"
+            record(root, "EffectFamilies", "Damage", mechanic="Instant Damage")
+            record(root, "EffectFamilies", "Bleed", mechanic="Damage Over Time")
+            record(root, "Effects", "Damage", effectFamily=["[[Damage]]"])
+            record(root, "Effects", "Top Bleed", effectFamily=["[[Bleed]]"], magnitudeTier="Top")
+            record(root, "NeutralEffectApplications", "Damage → All Enemies – 400% of Own ATK", effect="[[Damage]]",
+                   applicationType="Inflicts", target="All Enemies", effectValue=400, valueUnit="Percent of Own ATK",
+                   enemies=["[[Rock Dragon]]"])
+            record(root, "NeutralEffectApplications", "Top Bleed → Mind Enemies", effect="[[Top Bleed]]",
+                   applicationType="Inflicts", target="Mind Enemies", enemies=["[[Rock Dragon]]"])
+            # Rock Dragon's skill links this one, but it is missing from the Enemies list
+            record(root, "NeutralEffectApplications", "Top Bleed → Brave Enemies", effect="[[Top Bleed]]",
+                   applicationType="Inflicts", target="Brave Enemies")
+            old = {"rd damage": dict(effect="[[Damage]]", target="All Enemies", effectValue=400,
+                                     valueUnit="Percent of Own ATK"),
+                   "rd mind": dict(effect="[[Top Bleed]]", target="Mind Allies", durationSeconds=5),
+                   "rd brave": dict(effect="[[Top Bleed]]", target="Brave Allies", durationSeconds=5, chance=0.3)}
+            for title, props in old.items():
+                record(root, "EnemyEffectApplications", title, enemy=["[[Rock Dragon]]"], applicationType="Inflicts",
+                       activationInterval="Every 8 sec", **props)
+            record(root, "Enemies", "Rock Dragon", type_="Trial", role="Boss", skills=["[[Rock Dragon Ultimate]]"])
+            record(root, "EnemySkills", "Rock Dragon Ultimate", kind="Ultimate", skillName="Roar", gameText="...",
+                   enemies=["[[Rock Dragon]]"], effectApplications=[f"[[{t}]]" for t in old],
+                   skillTrigger="Every 8 sec", skillDuration=5, followUpChance=0.3, chanceDuration=5,
+                   skillEffects=["[[Damage → All Enemies – 400% of Own ATK]]", "[[Top Bleed → Mind Enemies]]"],
+                   chanceEffects=["[[Top Bleed → Brave Enemies]]"])
+            subprocess.run([sys.executable, str(Path(__file__).with_name("convert.py")), str(root), str(out)],
+                           check=True, capture_output=True)
+            enemy, = json.loads((out / "enemies.json").read_text())
+            layout = enemy["skills"][0]["layout"]
+            # a chance on the skill's own trigger: no Follow-Up group, the Chance group keeps its roll and duration
+            self.assertIsNone(layout["followUp"])
+            self.assertEqual((layout["chance"]["chance"], layout["chance"]["effects"][0]["durationSeconds"]), (0.3, 5))
+            self.assertEqual([e["durationSeconds"] for e in layout["skill"]["effects"]], [None, 5])
+            report = (out / "validation-report.md").read_text()
+            self.assertNotIn("Follow-Up or Chance effects but no Follow-Up Trigger", report)
+            self.assertIn("'Top Bleed → Brave Enemies': Rock Dragon's skills link it, but Rock Dragon is not in its "
+                          "Enemies list", report)
+            # Allies -> Enemies is approved; nothing else differs from the old applications
+            self.assertIn("approved correction: Allies → Enemies", report)
+            self.assertNotIn("only in the", report)
+            self.assertNotIn("differs in", report)
+
     def test_enemy_export(self):
         with tempfile.TemporaryDirectory() as directory:
             root, output, public = (Path(directory) / name for name in ("export", "json", "public"))

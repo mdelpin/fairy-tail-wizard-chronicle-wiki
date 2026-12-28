@@ -26,7 +26,11 @@ EACH_ALLY = {("Erza Knightwalker", "Ultimate"), ("Rock'n Magic Juvia", "Ultimate
              ("Tenrou Beast", "Ultimate"), ("Wakaba Mine", "Ultimate"), ("August", "Special"),
              ("✨ Erza Knightwalker Lacrima", "Lacrima")}
 INTO_ROLL = {("Kagura Mikazuchi", "Ultimate"), ("Lucy -Aquarius Form-", "Ultimate")}
-AFTER_HIT = {("Ultear -Grimoire Heart-", "Ultimate"), ("Block Natsu", "Ultimate"), ("Juvia -Element 4-", "Ultimate"),
+# Enemy skills (2026-12-28): the old records name the player's characters by attribute as "Brave Allies" etc.;
+# the layout counts from the caster's side ("Brave Enemies"), like "All Enemies".
+ATTRIBUTE_TARGETS = {(f"{a} Allies", f"{a} Enemies") for a in ("Brave", "Mind", "Technique", "Heart")}
+AFTER_HIT = {("What Friends Are For Carla", "Ultimate"),
+             ("Ultear -Grimoire Heart-", "Ultimate"), ("Block Natsu", "Ultimate"), ("Juvia -Element 4-", "Ultimate"),
              ("Juvia Lockser", "Special"), ("Minerva Orland", "Special")}
 
 
@@ -103,7 +107,10 @@ def new_facts(layout, mechanic):
                         "value": num(e["value"]["amount"]) if e["value"] else None,
                         "unit": e["value"]["unit"] if e["value"] else None,
                         "chance": num(g.get("chance")) if name != "followUp" else None,
-                        "duration": e["durationSeconds"], "after": name != "skill", "req": req, "scaling": sk})
+                        # Chance Effects without a Follow-Up (enemy skills) roll on the skill's own trigger
+                        "duration": e["durationSeconds"],
+                        "after": name == "followUp" or (name == "chance" and layout["followUp"] is not None),
+                        "req": req, "scaling": sk})
     return out
 
 
@@ -128,6 +135,8 @@ def show(x):
 def _explain(key, o, n):
     diff = {k for k in KEYS if o[k] != n[k]}
     why = []
+    if "target" in diff and (o["target"], n["target"]) in ATTRIBUTE_TARGETS:
+        why.append("Allies → Enemies (the player's characters, counted from the enemy)"); diff.discard("target")
     if "target" in diff and key in EACH_ALLY and (o["target"], n["target"]) == ("All Allies", "Each Ally"):
         why.append("All Allies → Each Ally (味方ごと)"); diff.discard("target")
     if key in INTO_ROLL and diff <= {"chance", "duration"} and n["chance"] is not None:
