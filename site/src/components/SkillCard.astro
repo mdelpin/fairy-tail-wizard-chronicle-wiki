@@ -56,7 +56,7 @@ const lacrima = variant !== 'skill';
   });
   return (
     <div class:list={['sc', { 'sc-lac': lacrima, 'sc-dark': variant === 'dark' }]} data-pagefind-ignore>
-      {card.trigger && <div class="sc-trigger">{card.trigger}</div>}
+      {(card.trigger || card.note) && <div class="sc-trigger">{card.trigger}{card.note && <span class="sc-note">{card.note}</span>}</div>}
       {card.wholeBox
         ? <div class="sc-box whole"><div class="sc-box-head">{card.wholeBox}</div><div class="sc-box-body">{sections}</div></div>
         : sections}
@@ -66,7 +66,8 @@ const lacrima = variant !== 'skill';
 
 <style>
   .sc { border-top: 1px solid var(--line); padding: 6px 0; }
-  .sc-trigger { padding: 8px 22px 0; font-size: 15px; font-weight: 600; color: var(--timber); }
+  .sc-trigger { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 22px 0; font-size: 15px; font-weight: 600; color: var(--timber); }
+  .sc-note { font-size: 13px; font-weight: 400; color: var(--muted); }
   .sc-sec { display: flex; flex-direction: column; gap: 8px; padding: 10px 22px; }
   .sc-sec + .sc-sec { border-top: 1px solid var(--line); }
   .sc-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }

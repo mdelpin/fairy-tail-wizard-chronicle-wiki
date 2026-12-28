@@ -161,6 +161,56 @@ class CompanionConverterTest(unittest.TestCase):
             self.assertIn("placeholder skills are expected", report)  # Placeholder Spirit
             self.assertNotIn("Missing required values", report)
 
+    def test_companion_layout_companions_check_and_comparison(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, output = Path(directory) / "export", Path(directory) / "json"
+            record(root, "Parameters", "Attack", displayName="ATK")
+            record(root, "EffectFamilies", "ATK", mechanic="Stat Modifier")
+            record(root, "EffectFamilies", "Damage", mechanic="Instant Damage")
+            record(root, "Effects", "Top ATK Increase", effectFamily=["[[ATK]]"], direction="Up", magnitudeTier="Top")
+            record(root, "Effects", "Damage", effectFamily=["[[Damage]]"])
+            record(root, "NeutralEffectApplications", "Damage → All Enemies – 300% of Party's Average ATK",
+                   effect="[[Damage]]", applicationType="Inflicts", target="All Enemies", effectValue=300,
+                   valueUnit="Percent of Party's Average ATK", companions=["[[Spirit A]]"])
+            # Spirit B's skill links this one too, but it lists only Spirit A, and Spirit C, whose skill does not
+            record(root, "NeutralEffectApplications", "Top ATK Increase → All Allies", effect="[[Top ATK Increase]]",
+                   applicationType="Provides", target="All Allies", companions=["[[Spirit A]]", "[[Spirit C]]"])
+            for name, old_dur, new_dur in (("Spirit A", 3, 3), ("Spirit B", 2, 3), ("Spirit C", 2, None)):
+                old = [f"{name} damage", f"{name} buff"]
+                record(root, "CompanionEffectApplications", old[0], effect="[[Damage]]", applicationType="Inflicts",
+                       target="All Enemies", activationInterval="Every 12 sec", effectValue=300,
+                       valueUnit="Percent of Party's Average ATK", companion=[f"[[{name}]]"])
+                record(root, "CompanionEffectApplications", old[1], effect="[[Top ATK Increase]]",
+                       applicationType="Provides", target="All Allies", activationInterval="Every 12 sec",
+                       durationSeconds=old_dur, companion=[f"[[{name}]]"])
+                record(root, "Companions", name, identity=name, companionType="Celestial Spirit", rarity="UR",
+                       bonusStat=["[[Attack]]"], ownedStart=100, ownedStep=100,
+                       companionSkill=[f"[[{name} — Skill]]"])
+                new = {} if new_dur is None else {
+                    "skillTrigger": "Every 12 sec", "skillDuration": new_dur,
+                    "skillEffects": ["[[Damage → All Enemies – 300% of Party's Average ATK]]",
+                                     "[[Top ATK Increase → All Allies]]"]}
+                record(root, "CompanionSkills", f"{name} — Skill", body="**Lv.1** Every 12 sec, ...\n",
+                       skillName=f"{name} skill", companion=[f"[[{name}]]"], levelTextSource="In game",
+                       effectApplications=[f"[[{o}]]" for o in old], **new)
+            subprocess.run([sys.executable, "-O", str(Path(__file__).with_name("convert.py")), str(root),
+                            str(output), str(output / "slugs.json")], check=True, capture_output=True)
+            comps = {c["name"]: c for c in json.loads((output / "companions.json").read_text())}
+            a = comps["Spirit A"]["layout"]["skill"]
+            self.assertEqual((a["trigger"]["raw"], a["durationSeconds"]), ("Every 12 sec", 3))
+            # damage is instant: no duration; the buff takes the skill's duration
+            self.assertEqual([(e["effect"], e["durationSeconds"], e["value"]) for e in a["effects"]],
+                             [("damage", None, {"amount": 300, "unit": "Percent of Party's Average ATK"}),
+                              ("top-atk-increase", 3, None)])
+            self.assertEqual(comps["Spirit C"]["layout"]["skill"]["effects"], [])
+            report = (output / "validation-report.md").read_text()
+            self.assertIn("Spirit B's skill links it, but Spirit B is not in its Companions list", report)
+            self.assertIn("'Top ATK Increase → All Allies': lists Spirit C, whose skill does not link it", report)
+            self.assertIn("Damage → All Enemies – 300% of Party's Average ATK': Spirit B's skill links it", report)
+            self.assertIn("Spirit B: differs in duration", report)
+            self.assertNotIn("Spirit A: differs", report)
+            self.assertIn("## Companion layout: not filled in yet (1)\n\n- Spirit C", report)
+
     def test_identity_matching_is_scoped_by_type(self):
         """The same identity word in two companion types, or on a wizard, is never a near-duplicate."""
         with tempfile.TemporaryDirectory() as directory:

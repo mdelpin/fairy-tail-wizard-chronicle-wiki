@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Pennant from '../../components/Pennant.astro';
-import { companions, companionApplications, effects, familyKey, COMPANION_TYPES, raritiesIn, url, initials } from '../../lib/data';
+import { companions, companionUses, effects, familyKey, COMPANION_TYPES, raritiesIn, url, initials } from '../../lib/data';
 
 // Newest first (Introduced On), then by name.
 const list = companions.slice().sort((a, b) => (b.introducedOn ?? '').localeCompare(a.introducedOn ?? '') || a.name.localeCompare(b.name));
@@ -17,8 +17,7 @@ const filters = [
   { key: 'via', label: 'Introduced via', values: vias },
 ].filter((f) => f.values.length > 1);
 // Effect Finder families (tiers merged, Damage left out), so the menu matches the Effect pages.
-const effectsOf = new Map(list.map((c) => [c.id, [...new Set(c.applications.flatMap((id) => {
-  const app = companionApplications.get(id);
+const effectsOf = new Map(list.map((c) => [c.id, [...new Set(companionUses(c).flatMap((app) => {
   const e = app?.effect ? effects.get(app.effect) : undefined;
   const fm = e ? familyKey(e) : null;
   return fm ? [fm.label] : [];

@@ -64,6 +64,8 @@ export interface Companion {
   gameText: Record<string, string>;
   issues: KnownIssue[];
   applications: string[];
+  /** The skill in the layout's shape (one group, 2026-12-28); null in an older export. */
+  layout?: SkillLayout | null;
   /** File name in public/companion-cards/: the release card linked as Debut Card (usually square), if recorded. */
   card?: string | null;
   /** Saved size of the card in pixels; null when the converter ran without a public folder. */
@@ -495,7 +497,7 @@ export function buildFinderIndex(includeCompanions = false) {
   const needs = new Map<string, { unit: Unit; skill: Skill; app: Application }[]>();
   const push = <T>(m: Map<string, T[]>, k: string, v: T) => (m.get(k) ?? m.set(k, []).get(k)!).push(v);
 
-  // Wizards and lacrimas come from the layout (2026-12-28); supports still read their Effect Applications.
+  // Wizards, lacrimas and supports come from the layout (2026-12-28).
   for (const unit of units) for (const skill of unit.skills) for (const app of skillUses(skill, unit.id)) {
     const effect = app.effect ? effects.get(app.effect) : undefined;
     const fm = effect && familyKey(effect);
@@ -510,8 +512,7 @@ export function buildFinderIndex(includeCompanions = false) {
     if (effect && fm) { meta.set(fm.key, fm); push(fromLacrimas, fm.key, { lacrima, app, effect }); }
   }
   if (includeCompanions) {
-    for (const companion of companions) for (const id of companion.applications) {
-      const app = companionApplications.get(id);
+    for (const companion of companions) for (const app of companionUses(companion)) {
       const effect = app?.effect ? effects.get(app.effect) : undefined;
       const fm = effect && familyKey(effect);
       if (app && effect && fm) { meta.set(fm.key, fm); push(fromCompanions, fm.key, { companion, app, effect }); }
@@ -575,6 +576,11 @@ export function lacrimaUses(l: Lacrima): SkillUse[] {
     const app = applications.get(id);
     return app ? [{ ...app, requirement: null, followUpNote: null }] : [];
   });
+}
+/** A companion's skill effects as rows: from its layout, or from its old Companion Effect Applications in an older export. */
+export function companionUses(c: Companion): CompanionApplication[] {
+  if (c.layout) return layoutUses(c.layout, `companion/${c.id}`, 'companion' as 'unit').map((u) => ({ ...u, source: 'companion' as const }));
+  return c.applications.flatMap((id) => companionApplications.get(id) ?? []);
 }
 function layoutUses(L: SkillLayout, idPrefix: string, source: 'unit' | 'lacrima'): SkillUse[] {
   const out: SkillUse[] = [];
