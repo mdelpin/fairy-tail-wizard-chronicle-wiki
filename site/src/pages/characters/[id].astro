@@ -7,7 +7,7 @@ import SkillCard from '../../components/SkillCard.astro';
 import { skillCard } from '../../lib/skillCard';
 import {
   units, applications, effects, lacrimaById, ATTR, KIND_ORDER, url, portraits, initials, LAUNCH_DAY, dayText,
-  baseName, valueText, scalingDisplay, familyKey, skillTextSourceBadge, bannerById, bannerDates, unitDates, DATE_NOTE, roleIcon, skillIcon,
+  baseName, valueText, scalingDisplay, familyKey, skillUses, skillTextSourceBadge, bannerById, bannerDates, unitDates, DATE_NOTE, roleIcon, skillIcon,
   COLLECTION_BONUS_PCT, COLLECTION_LEVEL_STEPS, COLLECTION_AWAKEN_STEPS, type Unit, type Effect,
 } from '../../lib/data';
 
@@ -27,7 +27,10 @@ const rows = (ids: string[]) => ids.map((id) => {
 
 // "At a glance": what this unit inflicts, grants, and needs on its target
 const inflicts = new Map<string, string>(), grants = new Map<string, string>(), needs = new Set<string>();
-for (const s of skills) for (const { app, e, fk } of rows(s.applications)) {
+// From the skill layout, like the skill cards (the old applications remain only for the fallback table)
+for (const s of skills) for (const app of s.layout ? skillUses(s, unit.id) : rows(s.applications).map((r) => r.app)) {
+  const e = app.effect ? effects.get(app.effect) : undefined;
+  const fk = e ? familyKey(e) : null;
   if (e && fk) {
     const harmful = e.polarity === 'Harmful' || /Enem|Target Hit|Attacker/.test(app.target ?? '');
     (harmful ? inflicts : grants).set(fk.label, fk.key);

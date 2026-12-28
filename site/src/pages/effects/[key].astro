@@ -6,7 +6,7 @@ import Kanji from '../../components/Kanji.astro';
 import {
   buildFinderIndex, buildCounterIndex, familyBlurb, families, raritiesIn, effects, skillTextSourceBadge, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TIER_ORDER, url, rosterPortrait, initials, tierRank,
   TARGET_GROUPS, targetGroup, needNote, scalingDisplay,
-  type FamilyMeta, type Match, type LacrimaMatch, type CompanionMatch, type Unit, type Skill, type Application, type CounterLink, type Effect,
+  type FamilyMeta, type SkillUse, type Match, type LacrimaMatch, type CompanionMatch, type Unit, type Skill, type Application, type CounterLink, type Effect,
 } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -70,6 +70,7 @@ const facts = (app: Application, effect: Effect) => {
   return [
     app.target,
     app.trigger?.everySeconds ? `every ${app.trigger.everySeconds} sec` : null,
+    (app as Partial<SkillUse>).followUpNote ?? null,
     app.durationSeconds != null && !scaling?.isDuration ? `${app.durationSeconds} sec` : null,
     app.chance != null ? `${Math.round(app.chance * 100)}%` : null,
     scaling?.text,
