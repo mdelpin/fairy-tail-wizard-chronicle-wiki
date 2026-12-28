@@ -54,6 +54,7 @@ const { card } = Astro.props;
   });
   return (
     <div class="sc" data-pagefind-ignore>
+      {card.trigger && <div class="sc-trigger">{card.trigger}</div>}
       {card.wholeBox
         ? <div class="sc-box whole"><div class="sc-box-head">{card.wholeBox}</div><div class="sc-box-body">{sections}</div></div>
         : sections}
@@ -63,6 +64,7 @@ const { card } = Astro.props;
 
 <style>
   .sc { border-top: 1px solid var(--line); padding: 6px 0; }
+  .sc-trigger { padding: 8px 22px 0; font-size: 15px; font-weight: 600; color: var(--timber); }
   .sc-sec { display: flex; flex-direction: column; gap: 8px; padding: 10px 22px; }
   .sc-sec + .sc-sec { border-top: 1px solid var(--line); }
   .sc-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
