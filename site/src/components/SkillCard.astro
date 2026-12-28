@@ -21,8 +21,7 @@ const { card } = Astro.props;
               {b.lines.map((l) => l.kind === 'scaling'
                 ? <li class="sc-scaling">{l.text}</li>
                 : <li>
-                    {l.tier && <span class="sc-tier">{l.tier} </span>}
-                    <EffectNote label={l.name} notes={[{ name: l.fullName, text: l.note }]} href={l.href} />
+                    <EffectNote prefix={l.tier} label={l.name} notes={[{ name: l.fullName, text: l.note }]} href={l.href} />
                     {l.value && (l.strong ? <> <strong>{l.value}</strong></> : <span class="sc-value"> {l.value}</span>)}
                   </li>)}
             </ul>
@@ -75,7 +74,6 @@ const { card } = Astro.props;
   .sc-who-main { font-size: 14px; font-weight: 700; }
   .sc-who-sub { font-size: 13px; color: var(--muted); }
   .sc-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 16px; line-height: 1.45; }
-  .sc-tier { color: var(--crimson-dark); font-weight: 700; }
   .sc-value { font-size: 14px; color: var(--muted); }
   .sc-scaling { flex-basis: 100%; font-size: 13px; font-weight: 600; color: #2F4A26; }
   .sc-box { border: 2px solid var(--timber); border-radius: 12px; }
@@ -87,6 +85,9 @@ const { card } = Astro.props;
   .sc-box.whole .sc-sec { padding: 10px 12px; }
   .sc-box.whole .sc-sec + .sc-sec { border-top: 1px dashed var(--brass); }
   @media (max-width: 600px) {
+    /* A floating note would run off the screen: open it in place, under the name, as wide as the effects column. */
+    .sc .sc-lines :global(.effect-note) { display: block; }
+    .sc .sc-lines :global(.effect-note .pop) { position: static; width: auto; box-shadow: none; }
     .sc-sec { padding: 10px 16px; }
     .sc-row, .sc-box-body .sc-row { grid-template-columns: 88px minmax(0, 1fr); }
   }
