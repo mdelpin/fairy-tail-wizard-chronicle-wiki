@@ -493,8 +493,8 @@ export function buildFinderIndex(includeCompanions = false) {
   const needs = new Map<string, { unit: Unit; skill: Skill; app: Application }[]>();
   const push = <T>(m: Map<string, T[]>, k: string, v: T) => (m.get(k) ?? m.set(k, []).get(k)!).push(v);
 
-  for (const unit of units) for (const skill of unit.skills) for (const id of skill.applications) {
-    const app = applications.get(id); if (!app) continue;
+  // Wizards come from the skill layout (2026-12-28); lacrimas and supports still read their Effect Applications.
+  for (const unit of units) for (const skill of unit.skills) for (const app of skillUses(skill, unit.id)) {
     const effect = app.effect ? effects.get(app.effect) : undefined;
     const fm = effect && familyKey(effect);
     if (effect && fm) { meta.set(fm.key, fm); push(applies, fm.key, { unit, skill, app, effect }); }
@@ -543,6 +543,74 @@ export function lacrimaRows(l: Lacrima) {
   });
 }
 
+// ---------- one row per effect from the skill layout (effect pages, "at a glance", later the team page) ----------
+/** An effect as one row, in the shape the one-row-per-effect pages already use, plus the full requirement. */
+export interface SkillUse extends Application {
+  requirement: LayoutRequirement | null;
+  /** For Follow-Up and Chance effects: when the follow-up happens, e.g. "on transformation"; null for "after hit". */
+  followUpNote: string | null;
+}
+/** Follow-up triggers worth naming on a row; After Skill Hit is left out (decided 2026-12-28). */
+const FOLLOW_UP_NOTE: Record<string, string> = { 'Critical Hit': 'on critical hit', 'After Heal': 'after healing', 'On Transformation': 'on transformation' };
+const INSTANT = new Set(['Instant Damage', 'Instant Heal', 'Removal', 'Gauge Modifier']);
+
+/**
+ * Flattens a skill's Skill / Follow-Up / Chance groups into rows.
+ * - Trigger: the skill's trigger for every row (a follow-up happens on the same cadence).
+ * - Chance: the innermost roll the effect sits in (decided 2026-12-28): Chance-group effects take the Chance
+ *   roll; Skill and Follow-Up effects take the skill's own roll, if any. No chains.
+ * - Requirement and scaling come from the group that owns them: Skill for Skill effects, Follow-Up for
+ *   Follow-Up and Chance effects. A scaling rule applies as in the converter: Duration to lasting effects,
+ *   Healing to Instant Heal values, Effect Value to other values.
+ */
+export function skillUses(skill: Skill, unitId: string): SkillUse[] {
+  const L = skill.layout;
+  if (!L) return [];
+  const out: SkillUse[] = [];
+  const fuRaw = L.followUp?.trigger?.raw ?? null;
+  const fuNote = fuRaw && fuRaw !== 'After Skill Hit' ? FOLLOW_UP_NOTE[fuRaw] ?? fuRaw.toLowerCase() : null;
+  const add = (list: LayoutEffect[], owner: LayoutGroup | null, chance: number | null, tag: string) => {
+    list.forEach((e, i) => {
+      const mech = effects.get(e.effect)?.mechanic ?? null;
+      const rule = (owner?.scaling ?? []).find((r) => r.scalingAttribute === 'Duration'
+        ? !(mech && INSTANT.has(mech))
+        : !!e.value && (r.scalingAttribute === 'Healing') === (mech === 'Instant Heal')) ?? null;
+      const req = owner?.requirement ?? null;
+      out.push({
+        id: `${unitId}/${skill.kind}/${tag}/${i}`, source: 'unit', effect: e.effect, type: e.type, target: e.target,
+        trigger: L.skill.trigger, chance, durationSeconds: e.persistent ? null : e.durationSeconds,
+        valueOverride: e.value, condition: L.otherCondition,
+        requires: req ? { families: req.families, match: req.match, subject: req.subject } : null,
+        scaling: rule, gameText: null, requirement: req,
+        followUpNote: tag === 'skill' || !L.followUp ? null : fuNote,
+      });
+    });
+  };
+  add(L.skill.effects, L.skill, L.skill.chance, 'skill');
+  if (L.followUp) add(L.followUp.effects, L.followUp, L.skill.chance, 'followUp');
+  if (L.chance) add(L.chance.effects, L.followUp ?? L.skill, L.chance.chance, 'chance');
+  return out;
+}
+
+// ---------- requirements (skill cards, effect pages, team page) ----------
+// Targets whose row already names the enemies a requirement checks (as the Target column does on enemy pages).
+const CHECKED_BY_ROW: Record<string, Set<string>> = {
+  Target: new Set(['Single Enemy', 'Enemies in Target Area', 'Enemies Around Target', 'Enemies in Range']),
+  'Target Hit': new Set(['Each Target Hit']),
+};
+const ON_WHOM: Record<string, string> = { Target: ' on the target', 'Target Hit': ' on each enemy hit', Self: ' on yourself' };
+
+/** "Requires Bleed or Burn after the hit". Says whose status counts only when the gated effects go to someone else. */
+export function requirementText(r: LayoutRequirement, targets: (string | null)[]): string {
+  const fam = r.families.join(r.match === 'All' ? ' and ' : ' or ');
+  const what = r.state === 'Absent' ? `Requires no ${fam}` : `Requires ${fam}`;
+  const row = CHECKED_BY_ROW[r.subject ?? ''];
+  const named = !!row && targets.length > 0 && targets.every((t) => t && row.has(t));
+  const whom = named ? '' : ON_WHOM[r.subject ?? ''] ?? '';
+  const when = r.timing === 'At Attack Hit' ? ' when hit' : r.timing === 'After Attack Hits' ? ' after the hit' : '';
+  return `${what}${whom}${when}`;
+}
+
 // ---------- target groups and condition notes (shared by the Effect Finder and the team page) ----------
 /** Targets are grouped for filtering; each row still shows its exact wording. */
 export const TARGET_GROUPS = ['Single enemy', 'Multiple enemies', 'Self', 'Allies', 'Other'];
@@ -554,8 +622,9 @@ export const targetGroup = (t: string | null) =>
   : /(Allies|Ally)$/.test(t) ? 'Allies'
   : 'Other';
 /** What an effect needs before it applies: a status on the enemy, else the recorded condition text; null when unconditional. */
-export const needNote = (a: Pick<Application, 'requires' | 'condition'>) =>
-  a.requires?.families?.length ? `Needs ${a.requires.families.join(' or ')} ${a.requires.subject === 'Target Hit' ? 'on each enemy hit' : 'on the target'}` : a.condition ?? null;
+export const needNote = (a: Pick<Application, 'requires' | 'condition' | 'target'> & { requirement?: LayoutRequirement | null }) =>
+  a.requirement ? requirementText(a.requirement, [a.target])
+  : a.requires?.families?.length ? `Needs ${a.requires.families.join(' or ')} ${a.requires.subject === 'Target Hit' ? 'on each enemy hit' : 'on the target'}` : a.condition ?? null;
 
 // ---------- short codes for the team page URL ----------
 /** 32-bit FNV-1a: tiny, dependency-free, and gives the same answer at build time and in the browser. */

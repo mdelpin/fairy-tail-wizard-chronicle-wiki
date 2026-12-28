@@ -1,8 +1,9 @@
 // Turns a skill's layout (Skill / Follow-Up / Chance groups) into the "one box = one roll" card.
 // Rules: ~/Projects/wizardchronicles/notes/skill-effect-layout.md, "Card design".
+export { requirementText } from './data';
 import {
-  effects, baseName, valueText, familyKey, url,
-  type ApplicationScaling, type LayoutEffect, type LayoutGroup, type LayoutRequirement, type SkillLayout,
+  effects, baseName, valueText, familyKey, url, requirementText,
+  type ApplicationScaling, type LayoutEffect, type LayoutGroup, type SkillLayout,
 } from './data';
 
 export interface EffectLine {
@@ -74,23 +75,6 @@ function scalingText(r: ApplicationScaling): string {
   return `${lead}${b(step)} per ${per}${cap != null ? ` (max ${b(cap)})` : ''}`;
 }
 
-// Targets whose row already names the enemies a requirement checks (as the Target column does on enemy pages).
-const CHECKED_BY_ROW: Record<string, Set<string>> = {
-  Target: new Set(['Single Enemy', 'Enemies in Target Area', 'Enemies Around Target', 'Enemies in Range']),
-  'Target Hit': new Set(['Each Target Hit']),
-};
-const ON_WHOM: Record<string, string> = { Target: ' on the target', 'Target Hit': ' on each enemy hit', Self: ' on yourself' };
-
-/** "Requires Bleed or Burn after the hit". Says whose status counts only when the gated effects go to someone else. */
-export function requirementText(r: LayoutRequirement, targets: (string | null)[]): string {
-  const fam = r.families.join(r.match === 'All' ? ' and ' : ' or ');
-  const what = r.state === 'Absent' ? `Requires no ${fam}` : `Requires ${fam}`;
-  const row = CHECKED_BY_ROW[r.subject ?? ''];
-  const named = !!row && targets.length > 0 && targets.every((t) => t && row.has(t));
-  const whom = named ? '' : ON_WHOM[r.subject ?? ''] ?? '';
-  const when = r.timing === 'At Attack Hit' ? ' when hit' : r.timing === 'After Attack Hits' ? ' after the hit' : '';
-  return `${what}${whom}${when}`;
-}
 
 /** Groups effects by target and duration, in order. With headerTarget set, damage on that target gets no target line. */
 function part(list: LayoutEffect[], headerTarget: string | null): Part {
