@@ -549,6 +549,8 @@ export interface SkillUse extends Application {
   requirement: LayoutRequirement | null;
   /** For Follow-Up and Chance effects: when the follow-up happens, e.g. "on transformation"; null for "after hit". */
   followUpNote: string | null;
+  /** For a Chance effect inside a skill that has its own roll: the skill's roll (0.2 for "20% then 50%"). Team Overview shows both. */
+  outerChance?: number | null;
 }
 /** Follow-up triggers worth naming on a row; After Skill Hit is left out (decided 2026-12-28). */
 const FOLLOW_UP_NOTE: Record<string, string> = { 'Critical Hit': 'on critical hit', 'After Heal': 'after healing', 'On Transformation': 'on transformation' };
@@ -592,6 +594,7 @@ function layoutUses(L: SkillLayout, idPrefix: string, source: 'unit' | 'lacrima'
         requires: req ? { families: req.families, match: req.match, subject: req.subject } : null,
         scaling: rule, gameText: null, requirement: req,
         followUpNote: tag === 'skill' || !L.followUp ? null : fuNote,
+        outerChance: tag === 'chance' ? L.skill.chance : null,
       });
     });
   };

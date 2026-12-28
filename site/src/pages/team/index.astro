@@ -43,12 +43,16 @@ function secondaryStat(effect: Effect, durationScaling: string): SecondaryStat |
 // Per wizard (keyed by short code): one compact row per effect it applies:
 // [effect index, target group index, exact target wording, skill kind index, condition note, scaling text,
 //  tier, repeat seconds, unscaled duration seconds, chance percent, skill name, trigger wording, optional secondary stat,
-//  follow-up trigger ("on transformation"; '' for none or after the hit)]
-type Row = [number, number, string, number, string, string, string, number | null, number | null, number | null, string, string, SecondaryStat | null, string];
+//  follow-up trigger ("on transformation"; '' for none or after the hit),
+//  outer chance percent (the skill's own roll when the chance percent is a second roll inside it, else null)]
+type Row = [number, number, string, number, string, string, string, number | null, number | null, number | null, string, string, SecondaryStat | null, string, number | null];
 // Wizard skills read the skill layout (2026-12-28), as the effect pages do; a skill without one falls back to its old applications.
 const usesOfSkill = (skill: Unit['skills'][number], unitId: string): Application[] =>
   skill.layout ? skillUses(skill, unitId) : skill.applications.map((id) => applications.get(id)).filter((a) => a !== undefined);
 const followUpOf = (app: Application) => (app as Partial<SkillUse>).followUpNote ?? '';
+const outerChanceOf = (app: Application) => {
+  const c = (app as Partial<SkillUse>).outerChance; return c != null ? Math.round(c * 100) : null;
+};
 const rowsByCode: Record<string, Row[]> = {};
 for (const u of units) {
   const seen = new Set<string>();
@@ -61,7 +65,7 @@ for (const u of units) {
     const row: Row = [
       i, TARGET_GROUPS.indexOf(targetGroup(app.target)), app.target ?? '', KIND_ORDER.indexOf(skill.kind), needNote(app) ?? '', scaling?.text ?? '',
       effect.tier ?? '', app.trigger?.everySeconds || null, scaling?.isDuration ? null : app.durationSeconds ?? null, app.chance != null ? Math.round(app.chance * 100) : null, skill.name ?? skill.kind,
-      app.trigger?.raw ?? '', secondaryStat(effect, scaling?.isDuration ? scaling.text : ''), followUpOf(app),
+      app.trigger?.raw ?? '', secondaryStat(effect, scaling?.isDuration ? scaling.text : ''), followUpOf(app), outerChanceOf(app),
     ];
     const sig = JSON.stringify(row);
     if (seen.has(sig)) continue;
@@ -161,7 +165,7 @@ for (const l of lacrimas) {
     const row: Row = [
       i, TARGET_GROUPS.indexOf(targetGroup(app.target)), app.target ?? '', -1, needNote(app) ?? '', scaling?.text ?? '',
       effect.tier ?? '', app.trigger?.everySeconds || null, scaling?.isDuration ? null : app.durationSeconds ?? null, app.chance != null ? Math.round(app.chance * 100) : null, l.name,
-      app.trigger?.raw ?? '', secondaryStat(effect, scaling?.isDuration ? scaling.text : ''), followUpOf(app),
+      app.trigger?.raw ?? '', secondaryStat(effect, scaling?.isDuration ? scaling.text : ''), followUpOf(app), outerChanceOf(app),
     ];
     const sig = JSON.stringify(row);
     if (!seen.has(sig)) { seen.add(sig); rows.push(row); }
@@ -377,6 +381,9 @@ const teamData = JSON.stringify({
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
     const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e;
   };
+  /** "50%", or for a roll inside the skill's own roll "20% then 50% (10% overall)" so the second roll doesn't look like the whole chance. */
+  const chanceText = (ch: number | null, outer?: number | null, word = '') =>
+    ch == null ? '' : outer != null ? `${outer}% then ${ch}%${word} (${Math.round((outer * ch) / 100)}% overall)` : `${ch}%${word}`;
 
   const rosterEl = document.getElementById('roster')!;
   const items = [...document.querySelectorAll<HTMLLIElement>('#roster li')];
@@ -496,7 +503,7 @@ const teamData = JSON.stringify({
       const l1 = el('div', 'pl1');
       l1.append(el('span', `kind kind-${data.kinds[r[3]]}`, data.kinds[r[3]]), el('span', 'psk', r[10]));
       const l2 = el('div', 'pl2');
-      const facts = [r[2], r[7] ? `every ${r[7]} sec` : null, r[8] != null ? `${r[8]} sec` : null, r[9] != null ? `${r[9]}%` : null].filter(Boolean).join(' · ');
+      const facts = [r[2], r[7] ? `every ${r[7]} sec` : null, r[8] != null ? `${r[8]} sec` : null, chanceText(r[9], r[14])].filter(Boolean).join(' · ');
       if (r[6]) l2.append(el('span', `tier tier-${r[6]}`, r[6]));
       l2.append(el('strong', undefined, data.fx[fi].l), el('span', 'pfacts', facts));
       row.append(l1, l2);
@@ -843,6 +850,8 @@ const teamData = JSON.stringify({
     ch: number | null; du: number | null; ev: number | null; trig: string; on: string; note: string; gain: string; scaling?: string; secondary?: string;
     /** follow-up trigger, e.g. "on transformation" */
     fu?: string;
+    /** the skill's own roll when ch is a second roll inside it */
+    och?: number | null;
   }
   const SHORT_TG: Record<string, string> = { 'Single enemy': '1 enemy', 'Multiple enemies': 'All enemies', Self: 'Self', Allies: 'Allies', Other: 'Other' };
   const shortName = (code: string) => byCode.get(code)!.dataset.name!.split(' -')[0].replace(/^(Pajama Party! |Starry Night Reunion |Master Enchant |Otherworld Adventure |Academy |Bunny |Block |Cyberpunk |Egg Hunt |Holy Night |Midsummer Sorcerer |Moonlit Reverie |Parallel World |Pure White Oath |Rock'n Magic |Sweet Gift |Swayed by the Evening Breeze |Swaying in the Summer Night |Twin Moon Halloween |White Gift |Blazing Beach Vacation |Fairy Harvest Festival |First Dream |Contractor of the Twelve Gates |Dark Mage |Emperor Spriggan |Fairy Tactician |Noir )/, '');
@@ -857,7 +866,7 @@ const teamData = JSON.stringify({
     const addApplication = (code: string, r: Row, lac = '') => {
       const hit: Hit = {
         use: false, tg: data.targets[r[1]], tier: r[6], src: lac ? 'Lacrima' : data.kinds[r[3]] ?? '', lac, name: r[10],
-        ch: r[9], du: r[8], ev: r[7], trig: r[11], on: r[2], note: r[4], gain: '', scaling: r[5], fu: r[13] || undefined,
+        ch: r[9], du: r[8], ev: r[7], trig: r[11], on: r[2], note: r[4], gain: '', scaling: r[5], fu: r[13] || undefined, och: r[14] ?? null,
       };
       add(r[0], code, hit);
       const stat = r[12];
@@ -881,7 +890,7 @@ const teamData = JSON.stringify({
     }
     return byFx;
   }
-  const facts = (h: Hit) => [h.secondary ?? h.tier, h.lac || h.src, h.ch != null ? `${h.ch}%` : '', h.du != null ? `${h.du}s` : '', h.ev ? `every ${h.ev}s` : '', h.fu ?? ''].filter(Boolean).join(' · ');
+  const facts = (h: Hit) => [h.secondary ?? h.tier, h.lac || h.src, chanceText(h.ch, h.och), h.du != null ? `${h.du}s` : '', h.ev ? `every ${h.ev}s` : '', h.fu ?? ''].filter(Boolean).join(' · ');
   // "Requires Paralysis after the hit" (skill layout, 2026-12-28) or "Needs Paralysis on the target" (old) → "needs Paralysis"
   const condShort = (note: string) => {
     const m = note.match(/^(?:Needs|Requires) (.+?)(?: after the hit| when hit| on the target| on each enemy hit)*$/);
@@ -989,7 +998,7 @@ const teamData = JSON.stringify({
       const what = h.use ? `${gainText(h.gain)} on ${h.on.toLowerCase()} that has ${data.fx[fi].l}` : `${h.secondary ?? [h.tier, data.fx[fi].l].filter(Boolean).join(' ')} → ${h.on}`;
       li.append(el('span', 'd-what', what));
       li.append(el('span', 'd-src', h.lac ? `Lacrima: ${h.lac}` : `${h.src}: ${h.name}`));
-      const num = [h.ch != null ? `${h.ch}% chance` : '', h.du != null ? `${h.du} sec` : ''].filter(Boolean).join(' · ');
+      const num = [chanceText(h.ch, h.och, ' chance'), h.du != null ? `${h.du} sec` : ''].filter(Boolean).join(' · ');
       if (num) li.append(el('span', 'd-num', num));
       if (h.trig || h.ev) li.append(el('span', 'd-trig', [h.trig, h.ev ? `every ${h.ev} sec` : '', h.fu ?? ''].filter(Boolean).join(' · ')));
       if (h.note) li.append(el('span', 'd-note', h.note));
@@ -1076,7 +1085,7 @@ const teamData = JSON.stringify({
       li.append(top);
       if (l.sg) li.append(el('div', 'lr-sub', `Signature: ${l.sn}${l.k > 1 ? ` · ${l.k} copies` : ''}`));
       for (const r of l.r) {
-        const facts = [r[2], r[11], r[7] ? `every ${r[7]} sec` : null, r[8] != null ? `${r[8]} sec` : null, r[9] != null ? `${r[9]}%` : null].filter(Boolean).join(' · ');
+        const facts = [r[2], r[11], r[7] ? `every ${r[7]} sec` : null, r[8] != null ? `${r[8]} sec` : null, chanceText(r[9], r[14])].filter(Boolean).join(' · ');
         const line = el('div', 'lr-fx');
         if (r[6]) line.append(el('span', `tier tier-${r[6]}`, r[6]));
         line.append(el('strong', undefined, data.fx[r[0]].l), el('span', 'pfacts', facts));
