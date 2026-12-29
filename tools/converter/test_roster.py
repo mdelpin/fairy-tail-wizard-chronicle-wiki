@@ -26,7 +26,11 @@ class RosterExportTests(unittest.TestCase):
             record(root, "Events", "Secret Event", tags=["unRELEASED"], enemies=["[[Current Enemy]]"])
             record(root, "Enemies", "Current Enemy", events=["[[Secret Event]]"])
             record(root, "Events", "Current Event", enemies=["[[Secret Enemy]]"])
-            record(root, "EnemySkills", "Secret Skill", enemies=["[[Secret Enemy]]"])
+            record(root, "EnemySkills", "Secret Skill", enemies=["[[Secret Enemy]]"], skillTrigger="Every 8 sec",
+                   skillEffects=["[[Secret Application]]"])
+            # used only by the unreleased enemy, with an unreleased effect: held back, never named in the report
+            record(root, "NeutralEffectApplications", "Secret Application", effect="[[Secret Effect]]",
+                   applicationType="Inflicts", target="All Enemies", enemies=["[[Secret Enemy]]"])
             record(root, "Effects", "Secret Effect", tags=["Unreleased"])
             out = root / "output"
             subprocess.run([sys.executable, "-I", str(converter), str(root), str(out)],
@@ -37,6 +41,33 @@ class RosterExportTests(unittest.TestCase):
             for path in out.iterdir():
                 self.assertNotIn("secret", path.read_text().lower(), path.name)
             self.assertNotIn("Broken or ambiguous links", (out / "validation-report.md").read_text())
+
+    def test_released_skill_linking_a_held_back_application_is_reported_without_naming_it(self):
+        converter = Path(__file__).with_name("convert.py")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            record(root, "Effects", "Shield")
+            record(root, "Enemies", "Secret Enemy", tags=["Unreleased"])
+            record(root, "Characters", "Leaked Mage", tags=["Unreleased"], rarity="UR", attribute="Brave",
+                   identity="Leaked", skills=[f"[[Leaked Mage — {k}]]" for k in ("Normal", "Special", "Ultimate")])
+            record(root, "Characters", "Open Mage", rarity="UR", attribute="Brave", identity="Open",
+                   skills=[f"[[Open Mage — {k}]]" for k in ("Normal", "Special", "Ultimate")])
+            for mage in ("Leaked Mage", "Open Mage"):
+                for kind in ("Normal", "Special", "Ultimate"):
+                    record(root, "Skills", f"{mage} — {kind}", unit=f"[[{mage}]]", kind=kind, skillName=kind,
+                           skillTrigger="Normal Attack", skillEffects=["[[Hidden Shield]]"] if kind == "Normal" else [])
+            # lists only unreleased owners, but the released Open Mage links it too
+            record(root, "NeutralEffectApplications", "Hidden Shield", effect="[[Shield]]", applicationType="Provides",
+                   target="Self", enemies=["[[Secret Enemy]]"], character=["[[Leaked Mage]]"])
+            out = root / "output"
+            subprocess.run([sys.executable, "-I", str(converter), str(root), str(out)], check=True, capture_output=True)
+            report = (out / "validation-report.md").read_text()
+            self.assertIn("Skill 'Open Mage — Normal': skillEffects links 1 application(s) whose owner lists", report)
+            self.assertNotIn("Leaked Mage — Normal", report)
+            for text in ("Hidden Shield", "Secret", "Leaked"):
+                self.assertNotIn(text, report)
+            unit, = json.loads((out / "units.json").read_text())
+            self.assertEqual(unit["name"], "Open Mage")
 
     def test_collection_titles_and_unreleased_banner(self):
         converter = Path(__file__).with_name("convert.py")

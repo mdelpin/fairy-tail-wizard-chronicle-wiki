@@ -281,6 +281,7 @@ def main(root, out, slugs_path=None, public_dir=None):
     # These records can be shared across owners. Hold them back only when every
     # named owner is unreleased; published owners can still use shared records.
     for folder, prop, owners in (
+        ("Skills", "unit", "Characters"),
         ("CompanionSkills", "companion", "Companions"),
         ("EnemySkills", "enemies", "Enemies"),
     ):
@@ -290,6 +291,16 @@ def main(root, out, slugs_path=None, public_dir=None):
             linked = {resolve(link, source_data[owners], idx[owners])[0] for link in links(r["fm"].get(prop))}
             if linked and linked <= unreleased[owners]:
                 unreleased[folder].add(stem)
+    # A Neutral Effect Application lists its owners in four one-way lists; it is held back when every
+    # owner it names is unreleased, so its title never reaches the public report.
+    neutral_owner_lists = (("character", "Characters"), ("lacrimas", "Lacrimas"), ("companions", "Companions"),
+                           ("enemies", "Enemies"))
+    if any(unreleased[owners] for _, owners in neutral_owner_lists):
+        for stem, r in source_data["NeutralEffectApplications"].items():
+            named = [(owners, resolve(link, source_data[owners], idx[owners])[0])
+                     for prop, owners in neutral_owner_lists for link in links(r["fm"].get(prop))]
+            if named and all(s in unreleased[owners] for owners, s in named):
+                unreleased["NeutralEffectApplications"].add(stem)
     # Characters and banners have existing holdback logic for signature
     # lacrimas, applications, and banner art that needs to see their records.
     data = {
@@ -526,8 +537,9 @@ def main(root, out, slugs_path=None, public_dir=None):
             "effect": eff_slug.get(eff) if eff else None, "type": clean(f.get("applicationType")),
             "target": clean(f.get("target")),
             "value": {"amount": value, "unit": clean(f.get("valueUnit"))} if value is not None else None,
+            # an unreleased wizard's skills are held back, so he is left out of the check
             "_characters": [norm_title(char_title[c]) for c in ref(f.get("character"), "Characters", where, "character",
-                                                       many=True)],
+                                                       many=True) if c not in unreleased["Characters"]],
             # two-way partner of Lacrima Effects (added 2026-12-28)
             "_lacrimas": ref(f.get("lacrimas"), "Lacrimas", where, "lacrimas", many=True),
             # one-way list of the companions whose skill links it, like Character (added 2026-12-28)
@@ -560,6 +572,12 @@ def main(root, out, slugs_path=None, public_dir=None):
 
         def effects_of(prop, seconds, permanent):
             out = []
+            held = sum(1 for ln in links(f.get(prop)) if resolve(ln, source_data["NeutralEffectApplications"],
+                                                                  idx["NeutralEffectApplications"])[0]
+                       in unreleased["NeutralEffectApplications"])
+            if held:
+                issue("Skill layout", f"{where}: {prop} links {held} application(s) whose owner lists name only "
+                                      f"unreleased records, so they are left out; add this record to their lists")
             for s in ref(f.get(prop), "NeutralEffectApplications", where, prop, many=True):
                 n = neutral[s]
                 if users is None:

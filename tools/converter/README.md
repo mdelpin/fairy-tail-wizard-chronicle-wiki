@@ -38,6 +38,10 @@ The unfinished Banner named `Untitled` is ignored, including in validation.
   are never published. As a safety net, a Character with no Attribute (or no skills) is held back too, and one with
   neither Rarity nor Attribute is skipped as a template. Either way its signature lacrima is held back too; neither
   gets an address in `slugs.json` yet. Held records are listed under "Not published yet" in the report.
+  A tagged wizard's Skills are held back with him, and so is a Neutral Effect Application whose owner lists
+  (Character, Lacrimas, Companions, Enemies) name only unreleased records, so the committed report counts them but
+  never names them. A released record that still links such an application is reported under "Skill layout"
+  (by its own name only): add it to the application's owner list.
 - **Signature lacrimas** list every linked signature wizard in `signatureFor`. Each one brings a copy, so the
   team builder lets a team equip the lacrima that many times (Meredy's: Meredy and Larcade).
 - **Enemies**: named skills have no levels and support Normal, Special, Ultimate and Additional.
