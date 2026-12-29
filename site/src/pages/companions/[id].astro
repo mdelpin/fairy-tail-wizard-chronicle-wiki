@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Pennant from '../../components/Pennant.astro';
 import SkillCard from '../../components/SkillCard.astro';
 import {
-  bannerById, companions, companionApplications, effects, familyKey, baseName, valueText, dayText, url, CORRECTED, UNISON_RAID,
+  bannerById, companions, dayText, url, CORRECTED, UNISON_RAID,
   type Companion,
 } from '../../lib/data';
 import { skillCard } from '../../lib/skillCard';
@@ -18,12 +18,7 @@ const skillLevelFromStars = isUnisonRaid ? null : c.skillLevelFromStars;
 const banner = c.introducedBanner ? bannerById.get(c.introducedBanner) : undefined;
 // The skill as a card like wizards and lacrimas (2026-12-28). Its values and durations are Lv.1's (they grow with
 // skill level; the levels are written out above), so the card says so once.
-const card = c.layout && c.layout.skill.effects.length ? skillCard(c.layout, { note: 'Values at Lv.1' }) : null;
-// An older export without the layout falls back to the old table.
-const rows = card ? [] : c.applications.flatMap((id) => companionApplications.get(id) ?? []).map((app) => {
-  const e = app.effect ? effects.get(app.effect) : undefined;
-  return { app, e, fk: e ? familyKey(e) : null };
-});
+const card = c.layout.skill.effects.length ? skillCard(c.layout, { note: 'Values at Lv.1' }) : null;
 const levels = (['Lv1', 'Lv2', 'Lv3'] as const).filter((k) => c.gameText[k]);
 // Same identity word, same companion type only: a Dragon never pairs with a wizard or with another type.
 const sameIdentity = companions.filter((o) => o.type === c.type && o.identity && o.identity === c.identity && o.id !== c.id)
@@ -91,27 +86,6 @@ const introduced = [c.introducedVia, c.introducedOn && `${dayText(c.introducedOn
           {c.issues.map((i) => <p class="snote sissue"><span class="nl">Known issue{i.problemType ? ` · ${i.problemType}` : ''}</span>{i.note}</p>)}
 
           {card && <div class="entry skill-card"><SkillCard card={card} /></div>}
-          {rows.length > 0 && (
-            <div class="entry table-wrap" data-pagefind-ignore>
-              <table class="fx">
-                <thead><tr><th scope="col">Effect</th><th scope="col">Target</th><th scope="col">Trigger</th><th scope="col">Duration (Lv.1)</th><th scope="col">Value</th></tr></thead>
-                <tbody>
-                  {rows.map(({ app, e, fk }) => (
-                    <tr>
-                      <td>
-                        <span class={`tier tier-${e?.tier ?? 'none'}`}>{e?.tier ?? '—'}</span>{' '}
-                        {fk ? <a href={url(`effects/${fk.key}/#companions`)}><strong>{e ? baseName(e) : '—'}</strong></a> : <strong>{e ? baseName(e) : '—'}</strong>}
-                      </td>
-                      <td>{app.target ?? '—'}</td>
-                      <td>{app.trigger?.raw ?? '—'}</td>
-                      <td>{app.durationSeconds == null ? '—' : `${app.durationSeconds}s`}</td>
-                      <td>{valueText(app, e)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
         </section>
 
         {(skillLevelFromStars || c.ownedStart != null) && (
@@ -161,7 +135,6 @@ const introduced = [c.introducedVia, c.introducedOn && `${dayText(c.introducedOn
   .snote { margin: 12px 0 0; padding: 8px 12px; border-radius: 8px; background: #FBF4E7; border-left: 3px solid var(--brass); font-size: 13px; line-height: 1.55; color: #3A2A1F; }
   .sissue { border-left-color: var(--crimson); }
   .snote .nl { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--timber); }
-  .table-wrap { margin-top: 14px; }
   .summary { margin: 0 0 10px; }
   .pinboard { padding: 22px; border-radius: 18px; background: var(--ember); border: 3px solid var(--brass); display: flex; flex-direction: column; gap: 10px; }
   .pinboard .heading { color: #FFF3E0; font-size: 18px; }

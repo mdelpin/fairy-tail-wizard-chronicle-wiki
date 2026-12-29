@@ -4,7 +4,7 @@ import Kanji from '../../components/Kanji.astro';
 import Pennant from '../../components/Pennant.astro';
 import { searchKey } from '../../lib/search-key';
 import {
-  units, unitById, lacrimas, lacrimaRows, lacrimaUses, applications, effects, familyKey, GROUPS, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TARGET_GROUPS, TIER_ORDER, raritiesIn,
+  units, unitById, lacrimas, lacrimaRows, lacrimaUses, effects, familyKey, GROUPS, ATTR, ATTR_ORDER, ROLES, KIND_ORDER, TARGET_GROUPS, TIER_ORDER, raritiesIn,
   url, initials, rosterPortrait, roleIcon, shortCode, targetGroup, needNote, scalingDisplay, valueText,
   skillUses, type Effect, type FamilyMeta, type Application, type SkillUse, type Unit,
 } from '../../lib/data';
@@ -46,9 +46,8 @@ function secondaryStat(effect: Effect, durationScaling: string): SecondaryStat |
 //  follow-up trigger ("on transformation"; '' for none or after the hit),
 //  outer chance percent (the skill's own roll when the chance percent is a second roll inside it, else null)]
 type Row = [number, number, string, number, string, string, string, number | null, number | null, number | null, string, string, SecondaryStat | null, string, number | null];
-// Wizard skills read the skill layout (2026-12-28), as the effect pages do; a skill without one falls back to its old applications.
-const usesOfSkill = (skill: Unit['skills'][number], unitId: string): Application[] =>
-  skill.layout ? skillUses(skill, unitId) : skill.applications.map((id) => applications.get(id)).filter((a) => a !== undefined);
+// Wizard skills read the skill layout, as the effect pages do.
+const usesOfSkill = (skill: Unit['skills'][number], unitId: string): Application[] => skillUses(skill, unitId);
 const followUpOf = (app: Application) => (app as Partial<SkillUse>).followUpNote ?? '';
 const outerChanceOf = (app: Application) => {
   const c = (app as Partial<SkillUse>).outerChance; return c != null ? Math.round(c * 100) : null;

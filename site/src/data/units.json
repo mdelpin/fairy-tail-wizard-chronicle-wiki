@@ -110,8 +110,7 @@
     },
     "icon": 1,
     "levelTextSource": "Corrected from Japanese text",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -185,8 +184,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -300,8 +298,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -416,8 +413,7 @@
     },
     "icon": 7,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -541,8 +537,7 @@
     },
     "icon": 11,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -657,8 +652,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -736,8 +730,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -793,8 +786,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -888,8 +880,7 @@
     },
     "icon": 27,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -967,8 +958,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -1024,8 +1014,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -1119,8 +1108,7 @@
     },
     "icon": 33,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -1198,8 +1186,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -1255,8 +1242,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -1350,8 +1336,7 @@
     },
     "icon": 30,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -1429,8 +1414,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -1484,8 +1468,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -1579,8 +1562,7 @@
     },
     "icon": 13,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -1658,8 +1640,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -1735,8 +1716,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -1830,8 +1810,7 @@
     },
     "icon": 43,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -1909,8 +1888,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -1966,8 +1944,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -2061,8 +2038,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -2140,8 +2116,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -2195,8 +2170,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -2290,8 +2264,7 @@
     },
     "icon": 43,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -2405,8 +2378,7 @@
     },
     "icon": 7,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -2531,8 +2503,7 @@
       "problemType": "Mistranslation",
       "note": "The English description of Peaceful Sunset says it advances the Special Skill Gauge by 0.5, 0.6, or 0.7 seconds at Lv.1, Lv.2, or Lv.3. The Japanese description names the Ultimate Skill Gauge (必殺スキルゲージ) with the same advance at each level. The wiki records the Ultimate Skill Gauge."
      }
-    ],
-    "applications": []
+    ]
    },
    {
     "kind": "Ultimate",
@@ -2704,8 +2675,7 @@
       "problemType": "Value Anomaly",
       "note": "At Lv.3, the English description lists healing at 750% of the caster’s ATK, while the Japanese description lists 950%. The reported battle data agrees with the English value of 750%. The wiki records 750%, which is lower than the 850% listed at Lv.2."
      }
-    ],
-    "applications": []
+    ]
    }
   ]
  },
@@ -2860,8 +2830,7 @@
     },
     "icon": 1,
     "levelTextSource": "Corrected from Japanese text",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -2957,8 +2926,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -3112,8 +3080,7 @@
     },
     "icon": 26,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -3250,8 +3217,7 @@
       "problemType": "Mistranslation",
       "note": "The English description of Block Lucy's Normal attack lists [Top] Critical Rate Increase at all three levels, granted for 3 seconds to INT-attribute allies on a critical hit. The Japanese description lists [High] Critical Rate Increase. The wiki records the [High] tier."
      }
-    ],
-    "applications": []
+    ]
    },
    {
     "kind": "Special",
@@ -3345,8 +3311,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -3460,8 +3425,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -3576,8 +3540,7 @@
     },
     "icon": 2,
     "levelTextSource": "Corrected from Japanese text",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -3673,8 +3636,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -3792,8 +3754,7 @@
     },
     "icon": 22,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -3871,8 +3832,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -3926,8 +3886,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -4021,8 +3980,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -4100,8 +4058,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -4157,8 +4114,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -4252,8 +4208,7 @@
     },
     "icon": 29,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -4367,8 +4322,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -4444,8 +4398,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -4535,8 +4488,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -4651,8 +4603,7 @@
     },
     "icon": 5,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -4726,8 +4677,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -4841,8 +4791,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -4957,8 +4906,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -5057,8 +5005,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -5152,8 +5099,7 @@
     },
     "icon": 32,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -5231,8 +5177,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -5288,8 +5233,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -5346,8 +5290,7 @@
     },
     "icon": 32,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -5425,8 +5368,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -5482,8 +5424,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -5577,8 +5518,7 @@
     },
     "icon": 39,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -5709,8 +5649,7 @@
     },
     "icon": 6,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -5806,8 +5745,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -5950,8 +5888,7 @@
     },
     "icon": 32,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -6066,8 +6003,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -6134,8 +6070,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -6229,8 +6164,7 @@
     },
     "icon": 30,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -6345,8 +6279,7 @@
     },
     "icon": 2,
     "levelTextSource": "Corrected from Japanese text",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -6422,8 +6355,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -6533,8 +6465,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -6612,8 +6543,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -6669,8 +6599,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -6764,8 +6693,7 @@
     },
     "icon": 29,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -6890,8 +6818,7 @@
       "problemType": "Value Anomaly",
       "note": "The English text lists damage of 90% / 100% / 120% of ATK. The Japanese text (黒魔道士 ゼレフ) says 100% / 120% / 150% of ATK. The wiki records the Japanese values."
      }
-    ],
-    "applications": []
+    ]
    },
    {
     "kind": "Special",
@@ -6987,8 +6914,7 @@
     },
     "icon": 7,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -7146,8 +7072,7 @@
     },
     "icon": 30,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -7225,8 +7150,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -7282,8 +7206,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -7377,8 +7300,7 @@
     },
     "icon": 41,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -7529,8 +7451,7 @@
     },
     "icon": 5,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -7695,8 +7616,7 @@
     },
     "icon": 30,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -7878,8 +7798,7 @@
     },
     "icon": 36,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -7994,8 +7913,7 @@
     },
     "icon": 4,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -8099,8 +8017,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -8214,8 +8131,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -8329,8 +8245,7 @@
     },
     "icon": 7,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -8435,8 +8350,7 @@
       "problemType": "Mistranslation",
       "note": "The English description of Spring Enchant says it advances the current Special Skill Gauge. The Japanese description names the current Ultimate Skill Gauge (必殺スキルゲージ). Both describe a 30% chance on a Normal Skill hit, 3/4/5 seconds of teamwide Top DEF Increase and Action Block Barrier, and a 0.5/0.6/0.7-second gauge advance at Lv.1/2/3."
      }
-    ],
-    "applications": []
+    ]
    },
    {
     "kind": "Ultimate",
@@ -8559,8 +8473,7 @@
       "problemType": "Mistranslation",
       "note": "At all three levels, the English description of Resurrection Egg lists [Top] Critical Defense Increase. The Japanese description lists [Top] Critical Resistance Up (【最上級】クリティカル耐性アップ), and its tooltip says Critical Resistance increases by 30%. The wiki records [Top] Critical Resistance Increase for 3, 4, or 5 seconds at Lv.1, Lv.2, or Lv.3."
      }
-    ],
-    "applications": []
+    ]
    }
   ]
  },
@@ -8638,8 +8551,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -8715,8 +8627,7 @@
     },
     "icon": 14,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -8806,8 +8717,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -8885,8 +8795,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -8942,8 +8851,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -9000,8 +8908,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -9139,8 +9046,7 @@
     },
     "icon": 4,
     "levelTextSource": "Corrected from Japanese text",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -9286,8 +9192,7 @@
     },
     "icon": 29,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -9417,8 +9322,7 @@
     },
     "icon": 30,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -9496,8 +9400,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -9553,8 +9456,7 @@
     },
     "icon": 17,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -9648,8 +9550,7 @@
     },
     "icon": 41,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -9764,8 +9665,7 @@
     },
     "icon": 4,
     "levelTextSource": "Corrected from Japanese text",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -9881,8 +9781,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -9996,8 +9895,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -10075,8 +9973,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -10188,8 +10085,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -10302,8 +10198,7 @@
     },
     "icon": 16,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -10461,8 +10356,7 @@
     },
     "icon": 4,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -10601,8 +10495,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -10750,8 +10643,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -10886,8 +10778,7 @@
     },
     "icon": 4,
     "levelTextSource": "Corrected from Japanese text",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -10963,8 +10854,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -11139,8 +11029,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -11218,8 +11107,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -11295,8 +11183,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -11390,8 +11277,7 @@
     },
     "icon": 41,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -11469,8 +11355,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -11524,8 +11409,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -11619,8 +11503,7 @@
     },
     "icon": 23,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -11698,8 +11581,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -11755,8 +11637,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -11850,8 +11731,7 @@
     },
     "icon": 11,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -11929,8 +11809,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -11986,8 +11865,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -12081,8 +11959,7 @@
     },
     "icon": 41,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -12196,8 +12073,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -12294,8 +12170,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -12441,8 +12316,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -12577,8 +12451,7 @@
     },
     "icon": 7,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -12683,8 +12556,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -12798,8 +12670,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -12930,8 +12801,7 @@
     },
     "icon": 7,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -13056,8 +12926,7 @@
     },
     "icon": 37,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -13219,8 +13088,7 @@
     },
     "icon": 32,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -13335,8 +13203,7 @@
     },
     "icon": 1,
     "levelTextSource": "Corrected from Japanese text",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -13395,8 +13262,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -13486,8 +13352,7 @@
     },
     "icon": 28,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -13602,8 +13467,7 @@
     },
     "icon": 3,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -13665,8 +13529,7 @@
       "problemType": "Wrong Wording",
       "note": "The English Lv.2 text describes a different effect (advancing the Ultimate Skill gauge against a Burning target). It is word for word the Lv.2 text of Holy Night Mirajane's Special (also 0.6 sec), so it looks like text pasted from that skill; her own skill is correct. The Japanese Lv.2 text reads the same as Lv.1 and Lv.3: a 20% chance, after a normal skill hits, to grant [Top] Shield to INT allies, for 4 sec, following the 3 / 4 / 5 sec progression. The wiki records the Japanese text. Lv.1 and Lv.3 match the Japanese."
      }
-    ],
-    "applications": []
+    ]
    },
    {
     "kind": "Ultimate",
@@ -13786,8 +13649,7 @@
       "problemType": "Conflicting Sources",
       "note": "The English description lists [Top] Accuracy Increase on enemies, and the Japanese description lists [Top] Accuracy Decrease. The reported battle data lists [Top] Evasion Decrease, which is what the wiki records."
      }
-    ],
-    "applications": []
+    ]
    }
   ]
  },
@@ -13865,8 +13727,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -13942,8 +13803,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -14037,8 +13897,7 @@
     },
     "icon": 41,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -14116,8 +13975,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -14173,8 +14031,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -14268,8 +14125,7 @@
     },
     "icon": 30,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -14391,8 +14247,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -14466,8 +14321,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -14561,8 +14415,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -14640,8 +14493,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -14753,8 +14605,7 @@
     },
     "icon": 2,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -14844,8 +14695,7 @@
     },
     "icon": 22,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -14923,8 +14773,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -14980,8 +14829,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -15038,8 +14886,7 @@
     },
     "icon": 21,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -15160,8 +15007,7 @@
       "problemType": "Value Anomaly",
       "note": "The English text says a 15% chance to inflict [High] Freeze for 2 sec at every level. The Japanese text (グレイ -氷の滅悪魔導士-) says a 10% chance, with the same 2 sec duration. The wiki records the Japanese value. The damage (100% / 120% / 150% of ATK) and the Freeze tier match in both."
      }
-    ],
-    "applications": []
+    ]
    },
    {
     "kind": "Special",
@@ -15264,8 +15110,7 @@
     },
     "icon": 41,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -15359,8 +15204,7 @@
     },
     "icon": 24,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -15438,8 +15282,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -15507,8 +15350,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -15602,8 +15444,7 @@
     },
     "icon": 24,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -15681,8 +15522,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -15758,8 +15598,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -15853,8 +15692,7 @@
     },
     "icon": 23,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -15932,8 +15770,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -16007,8 +15844,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -16065,8 +15901,7 @@
     },
     "icon": 30,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -16144,8 +15979,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -16199,8 +16033,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -16277,8 +16110,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -16399,8 +16231,7 @@
       "problemType": "Conflicting Sources",
       "note": "The English description lists a 20% chance after a hit to grant the caster [High] Critical Rate Increase for 3 seconds. The Japanese description lists a 10% chance to Bind the target for 2 seconds. The reported battle data lists a 20% chance to Bind the target for 2 seconds, which is what the wiki records."
      }
-    ],
-    "applications": []
+    ]
    },
    {
     "kind": "Special",
@@ -16476,8 +16307,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -16571,8 +16401,7 @@
     },
     "icon": 26,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -16687,8 +16516,7 @@
     },
     "icon": 5,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -16755,8 +16583,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -16850,8 +16677,7 @@
     },
     "icon": 21,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -16929,8 +16755,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -16986,8 +16811,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -17081,8 +16905,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -17193,8 +17016,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -17270,8 +17092,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -17401,8 +17222,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -17480,8 +17300,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -17557,8 +17376,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -17672,8 +17490,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -17788,8 +17605,7 @@
     },
     "icon": 1,
     "levelTextSource": "Corrected from Japanese text",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -17893,8 +17709,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -18004,8 +17819,7 @@
     },
     "icon": 22,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -18083,8 +17897,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -18140,8 +17953,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -18235,8 +18047,7 @@
     },
     "icon": 23,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -18314,8 +18125,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -18391,8 +18201,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -18507,8 +18316,7 @@
     },
     "icon": 34,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -18586,8 +18394,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -18641,8 +18448,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -18736,8 +18542,7 @@
     },
     "icon": 21,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -18874,8 +18679,7 @@
       "problemType": "Mistranslation",
       "note": "The English description lists [Top] Critical Damage Increase on a critical hit at all three levels. The Japanese description lists [High] Critical Damage Increase. Both grant the buff to INT-type allies for 3 seconds alongside [High] ATK Increase. The wiki records the [High] tier."
      }
-    ],
-    "applications": []
+    ]
    },
    {
     "kind": "Special",
@@ -18967,8 +18771,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -19112,8 +18915,7 @@
       "problemType": "Mistranslation",
       "note": "The English text says the skill \"grants the target [Top] Evasion Increase and [Top] Critical Defense Increase\", which contradicts itself because the target is an enemy. The Japanese text says Evasion Decrease and Critical Defense Decrease, plus Heal Block, all inflicted on the Paralyzed target. The wiki records them as debuffs on the target. The damage (550% / 650% / 750%) and the durations (3 / 4 / 5 sec) match the Japanese."
      }
-    ],
-    "applications": []
+    ]
    }
   ]
  },
@@ -19191,8 +18993,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -19268,8 +19069,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -19363,8 +19163,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -19442,8 +19241,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -19497,8 +19295,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -19555,8 +19352,7 @@
     },
     "icon": 29,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -19634,8 +19430,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -19709,8 +19504,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -19767,8 +19561,7 @@
     },
     "icon": 28,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -19903,8 +19696,7 @@
     },
     "icon": 5,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -20016,8 +19808,7 @@
     },
     "icon": 25,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -20185,8 +19976,7 @@
     },
     "icon": 26,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -20301,8 +20091,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -20394,8 +20183,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -20488,8 +20276,7 @@
     },
     "icon": 26,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -20567,8 +20354,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -20663,8 +20449,7 @@
     },
     "icon": 41,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -20798,8 +20583,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -20877,8 +20661,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -20934,8 +20717,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -21029,8 +20811,7 @@
     },
     "icon": 41,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -21108,8 +20889,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -21165,8 +20945,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -21260,8 +21039,7 @@
     },
     "icon": 32,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -21372,8 +21150,7 @@
     },
     "icon": 2,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -21476,8 +21253,7 @@
     },
     "icon": 2,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -21611,8 +21387,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -21690,8 +21465,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -21794,8 +21568,7 @@
     },
     "icon": 4,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -21889,8 +21662,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -21968,8 +21740,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -22045,8 +21816,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -22140,8 +21910,7 @@
     },
     "icon": 28,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -22219,8 +21988,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -22276,8 +22044,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -22334,8 +22101,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -22490,8 +22256,7 @@
     },
     "icon": 7,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -22607,8 +22372,7 @@
     },
     "icon": 25,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -22760,8 +22524,7 @@
     },
     "icon": 26,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -22839,8 +22602,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -22916,8 +22678,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -23011,8 +22772,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -23147,8 +22907,7 @@
     },
     "icon": 6,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -23242,8 +23001,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -23377,8 +23135,7 @@
     },
     "icon": 32,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -23456,8 +23213,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -23513,8 +23269,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -23608,8 +23363,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -23687,8 +23441,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -23762,8 +23515,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -23820,8 +23572,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -23899,8 +23650,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -23967,8 +23717,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -24062,8 +23811,7 @@
     },
     "icon": 24,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -24141,8 +23889,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -24196,8 +23943,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -24291,8 +24037,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -24370,8 +24115,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -24427,8 +24171,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -24522,8 +24265,7 @@
     },
     "icon": 31,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -24601,8 +24343,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -24658,8 +24399,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -24753,8 +24493,7 @@
     },
     "icon": 29,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -24832,8 +24571,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -24907,8 +24645,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -25015,8 +24752,7 @@
     },
     "icon": 19,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -25094,8 +24830,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -25162,8 +24897,7 @@
     },
     "icon": 29,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -25257,8 +24991,7 @@
     },
     "icon": 30,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -25389,8 +25122,7 @@
     },
     "icon": 6,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -25555,8 +25287,7 @@
     },
     "icon": 33,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -25724,8 +25455,7 @@
     },
     "icon": 30,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -25803,8 +25533,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -25880,8 +25609,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -25975,8 +25703,7 @@
     },
     "icon": 29,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -26090,8 +25817,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -26187,8 +25913,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -26318,8 +26043,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -26433,8 +26157,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -26490,8 +26213,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -26548,8 +26270,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -26684,8 +26405,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -26759,8 +26479,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -26879,8 +26598,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -27015,8 +26733,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -27132,8 +26849,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -27292,8 +27008,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -27471,8 +27186,7 @@
     },
     "icon": 3,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -27597,8 +27311,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -27771,8 +27484,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -27850,8 +27562,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -27907,8 +27618,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -28002,8 +27712,7 @@
     },
     "icon": 13,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -28081,8 +27790,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -28138,8 +27846,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -28233,8 +27940,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -28369,8 +28075,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -28456,8 +28161,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -28591,8 +28295,7 @@
     },
     "icon": 26,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -28743,8 +28446,7 @@
     },
     "icon": 2,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -28849,8 +28551,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -28960,8 +28661,7 @@
     },
     "icon": 26,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -29039,8 +28739,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -29096,8 +28795,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -29191,8 +28889,7 @@
     },
     "icon": 11,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -29270,8 +28967,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -29363,8 +29059,7 @@
     },
     "icon": 7,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -29465,8 +29160,7 @@
     },
     "icon": 30,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -29603,8 +29297,7 @@
       "problemType": "Mistranslation",
       "note": "The English text says the critical-hit buff for Heart allies is [High] Evasion Increase. The Japanese text (ミラジェーン -サタンソウル-) says [High] Accuracy Up (命中率アップ), which is Accuracy, not Evasion. The wiki records Accuracy Increase. The damage (100% / 120% / 150% of ATK), the 3 sec duration, the Critical Damage Increase and the Heart-attribute target match in both."
      }
-    ],
-    "applications": []
+    ]
    },
    {
     "kind": "Special",
@@ -29700,8 +29393,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -29839,8 +29531,7 @@
     },
     "icon": 30,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -29954,8 +29645,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -30011,8 +29701,7 @@
     },
     "icon": 13,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -30122,8 +29811,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -30237,8 +29925,7 @@
     },
     "icon": 5,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -30334,8 +30021,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -30492,8 +30178,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -30608,8 +30293,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -30685,8 +30369,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -30800,8 +30483,7 @@
     },
     "icon": 32,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -30879,8 +30561,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -30936,8 +30617,7 @@
     },
     "icon": 11,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -30994,8 +30674,7 @@
     },
     "icon": 30,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -31110,8 +30789,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -31214,8 +30892,7 @@
     },
     "icon": 5,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -31305,8 +30982,7 @@
     },
     "icon": 36,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -31461,8 +31137,7 @@
     },
     "icon": 6,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -31567,8 +31242,7 @@
     },
     "icon": 21,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -31720,8 +31394,7 @@
     },
     "icon": 22,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -31852,8 +31525,7 @@
     },
     "icon": 4,
     "levelTextSource": "Corrected from Japanese text",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -31965,8 +31637,7 @@
     },
     "icon": 4,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -32105,8 +31776,7 @@
     },
     "icon": 36,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -32221,8 +31891,7 @@
     },
     "icon": 5,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -32338,8 +32007,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -32463,8 +32131,7 @@
       "problemType": "Value Anomaly",
       "note": "The English text shows 600% at Lv.3, the same as Lv.1 (Lv.2 shows 700%). The Japanese text reads 800% at Lv.3, which fits the 600% / 700% / 800% progression (with durations of 3 / 4 / 5 sec), so the English figure is almost certainly an error. The wiki records 800%. Everything else in the skill text matches the Japanese."
      }
-    ],
-    "applications": []
+    ]
    }
   ]
  },
@@ -32542,8 +32209,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -32597,8 +32263,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -32692,8 +32357,7 @@
     },
     "icon": 22,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -32771,8 +32435,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -32846,8 +32509,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -32904,8 +32566,7 @@
     },
     "icon": 21,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -33043,8 +32704,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -33163,8 +32823,7 @@
     },
     "icon": 17,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -33298,8 +32957,7 @@
     },
     "icon": 30,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -33414,8 +33072,7 @@
     },
     "icon": 3,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -33514,8 +33171,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -33629,8 +33285,7 @@
     },
     "icon": 32,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -33745,8 +33400,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -33820,8 +33474,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -33955,8 +33608,7 @@
     },
     "icon": 22,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -34091,8 +33743,7 @@
     },
     "icon": 5,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -34198,8 +33849,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -34318,8 +33968,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -34450,8 +34099,7 @@
     },
     "icon": 6,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -34550,8 +34198,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -34665,8 +34312,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -34801,8 +34447,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -34898,8 +34543,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -35047,8 +34691,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -35203,8 +34846,7 @@
     },
     "icon": 7,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -35320,8 +34962,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -35431,8 +35072,7 @@
     },
     "icon": 43,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -35570,8 +35210,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -35667,8 +35306,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -35798,8 +35436,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -35934,8 +35571,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -36061,8 +35697,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -36201,8 +35836,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -36353,8 +35987,7 @@
     },
     "icon": 3,
     "levelTextSource": "Corrected from Japanese text",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -36430,8 +36063,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -36524,8 +36156,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -36660,8 +36291,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -36735,8 +36365,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -36866,8 +36495,7 @@
     },
     "icon": 32,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -36945,8 +36573,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -37002,8 +36629,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -37097,8 +36723,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -37242,8 +36867,7 @@
       "problemType": "Value Anomaly",
       "note": "The English description lists Lv.3 Normal Attack damage as 170% of ATK. The Japanese description shows 160%. Lv.1 and Lv.2 match at 110% and 130%. Both descriptions show a 30% chance after the attack hits to restore HP by 700% of ATK and grant [High] Shield for 3 seconds. The wiki records 160% at Lv.3."
      }
-    ],
-    "applications": []
+    ]
    },
    {
     "kind": "Special",
@@ -37319,8 +36943,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -37518,8 +37141,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -37650,8 +37272,7 @@
     },
     "icon": 5,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -37756,8 +37377,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -37900,8 +37520,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -37979,8 +37598,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -38036,8 +37654,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -38094,8 +37711,7 @@
     },
     "icon": 36,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -38173,8 +37789,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -38230,8 +37845,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -38325,8 +37939,7 @@
     },
     "icon": 31,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -38404,8 +38017,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -38461,8 +38073,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -38556,8 +38167,7 @@
     },
     "icon": 13,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -38692,8 +38302,7 @@
     },
     "icon": 7,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -38799,8 +38408,7 @@
     },
     "icon": 38,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -38930,8 +38538,7 @@
     },
     "icon": 32,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -39009,8 +38616,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -39067,8 +38673,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -39125,8 +38730,7 @@
     },
     "icon": 38,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -39204,8 +38808,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -39261,8 +38864,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -39356,8 +38958,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -39435,8 +39036,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -39492,8 +39092,7 @@
     },
     "icon": 12,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -39594,8 +39193,7 @@
     },
     "icon": 24,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -39673,8 +39271,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -39728,8 +39325,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -39786,8 +39382,7 @@
     },
     "icon": 41,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -39902,8 +39497,7 @@
     },
     "icon": 6,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -39979,8 +39573,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -40090,8 +39683,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -40222,8 +39814,7 @@
     },
     "icon": 7,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -40308,8 +39899,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -40432,8 +40022,7 @@
     },
     "icon": 32,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -40564,8 +40153,7 @@
     },
     "icon": 6,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -40677,8 +40265,7 @@
     },
     "icon": 6,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -40825,8 +40412,7 @@
     },
     "icon": 32,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -40904,8 +40490,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -40961,8 +40546,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -41019,8 +40603,7 @@
     },
     "icon": 36,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -41135,8 +40718,7 @@
     },
     "icon": 2,
     "levelTextSource": "Corrected from Japanese text",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -41232,8 +40814,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -41348,8 +40929,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -41490,8 +41070,7 @@
       "problemType": "Value Anomaly",
       "note": "The English text shows 130% damage at Lv.3, the same as Lv.2 (Lv.1 shows 110%). The Japanese text (宵風にゆられてギルダーツ) reads 110% / 130% / 160%, so the English Lv.3 figure is almost certainly an error. The wiki records 160%. The 30% chance, the 3 sec duration, [High] Paralysis and Heal Block match in both."
      }
-    ],
-    "applications": []
+    ]
    },
    {
     "kind": "Special",
@@ -41585,8 +41164,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -41709,8 +41287,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -41845,8 +41422,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -41942,8 +41518,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -42085,8 +41660,7 @@
     },
     "icon": 32,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -42241,8 +41815,7 @@
     },
     "icon": 4,
     "levelTextSource": "Corrected from Japanese text",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -42347,8 +41920,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -42461,8 +42033,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -42576,8 +42147,7 @@
     },
     "icon": 6,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -42671,8 +42241,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -42818,8 +42387,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -42933,8 +42501,7 @@
     },
     "icon": 6,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -43008,8 +42575,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -43126,8 +42692,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -43242,8 +42807,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -43327,8 +42891,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -43451,8 +43014,7 @@
       "problemType": "Value Anomaly",
       "note": "The English text shows 650% damage at every level and a 3 sec Silence at every level. The Japanese text reads 650% / 750% / 850% damage and a 3 / 4 / 5 sec Silence, so the English figures at Lv.2 and Lv.3 are almost certainly errors. The wiki records 850% and 5 sec. The gauge rewind (0.5 / 0.6 / 0.7 sec) and the 50% chance match the Japanese."
      }
-    ],
-    "applications": []
+    ]
    }
   ]
  },
@@ -43530,8 +43092,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -43587,8 +43148,7 @@
     },
     "icon": 17,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -43682,8 +43242,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -43761,8 +43320,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -43818,8 +43376,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -43913,8 +43470,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -43992,8 +43548,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -44049,8 +43604,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -44144,8 +43698,7 @@
     },
     "icon": 41,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -44223,8 +43776,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -44278,8 +43830,7 @@
     },
     "icon": 14,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -44373,8 +43924,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -44512,8 +44062,7 @@
     },
     "icon": 3,
     "levelTextSource": "Corrected from Japanese text",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -44627,8 +44176,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -44762,8 +44310,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": "Combat testing shows Bind, DEF Decrease and buff removal landing together or not at all: one shared 50% chance per target.",
-    "applications": []
+    "notes": "Combat testing shows Bind, DEF Decrease and buff removal landing together or not at all: one shared 50% chance per target."
    }
   ]
  },
@@ -44898,8 +44445,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -44995,8 +44541,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -45139,8 +44684,7 @@
     },
     "icon": 44,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -45218,8 +44762,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -45273,8 +44816,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -45331,8 +44873,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -45463,8 +45004,7 @@
     },
     "icon": 5,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -45568,8 +45108,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -45672,8 +45211,7 @@
     },
     "icon": 24,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -45831,8 +45369,7 @@
     },
     "icon": 2,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -45948,8 +45485,7 @@
     },
     "icon": 23,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -46101,8 +45637,7 @@
     },
     "icon": 24,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -46180,8 +45715,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -46235,8 +45769,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -46293,8 +45826,7 @@
     },
     "icon": 29,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -46372,8 +45904,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -46427,8 +45958,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -46522,8 +46052,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -46601,8 +46130,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -46656,8 +46184,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -46751,8 +46278,7 @@
     },
     "icon": 29,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -46887,8 +46413,7 @@
     },
     "icon": 8,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -46992,8 +46517,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -47108,8 +46632,7 @@
     },
     "icon": 42,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -47224,8 +46747,7 @@
     },
     "icon": 6,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -47329,8 +46851,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -47444,8 +46965,7 @@
     },
     "icon": 36,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -47576,8 +47096,7 @@
     },
     "icon": 5,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -47683,8 +47202,7 @@
     },
     "icon": 29,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -47852,8 +47370,7 @@
     },
     "icon": 30,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -47967,8 +47484,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -48067,8 +47583,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -48145,8 +47660,7 @@
     },
     "icon": 18,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -48261,8 +47775,7 @@
     },
     "icon": 7,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -48338,8 +47851,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -48462,8 +47974,7 @@
       "problemType": "Mistranslation",
       "note": "The English description of Black Rose of the Iron Dragon says it reduces the target's charged Special Skill Gauge. The Japanese description names the target's Ultimate Skill Gauge (必殺スキルゲージ). Both describe a 50% chance per target hit to apply Top Bleed for 3/4/5 seconds and rewind the gauge by 0.5/0.6/0.7 seconds at Lv.1/2/3."
      }
-    ],
-    "applications": []
+    ]
    }
   ]
  },
@@ -48578,8 +48089,7 @@
     },
     "icon": 5,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -48653,8 +48163,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -48768,8 +48277,7 @@
     },
     "icon": 24,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -48847,8 +48355,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -48904,8 +48411,7 @@
     },
     "icon": 10,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -48999,8 +48505,7 @@
     },
     "icon": 27,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  },
@@ -49078,8 +48583,7 @@
     },
     "icon": 1,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Special",
@@ -49135,8 +48639,7 @@
     },
     "icon": 9,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    },
    {
     "kind": "Ultimate",
@@ -49230,8 +48733,7 @@
     },
     "icon": 21,
     "levelTextSource": "In game",
-    "notes": null,
-    "applications": []
+    "notes": null
    }
   ]
  }

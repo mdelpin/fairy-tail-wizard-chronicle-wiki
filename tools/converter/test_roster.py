@@ -27,7 +27,6 @@ class RosterExportTests(unittest.TestCase):
             record(root, "Enemies", "Current Enemy", events=["[[Secret Event]]"])
             record(root, "Events", "Current Event", enemies=["[[Secret Enemy]]"])
             record(root, "EnemySkills", "Secret Skill", enemies=["[[Secret Enemy]]"])
-            record(root, "EnemyEffectApplications", "Secret Application", enemy=["[[Secret Enemy]]"])
             record(root, "Effects", "Secret Effect", tags=["Unreleased"])
             out = root / "output"
             subprocess.run([sys.executable, "-I", str(converter), str(root), str(out)],

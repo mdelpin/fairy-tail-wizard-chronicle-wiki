@@ -282,9 +282,7 @@ def main(root, out, slugs_path=None, public_dir=None):
     # named owner is unreleased; published owners can still use shared records.
     for folder, prop, owners in (
         ("CompanionSkills", "companion", "Companions"),
-        ("CompanionEffectApplications", "companion", "Companions"),
         ("EnemySkills", "enemies", "Enemies"),
-        ("EnemyEffectApplications", "enemy", "Enemies"),
     ):
         if not unreleased[owners]:
             continue
@@ -302,33 +300,29 @@ def main(root, out, slugs_path=None, public_dir=None):
     for folder, stems in unreleased.items():
         if stems and folder != "Banners":
             issue(HELD_BACK, f"{folder} held back by Unreleased: {len(stems)}")
-    C, S, E, EA, L, LEA, B, BA, SI = (data[k] for k in ["Characters", "Skills", "Effects", "EffectApplications",
-                                                         "Lacrimas", "LacrimaEffectApplications", "Banners",
-                                                         "BannerArts", "SkillIcons"])
+    C, S, E, L, B, BA, SI = (data[k] for k in ["Characters", "Skills", "Effects", "Lacrimas", "Banners",
+                                               "BannerArts", "SkillIcons"])
     FAM, PAR = data["EffectFamilies"], data["Parameters"]
     companions_src = data["Companions"]
     companion_skills_src = data["CompanionSkills"]
-    companion_apps_src = data["CompanionEffectApplications"]
-    enemies_src, enemy_skills_src, enemy_apps_src, events_src = (
-        data[k] for k in ["Enemies", "EnemySkills", "EnemyEffectApplications", "Events"])
+    enemies_src, enemy_skills_src, events_src = (data[k] for k in ["Enemies", "EnemySkills", "Events"])
 
     # address table: reuse existing slugs, mint new ones, flag collisions
     slugs = {}
     if slugs_path and os.path.exists(slugs_path):
         slugs = json.load(open(slugs_path, encoding="utf-8"))
+    # Effect Application addresses: the old application types are gone (2026-12-28) and had no pages
+    slugs.pop("application", None)
     # forget addresses of records that no longer exist (renamed or deleted), so their old
     # addresses don't force '-2' suffixes on the records that replace them
     live = {"unit": set(C), "effect": set(E), "lacrima": set(L), "banner": set(B),
             "companion": set(companions_src),
-            "enemy": set(enemies_src), "event": set(events_src),
-            "application": {f"unit:{s}" for s in EA} | {f"lacrima:{s}" for s in LEA}
-                           | {f"companion:{s}" for s in companion_apps_src}
-                           | {f"enemy:{s}" for s in enemy_apps_src}}
+            "enemy": set(enemies_src), "event": set(events_src)}
     for kind, keys in live.items():
         gone = [k for k in slugs.get(kind, {}) if k not in keys]
         for k in gone:
             del slugs[kind][k]
-        if gone and kind != "application":
+        if gone:
             issue("Addresses retired (record renamed or deleted; old links to these pages stop working)",
                   f"{kind}: {len(gone)}")
     used = collections.defaultdict(dict)
@@ -342,7 +336,7 @@ def main(root, out, slugs_path=None, public_dir=None):
             return slugs[kind][key]
         base = slugify(title)
         sl = base
-        if sl in used[kind] and kind != "application":
+        if sl in used[kind]:
             issue("Address collisions (two records want the same page address)",
                   f"{kind}: '{title}' and '{used[kind][sl]}' both map to '{base}'")
         if sl in used[kind]:
@@ -354,7 +348,8 @@ def main(root, out, slugs_path=None, public_dir=None):
         used[kind][sl] = key
         return sl
 
-    owner_keys = {"title", "character", "lacrima", "enemy", "gameText", "tags"}
+    # owner lists on a Neutral Effect Application: two records that differ only in these are the same record
+    owner_keys = {"title", "character", "lacrimas", "companions", "enemies", "gameText", "tags"}
     for folder, recs in data.items():
         groups = collections.defaultdict(list)
         for stem, r in recs.items():
@@ -362,8 +357,7 @@ def main(root, out, slugs_path=None, public_dir=None):
         for stems in groups.values():
             if len(stems) < 2:
                 continue
-            ignored = owner_keys | {"companions"} if folder == "CompanionEffectApplications" else owner_keys
-            bodies = [{k: v for k, v in recs[s]["fm"].items() if k not in ignored} for s in stems]
+            bodies = [{k: v for k, v in recs[s]["fm"].items() if k not in owner_keys} for s in stems]
             titles = " / ".join(f"'{recs[s]['fm'].get('title')}'" for s in stems)
             if all(b == bodies[0] for b in bodies):
                 issue("Same record entered twice (merge into one shared record)", f"{folder}: {titles}")
@@ -446,69 +440,6 @@ def main(root, out, slugs_path=None, public_dir=None):
     for x in families_out:
         if not members[x["name"]]:
             issue("Effect families with no Effects", x["name"])
-
-    # ---------- applications
-    applications = []
-    app_slug = {}
-
-    def application(stem, f, source, where_prefix):
-        t = clean(f.get("title")) or stem
-        where = f"{where_prefix} '{t}'"
-        sl = slug_for("application", f"{source}:{stem}", t)
-        app_slug[(source, stem)] = sl
-        eff = ref(f.get("effect"), "Effects", where, "effect", required=True)
-        ch = companion_number(f, "chance", where, required=False) if source in ("companion", "enemy") else f.get("chance")
-        if ch is not None and not (0 < float(ch) <= 1):
-            issue("Values out of range", f"{where}: chance {ch} is not between 0 and 1")
-        # renamed 'Other Condition' in Capacities (Nov 2026); older exports call it condition(s)
-        cond = f.get("otherCondition", f.get("condition", f.get("conditions")))
-        app = {
-            "id": sl, "source": source, "effect": eff_slug.get(eff) if eff else None,
-            "type": clean(f.get("applicationType")), "target": clean(f.get("target")),
-            "trigger": parse_trigger(f.get("activationInterval"), where), "chance": ch,
-        }
-        req = None
-        if f.get("requiredEffectFamilies"):
-            req = {"families": [fam_name[s] for s in ref(f.get("requiredEffectFamilies"), "EffectFamilies", where,
-                                                         "requiredEffectFamilies", many=True)],
-                   "match": clean(f.get("effectFamilyMatchRule", f.get("effectFamilyMatchingRule"))),
-                   "subject": clean(f.get("effectConditionSubject")),
-                   "timing": clean(f.get("effectEvaluationTiming")),
-                   "state": clean(f.get("requiredEffectState"))}
-        scaling = None
-        if f.get("scalingAttribute"):
-            scaling = {k: f.get(k) for k in ["scalingAttribute", "increasePerUnit", "increaseValueUnit",
-                                              "scalingBasis", "maximumNumberOfIncreases", "maximumResult"]}
-        duration, value = f.get("durationSeconds"), f.get("effectValue")
-        if source in ("enemy", "companion"):
-            duration = companion_number(f, "durationSeconds", where, required=False)
-            value = companion_number(f, "effectValue", where, required=False)
-            if duration is not None and duration < 0:
-                issue("Values out of range", f"{where}: durationSeconds is negative")
-            for prop in ("applicationType", "target", "activationInterval"):
-                # An enemy's damage hit (e.g. an ultimate) states no interval in the game, so it may be blank.
-                if prop == "activationInterval" and eff == "Damage":
-                    continue
-                if not f.get(prop):
-                    issue("Missing required values", f"{where}: {prop} is empty")
-        return {
-            **app, "durationSeconds": duration,
-            "valueOverride": ({"amount": value, "unit": f.get("valueUnit")}
-                              if value is not None else None),
-            "condition": clean(cond), "requires": req, "scaling": scaling,
-            "gameText": clean(f.get("gameText")),
-        }
-
-    unit_app = {}  # old EffectApplication stem -> converted record (for the skill layout comparison)
-    for stem, r in sorted(EA.items()):
-        applications.append(application(stem, r["fm"], "unit", "EffectApplication"))
-        unit_app[stem] = applications[-1]
-        if not r["fm"].get("character"):
-            issue("Orphans", f"EffectApplication '{r['fm'].get('title')}' is linked to no character")
-    lacrima_app = {}  # old LacrimaEffectApplication stem -> converted record (for the lacrima layout comparison)
-    for stem, r in sorted(LEA.items()):
-        applications.append(application(stem, r["fm"], "lacrima", "LacrimaEffectApplication"))
-        lacrima_app[stem] = applications[-1]
 
     def skill_icon(f, prop, where):
         icons = ref(f.get(prop), "SkillIcons", where, prop, many=True)
@@ -685,46 +616,19 @@ def main(root, out, slugs_path=None, public_dir=None):
 
     # ---------- skills
     skill_by_title = {}
-    used_apps = set()
     for stem, r in sorted(S.items()):
         f, body = r["fm"], r["body"] or ""
         u = links(f.get("unit"))
         unit_title = u[0][0] if u else None
-        apps = []
-        for ln in links(f.get("effectApplications")):
-            stem, prob = resolve(ln, EA, idx["EffectApplications"])
-            if prob and prob.startswith("ambiguous"):
-                # identical duplicates: pick the copy that names this unit as its character
-                cands = [s for s in idx["EffectApplications"].get(norm_title(ln[0]), [])
-                         if any(x[0] == unit_title for x in links(EA[s]["fm"].get("character")))]
-                if len(cands) == 1:
-                    stem, prob = cands[0], None
-            if prob:
-                issue("Broken or ambiguous links", f"Skill '{f.get('title')}' → effectApplications: {prob}")
-            else:
-                apps.append(stem)
-                used_apps.add(stem)
         title = norm_title(f.get("title"))
         texts, table = parse_levels(body, title)
         icon = skill_icon(f, "skillIcons", f"Skill '{title}'")
         layout = skill_layout(f, f"Skill '{title}'", unit_title)
-        if apps and not (layout["skill"]["effects"] or layout["followUp"] or layout["chance"]):
-            issue("Skill layout: not filled in yet", title)
-        elif apps:
-            reasons, lines = skill_layout_rules.compare(
-                unit_title, f.get("kind"),
-                skill_layout_rules.old_facts([unit_app[a] for a in apps if a in unit_app], f.get("kind"),
-                                             eff_mechanic),
-                skill_layout_rules.new_facts(layout, eff_mechanic))
-            for line in lines:
-                issue("Skill layout differs from the old Effect Applications", f"{title}: {line}")
-            if reasons:
-                issue("Skill layout: approved corrections (expected differences)", f"{title}: {'; '.join(reasons)}")
         skill_by_title[title] = {
             "kind": f.get("kind"), "name": clean(f.get("skillName")), "unit": unit_title,
             "attackRange": clean(f.get("attackRange")),
-            "gameText": texts, "levelTable": table, "_apps": apps,
-            # the new layout (three groups of Neutral Effect Applications); not shown on the site yet
+            "gameText": texts, "levelTable": table,
+            # the skill's effects: Skill, Follow-Up and Chance groups of Neutral Effect Applications
             "layout": layout,
             # game icon number (public/icons/skill/NN.webp), recorded from the game; no icon is shown without one
             "icon": icon,
@@ -739,11 +643,6 @@ def main(root, out, slugs_path=None, public_dir=None):
             {clean(NEA[s]["fm"].get("title")) or s: (n["_characters"], neutral_users.get(s, set()))
              for s, n in neutral.items()}):
         issue("Neutral Effect Applications: Character list and skills disagree", line)
-    for stem, r in EA.items():
-        if stem not in used_apps:
-            issue("Effect applications no skill links to",
-                  f"'{norm_title(r['fm'].get('title'))}' (characters: "
-                  f"{', '.join(x[0] for x in links(r['fm'].get('character'))) or 'none'})")
 
     # ---------- banners (slugs first: units and banners point at each other)
     ban_slug = {}
@@ -758,17 +657,11 @@ def main(root, out, slugs_path=None, public_dir=None):
     if held_banners:
         issue(HELD_BACK, f"Banners tagged Unreleased: {len(held_banners)}")
 
-    # ---------- companions (separate applications, shared effect definitions)
+    # ---------- companions (each has one Companion Skill; its effects are Neutral Effect Applications)
     companion_slug = {}
     companions = []
     companion_images = {}
-    companion_apps = {}
-    for stem, r in sorted(companion_apps_src.items()):
-        companion_apps[stem] = application(stem, r["fm"], "companion", "CompanionEffectApplication")
-
-    # A Companion Skill names its companion and its applications; applications also list the companions that
-    # use them. The skill is the source for the page; disagreements are reported.
-    skill_of, skill_apps = {}, {}  # companion stem -> skill stem; skill stem -> [application stems]
+    skill_of = {}  # companion stem -> skill stem
     skill_layouts = {}  # skill stem -> layout
     neutral_companions = collections.defaultdict(set)  # neutral stem -> companion stems whose skill links it
 
@@ -801,22 +694,7 @@ def main(root, out, slugs_path=None, public_dir=None):
             if owner in skill_of:
                 issue("Companion skills", f"Companion '{owner}' has more than one skill")
             skill_of[owner] = stem
-        skill_apps[stem] = list(dict.fromkeys(
-            ref(f.get("effectApplications"), "CompanionEffectApplications", where, "effectApplications", many=True)))
         skill_layouts[stem] = companion_layout(f, where, owners)
-    used_companion_apps = {a for apps in skill_apps.values() for a in apps}
-    for stem, r in sorted(companion_apps_src.items()):
-        if stem not in used_companion_apps:
-            issue("Companion applications no skill links to", f"'{norm_title(r['fm'].get('title'))}'")
-        users = set(ref(r["fm"].get("companion"), "Companions", f"CompanionEffectApplication '{stem}'", "companion",
-                        many=True))
-        by_skill = {c for c, sk in skill_of.items() if stem in skill_apps.get(sk, [])}
-        if users != by_skill:
-            for c in sorted(users ^ by_skill):
-                issue("Companion applications and skills disagree",
-                      f"'{norm_title(r['fm'].get('title'))}': {c} is listed on the "
-                      f"{'application only' if c in users else 'skill only'}")
-
     for stem, r in sorted(companions_src.items()):
         f = r["fm"]
         name = clean(f.get("title")) or stem
@@ -836,30 +714,15 @@ def main(root, out, slugs_path=None, public_dir=None):
         for ln in links(f.get("companionSkill")):
             if skill_stem and norm_title(ln[0]) != norm_title(sf.get("title", "")):
                 issue("Companion skills", f"{where}: its Companion Skill field and the skill's Companion field disagree")
-        app_stems = skill_apps.get(skill_stem, [])
-        apps = [companion_apps[a] for a in app_stems]
         text = level_texts(companion_skills_src[skill_stem]["body"] or "") if skill_stem else {}
         source = clean(sf.get("levelTextSource"))
         if skill_stem and not text:
             issue("Missing required values", f"{where}: skill has no '**Lv.1**' text")
         layout = skill_layouts.get(skill_stem)
-        if layout and layout["skill"]["effects"] and apps:
-            # compared after the hold-back, so the report names nothing of an unreleased companion
-            reasons, lines = skill_layout_rules.compare(
-                name, "Companion", skill_layout_rules.old_facts(apps, None, eff_mechanic),
-                skill_layout_rules.new_facts(layout, eff_mechanic))
-            old_triggers = {(a["trigger"] or {}).get("raw") for a in apps}
-            if old_triggers != {(layout["skill"]["trigger"] or {}).get("raw")}:
-                lines.append(f"trigger differs. Old: {sorted(map(str, old_triggers))}. "
-                             f"New: {(layout['skill']['trigger'] or {}).get('raw')}")
-            for line in lines + [f"approved correction: {x}" for x in reasons]:
-                issue("Companion layout differs from the old Companion Effect Applications", f"{name}: {line}")
-        elif apps:
-            issue("Companion layout: not filled in yet", name)
-        if skill_stem and not any(a["effect"] for a in apps) and not (layout and layout["skill"]["effects"]):
+        if skill_stem and not (layout and layout["skill"]["effects"]):
             # a placeholder skill (no text source, no effects) is expected while the game shows the wrong skill
             issue("Companion skills without effects (placeholder skills are expected here)", where) if not source \
-                else issue("Missing required values", f"{where}: no companion effect application with a resolved effect")
+                else issue("Missing required values", f"{where}: its Companion Skill has no Skill Effects")
 
         kind, rarity, identity = (clean(f.get(k)) for k in ("companionType", "rarity", "identity"))
         is_unison_raid = kind == UNISON_RAID
@@ -915,8 +778,7 @@ def main(root, out, slugs_path=None, public_dir=None):
             "ownedStat": stat, "ownedStart": start, "ownedStep": step, "stepConfirmed": confirmed,
             "levelTextSource": source, "gameText": text,
             "issues": companion_skill_issues.get(skill_stem, []) if skill_stem else [],
-            "applications": [a["id"] for a in apps],
-            # the new layout (one group of Neutral Effect Applications, in the skill layout's shape)
+            # the skill: one group of Neutral Effect Applications, in the skill layout's shape
             "layout": layout,
             # file in public/companion-cards/, with its saved size so the page can lay out square or 3:4 cards
             "card": f"{slug}.webp" if card_src else None, "cardWidth": None, "cardHeight": None,
@@ -992,7 +854,6 @@ def main(root, out, slugs_path=None, public_dir=None):
             if norm_title(s["unit"] or "") != norm_title(t):
                 issue("Skill links", f"{where}: skill '{skill_title}' says its unit is '{s['unit']}'")
             s = dict(s)
-            s["applications"] = [app_slug[("unit", a)] for a in s.pop("_apps")]
             s.pop("unit")
             sk.append(s)
         kinds = sorted(s["kind"] or "?" for s in sk)
@@ -1062,7 +923,7 @@ def main(root, out, slugs_path=None, public_dir=None):
 
     lacrimas = []
     lac_slug = {}
-    held_lacrima_apps, held_lacrimas = set(), []
+    held_lacrimas = []
     unreleased_signature_lacrimas = 0
     for stem, r in sorted(L.items()):
         f = r["fm"]
@@ -1077,8 +938,6 @@ def main(root, out, slugs_path=None, public_dir=None):
         linked = list(dict.fromkeys(ref(f.get("signatureCharacter"), "Characters", where,
                                         "signatureCharacter", many=True)))
         owners = [o for o in linked if o in unit_slug]
-        apps = ref(f.get("lacrimaEffectApplications"), "LacrimaEffectApplications", where,
-                   "lacrimaEffectApplications", many=True)
         layout = lacrima_layout(f, where, stem)
         # The signature lacrima of a wizard entered ahead of release is held back with him.
         if linked and not owners:
@@ -1086,26 +945,11 @@ def main(root, out, slugs_path=None, public_dir=None):
                 unreleased_signature_lacrimas += 1
             else:
                 issue(HELD_BACK, f"{where}: its signature wizard isn't published yet")
-            held_lacrima_apps.update(app_slug[("lacrima", a)] for a in apps)
             held_lacrimas.append(stem)
             continue
-        # compared after the hold-back, so the report names nothing of an unreleased wizard
         source = text_source(f, where)
         if not layout["skill"]["effects"]:
             issue("Missing required values", f"{where}: Lacrima Effects is empty")
-        elif apps:
-            reasons, lines = skill_layout_rules.compare(
-                t, "Lacrima",
-                skill_layout_rules.old_facts([lacrima_app[a] for a in apps if a in lacrima_app], None, eff_mechanic),
-                skill_layout_rules.new_facts(layout, eff_mechanic))
-            old_triggers = {(lacrima_app[a]["trigger"] or {}).get("raw") for a in apps if a in lacrima_app}
-            if old_triggers != {(layout["skill"]["trigger"] or {}).get("raw")}:
-                lines.append(f"trigger differs. Old: {sorted(map(str, old_triggers))}. "
-                             f"New: {(layout['skill']['trigger'] or {}).get('raw')}")
-            for line in lines:
-                issue("Lacrima layout differs from the old Lacrima Effect Applications", f"{t}: {line}")
-            if reasons:
-                issue("Lacrima layout: approved corrections (expected differences)", f"{t}: {'; '.join(reasons)}")
         lacrimas.append({
             "id": lac_slug[stem], "name": re.sub(r"^[^\w]+", "", t).strip(),
             "kind": "signature" if owners else "generic",
@@ -1114,26 +958,13 @@ def main(root, out, slugs_path=None, public_dir=None):
             "levelTextSource": source,
             # editor's note, e.g. behaviour tested in play that the game text leaves out
             "notes": clean(f.get("notes")),
-            "applications": [app_slug[("lacrima", a)] for a in apps],
-            # the new layout (one group of Neutral Effect Applications, in the skill layout's shape)
+            # the lacrima's effects: one group of Neutral Effect Applications, in the skill layout's shape
             "layout": layout,
             **({"issues": lacrima_issues[stem]} if lacrima_issues.get(stem) else {}),
         })
     for u in units:
         sig = u.pop("_sig")
         u["signatureLacrima"] = lac_slug.get(sig) if sig else None
-    # Applications used only by held-back wizards and lacrimas are held back too. Shared ones stay, and so do
-    # applications no skill links to (those are reported above).
-    shown = ({a for u in units for sk in u["skills"] for a in sk["applications"]}
-             | {a for lac in lacrimas for a in lac["applications"]})
-    held_units = {norm_title(clean(r["fm"].get("title")) or stem) for stem, r in C.items() if stem not in unit_slug}
-    held_apps = {app_slug[("unit", a)] for sk in skill_by_title.values()
-                 if norm_title(sk["unit"] or "") in held_units for a in sk["_apps"]} | held_lacrima_apps
-    dropped = held_apps - shown
-    applications[:] = [a for a in applications if a["id"] not in dropped]
-    # and their addresses are not recorded yet, so slugs.json names nothing of an unreleased wizard
-    for key in [k for k, v in slugs.get("application", {}).items() if v in dropped]:
-        del slugs["application"][key]
     for stem in held_lacrimas:
         slugs.get("lacrima", {}).pop(stem, None)
     if unreleased_signature_lacrimas:
@@ -1205,55 +1036,35 @@ def main(root, out, slugs_path=None, public_dir=None):
         if banner and c["id"] not in companions_on_banner[banner]:
             issue("Companion banners", f"Companion '{c['name']}': introducedBanner '{banner}' does not list it")
 
-    # ---------- enemies and events (their applications never enter the wizard finder)
+    # ---------- enemies and events (their skill effects never enter the wizard finder)
     enemy_slug = {s: slug_for("enemy", s, clean(r["fm"].get("title")) or s) for s, r in sorted(enemies_src.items())}
     event_slug = {s: slug_for("event", s, clean(r["fm"].get("title")) or s) for s, r in sorted(events_src.items())}
     trial_names = {s: clean(r["fm"].get("title")) or s for s, r in data["Trials"].items()}
-    enemy_apps = {s: application(s, r["fm"], "enemy", "EnemyEffectApplication")
-                  for s, r in sorted(enemy_apps_src.items())}
-    enemy_skills, used_enemy_apps, used_enemy_skills = {}, set(), set()
-    skill_owners, application_owners = {}, {}
-    for stem, r in sorted(enemy_apps_src.items()):
-        f = r["fm"]
-        application_owners[stem] = ref(f.get("enemy"), "Enemies", f"EnemyEffectApplication '{f.get('title')}'",
-                                        "enemy", many=True, required=True)
+    enemy_skills, used_enemy_skills = {}, set()
+    skill_owners = {}
     enemy_kinds = KINDS + ["Additional"]
     neutral_enemies = collections.defaultdict(set)  # neutral stem -> enemy stems whose skills link it
     for stem, r in sorted(enemy_skills_src.items()):
         f = r["fm"]
         where = f"Enemy Skill '{f.get('title')}'"
         skill_owners[stem] = ref(f.get("enemies"), "Enemies", where, "enemies", many=True, required=True)
-        apps = ref(f.get("effectApplications"), "EnemyEffectApplications", where,
-                   "effectApplications", many=True)
-        used_enemy_apps.update(apps)
         for prop in ("skillName", "gameText", "kind"):
             if not f.get(prop):
                 issue("Missing required values", f"{where}: {prop} is empty")
         if f.get("kind") and f["kind"] not in enemy_kinds:
             issue("Enemy skills", f"{where}: unrecognized kind '{f['kind']}'")
-        for app in apps:
-            if not set(skill_owners[stem]) <= set(application_owners[app]):
-                issue("Enemy links", f"{where}: application '{app}' does not name the same enemies")
         # Capacities may serialize this tag with or without spaces.
         publish_note = tag_names(f.get("tags")) & {"publish skill note", "publishskillnote"}
         note = clean(f.get("skillNote")) if publish_note else None
         layout = skill_layout(f, where, None, users=neutral_enemies, owners=skill_owners[stem], enemy=True)
         has_layout = any(g and g["effects"] for g in (layout["skill"], layout["followUp"], layout["chance"]))
-        if has_layout and apps:
-            owner = clean(enemies_src[skill_owners[stem][0]]["fm"].get("title")) if skill_owners[stem] else stem
-            old = skill_layout_rules.old_facts([enemy_apps[a] for a in apps], f.get("kind"), eff_mechanic)
-            reasons, lines = skill_layout_rules.compare(
-                owner, f.get("kind"), old, skill_layout_rules.new_facts(layout, eff_mechanic))
-            for line in lines + [f"approved correction: {x}" for x in reasons]:
-                issue("Enemy layout differs from the old Enemy Effect Applications", f"{where}: {line}")
-        elif apps:
-            issue("Enemy layout: not filled in yet", where)
+        if not has_layout:
+            issue("Missing required values", f"{where}: no Skill, Follow-Up or Chance Effects")
         enemy_skills[stem] = {
             "kind": clean(f.get("kind")), "name": clean(f.get("skillName")),
             "icon": skill_icon(f, "skillIcon", where), "gameText": clean(f.get("gameText")),
             "levelTextSource": text_source(f, where),
-            "applications": [enemy_apps[a]["id"] for a in apps],
-            # the new layout (Skill, Follow-Up and Chance groups of Neutral Effect Applications), or null
+            # the skill's effects: Skill, Follow-Up and Chance groups of Neutral Effect Applications, or null
             "layout": layout if has_layout else None,
             **({"notes": re.sub(r"\*\*(.+?)\*\*", r"\1", note)} if isinstance(note, str) else {}),
             **({"issues": enemy_skill_issues[stem]} if enemy_skill_issues.get(stem) else {}),
@@ -1359,8 +1170,6 @@ def main(root, out, slugs_path=None, public_dir=None):
         for enemy in linked:
             if stem not in enemy_events[enemy]:
                 issue("Enemy links", f"Event '{stem}': Enemy '{enemy}' does not list it")
-    for stem in enemy_apps_src.keys() - used_enemy_apps:
-        issue("Enemy applications no skill links to", stem)
     for stem in enemy_skills_src.keys() - used_enemy_skills:
         issue("Enemy skills no enemy links to", stem)
     # The one-way Enemies list on a Neutral Effect Application must match the enemy skills that link it.
@@ -1549,15 +1358,10 @@ def main(root, out, slugs_path=None, public_dir=None):
     for kind in COMPANION_TYPES:  # identities never match across types (or against wizards)
         near_duplicates([c["identity"] for c in companions if c["type"] == kind], f"{kind} identity")
     near_duplicates([e["name"] for e in effects], "Effect title")
-    near_duplicates([a["target"] for a in applications], "target")
+    # targets and value units now live on the Neutral Effect Applications (the triggers are label options)
+    near_duplicates([n["target"] for n in neutral.values()], "target")
     near_duplicates([e["value"]["unit"] for e in effects if e["value"]] +
-                    [a["valueOverride"]["unit"] for a in applications if a["valueOverride"]], "valueUnit")
-    near_duplicates([p for a in applications if a["trigger"] for p in a["trigger"]["raw"].split(", ")],
-                    "activationInterval")
-    skill_typo = collections.Counter(a["trigger"]["raw"] for a in applications
-                                     if a["trigger"] and "SKill" in a["trigger"]["raw"])
-    for raw, n in skill_typo.items():
-        issue("Typos", f"activationInterval '{raw}': {n} records")
+                    [n["value"]["unit"] for n in neutral.values() if n["value"]], "valueUnit")
 
     # ---------- write
     for b in banners:
@@ -1566,10 +1370,9 @@ def main(root, out, slugs_path=None, public_dir=None):
         u.pop("_cardSrc", None)
     for c in companions:
         c.pop("_cardSrc", None)
-    payload = {"effects": effects, "families": families_out, "applications": applications + list(companion_apps.values()),
+    payload = {"effects": effects, "families": families_out,
                "units": units, "lacrimas": lacrimas, "banners": banners, "companions": companions,
                "enemies": enemies, "events": events}
-    payload["applications"] += list(enemy_apps.values())
 
     # guard: nothing personal leaked
     blob = json.dumps(payload, ensure_ascii=False)
@@ -1593,10 +1396,10 @@ def main(root, out, slugs_path=None, public_dir=None):
         total = sum(len(v) for v in issues.values())
         fh.write("# Validation report\n\n")
         fh.write(f"{len(units)} units, {len(lacrimas)} lacrimas, {len(effects)} effects in {len(families_out)} families, "
-                 f"{len(applications)} effect applications, {len(banners)} banners, "
+                 f"{len(neutral)} neutral effect applications, {len(banners)} banners, "
                  f"{sum(1 for u in units if u['bannerArt'])} banner arts, "
-                 f"{len(companions)} companions, {len(companion_apps)} companion effect applications, "
-                 f"{len(enemies)} enemies, {len(enemy_skills)} enemy skills, {len(enemy_apps)} enemy effect applications, "
+                 f"{len(companions)} companions, "
+                 f"{len(enemies)} enemies, {len(enemy_skills)} enemy skills, "
                  f"{len(events)} events, {len(live_issues)} live game issues. "
                  f"{total} issues in {len(issues)} categories.\n\n")
         for cat in sorted(issues, key=lambda c: -len(issues[c])):

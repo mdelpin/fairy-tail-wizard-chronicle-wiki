@@ -7,7 +7,6 @@
   "gameText": "Accuracy + 3",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -46,7 +45,6 @@
   "gameText": "Accuracy + 5",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -85,7 +83,6 @@
   "gameText": "Critical Damage +30",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -124,7 +121,6 @@
   "gameText": "Critical Damage + 50",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -163,7 +159,6 @@
   "gameText": "Critical Defense + 30",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -202,7 +197,6 @@
   "gameText": "Critical Defense + 50",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -241,7 +235,6 @@
   "gameText": "Critical Rate +3",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -280,7 +273,6 @@
   "gameText": "Critical Rate +5",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -319,7 +311,6 @@
   "gameText": "Critical Resistance +3",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -358,7 +349,6 @@
   "gameText": "Critical Resistance +5",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -397,7 +387,6 @@
   "gameText": "Evasion Rate +3",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -436,7 +425,6 @@
   "gameText": "Evasion Rate +5",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -477,7 +465,6 @@
   "gameText": "At the start of battle, grant yourself [Top] Shield for 4 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -518,7 +505,6 @@
   "gameText": "When defeated, inflicts Bind on all enemies for 3 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -559,7 +545,6 @@
   "gameText": "After the battle starts, grants self for 5 sec, [Top] ATK Up and  [Top] Critical Damage Up.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -608,7 +593,6 @@
   "gameText": "While this unit is on the field, grants all allies Medium DEF Increase and Medium Critical Resistance Increase.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -657,7 +641,6 @@
   "gameText": "When defeated inflicts all enemies with [Top] ATK Decrease and Silence for 3 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -706,7 +689,6 @@
   "gameText": "After a normal skill hits, if the target is affected with Paralysis, applies [Top] DEF Decrease and [Top] Critical Defense Decrease for 3 sec.",
   "levelTextSource": "Corrected from Japanese text",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -769,7 +751,6 @@
   "gameText": "When defeated, inflicts all enemies for 3s with: [Top] Burn and [Top] Critical Damage Decrease",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -818,7 +799,6 @@
   "gameText": "Every 7 sec, for 3 sec, grants all allies [Mid] Regen",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -857,7 +837,6 @@
   "gameText": "When you are present in the field, apply to all enemies [Mid] DEF Decrease",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -898,7 +877,6 @@
   "gameText": "When you are incapacitated, apply to all enemies for 3 seconds Silence",
   "levelTextSource": "In game",
   "notes": "The English text here says \"incapacitated\". Other lacrimas with the same trigger, such as Block Natsu, say \"defeated\". The Japanese uses the same phrase (戦闘不能になると) in all of them, so the wiki lists this trigger as When Defeated.",
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -939,7 +917,6 @@
   "gameText": "Every 5 sec, for 3 sec grants self [Top] ATK Up",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -978,7 +955,6 @@
   "gameText": "While on the field, grants all allies [Mid] ATK Increase and [Mid] Critical Rate Increase",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1027,7 +1003,6 @@
   "gameText": "After a normal skill hits, there is a 10% chance to inflict the target for 3 seconds with Blind.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1068,7 +1043,6 @@
   "gameText": "When defeated, grant all allies for 3 seconds [Top] ATK Increase and [High] Shield",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1117,7 +1091,6 @@
   "gameText": "When you are attacked, inflict on the attacker for 3 sec, [Top] Bleed.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1158,7 +1131,6 @@
   "gameText": "While on the field, inflicts [High] Burn and [High] Critical Rate Decrease, [High] DEF Decrease, [High] Evasion Rate Decrease on all enemies.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1223,7 +1195,6 @@
   "gameText": "When defeated, inflicts Silence and Heal Block on all enemies for 2 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1272,7 +1243,6 @@
   "gameText": "After a normal skill hits, there is a 20% chance to grant all allies [High] Continuous Heal for 3 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1313,7 +1283,6 @@
   "gameText": "When a normal skill hits (20% chance), grant yourself [High] Shield for 3 sec",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1354,7 +1323,6 @@
   "gameText": "When taking an attack, has a 30% chance to inflict [Low] Burn, [Low] Paralysis, and [Mid] ATK Decrease on the attacker for 2 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1411,7 +1379,6 @@
   "gameText": "When you are defeated, grant all allies for 3s [Top] ATK Increase and [Top] Critical Damage Increase",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1460,7 +1427,6 @@
   "gameText": "After a normal skill hits, has a 20% chance to inflict on the target for 3 sec, Silence and [Mid] Critical RES Down",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1509,7 +1475,6 @@
   "gameText": "When taking an attack, has a 30% chance to inflict [High] ATK Decrease and [High] Paralysis, Heal Block on the attacker for 3 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1566,7 +1531,6 @@
   "gameText": "When receiving an attack, has a 20% chance to grant each ally for 3 seconds: [Top] Shield.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1607,7 +1571,6 @@
   "gameText": "While on the field, grants all allies [Mid] ATK Increase and [Mid] DEF Increase, [Mid] Continuous Healing",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1664,7 +1627,6 @@
   "gameText": "At the start of the battle, inflicts [Mid] Burn and Heal Block on all enemies for 5 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1713,7 +1675,6 @@
   "gameText": "Every 5 sec, inflicts [High] ATK Decrease and [High] DEF Decrease,  [High] Bleed on all enemies for 3 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1768,7 +1729,6 @@
   "gameText": "Every 5 sec, grants yourself for 3 seconds [Top] ATK Increase and [Top] Critical Damage Increase",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1815,7 +1775,6 @@
   "gameText": "When you are attacked, there is a 30% chance to apply [Top] Paralysis to the target for 2 seconds.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1856,7 +1815,6 @@
   "gameText": "After a normal skill hits, has a 20% chance to inflict on the target for 3 sec, [Top] DEF Down.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1897,7 +1855,6 @@
   "gameText": "When defeated, grants all allies Top ATK Up for 3 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1938,7 +1895,6 @@
   "gameText": "Every 5 sec, for 3 sec, grants self [Mid] Critical Rate Up and [Mid] Critical Damage Up",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -1985,7 +1941,6 @@
   "gameText": "When defeated, inflicts on all enemies for 3 sec, [Top] Freeze",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2026,7 +1981,6 @@
   "gameText": "After a normal skill hits, has a 10% chance to inflict on the target for 2 sec,  [Mid] Freeze and [Mid] ATK Down",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2075,7 +2029,6 @@
   "gameText": "When you are attacked, has a 10% chance to inflict on the attacker for 2 sec, Bind.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2116,7 +2069,6 @@
   "gameText": "While you are on the field, inflicts on all enemies [Mid] ATK Down",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2157,7 +2109,6 @@
   "gameText": "At the start of battle, inflicts on all enemies for 3 sec, [Top] Burn",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2198,7 +2149,6 @@
   "gameText": "At the start of battle, grants self for 3 seconds: [Top] DEF increase, [Top] Critical Defense Increase.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2247,7 +2197,6 @@
   "gameText": "After a normal skill hits, has a 20% chance to remove all debuffs from all allies",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2288,7 +2237,6 @@
   "gameText": "When incapacitated, inflicts [Top] Burn on all enemies for 2 sec.",
   "levelTextSource": "In game",
   "notes": "The English text here says \"incapacitated\". Other lacrimas with the same trigger, such as Block Natsu, say \"defeated\". The Japanese uses the same phrase (戦闘不能になると) in all of them, so the wiki lists this trigger as When Defeated.",
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2329,7 +2277,6 @@
   "gameText": "After a normal skill hits, has a 20% chance to inflict on the target for 3 sec, [Top] Burn",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2370,7 +2317,6 @@
   "gameText": "At the start of battle, applies [Top] Paralysis to all enemies for 3 seconds.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2411,7 +2357,6 @@
   "gameText": "After a normal skill hits, has a 10% chance to grant all allies for 3 sec, [Mid] Shield.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2452,7 +2397,6 @@
   "gameText": "At the start of battle, inflicts [High] Burn and [High] DEF Decrease on all enemies for 6 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2501,7 +2445,6 @@
   "gameText": "Every 5 sec, for 3 sec, grants self [Top] Critical Rate Up",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2540,7 +2483,6 @@
   "gameText": "When a normal skill hits (20% chance), advance your current Ultimate Skill gauge by 0.5 sec",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2584,7 +2526,6 @@
   "gameText": "When defeated, inflicts [Top] Bleed on all enemies for 3 seconds.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2625,7 +2566,6 @@
   "gameText": "After a normal skill hits, has a 20% chance to inflict on the target for 3 sec, [Top] Paralysis",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2666,7 +2606,6 @@
   "gameText": "After a Normal Skill hits, has a 10% chance to inflict Bind on the target for 3 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2707,7 +2646,6 @@
   "gameText": "Every 5 sec, inflicts Silence and [High] DEF Decrease, [High] Critical Rate Decrease on all enemies for 2 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2762,7 +2700,6 @@
   "gameText": "While you are on the field, grants all allies [Mid] DEF Up.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2803,7 +2740,6 @@
   "gameText": "At the start of battle, grants all allies for 3 sec [High] Shield and [High] Critical Damage Increase",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2852,7 +2788,6 @@
   "gameText": "After a normal skill hits, has a 20% chance to inflict on the target for 3 sec, Silence and [Top] DEF Down.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2901,7 +2836,6 @@
   "gameText": "After a normal skill hits, has a 10% chance to inflict on the target for 2 sec, [High] Freeze",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2942,7 +2876,6 @@
   "gameText": "At the start of battle, grants self for 5 sec, [Top] Shield",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -2983,7 +2916,6 @@
   "gameText": "After a Normal Skill hits, has a 20% chance to inflict Top Bleed on the target for 3 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3024,7 +2956,6 @@
   "gameText": "While on the field, inflicts [Mid] Burn and [Mid] DEF Decrease, [Mid] ATK Decrease on all enemies",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3081,7 +3012,6 @@
   "gameText": "While Mavis is on the field, grants all allies Low Continuous Heal and Mid Critical Defense Increase.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3130,7 +3060,6 @@
   "gameText": "While on the field, inflicts [Mid] DEF Decrease and [Mid] Evasion Decrease on all enemies",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3180,7 +3109,6 @@
   "gameText": "After the battle starts, grants all allies Mid ATK Up for 3 sec.",
   "levelTextSource": "In game",
   "notes": "Larcade Dragneel also has Meredy Lacrima as his signature lacrima, in both the English and Japanese clients. Each of them brings its own copy, so a team can equip it twice.",
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3221,7 +3149,6 @@
   "gameText": "At the start of battle, grants [High] Critical Rate Increase, [High] Critical Resistance Increase, [High] ATK Increase to all allies for 5 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3278,7 +3205,6 @@
   "gameText": "When defeated, inflicts [Super] Burn, [Super] Paralysis, Heal Block on all enemies for 3 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3335,7 +3261,6 @@
   "gameText": "At the start of battle, inflicts [High] Bleed and [High] Critical Rate Decrease on all enemies for 5 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3384,7 +3309,6 @@
   "gameText": "While on the battlefield, grants all allies [Low] Continuous Heal and [Mid] DEF Increase",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3433,7 +3357,6 @@
   "gameText": "After a normal skill hits, has a 20% chance to grant self [Top] Critical Rate Up for 3 sec.",
   "levelTextSource": "Corrected from Japanese text",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3480,7 +3403,6 @@
   "gameText": "When the user is attacked, there is a 20% chance to apply Silence to the target for 2 sec",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3521,7 +3443,6 @@
   "gameText": "When a normal skill hits (20%) chance, restore your HP by 300% of your ATK.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3565,7 +3486,6 @@
   "gameText": "While on the field, applies the following to all allies: [Mid] ATK Increase, [Mid] Critical Damage Increase.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3614,7 +3534,6 @@
   "gameText": "When defeated, applies the following to all enemies for 2 seconds: [High] Burn, [High] Paralysis",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3663,7 +3582,6 @@
   "gameText": "After a Normal Skill hits, has a 20% chance to grant self Mid ATK Up and Mid Accuracy Up for 3 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3712,7 +3630,6 @@
   "gameText": "When you are attacked, has a 30% chance to inflict on the attacker for 3 sec, [Top] Burn",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3753,7 +3670,6 @@
   "gameText": "At the start of battle, inflicts [High] Burn and [High] Critical Resistance Decrease, [High] Evasion Rate Decrease on all enemies for 5 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3810,7 +3726,6 @@
   "gameText": "When taking damage, has a 20% chance to apply the following to the attacker for 2 sec: [High] Burn, [High] Paralysis",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3859,7 +3774,6 @@
   "gameText": "After a Normal Skill hits, if the target is affected by Burn, rewinds the target’s accumulated Ultimate Skill Gauge by 0.5 seconds.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3911,7 +3825,6 @@
   "gameText": "After a normal skill hits, has a 20% chance to inflict on the target for 3 sec, [Mid] Burn and [Mid] DEF Down",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -3960,7 +3873,6 @@
   "gameText": "When taking an attack, has a 30% chance to inflict [Top] ATK Decrease and [High] Burn on the attacker for 3 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4009,7 +3921,6 @@
   "gameText": "Every 5 sec, grants all allies for 3 sec: [Mid] Critical Damage Increase",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4048,7 +3959,6 @@
   "gameText": "When defeated, grants all allies for 3 sec: [Top] DEF Increase and [Top] Critical Defense Increase",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4097,7 +4007,6 @@
   "gameText": "While on the field, inflicts [Mid] Burn and [Low] Accuracy Decrease on all enemies.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4146,7 +4055,6 @@
   "gameText": "At the start of battle, grants all allies [Top] Shield and [High] Critical Rate Increase for 4 sec",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4195,7 +4103,6 @@
   "gameText": "While on the field, inflicts [High] ATK Decrease and [High] Critical Rate Decrease and [Low] Accuracy Decrease on all enemies.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4252,7 +4159,6 @@
   "gameText": "At the start of battle, inflicts [Top] Paralysis and Heal Block on all enemies for 5 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4301,7 +4207,6 @@
   "gameText": "When taking an attack, has a 30% chance to inflict Silence and [Mid] ATK Decrease, [Mid] Critical Rate Decrease on the attacker for 2 sec",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4358,7 +4263,6 @@
   "gameText": "While on the field, inflicts [Mid] Bleed and [Mid] ATK Decrease, [Mid] DEF Decrease on all enemies.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4415,7 +4319,6 @@
   "gameText": "When defeated, inflicts all enemies with for 3 sec, [High] Paralysis and [High] DEF Decrease.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4464,7 +4367,6 @@
   "gameText": "While on the battlefield, inflicts all enemies with [Mid] Critical Rate Decrease and [Mid] Critical Resistance Decrease",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4513,7 +4415,6 @@
   "gameText": "When taking an attack, has a 30% chance to inflict [Top] ATK Decrease and [Top] Critical Damage Decrease on the attacker for 3 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4562,7 +4463,6 @@
   "gameText": "At the start of battle, inflicts [Mid] Paralysis, [High] ATK Decrease, [High] Critical Rate Decrease on all enemies for 5 sec",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4619,7 +4519,6 @@
   "gameText": "After a normal skill hits, has a 20% chance to grant self for 3 sec, [Top] ATK Up.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4660,7 +4559,6 @@
   "gameText": "While on the battlefield, grants all allies [Mid] DEF Increase, and [Mid] Critical Defense Increase.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4709,7 +4607,6 @@
   "gameText": "Every 5 sec, grant yourself for 3 sec [Mid] ATK Up and [Mid] Accuracy Up",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4756,7 +4653,6 @@
   "gameText": "When attacked, has a 10% chance to inflict Top Freeze on the attacker for 2 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4797,7 +4693,6 @@
   "gameText": "While this character is on the field, grants all allies [Mid] ATK Increase and [Mid] Accuracy Increase.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4846,7 +4741,6 @@
   "gameText": "When defeated, inflicts Blind on all enemies for 3 sec",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4887,7 +4781,6 @@
   "gameText": "At the start of battle, inflicts [High] Bleed and Heal Block on all enemies for 5 sec",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4936,7 +4829,6 @@
   "gameText": "After a normal skill hits, has a 20% chance to grant self for 3 sec, Top Critical Damage Up",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -4977,7 +4869,6 @@
   "gameText": "When attacked, has a 20% chance to inflict [High] Bleed and Silence on the target for 2 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5026,7 +4917,6 @@
   "gameText": "While on the field, inflicts [High] DEF Decrease and [Low] Accuracy Decrease on all enemies.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5075,7 +4965,6 @@
   "gameText": "While on the field, grants all allies [Mid] ATK Increase and [Mid] Accuracy Increase.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5124,7 +5013,6 @@
   "gameText": "Every 5 sec, inflicts Silence and [Mid] ATK Down on all enemies for 2 sec.",
   "levelTextSource": "Corrected from Japanese text",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5177,7 +5065,6 @@
   "gameText": "At the start of battle, grants [Mid] Shield and [Mid] ATK Up to all allies for 5 sec",
   "levelTextSource": "Corrected from Japanese text",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5232,7 +5119,6 @@
   "gameText": "After a normal skill hits, has a 20% chance to grant all allies for 3 seconds: [Mid] Shield",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5273,7 +5159,6 @@
   "gameText": "When you are attacked, has a 30% chance to inflict Silence on the attacker for 2 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5314,7 +5199,6 @@
   "gameText": "At the start of battle, grants all allies [High] Shield and [Mid] Critical Resistance Increase for 5 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5363,7 +5247,6 @@
   "gameText": "While on the field, grants all allies [High] Critical Rate Increase and [Mid] ATK Increase, [Mid] Accuracy Increase.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5420,7 +5303,6 @@
   "gameText": "When attacked,  has a 30% chance to inflict [High] Freeze and [High] Def Decrease on the attacker for 2 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5469,7 +5351,6 @@
   "gameText": "While on the field, grants all allies [High] DEF Increase and [High] Critical Resistance Increase, [High] Continuous Healing.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5526,7 +5407,6 @@
   "gameText": "While on the battlefield, inflict [Mid] ATK Decrease and [Mid] Critical Damage Decrease on all enemies.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5575,7 +5455,6 @@
   "gameText": "When you are attacked, there is a a20% chance to apply to the attacker for 2 sec Heal Block",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5616,7 +5495,6 @@
   "gameText": "At the start of battle, inflicts [High] Bleed and [High] Critical DEF Decrease, [High] Critical Resistance Decrease on all enemies for 5 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5673,7 +5551,6 @@
   "gameText": "At the start of battle, grants all allies Mid Evasion Up for 5 sec.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5714,7 +5591,6 @@
   "gameText": "While you are on the field, inflicts [Mid] Critical Damage Decrease on all enemies.",
   "levelTextSource": "In game",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {
@@ -5755,7 +5631,6 @@
   "gameText": "After a Normal Skill hits, if the target is Frozen, rewinds the target’s accumulated Ultimate Skill Gauge by 0.5 seconds.",
   "levelTextSource": "Corrected from Japanese text",
   "notes": null,
-  "applications": [],
   "layout": {
    "skill": {
     "trigger": {

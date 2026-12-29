@@ -8,10 +8,9 @@ import yaml
 
 # Allowlist: only these object types are ever read. Anything else in the space (Team Builder data,
 # notes, queries, new private types) is invisible to the wiki unless it is added here on purpose.
-GAME_FOLDERS = ["Characters", "Skills", "Effects", "EffectFamilies", "Parameters", "EffectApplications",
-                "Lacrimas", "LacrimaEffectApplications",
-                "Banners", "BannerArts", "SkillIcons", "Companions", "CompanionSkills", "CompanionEffectApplications",
-                "Enemies", "EnemySkills", "EnemyEffectApplications", "Events", "Trials", "Issues",
+GAME_FOLDERS = ["Characters", "Skills", "Effects", "EffectFamilies", "Parameters", "Lacrimas",
+                "Banners", "BannerArts", "SkillIcons", "Companions", "CompanionSkills",
+                "Enemies", "EnemySkills", "Events", "Trials", "Issues",
                 "NeutralEffectApplications", "ScalingRules", "Requirements"]
 
 

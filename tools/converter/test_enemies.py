@@ -30,7 +30,7 @@ class EnemyConverterTest(unittest.TestCase):
             self.assertEqual(special["notes"], "December raid: Updated effect.")
             self.assertNotIn("notes", ultimate)
 
-    def test_enemy_layout_bare_chance_enemies_check_and_comparison(self):
+    def test_enemy_layout_bare_chance_and_enemies_check(self):
         with tempfile.TemporaryDirectory() as directory:
             root, out = Path(directory), Path(directory) / "json"
             record(root, "EffectFamilies", "Damage", mechanic="Instant Damage")
@@ -45,16 +45,9 @@ class EnemyConverterTest(unittest.TestCase):
             # Rock Dragon's skill links this one, but it is missing from the Enemies list
             record(root, "NeutralEffectApplications", "Top Bleed → Brave Enemies", effect="[[Top Bleed]]",
                    applicationType="Inflicts", target="Brave Enemies")
-            old = {"rd damage": dict(effect="[[Damage]]", target="All Enemies", effectValue=400,
-                                     valueUnit="Percent of Own ATK"),
-                   "rd mind": dict(effect="[[Top Bleed]]", target="Mind Allies", durationSeconds=5),
-                   "rd brave": dict(effect="[[Top Bleed]]", target="Brave Allies", durationSeconds=5, chance=0.3)}
-            for title, props in old.items():
-                record(root, "EnemyEffectApplications", title, enemy=["[[Rock Dragon]]"], applicationType="Inflicts",
-                       activationInterval="Every 8 sec", **props)
             record(root, "Enemies", "Rock Dragon", type_="Trial", role="Boss", skills=["[[Rock Dragon Ultimate]]"])
             record(root, "EnemySkills", "Rock Dragon Ultimate", kind="Ultimate", skillName="Roar", gameText="...",
-                   enemies=["[[Rock Dragon]]"], effectApplications=[f"[[{t}]]" for t in old],
+                   enemies=["[[Rock Dragon]]"],
                    skillTrigger="Every 8 sec", skillDuration=5, followUpChance=0.3, chanceDuration=5,
                    skillEffects=["[[Damage → All Enemies – 400% of Own ATK]]", "[[Top Bleed → Mind Enemies]]"],
                    chanceEffects=["[[Top Bleed → Brave Enemies]]"])
@@ -70,10 +63,6 @@ class EnemyConverterTest(unittest.TestCase):
             self.assertNotIn("Follow-Up or Chance effects but no Follow-Up Trigger", report)
             self.assertIn("'Top Bleed → Brave Enemies': Rock Dragon's skills link it, but Rock Dragon is not in its "
                           "Enemies list", report)
-            # Allies -> Enemies is approved; nothing else differs from the old applications
-            self.assertIn("approved correction: Allies → Enemies", report)
-            self.assertNotIn("only in the", report)
-            self.assertNotIn("differs in", report)
 
     def test_enemy_export(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -84,40 +73,44 @@ class EnemyConverterTest(unittest.TestCase):
             run = lambda: subprocess.run(command, check=True, capture_output=True)
             read = lambda name: json.loads((output / f"{name}.json").read_text())
             run()
-            baseline = {name: read(name) for name in ("units", "lacrimas", "banners", "companions", "applications")}
+            baseline = {name: read(name) for name in ("units", "lacrimas", "banners", "companions")}
             record(root, "Banners", "Untitled")
             for name, family, mechanic in [("Damage", "Damage", "Instant Damage"), ("Shield", "Shield", "Mitigation"),
                                            ("Burn", "Burn", "Damage Over Time")]:
                 record(root, "EffectFamilies", family, mechanic=mechanic)
                 record(root, "Effects", name, effectFamily=[f"[[{family}]]"], polarity="Harmful")
             record(root, "SkillIcons", "Fixture Icon", number=41)
-            app_specs = [
-                ("Normal Damage", "Damage", "Normal Attack", "Inflicts", "Enemies in Range", None, None, 140),
-                ("Shield", "Shield", "Normal Skill Hit", "Provides", "Self", 0.2, 3, None),
-                ("Constant Buff", "Shield", "Constant", "Provides", "Self", None, None, None),
-                ("Ultimate Damage", "Damage", "Every 8 sec", "Inflicts", "All Enemies", None, None, 650),
-                ("Burn", "Burn", "Every 8 sec, After Attack Hits", "Inflicts", "Each Target Hit", None, 4, None),
-                ("Additional Burn", "Burn", "Every 6 sec", "Inflicts", "All Enemies", 0.3, 3, None),
-            ]
-            for title, effect, trigger, kind, target, chance, duration, value in app_specs:
-                record(root, "EnemyEffectApplications", title, effect=f"[[{effect}]]", enemy=["[[Deliora]]"],
-                       activationInterval=trigger, applicationType=kind, target=target, chance=chance,
-                       durationSeconds=duration, effectValue=value,
-                       valueUnit="Percent of Own ATK" if value else None, ownedUnit=True,
-                       conditions="After the normal hit" if title == "Shield" else None,
-                       requiredEffectFamilies=["[[Burn]]"] if title == "Additional Burn" else None,
-                       effectFamilyMatchingRule="Any" if title == "Additional Burn" else None)
-            skill_apps = {"Normal": ["Normal Damage", "Shield"], "Special": ["Constant Buff"],
-                          "Ultimate": ["Ultimate Damage", "Burn"], "Additional": ["Additional Burn"]}
-            for kind, applications in skill_apps.items():
+            neutral = {  # title: effect, type, target, value
+                "Damage → Enemies in Range – 140%": ("Damage", "Inflicts", "Enemies in Range", 140),
+                "Shield → Self": ("Shield", "Provides", "Self", None),
+                "Damage → All Enemies – 650%": ("Damage", "Inflicts", "All Enemies", 650),
+                "Burn → Each Target Hit": ("Burn", "Inflicts", "Each Target Hit", None),
+                "Burn → All Enemies": ("Burn", "Inflicts", "All Enemies", None),
+            }
+            for title, (effect, kind, target, value) in neutral.items():
+                record(root, "NeutralEffectApplications", title, effect=f"[[{effect}]]", applicationType=kind,
+                       target=target, effectValue=value, valueUnit="Percent of Own ATK" if value else None,
+                       enemies=["[[Deliora]]"])
+            link = lambda title: [f"[[{title}]]"]
+            layouts = {
+                # a 20% shield after the normal hit
+                "Normal": dict(skillTrigger="Normal Attack", skillEffects=link("Damage → Enemies in Range – 140%"),
+                               followUpTrigger="After Skill Hit", followUpChance=0.2, chanceDuration=3,
+                               chanceEffects=link("Shield → Self")),
+                "Special": dict(skillTrigger="Constant", skillEffects=link("Shield → Self")),
+                "Ultimate": dict(skillTrigger="Every 8 sec", skillEffects=link("Damage → All Enemies – 650%"),
+                                 followUpTrigger="After Skill Hit", followUpDuration=4,
+                                 followUpEffects=link("Burn → Each Target Hit")),
+                "Additional": dict(skillTrigger="Every 6 sec", skillChance=0.3, skillDuration=3,
+                                   skillEffects=link("Burn → All Enemies")),
+            }
+            for kind, layout in layouts.items():
                 record(root, "EnemySkills", f"Deliora {kind}", kind=kind, skillName=f"{kind} skill",
                        enemies=["[[Deliora]]"], gameText=f"Public {kind} game text.",
-                       skillIcon=["[[Fixture Icon]]"], levelTextSource="PRIVATE LEVEL SOURCE",
-                       effectApplications=[f"[{app}](../EnemyEffectApplications/{app.replace(' ', '%20')}.md)"
-                                           for app in applications])
+                       skillIcon=["[[Fixture Icon]]"], levelTextSource="In game", **layout)
             record(root, "Enemies", "Deliora", type_="Raid", role="Boss", currentStars=11,
                    coverImage="[Boss](../Images/Media/fixture-companion.png)",
-                   skills=[f"[[Deliora {kind}]]" for kind in reversed(skill_apps)],
+                   skills=[f"[[Deliora {kind}]]" for kind in reversed(layouts)],
                    events=["[[Guild Raid]]"], immuneTo=[])
             with (root / "Enemies" / "Deliora.md").open("a") as f:
                 f.write("\nPRIVATE ENEMY BODY AND UNVERIFIED STATS\n")
@@ -131,9 +124,8 @@ class EnemyConverterTest(unittest.TestCase):
             run()
             enemy, = read("enemies")
             event, = read("events")
-            apps = {a["id"]: a for a in read("applications") if a["source"] == "enemy"}
-            self.assertEqual(len(apps), 6)
-            self.assertEqual([s["kind"] for s in enemy["skills"]], list(skill_apps))
+            skills = {s["kind"]: s["layout"] for s in enemy["skills"]}
+            self.assertEqual([s["kind"] for s in enemy["skills"]], list(layouts))
             self.assertEqual(enemy["events"], [event["id"]])
             self.assertEqual(event["enemies"], [enemy["id"]])
             self.assertEqual((event["start"], event["end"]), ("2026-11-05", "2026-11-13"))
@@ -142,25 +134,24 @@ class EnemyConverterTest(unittest.TestCase):
             self.assertEqual(event["dateSource"], "Conflicting")
             self.assertTrue((public / "enemies" / enemy["image"]).is_file())
             self.assertTrue((public / "events" / event["image"]).is_file())
-            self.assertEqual(apps["shield"]["chance"], 0.2)
-            self.assertEqual(apps["shield"]["durationSeconds"], 3)
-            self.assertEqual(apps["constant-buff"]["trigger"]["events"], ["constant"])
-            self.assertIsNone(apps["constant-buff"]["durationSeconds"])
-            self.assertEqual(apps["additional-burn"]["trigger"]["everySeconds"], 6)
-            self.assertEqual(apps["additional-burn"]["requires"]["match"], "Any")
+            self.assertEqual(skills["Normal"]["chance"]["chance"], 0.2)
+            self.assertEqual(skills["Normal"]["chance"]["effects"][0]["durationSeconds"], 3)
+            constant = skills["Special"]["skill"]
+            self.assertEqual(constant["trigger"]["events"], ["constant"])
+            self.assertEqual((constant["effects"][0]["durationSeconds"], constant["effects"][0]["persistent"]), (None, True))
+            self.assertEqual(skills["Ultimate"]["followUp"]["effects"][0]["durationSeconds"], 4)
+            additional = skills["Additional"]["skill"]
+            self.assertEqual((additional["trigger"]["everySeconds"], additional["chance"]), (6, 0.3))
             self.assertTrue(all(s["icon"] == 41 and isinstance(s["gameText"], str) for s in enemy["skills"]))
             for name, before in baseline.items():
-                after = read(name)
-                if name == "applications":
-                    after = [a for a in after if a["source"] != "enemy"]
-                self.assertEqual(after, before, name)
+                self.assertEqual(read(name), before, name)
             blob = "".join(p.read_text() for p in output.glob("*.json"))
             self.assertNotIn("https://example.com/notice", blob)
             self.assertNotIn("Dates from the in-game notice", blob)
-            for private in ('"ownedUnit"', '"currentStars"', "PRIVATE ENEMY", "PRIVATE EVENT", "PRIVATE LEVEL"):
+            for private in ('"ownedUnit"', '"currentStars"', "PRIVATE ENEMY", "PRIVATE EVENT"):
                 self.assertNotIn(private, blob)
             report = (output / "validation-report.md").read_text()
-            self.assertIn("1 enemies, 4 enemy skills, 6 enemy effect applications, 1 events", report)
+            self.assertIn("1 enemies, 4 enemy skills, 1 events", report)
             self.assertIn("Event date sources need review", report)
             self.assertNotIn("Broken or ambiguous links", report)
             self.assertNotIn("Missing required values", report)
@@ -168,14 +159,15 @@ class EnemyConverterTest(unittest.TestCase):
             self.assertNotIn("Untitled", blob)
 
             record(root, "EnemySkills", "Deliora Special", kind="Special", skillName="Special skill",
-                   enemies=["[[Missing boss]]"], gameText="Permanent buff.", effectApplications=["[[Missing effect]]"])
+                   enemies=["[[Missing boss]]"], gameText="Permanent buff.", skillTrigger="Constant",
+                   skillChance=1.5, skillEffects=["[[Missing effect]]"])
             record(root, "Events", "Guild Raid", start="2026-11-13", end="2026-11-05", enemies=["[[Deliora]]"])
-            record(root, "EnemyEffectApplications", "Bad chance", enemy=["[[Deliora]]"], effect="[[Shield]]",
-                   chance="unknown", durationSeconds=-1)
+            record(root, "NeutralEffectApplications", "Unused → Self", effect="[[Shield]]",
+                   applicationType="Provides", target="Self")
             run()
             report = (output / "validation-report.md").read_text()
-            for problem in ("Broken or ambiguous links", "Enemy links", "Enemy applications no skill links to",
-                            "ends before it starts", "chance needs a number", "durationSeconds is negative"):
+            for problem in ("Broken or ambiguous links", "Enemy links", "Neutral Effect Applications nothing links to",
+                            "ends before it starts", "skillChance 1.5 is not between 0 and 1"):
                 self.assertIn(problem, report)
 
 
