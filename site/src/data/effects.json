@@ -1598,9 +1598,12 @@
   "tier": "Super",
   "polarity": "Beneficial",
   "mechanic": "Mitigation",
-  "value": null,
+  "value": {
+   "amount": 30,
+   "unit": "Percent of Max HP"
+  },
   "secondary": null,
-  "gameText": null
+  "gameText": "Negates damage equal to 30% of max HP during the effect"
  },
  {
   "id": "taunt",

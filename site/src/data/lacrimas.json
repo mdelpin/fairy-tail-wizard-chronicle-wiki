@@ -2140,6 +2140,62 @@
   }
  },
  {
+  "id": "hunter-of-dragons-jellal-lacrima",
+  "name": "Hunter of Dragons Jellal Lacrima",
+  "kind": "signature",
+  "signatureFor": [
+   "hunter-of-dragons-jellal"
+  ],
+  "gameText": "While on the field, inflicts [Top] Bleed, [High] Critical Resistance Decrease, [High] ATK Decrease on all enemies.",
+  "levelTextSource": "In game",
+  "notes": null,
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [
+      "while on the field"
+     ],
+     "everySeconds": null,
+     "raw": "While on the Field"
+    },
+    "chance": null,
+    "durationSeconds": null,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "top-bleed",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "high-critical-resistance-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     },
+     {
+      "effect": "high-atk-decrease",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": null,
+      "durationSeconds": null,
+      "persistent": true
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  }
+ },
+ {
   "id": "ichiya-power-perfume-lacrima",
   "name": "Ichiya -Power Perfume- Lacrima",
   "kind": "signature",
