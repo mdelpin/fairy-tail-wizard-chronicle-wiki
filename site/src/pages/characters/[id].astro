@@ -8,7 +8,7 @@ import { skillCard } from '../../lib/skillCard';
 import {
   units, effects, lacrimaById, ATTR, KIND_ORDER, url, portraits, initials, LAUNCH_DAY, dayText,
   familyKey, skillUses, skillTextSourceBadge, bannerById, bannerDates, unitDates, DATE_NOTE, roleIcon, skillIcon,
-  COLLECTION_BONUS_PCT, COLLECTION_LEVEL_STEPS, COLLECTION_AWAKEN_STEPS, type Unit,
+  COLLECTION_BONUS_PCT, COLLECTION_LEVEL_STEPS, COLLECTION_AWAKEN_STEPS, orList, type Unit,
 } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -43,7 +43,7 @@ const bonusAwaken = bonusPct ? bonusPct * COLLECTION_AWAKEN_STEPS : 0;
 const normal = skills.find((x) => x.kind === 'Normal');
 const nIcon = normal ? skillIcon(unit, normal) : null;
 ---
-<Base title={unit.name} section="characters" description={`${unit.name}: ${unit.attribute} ${unit.role} wizard in FAIRY TAIL Wizard Chronicle — skills, effects and signature lacrima.`}>
+<Base title={unit.name} section="characters" description={`${unit.name}: ${unit.attribute} ${unit.role} wizard in FAIRY TAIL Wizard Chronicle — skills, effects, and signature lacrima.`}>
   <div class="wrap" data-pagefind-body data-pagefind-meta={`title:${unit.name}`}>
     <span hidden data-pagefind-filter="Type">Wizard</span><span hidden data-pagefind-filter="Attribute">{unit.attribute}</span><span hidden data-pagefind-filter="Role">{unit.role}</span><span hidden data-pagefind-filter="Rarity">{unit.rarity}</span>
     {portraits.has(unit.id) && <span hidden data-pagefind-meta={`image:${url(`portraits/${unit.id}.webp`)}`}></span>}
@@ -87,7 +87,7 @@ const nIcon = normal ? skillIcon(unit, normal) : null;
           )}
           {needs.size > 0 && (
             <div><span class="lbl">Needs on target</span><div class="chips">
-              <span class="tag need">{[...needs].join(' or ')}</span>
+              <span class="tag need">{orList.format(needs)}</span>
               {ownSupplies.length > 0 && <span class="own">Applies {ownSupplies.join(', ')} itself</span>}
             </div></div>
           )}

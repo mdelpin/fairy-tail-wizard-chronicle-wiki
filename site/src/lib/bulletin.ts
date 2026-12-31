@@ -51,12 +51,12 @@ export const FEATURES: { name: string; path: string; text: string; day: string }
   { name: 'Lacrima cards', path: 'lacrimas/', text: 'Lacrimas now show their effects the way skill cards do, with clickable effect names, also on each wizard\'s signature lacrima.', day: '2026-12-28' },
   { name: 'Skill cards', path: 'characters/', text: 'Wizard skills now group their effects by when they happen, with one box for each chance roll.', day: '2026-12-28' },
   { name: 'Enemy skill notes', path: 'enemies/', text: 'Enemy skill pages can now show notes about changes between raid runs.', day: '2026-12-24' },
-  { name: 'Supports', path: 'companions/', text: 'The Supports directory makes room for Unison Raids alongside Celestial Spirits, Exceeds and Dragons.', day: '2026-12-21' },
+  { name: 'Supports', path: 'companions/', text: 'The Supports directory makes room for Unison Raids alongside Celestial Spirits, Exceeds, and Dragons.', day: '2026-12-21' },
   { name: 'Secondary stat changes', path: 'team/', text: 'Team Overview now shows stat changes from effects such as Burn and Paralysis.', day: '2026-12-21' },
   { name: 'Skill source labels', path: 'characters/', text: 'Wizard skills can now show when a correction is based on reported battle data.', day: '2026-12-16' },
   { name: 'Save or share a team', path: 'team/', text: 'Bookmark a team to keep it, or send the link so others see the same team.', day: '2026-12-13' },
   { name: 'Team Overview', path: 'team/', text: 'Pick up to 7 wizards and see which effects they provide together.', day: '2026-11-11' },
-  { name: 'Companions', path: 'companions/', text: 'Every Celestial Spirit, Exceed and Dragon, with skills and star progression.', day: '2026-11-10' },
+  { name: 'Companions', path: 'companions/', text: 'Every Celestial Spirit, Exceed, and Dragon, with skills and star progression.', day: '2026-11-10' },
   { name: 'Events and Guild Raid', path: 'events/', text: 'Event dates and enemies, and how Guild Raid works.', day: '2026-11-05' },
 ];
 

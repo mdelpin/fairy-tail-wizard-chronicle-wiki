@@ -4,13 +4,13 @@ import Pennant from '../components/Pennant.astro';
 import { url } from '../lib/data';
 
 ---
-<Base title="Guild Raid" section="events" description="How Guild Raid works in FAIRY TAIL Wizard Chronicle: Defeat Points, boss summoning and Raid Score.">
+<Base title="Guild Raid" section="events" description="How Guild Raid works in FAIRY TAIL Wizard Chronicle: Defeat Points, boss summoning, and Raid Score.">
   <article class="wrap" data-pagefind-body>
     <span hidden data-pagefind-filter="Type">Game mode</span>
     <nav class="crumbs" aria-label="Breadcrumb"><a href={url('events/')}>Events</a><span aria-hidden="true">/</span><span>Guild Raid</span></nav>
     <header class="panel intro">
       <Pennant width={36} star />
-      <div><h1>Guild Raid</h1><p>Fight alongside your guildmates, summon the raid boss and earn Raid Score.</p></div>
+      <div><h1>Guild Raid</h1><p>Fight alongside your guildmates, summon the raid boss, and earn Raid Score.</p></div>
     </header>
 
     <div class="columns">
@@ -56,7 +56,7 @@ import { url } from '../lib/data';
           <div class="section-title"><Pennant /><h2 id="boss-progression">Boss progression</h2></div>
           <div class="copy"><p>Deliora's level increases after each defeat. The boss level is separate from its skills; see <a href={url('enemies/deliora/')}>Deliora's enemy page</a> for skill descriptions and effects.</p></div>
         </section>
-        <p class="source">Based on the in-game Guild Raid notice, help screens and Guild Card description. Deliora's level progression and the daily reset time were observed in play.</p>
+        <p class="source">Based on the in-game Guild Raid notice, help screens, and Guild Card description. Deliora's level progression and the daily reset time were observed in play.</p>
       </div>
 
       <aside class="side" aria-label="Guild Raid runs">

@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Pennant from '../components/Pennant.astro';
 import { url, WIKI_CREDIT, companions } from '../lib/data';
 interface Props { title: string; description?: string; section?: 'characters' | 'companions' | 'enemies' | 'events' | 'lacrimas' | 'effects' | 'team' | 'banners' | 'search' | 'home'; }
-const { title, description = 'Unofficial reference for FAIRY TAIL Wizard Chronicle: wizards, skills, lacrimas and every effect they apply.', section = 'home' } = Astro.props;
+const { title, description = 'Unofficial reference for FAIRY TAIL Wizard Chronicle: wizards, skills, lacrimas, and every effect they apply.', section = 'home' } = Astro.props;
 // Absolute URLs for link previews (Discord, social sites) and search engines.
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(url('og.jpg'), Astro.site).href;
@@ -29,7 +29,7 @@ const fullTitle = section === 'home' ? 'Fairy Tail Wizard Chronicle — Unoffici
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Fairy Tail Wizard Chronicle unofficial wiki, with portraits of Natsu, Lucy, Erza, Gray and Wendy" />
+  <meta property="og:image:alt" content="Fairy Tail Wizard Chronicle unofficial wiki, with portraits of Natsu, Lucy, Erza, Gray, and Wendy" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

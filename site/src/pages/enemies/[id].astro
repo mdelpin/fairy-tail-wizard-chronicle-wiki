@@ -36,7 +36,7 @@ for (const skill of enemy.skills) for (const { type, target, effect, family } of
 }
 const immunities = enemy.immuneTo.flatMap((id) => effects.get(id) ?? []);
 ---
-<Base title={enemy.name} section="enemies" description={`${enemy.name}: enemy skills, effects and event appearances in FAIRY TAIL Wizard Chronicle.`}>
+<Base title={enemy.name} section="enemies" description={`${enemy.name}: enemy skills, effects, and event appearances in FAIRY TAIL Wizard Chronicle.`}>
   <article class="wrap" data-pagefind-body data-pagefind-meta={`title:${enemy.name}`}>
     <span hidden data-pagefind-filter="Type">Enemy</span>
     <nav class="crumbs" aria-label="Breadcrumb"><a href={url('enemies/')}>Enemies</a></nav>

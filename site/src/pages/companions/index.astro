@@ -24,7 +24,7 @@ const effectsOf = new Map(list.map((c) => [c.id, [...new Set(companionUses(c).fl
 }))]]));
 const effectLabels = [...new Set([...effectsOf.values()].flat())].sort((a, b) => a.localeCompare(b));
 ---
-<Base title="Supports" section="companions" description="Browse Celestial Spirits, Exceeds, Dragons and Unison Raids in FAIRY TAIL Wizard Chronicle by type, rarity, bonus stat and how they were introduced.">
+<Base title="Supports" section="companions" description="Browse Celestial Spirits, Exceeds, Dragons, and Unison Raids in FAIRY TAIL Wizard Chronicle by type, rarity, bonus stat, and how they were introduced.">
   <div class="wrap">
     <div class="head">
       <Pennant width={34} star />
@@ -33,7 +33,7 @@ const effectLabels = [...new Set([...effectsOf.values()].flat())].sort((a, b) =>
         <p class="muted"><span id="shown">{list.length}</span> of {list.length} supports<span id="active" hidden> · <button type="button" class="clear">Clear filters</button></span></p>
       </div>
     </div>
-    <p class="muted availability">Teams can equip a Celestial Spirit, an Exceed, a Dragon and a Unison Raid. Introduction details show how each card first arrived.</p>
+    <p class="muted availability">Teams can equip a Celestial Spirit, an Exceed, a Dragon, and a Unison Raid. Introduction details show how each card first arrived.</p>
 
     <div class="filters panel">
       <label class="sr-only" for="f-q">Filter by name</label>

@@ -7,7 +7,7 @@ const bundle = url('pagefind/');
 const idx = buildFinderIndex();
 const fx = [...idx.meta.values()].map((m) => ({ label: m.label, href: url(`effects/${m.key}/`), color: m.color, icon: m.icon, n: new Set((idx.applies.get(m.key) ?? []).map((x) => x.unit.id)).size }));
 ---
-<Base title="Search" section="search" description="Search every wizard, skill, effect and lacrima in FAIRY TAIL Wizard Chronicle.">
+<Base title="Search" section="search" description="Search every wizard, skill, effect, and lacrima in FAIRY TAIL Wizard Chronicle.">
   <link href={`${bundle}pagefind-ui.css`} rel="stylesheet" />
   <div class="wrap">
     <div class="head">
