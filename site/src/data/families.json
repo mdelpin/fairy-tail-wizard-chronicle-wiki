@@ -483,7 +483,7 @@
  {
   "id": "skill-gauge",
   "name": "Skill Gauge",
-  "definition": "Moves a skill's gauge forward or back",
+  "definition": "Manipulates the current skill gauge",
   "mechanic": "Gauge Modifier",
   "affectedStats": [],
   "counters": [],
