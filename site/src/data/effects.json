@@ -78,7 +78,7 @@
   "mechanic": "Gauge Modifier",
   "value": null,
   "secondary": null,
-  "gameText": null
+  "gameText": "Moves the skill gauge forward"
  },
  {
   "id": "bind",
@@ -1270,7 +1270,7 @@
   "mechanic": "Gauge Modifier",
   "value": null,
   "secondary": null,
-  "gameText": "Push back current Ultimate Skill Gauge"
+  "gameText": "Moves the skill gauge back"
  },
  {
   "id": "remove-all-buffs",
