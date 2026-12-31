@@ -882,5 +882,18 @@
   "units": [],
   "companions": [],
   "cover": "year-end-and-new-year-memorial-gacha.webp"
+ },
+ {
+  "id": "madofes-jan-2027",
+  "name": "MadoFes Jan. 2027",
+  "type": "MadoFes",
+  "start": "2026-12-31",
+  "end": "2027-01-03",
+  "dateSource": "Game Notice",
+  "units": [
+   "hunter-of-dragons-jellal"
+  ],
+  "companions": [],
+  "cover": "hunter-of-dragons-jellal-madofes.webp"
  }
 ]

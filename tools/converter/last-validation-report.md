@@ -1,6 +1,6 @@
 # Validation report
 
-166 units, 125 lacrimas, 130 effects in 29 families, 460 neutral effect applications, 63 banners, 67 banner arts, 53 companions, 17 enemies, 64 enemy skills, 2 events, 51 live game issues. 78 issues in 10 categories.
+167 units, 126 lacrimas, 130 effects in 29 families, 462 neutral effect applications, 64 banners, 67 banner arts, 53 companions, 17 enemies, 64 enemy skills, 2 events, 51 live game issues. 74 issues in 11 categories.
 
 ## Live game issues (51)
 
@@ -56,17 +56,6 @@
 - Issue 'White Gift Leo Skill: English description is cut off before the second effect and the duration' → White Gift Leo — Skill
 - Issue 'Zirconis Ultimate: English omits the 8-second interval' → Zirconis — Ultimate Skill
 
-## Not published yet (entry incomplete; published once filled in) (8)
-
-- Banners tagged Unreleased: 1
-- Characters held back by Unreleased: 1
-- CompanionSkills held back by Unreleased: 1
-- Companions held back by Unreleased: 1
-- Enemies held back by Unreleased: 1
-- NeutralEffectApplications held back by Unreleased: 2
-- Signature lacrimas held back by Unreleased: 1
-- Skills held back by Unreleased: 3
-
 ## Owned step unknown (the page shows the start value only) (5)
 
 - Companion 'Aries'
@@ -82,6 +71,12 @@
 - Enemy Skill 'Etherious Lv.3 — Ultimate Skill'
 - Enemy Skill 'Etherious Lv.4 — Ultimate Skill'
 - Enemy Skill 'Etherious Lv.5 — Ultimate Skill'
+
+## Not published yet (entry incomplete; published once filled in) (3)
+
+- CompanionSkills held back by Unreleased: 1
+- Companions held back by Unreleased: 1
+- Enemies held back by Unreleased: 1
 
 ## Near-duplicate values (typo or inconsistent spelling?) (3)
 
@@ -109,4 +104,8 @@
 ## Event date sources need review (1)
 
 - Event 'November Guild Raid – Deliora': Dates from the in-game Guild Raid notice: November 5, 2026 at 06:00 – November 13, 2026 at 05:59 UTC, equivalent to November 5 at 15:00 – November 13 at 14:59 JST. Deliora is the featured boss. The official @madochro_en launch post, dated November 5, instead states an end of November 12 at 14:59 JST; the preview post visible in the supplied X screenshot gives the same earlier end. The date properties follow the in-game notice; the conflicting end dates remain unresolved.
+
+## Portraits added (new wizards; check they look right) (1)
+
+- hunter-of-dragons-jellal
 

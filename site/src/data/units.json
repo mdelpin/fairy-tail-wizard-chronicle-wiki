@@ -16910,6 +16910,513 @@
   ]
  },
  {
+  "id": "hunter-of-dragons-jellal",
+  "name": "Hunter of Dragons Jellal",
+  "identity": "Jellal Fernandes",
+  "collection": "Dragon Slayer",
+  "rarity": "UR",
+  "collectionBonusStat": "DEF",
+  "newForm": false,
+  "debutBanner": "madofes-jan-2027",
+  "availableFrom": "2026-12-31",
+  "bannerArt": null,
+  "attribute": "Heart",
+  "role": "Ranged",
+  "portrait": "portrait_ch_081_0046.png",
+  "card": null,
+  "signatureLacrima": "hunter-of-dragons-jellal-lacrima",
+  "skills": [
+   {
+    "kind": "Normal",
+    "name": "Normal Attack (Ranged)",
+    "attackRange": "Ranged",
+    "gameText": {
+     "Lv1": "Deals 140% ATK damage to the target. On a critical hit, grants [Top] Critical Damage Increase, [Top] ATK Increase, [Top] Accuracy Increase to all Spirit allies for 3 sec.",
+     "Lv2": "Deals 160% ATK damage to the target. On a critical hit, grants [Top] Critical Damage Increase, [Top] ATK Increase, [Top] Accuracy Increase to all Spirit allies for 3 sec.",
+     "Lv3": "Deals 190% ATK damage to the target. On a critical hit, grants [Top] Critical Damage Increase, [Top] ATK Increase, [Top] Accuracy Increase to all Spirit allies for 3 sec."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Attack",
+      "target": "Single Enemy",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "190% ATK",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Critical Hit",
+      "target": "Heart Allies",
+      "effect": "Critical Damage Increase",
+      "tier": "Top",
+      "chance": null,
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Critical Hit",
+      "target": "Heart Allies",
+      "effect": "ATK Increase",
+      "tier": "Top",
+      "chance": null,
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Critical Hit",
+      "target": "Heart Allies",
+      "effect": "Accuracy Increase",
+      "tier": "Top",
+      "chance": null,
+      "duration": "3 sec",
+      "value": null,
+      "condition": null,
+      "notes": null
+     }
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Single Enemy",
+        "value": {
+         "amount": 190,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [
+       {
+        "effect": "top-critical-damage-increase",
+        "type": "Provides",
+        "target": "Heart Allies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Heart Allies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-accuracy-increase",
+        "type": "Provides",
+        "target": "Heart Allies",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "critical hit"
+       ],
+       "everySeconds": null,
+       "raw": "Critical Hit"
+      },
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    },
+    "icon": 8,
+    "levelTextSource": "In game",
+    "notes": null
+   },
+   {
+    "kind": "Special",
+    "name": "Dragon-Slaying Blade",
+    "attackRange": null,
+    "gameText": {
+     "Lv1": "When a normal attack hits, has a 30% chance to deal 400% ATK damage to enemies within range of the target. If a target hit has Burn, Blind, Bleed (any one), deals an additional 400% ATK damage, inflicts Silence, [Super] DEF Decrease, [Super] ATK Decrease for 3 sec, and sets back its ultimate skill gauge by 1.2 sec.",
+     "Lv2": "When a normal attack hits, has a 30% chance to deal 450% ATK damage to enemies within range of the target. If a target hit has Burn, Blind, Bleed (any one), deals an additional 450% ATK damage, inflicts Silence, [Super] DEF Decrease, [Super] ATK Decrease for 4 sec, and sets back its ultimate skill gauge by 1.3 sec.",
+     "Lv3": "When a normal attack hits, has a 30% chance to deal 500% ATK damage to enemies within range of the target. If a target hit has Burn, Blind, Bleed (any one), deals an additional 500% ATK damage, inflicts Silence, [Super] DEF Decrease, [Super] ATK Decrease for 5 sec, and sets back its ultimate skill gauge by 1.4 sec."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Normal Skill Hit",
+      "target": "Enemies in Range",
+      "effect": "Damage",
+      "tier": null,
+      "chance": "30%",
+      "duration": null,
+      "value": "500% ATK",
+      "condition": null,
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Special Skill Hit",
+      "target": "Each Target Hit",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "500% ATK",
+      "condition": "Target has Burn, Blind or Bleed",
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Special Skill Hit",
+      "target": "Each Target Hit",
+      "effect": "Silence",
+      "tier": null,
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": "Target has Burn, Blind or Bleed",
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Special Skill Hit",
+      "target": "Each Target Hit",
+      "effect": "DEF Decrease",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": "Target has Burn, Blind or Bleed",
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Special Skill Hit",
+      "target": "Each Target Hit",
+      "effect": "ATK Decrease",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": "Target has Burn, Blind or Bleed",
+      "notes": null
+     },
+     {
+      "level": "3",
+      "trigger": "Special Skill Hit",
+      "target": "Each Target Hit",
+      "effect": "Push Back Ultimate Skill Gauge",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "1.4 sec",
+      "condition": "Target has Burn, Blind or Bleed",
+      "notes": null
+     }
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Enemies in Range",
+        "value": {
+         "amount": 500,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Skill Hit"
+      },
+      "chance": 0.3,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [
+       {
+        "effect": "additional-damage",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": {
+         "amount": 500,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       },
+       {
+        "effect": "silence",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       },
+       {
+        "effect": "super-def-decrease",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       },
+       {
+        "effect": "super-atk-decrease",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       },
+       {
+        "effect": "push-back-ultimate-skill-gauge",
+        "type": "Inflicts",
+        "target": "Each Target Hit",
+        "value": {
+         "amount": 1.4,
+         "unit": "Seconds"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "after skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "After Skill Hit"
+      },
+      "durationSeconds": 5,
+      "scaling": [],
+      "requirement": {
+       "families": [
+        "Bleed",
+        "Blind",
+        "Burn"
+       ],
+       "match": "Any",
+       "subject": "Target Hit",
+       "timing": "After Attack Hits",
+       "state": "Present"
+      }
+     },
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    },
+    "icon": 42,
+    "levelTextSource": "In game",
+    "notes": null
+   },
+   {
+    "kind": "Ultimate",
+    "name": "Starfall Dragon Dive",
+    "attackRange": null,
+    "gameText": {
+     "Lv1": "Every 10 sec, deals 850% ATK damage to all enemies. Damage increases by 50% per Spirit ally (up to 350%). On hit, grants [Super] ATK Increase, [Super] Critical Damage Increase, [Super] Shield, [Super] Continuous Heal to all allies for 3 sec. Extends their duration by 0.5 sec per Spirit ally (up to 3 sec).",
+     "Lv2": "Every 10 sec, deals 950% ATK damage to all enemies. Damage increases by 50% per Spirit ally (up to 350%). On hit, grants [Super] ATK Increase, [Super] Critical Damage Increase, [Super] Shield, [Super] Continuous Heal to all allies for 4 sec. Extends their duration by 0.5 sec per Spirit ally (up to 3 sec).",
+     "Lv3": "Every 10 sec, deals 1050% ATK damage to all enemies. Damage increases by 50% per Spirit ally (up to 350%). On hit, grants [Super] ATK Increase, [Super] Critical Damage Increase, [Super] Shield, [Super] Continuous Heal to all allies for 5 sec. Extends their duration by 0.5 sec per Spirit ally (up to 3 sec)."
+    },
+    "levelTable": [
+     {
+      "level": "3",
+      "trigger": "Every 10 sec",
+      "target": "All Enemies",
+      "effect": "Damage",
+      "tier": null,
+      "chance": null,
+      "duration": null,
+      "value": "1050% ATK",
+      "condition": null,
+      "notes": "Damage increases by 50% per Heart-type ally (up to 350%)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "All Allies",
+      "effect": "ATK Increase",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration increases by 0.5 sec per Heart-type ally (up to 3 extra sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "All Allies",
+      "effect": "Critical Damage Increase",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration increases by 0.5 sec per Heart-type ally (up to 3 extra sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "All Allies",
+      "effect": "Shield",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration increases by 0.5 sec per Heart-type ally (up to 3 extra sec)."
+     },
+     {
+      "level": "3",
+      "trigger": "After Attack Hits",
+      "target": "All Allies",
+      "effect": "Continuous Heal",
+      "tier": "Super",
+      "chance": null,
+      "duration": "5 sec",
+      "value": null,
+      "condition": null,
+      "notes": "Duration increases by 0.5 sec per Heart-type ally (up to 3 extra sec)."
+     }
+    ],
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 1050,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 10,
+       "raw": "Every 10 sec"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [
+       {
+        "scalingAttribute": "Effect Value",
+        "increasePerUnit": 50,
+        "increaseValueUnit": "Percent",
+        "scalingBasis": "Heart Ally",
+        "maximumNumberOfIncreases": 7,
+        "maximumResult": 350
+       }
+      ],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [
+       {
+        "effect": "super-atk-increase",
+        "type": "Provides",
+        "target": "All Allies",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       },
+       {
+        "effect": "super-critical-damage-increase",
+        "type": "Provides",
+        "target": "All Allies",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       },
+       {
+        "effect": "super-shield",
+        "type": "Provides",
+        "target": "All Allies",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       },
+       {
+        "effect": "super-continuous-heal",
+        "type": "Provides",
+        "target": "All Allies",
+        "value": null,
+        "durationSeconds": 5,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "after skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "After Skill Hit"
+      },
+      "durationSeconds": 5,
+      "scaling": [
+       {
+        "scalingAttribute": "Duration",
+        "increasePerUnit": 0.5,
+        "increaseValueUnit": "Seconds",
+        "scalingBasis": "Heart Ally",
+        "maximumNumberOfIncreases": 6,
+        "maximumResult": 3
+       }
+      ],
+      "requirement": null
+     },
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    },
+    "icon": 32,
+    "levelTextSource": "In game",
+    "notes": null
+   }
+  ]
+ },
+ {
   "id": "ichiya-power-perfume",
   "name": "Ichiya -Power Perfume-",
   "identity": "Ichiya",
