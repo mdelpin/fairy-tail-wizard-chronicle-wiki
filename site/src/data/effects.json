@@ -69,18 +69,6 @@
   "gameText": null
  },
  {
-  "id": "advance-special-skill-gauge",
-  "name": "Advance Special Skill Gauge",
-  "family": "Skill Gauge",
-  "direction": "Up",
-  "tier": null,
-  "polarity": "Beneficial",
-  "mechanic": "Gauge Modifier",
-  "value": null,
-  "secondary": null,
-  "gameText": null
- },
- {
   "id": "advance-ultimate-skill-gauge",
   "name": "Advance Ultimate Skill Gauge",
   "family": "Skill Gauge",
@@ -327,7 +315,7 @@
   "mechanic": "Instant Heal",
   "value": null,
   "secondary": null,
-  "gameText": null
+  "gameText": "Restores a percentage of HP"
  },
  {
   "id": "heal-block",
@@ -1273,18 +1261,6 @@
   "gameText": "Negates damage equal to 15% of max HP during the effect"
  },
  {
-  "id": "push-back-special-skill-gauge",
-  "name": "Push Back Special Skill Gauge",
-  "family": "Skill Gauge",
-  "direction": "Down",
-  "tier": null,
-  "polarity": "Harmful",
-  "mechanic": "Gauge Modifier",
-  "value": null,
-  "secondary": null,
-  "gameText": "Reduces the target's Special Skill Gauge"
- },
- {
   "id": "push-back-ultimate-skill-gauge",
   "name": "Push Back Ultimate Skill Gauge",
   "family": "Skill Gauge",
@@ -1306,7 +1282,7 @@
   "mechanic": "Removal",
   "value": null,
   "secondary": null,
-  "gameText": null
+  "gameText": "Removes all buffs"
  },
  {
   "id": "remove-all-debuffs",
