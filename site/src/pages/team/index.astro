@@ -209,11 +209,11 @@ const teamData = JSON.stringify({
         <span class="share-msg" id="share-msg" role="status"></span>
       </div>
       <div class="share-help" id="share-help" hidden>
-        <p><b>Save:</b> bookmark this page. Each bookmark keeps one team, with its lacrimas, leader, formation and note, and team links don't expire.</p>
+        <p><b>Save:</b> bookmark this page. Each bookmark keeps one team, with its lacrimas, leader, formation, and note, and team links don't expire.</p>
         <p><b>Share:</b> send the page link. Anyone who opens it sees the same team.</p>
       </div>
       <p class="hint dupe" id="dupe-msg" hidden></p>
-      <p class="muted hint" id="pins-empty">No wizards picked yet. Use Add wizard to browse the roster: filter by effect, attribute, role or name.</p>
+      <p class="muted hint" id="pins-empty">No wizards picked yet. Use Add wizard to browse the roster: filter by effect, attribute, role, or name.</p>
       <div class="formation" id="formation" hidden>
         <h3 class="heading form-h">Formation</h3>
         <p class="muted fine form-help">Drag a wizard from the row onto the leader spot or a tile, or tap a wizard and then a spot. Up to {GRID_MAX} wizards stand on the {GRID_SIZE} tiles; the right-hand column faces the enemy, as in the game. Dragging a wizard back to the row takes them off.</p>
@@ -246,7 +246,7 @@ const teamData = JSON.stringify({
 
     <section class="panel pad summary" id="summary" aria-labelledby="sum-h">
       <h2 id="sum-h">What the selection provides</h2>
-      <p class="sum-key"><span class="c-ap"><span class="c-ic">＋</span><b>Applies</b></span> puts the effect on someone: who it hits, then tier or stat change · skill type or lacrima name · chance · duration. A stat change marked <b>via</b> comes from the named effect. <span class="c-us"><span class="c-ic">↗</span><b>Uses</b></span> does more when the effect is already on the target: what it adds · skill type or lacrima name. <span class="lac-k">Purple</span> = from a lacrima. Open an effect for skill names, trigger wording and conditions as written.</p>
+      <p class="sum-key"><span class="c-ap"><span class="c-ic">＋</span><b>Applies</b></span> puts the effect on someone: who it hits, then tier or stat change · skill type or lacrima name · chance · duration. A stat change marked <b>via</b> comes from the named effect. <span class="c-us"><span class="c-ic">↗</span><b>Uses</b></span> does more when the effect is already on the target: what it adds · skill type or lacrima name. <span class="lac-k">Purple</span> = from a lacrima. Open an effect for skill names, trigger wording, and conditions as written.</p>
       <p class="muted hint" id="sum-empty">Pick wizards to see their effects here.</p>
       <div id="sum"></div>
       <p class="fine">Effects are shown as recorded for each wizard's skills and equipped lacrimas, at Lv.3. Conditions are listed as written and are not checked against the rest of the team. Basic damage and transformations are not listed.</p>
@@ -613,7 +613,7 @@ const teamData = JSON.stringify({
     }
     const sub = document.getElementById('wiz-sub')!;
     sub.textContent = replacing
-      ? `The wizard you choose takes ${byCode.get(replacing)!.dataset.name}'s place, with their lacrimas, formation spot and Leader tag.`
+      ? `The wizard you choose takes ${byCode.get(replacing)!.dataset.name}'s place, with their lacrimas, formation spot, and Leader tag.`
       : `${team.length} of ${MAX} picked. Tap a picked wizard again to take them off.`;
   }
   /** Put a new wizard in an old one's place: same place in the team, same lacrimas, tile and Leader tag. */

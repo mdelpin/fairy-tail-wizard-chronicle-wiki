@@ -82,7 +82,7 @@ const fam = m.family.replace(/^Critical /, 'Crit(?:ical)? ');
 const rx = new RegExp(`(\\[(?:Super|Top|High|Mid|Low)\\]\\s*(?:${fam}|${esc(m.family)})[^,.\\]]*)`, 'gi');
 const segs = (t: string) => t.split(rx).map((s, i) => ({ s, hit: i % 2 === 1 }));
 ---
-<Base title={m.label} section="effects" description={`Wizards, lacrimas and supports in FAIRY TAIL Wizard Chronicle that apply ${m.label}.`}>
+<Base title={m.label} section="effects" description={`Wizards, lacrimas, and supports in FAIRY TAIL Wizard Chronicle that apply ${m.label}.`}>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href={url('effects/')}>Effect Finder</a></nav>
 

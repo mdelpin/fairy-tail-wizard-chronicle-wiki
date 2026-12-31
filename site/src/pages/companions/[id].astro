@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Pennant from '../../components/Pennant.astro';
 import SkillCard from '../../components/SkillCard.astro';
 import {
-  bannerById, companions, dayText, url, CORRECTED, UNISON_RAID,
+  andList, bannerById, companions, dayText, url, CORRECTED, UNISON_RAID,
   type Companion,
 } from '../../lib/data';
 import { skillCard } from '../../lib/skillCard';
@@ -33,7 +33,7 @@ const missing = [
 ].filter((m): m is string => !!m);
 const introduced = [c.introducedVia, c.introducedOn && `${dayText(c.introducedOn)} JST`].filter(Boolean).join(' · ');
 ---
-<Base title={c.name} section="companions" description={`${c.name}: ${[c.rarity, c.type].filter(Boolean).join(' ')} in FAIRY TAIL Wizard Chronicle. Skill, bonuses and introduction.`}>
+<Base title={c.name} section="companions" description={`${c.name}: ${[c.rarity, c.type].filter(Boolean).join(' ')} in FAIRY TAIL Wizard Chronicle. Skill, bonuses, and introduction.`}>
   <article class="wrap" data-pagefind-body data-pagefind-meta={`title:${c.name}`}>
     <span hidden data-pagefind-filter="Type">{isUnisonRaid ? UNISON_RAID : 'Companion'}</span>
     {c.rarity && <span hidden data-pagefind-filter="Rarity">{c.rarity}</span>}
@@ -52,7 +52,7 @@ const introduced = [c.introducedVia, c.introducedOn && `${dayText(c.introducedOn
           {c.ownedStat && <span class="muted">· {c.ownedStat} bonus</span>}
         </div>
         {missing.length > 0 && (
-          <p class="wip" data-pagefind-ignore><span class="wip-tag">Work in progress</span> Still collecting {missing.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
+          <p class="wip" data-pagefind-ignore><span class="wip-tag">Work in progress</span> Still collecting {andList.format(missing)}.</p>
         )}
         <p class="introduced">
           <strong>Introduced</strong>

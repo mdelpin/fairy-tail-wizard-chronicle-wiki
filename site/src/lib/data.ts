@@ -252,7 +252,7 @@ export const rosterPortrait = (id: string) => rosterThumbnails.has(id)
 
 // ---------- attributes ----------
 export const ATTR: Record<Attribute, { kanji: string; color: string; text: string; tint: string; alt: string }> = {
-  Brave: { kanji: '勇', color: '#B83A26', text: '#9E3020', tint: '184,58,38', alt: 'also shown in game as Valor, Courage or Brv' },
+  Brave: { kanji: '勇', color: '#B83A26', text: '#9E3020', tint: '184,58,38', alt: 'also shown in game as Valor, Courage, or Brv' },
   Mind: { kanji: '知', color: '#2C64A8', text: '#24558F', tint: '44,100,168', alt: 'also shown in game as Wisdom or Int' },
   Technique: { kanji: '技', color: '#2D7F4F', text: '#256B42', tint: '45,127,79', alt: 'also shown in game as Skill or Tech' },
   Heart: { kanji: '心', color: '#9A700C', text: '#7A5A0A', tint: '154,112,12', alt: '' },
@@ -602,6 +602,9 @@ function layoutUses(L: SkillLayout, idPrefix: string, source: 'unit' | 'lacrima'
 }
 
 // ---------- requirements (skill cards, effect pages, team page) ----------
+export const andList = new Intl.ListFormat('en-US', { type: 'conjunction' });
+export const orList = new Intl.ListFormat('en-US', { type: 'disjunction' });
+
 // Targets whose row already names the enemies a requirement checks (as the Target column does on enemy pages).
 const CHECKED_BY_ROW: Record<string, Set<string>> = {
   Target: new Set(['Single Enemy', 'Enemies in Target Area', 'Enemies Around Target', 'Enemies in Range']),
@@ -611,7 +614,7 @@ const ON_WHOM: Record<string, string> = { Target: ' on the target', 'Target Hit'
 
 /** "Requires Bleed or Burn after the hit". Says whose status counts only when the gated effects go to someone else. */
 export function requirementText(r: LayoutRequirement, targets: (string | null)[]): string {
-  const fam = r.families.join(r.match === 'All' ? ' and ' : ' or ');
+  const fam = (r.match === 'All' ? andList : orList).format(r.families);
   const what = r.state === 'Absent' ? `Requires no ${fam}` : `Requires ${fam}`;
   const row = CHECKED_BY_ROW[r.subject ?? ''];
   const named = !!row && targets.length > 0 && targets.every((t) => t && row.has(t));
@@ -633,7 +636,7 @@ export const targetGroup = (t: string | null) =>
 /** What an effect needs before it applies: a status on the enemy, else the recorded condition text; null when unconditional. */
 export const needNote = (a: Pick<Application, 'requires' | 'condition' | 'target'> & { requirement?: LayoutRequirement | null }) =>
   a.requirement ? requirementText(a.requirement, [a.target])
-  : a.requires?.families?.length ? `Needs ${a.requires.families.join(' or ')} ${a.requires.subject === 'Target Hit' ? 'on each enemy hit' : 'on the target'}` : a.condition ?? null;
+  : a.requires?.families?.length ? `Needs ${orList.format(a.requires.families)} ${a.requires.subject === 'Target Hit' ? 'on each enemy hit' : 'on the target'}` : a.condition ?? null;
 
 // ---------- short codes for the team page URL ----------
 /** 32-bit FNV-1a: tiny, dependency-free, and gives the same answer at build time and in the browser. */
