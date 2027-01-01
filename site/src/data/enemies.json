@@ -2280,6 +2280,195 @@
   ]
  },
  {
+  "id": "merry-holy-night-nikora",
+  "name": "Merry Holy Night Nikora",
+  "type": "Event Hard Challenge",
+  "role": "Boss",
+  "image": "merry-holy-night-nikora.webp",
+  "goldenImage": null,
+  "defeatPoints": null,
+  "goldenDefeatPoints": null,
+  "immuneTo": [],
+  "events": [],
+  "trials": [],
+  "banners": [
+   "merry-holy-night"
+  ],
+  "skills": [
+   {
+    "kind": "Normal",
+    "name": "Normal attack",
+    "icon": 43,
+    "gameText": "Deals 110% ATK damage to the target.",
+    "levelTextSource": "In game",
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "Single Enemy",
+        "value": {
+         "amount": 110,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "normal attack"
+       ],
+       "everySeconds": null,
+       "raw": "Normal Attack"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
+   },
+   {
+    "kind": "Special",
+    "name": "Power of Canis Minor",
+    "icon": 16,
+    "gameText": "Every 4 sec, grants self [Top] ATK Increase, [Top] Critical Damage Increase, [Top] DEF Increase, Action Block Barrier for 2 sec.",
+    "levelTextSource": "In game",
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "top-critical-damage-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "top-def-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       },
+       {
+        "effect": "action-block-barrier",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 2,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 4,
+       "raw": "Every 4 sec"
+      },
+      "chance": null,
+      "durationSeconds": 2,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": null,
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
+   },
+   {
+    "kind": "Ultimate",
+    "name": "Hasty Nikora",
+    "icon": 44,
+    "gameText": "Deals 550% damage to all enemies. After the attack hits, grants self [Top] ATK Increase, [Top] Shield, [Top] Accuracy Increase for 3 sec.",
+    "levelTextSource": "In game",
+    "layout": {
+     "skill": {
+      "effects": [
+       {
+        "effect": "damage",
+        "type": "Inflicts",
+        "target": "All Enemies",
+        "value": {
+         "amount": 550,
+         "unit": "Percent of Own ATK"
+        },
+        "durationSeconds": null,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [],
+       "everySeconds": 12,
+       "raw": "Every 12 sec"
+      },
+      "chance": null,
+      "durationSeconds": null,
+      "scaling": [],
+      "requirement": null
+     },
+     "followUp": {
+      "effects": [
+       {
+        "effect": "top-atk-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-shield",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       },
+       {
+        "effect": "top-accuracy-increase",
+        "type": "Provides",
+        "target": "Self",
+        "value": null,
+        "durationSeconds": 3,
+        "persistent": false
+       }
+      ],
+      "trigger": {
+       "events": [
+        "after skill hit"
+       ],
+       "everySeconds": null,
+       "raw": "After Skill Hit"
+      },
+      "durationSeconds": 3,
+      "scaling": [],
+      "requirement": null
+     },
+     "chance": null,
+     "selfDurationOverride": null,
+     "otherCondition": null
+    }
+   }
+  ]
+ },
+ {
   "id": "motherglare",
   "name": "Motherglare",
   "type": "Trial",
