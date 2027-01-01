@@ -1,6 +1,6 @@
 # Validation report
 
-167 units, 126 lacrimas, 130 effects in 29 families, 462 neutral effect applications, 64 banners, 67 banner arts, 53 companions, 17 enemies, 64 enemy skills, 2 events, 51 live game issues. 73 issues in 10 categories.
+167 units, 126 lacrimas, 130 effects in 29 families, 462 neutral effect applications, 64 banners, 67 banner arts, 54 companions, 18 enemies, 67 enemy skills, 2 events, 51 live game issues. 71 issues in 10 categories.
 
 ## Live game issues (51)
 
@@ -72,12 +72,6 @@
 - Enemy Skill 'Etherious Lv.4 — Ultimate Skill'
 - Enemy Skill 'Etherious Lv.5 — Ultimate Skill'
 
-## Not published yet (entry incomplete; published once filled in) (3)
-
-- CompanionSkills held back by Unreleased: 1
-- Companions held back by Unreleased: 1
-- Enemies held back by Unreleased: 1
-
 ## Near-duplicate values (typo or inconsistent spelling?) (3)
 
 - Effect title: 'Super Critical Defense Decrease' vs 'Top Critical Defense Decrease'
@@ -88,6 +82,10 @@
 
 - 'pickup-dark-mage-zeref': 794x1060 is not close to 16:9 (the card crops it to fit)
 - 'pickup-mavis-vermillion': 900x1200 is not close to 16:9 (the card crops it to fit)
+
+## Not published yet (entry incomplete; published once filled in) (1)
+
+- Enemies held back by Unreleased: 1
 
 ## Effect families without a Mechanic (shown without one on the site) (1)
 

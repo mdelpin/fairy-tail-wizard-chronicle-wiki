@@ -2105,6 +2105,91 @@
   "cardHeight": 960
  },
  {
+  "id": "merry-holy-night-nikora",
+  "name": "Merry Holy Night Nikora",
+  "type": "Celestial Spirit",
+  "rarity": "UR",
+  "image": "merry-holy-night-nikora.webp",
+  "identity": "Nikora",
+  "introducedOn": "2027-01-01",
+  "introducedVia": "Event",
+  "introducedBanner": "merry-holy-night",
+  "skillName": "Hasty Nikora",
+  "skillLevelFromStars": [
+   0,
+   1,
+   7
+  ],
+  "ownedStat": "HP",
+  "ownedStart": 100,
+  "ownedStep": 100,
+  "stepConfirmed": null,
+  "levelTextSource": "In game",
+  "gameText": {
+   "Lv1": "Every 12 sec, deals 300% of all allies' average ATK as damage to all enemies. Also grants [Top] Shield, [Top] ATK Increase, [Top] Accuracy Increase to all allies for 3 sec.",
+   "Lv2": "Every 12 sec, deals 400% of all allies' average ATK as damage to all enemies. Also grants [Top] Shield, [Top] ATK Increase, [Top] Accuracy Increase to all allies for 4 sec.",
+   "Lv3": "Every 12 sec, deals 500% of all allies' average ATK as damage to all enemies. Also grants [Top] Shield, [Top] ATK Increase, [Top] Accuracy Increase to all allies for 5 sec."
+  },
+  "issues": [],
+  "layout": {
+   "skill": {
+    "trigger": {
+     "events": [],
+     "everySeconds": 12,
+     "raw": "Every 12 sec"
+    },
+    "chance": null,
+    "durationSeconds": 3,
+    "scaling": [],
+    "requirement": null,
+    "effects": [
+     {
+      "effect": "damage",
+      "type": "Inflicts",
+      "target": "All Enemies",
+      "value": {
+       "amount": 300,
+       "unit": "Percent of Party's Average ATK"
+      },
+      "durationSeconds": null,
+      "persistent": false
+     },
+     {
+      "effect": "top-shield",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-atk-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     },
+     {
+      "effect": "top-accuracy-increase",
+      "type": "Provides",
+      "target": "All Allies",
+      "value": null,
+      "durationSeconds": 3,
+      "persistent": false
+     }
+    ]
+   },
+   "followUp": null,
+   "chance": null,
+   "selfDurationOverride": null,
+   "otherCondition": null
+  },
+  "card": "merry-holy-night-nikora.webp",
+  "cardWidth": 960,
+  "cardHeight": 960
+ },
+ {
   "id": "midsummer-sorcerer-virgo",
   "name": "Midsummer Sorcerer Virgo",
   "type": "Celestial Spirit",

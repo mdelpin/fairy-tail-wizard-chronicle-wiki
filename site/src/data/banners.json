@@ -869,7 +869,9 @@
    "merry-holy-night-brandish",
    "merry-holy-night-dimaria"
   ],
-  "companions": [],
+  "companions": [
+   "merry-holy-night-nikora"
+  ],
   "cover": "merry-holy-night-banner.webp"
  },
  {
